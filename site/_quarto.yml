@@ -1,0 +1,15 @@
+# The dashboard as a site: one folder per page, so overview/index.html is
+# served as .../overview/. Build from this folder: quarto render
+project:
+  type: default
+  output-dir: _site
+  render:
+    - index.qmd
+    - overview/index.qmd
+    - countries/index.qmd
+    - agreements/index.qmd
+    - journals/index.qmd
+    - data/index.qmd
+  resources:
+    - assets/**
+    - figures/**

@@ -1,0 +1,556 @@
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&display=swap");
+
+/* Fonts and colours from the "Five findings" design:
+   headings in Newsreader, text and charts in Public Sans. */
+:root {
+  --oa-ink: #333333;
+  --oa-head: #1E1E1E;
+  --oa-muted: #6A6A6A;
+  --oa-rule: #333333;
+  --oa-hair: #E2E2E2;
+  --oa-font: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --oa-serif: "Newsreader", Georgia, serif;
+}
+
+body {
+  --bs-body-font-family: var(--oa-font);
+  color: var(--oa-ink);
+  font-family: var(--oa-font);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+a { color: var(--oa-ink); }
+a:hover { color: #357AB6; }
+
+/* ---- Site header -------------------------------------------------------- */
+
+.oa-site-header { border-bottom: 1px solid var(--oa-rule); }
+.oa-site-header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 8px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 32px;
+}
+.oa-wordmark {
+  font-family: var(--oa-serif);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 8px 0;
+}
+.oa-site-name { font-size: 14px; color: var(--oa-muted); }
+
+/* ---- Page and overview -------------------------------------------------- */
+
+.oa-page {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: 0 24px 72px;
+}
+
+.oa-overview { padding: 40px 0 64px; }
+
+.oa-page h1,
+.oa-page h2,
+.oa-page h3 {
+  font-family: var(--oa-serif);
+  font-weight: 500;
+  color: var(--oa-head);
+  letter-spacing: -0.005em;
+  font-variant-numeric: lining-nums;
+  text-wrap: balance;
+  border: 0;
+}
+
+.oa-page h1 {
+  font-size: 36px;
+  line-height: 1.15;
+  max-width: 22em;
+  margin: 0 0 20px;
+}
+
+.oa-lede {
+  display: block;
+  font-size: 17px;
+  line-height: 1.5;
+  max-width: 44em;
+  color: var(--oa-muted);
+  margin-bottom: 40px;
+}
+
+/* ---- Grid of small multiples ------------------------------------------- */
+
+.oa-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(188px, 100%), 1fr));
+  gap: 28px 22px;
+}
+
+.oa-panel.card {
+  --bs-card-bg: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  margin: 0;
+}
+
+.oa-panel .card-header {
+  background: transparent;
+  border: 0;
+  padding: 0 0 10px;
+}
+
+/* Headings and charts on shared rows, so the charts line up when a heading wraps */
+.oa-panel:not([data-full-screen="true"]) {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+
+.oa-panel-title {
+  font-family: var(--oa-serif);
+  color: var(--oa-head);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+.oa-panel-title .oa-arrow {
+  font-family: var(--oa-font);
+  font-size: 15px;
+  color: var(--oa-muted);
+}
+.oa-panel-title:hover { color: var(--oa-head); text-decoration: underline; text-underline-offset: 2px; }
+
+.oa-panel .card-body {
+  /* bslib centres the body vertically (inline margin:auto); pin it to the top
+     so charts and Expand buttons line up across panels */
+  margin-top: 0 !important;
+  padding: 0;
+  flex-direction: column;
+}
+
+/* Expand: a quiet icon under each chart (bottom right) instead of bslib's
+   floating pill. bslib's button stays in the page (hidden); this one clicks it. */
+.oa-panel .bslib-full-screen-enter { display: none !important; }
+
+.oa-expand {
+  align-self: flex-end;
+  display: inline-flex;
+  margin-top: 4px;
+  padding: 4px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--oa-muted);
+  opacity: 0.55;
+  cursor: pointer;
+}
+.oa-expand svg { width: 14px; height: 14px; fill: currentColor; }
+.oa-panel:hover .oa-expand { opacity: 0.85; }
+.oa-expand:hover,
+.oa-expand:focus-visible {
+  opacity: 1;
+  color: var(--oa-ink);
+  background: rgba(0, 0, 0, 0.06);
+}
+.oa-panel[data-full-screen="true"] .oa-expand { display: none; }
+
+/* Small chart in the grid, large chart when the card is expanded */
+.oa-panel .oa-big { display: none; }
+
+.oa-panel[data-full-screen="true"] {
+  --bs-card-bg: var(--bs-body-bg);
+  padding: 24px 32px;
+}
+
+.oa-panel[data-full-screen="true"] .oa-panel-title { font-size: 1.6rem; }
+.oa-panel[data-full-screen="true"] .oa-small { display: none; }
+.oa-panel[data-full-screen="true"] .oa-big { display: flex; flex-direction: column; }
+
+/* ---- Chapters ----------------------------------------------------------- */
+
+.oa-chapter {
+  border-top: 1px solid var(--oa-rule);
+  padding: 40px 0 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.oa-kicker {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--oa-muted);
+  white-space: pre;
+}
+
+.oa-page .oa-chapter h2 {
+  font-size: 28px;
+  line-height: 1.2;
+  max-width: 26em;
+  margin: 0;
+}
+
+.oa-page .oa-chapter h3 {
+  font-size: 21px;
+  line-height: 1.25;
+  margin: 16px 0 0;
+}
+
+.oa-intro { margin: 0; color: var(--oa-muted); max-width: 40em; }
+.oa-table-key { margin: 0; font-size: 14px; color: var(--oa-muted); max-width: 48em; }
+
+.oa-fig-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+  gap: 32px 56px;
+  align-items: start;
+}
+
+.oa-fig { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.oa-fig figcaption { font-size: 15px; font-weight: 600; color: var(--oa-ink); }
+.oa-fig-note { margin: 0; font-size: 14px; color: var(--oa-muted); }
+.oa-wide-fig { max-width: 900px; }
+
+.oa-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font-size: 14px;
+  color: var(--oa-muted);
+}
+.oa-key { display: inline-flex; align-items: center; gap: 8px; }
+.oa-key .sw { display: inline-block; width: 12px; height: 12px; }
+
+.oa-source { font-size: 13px; color: var(--oa-muted); max-width: 60em; }
+
+/* Collapsed query below the source line */
+.oa-code { font-size: 13px; min-width: 0; }
+.oa-code summary { width: fit-content; min-height: 24px; cursor: pointer; }
+.oa-code summary:hover { text-decoration: underline; text-underline-offset: 2px; }
+.oa-code-note { margin: 4px 0 10px; color: var(--oa-muted); max-width: 60em; }
+.oa-code-box { border: 1px solid var(--oa-hair); max-width: 860px; }
+.oa-code-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 12px;
+  border-bottom: 1px solid var(--oa-hair);
+  color: var(--oa-muted);
+}
+.oa-copy { display: inline-flex; flex-direction: row-reverse; align-items: center; gap: 10px; }
+.oa-copy button {
+  min-inline-size: 24px;
+  min-block-size: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--oa-ink);
+}
+.oa-copy button:hover { text-decoration: underline; text-underline-offset: 2px; }
+.oa-code pre { margin: 0; padding: 12px; overflow-x: auto; border: 0; background: none; }
+.oa-code pre code {
+  padding: 0;
+  background: none;
+  color: var(--oa-ink);
+  font-size: 12.5px;
+  line-height: 1.55;
+  white-space: pre;
+}
+
+/* Tabs in chapter 3 */
+.oa-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  border-bottom: 1px solid var(--oa-hair);
+}
+.oa-tablist [role="tab"] {
+  padding: 8px 0;
+  margin-bottom: -1px;
+  font: inherit;
+  font-weight: 500;
+  color: var(--oa-muted);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+.oa-tablist [role="tab"]:hover { color: var(--oa-ink); }
+.oa-tablist [role="tab"][aria-selected="true"] { color: var(--oa-ink); border-bottom-color: var(--oa-ink); }
+.oa-tabpanel { display: flex; flex-direction: column; gap: 14px; padding-top: 6px; }
+.oa-tabpanel[hidden] { display: none; }
+.oa-chapter .reactable { font-family: var(--oa-font); }
+
+/* Coverage table in chapter 5 */
+.oa-scroll { overflow-x: auto; }
+.oa-cov { min-width: 760px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.oa-cov-row {
+  display: grid;
+  grid-template-columns: 300px 250px 64px minmax(0, 1fr);
+  gap: 0 16px;
+  align-items: center;
+  border-bottom: 1px solid #E7E7E7;
+  padding: 8px 0;
+}
+.oa-cov-head { font-size: 13px; color: var(--oa-muted); border-bottom: 1px solid var(--oa-rule); padding: 0 0 6px; align-items: end; }
+.oa-cov-group {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--oa-muted);
+  padding: 14px 0 2px;
+}
+.oa-cov .item { font-weight: 500; }
+.oa-cov .num { text-align: right; font-weight: 700; }
+.oa-cov-head .num { font-weight: 400; }
+.oa-cov .note { font-size: 14px; color: var(--oa-muted); }
+.oa-cov-bar { width: 100%; height: auto; display: block; }
+
+/* ---- Footer ------------------------------------------------------------- */
+
+.oa-footer {
+  border-top: 1px solid var(--oa-rule);
+  padding: 24px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  font-size: 14px;
+  color: var(--oa-muted);
+}
+
+/* ---- ggiraph SVGs ------------------------------------------------------ */
+
+.oa-small .girafe,
+.oa-chapter .girafe { height: auto !important; }
+/* htmlwidgets falls back to 300px inside the tab panels */
+.oa-tabpanel > .girafe { width: 100% !important; }
+.oa-big .girafe { width: 100%; }
+.oa-big .girafe_container_std { height: 100%; }
+
+/* Invisible hover areas are drawn with fill="none", which SVG ignores for
+   the mouse; hover guides (line, dots) must not steal the pointer. */
+svg.ggiraph-svg rect[data-id] { pointer-events: all; }
+svg.ggiraph-svg line[data-id],
+svg.ggiraph-svg circle[data-id][fill="none"] { pointer-events: none; }
+
+/* ---- Tooltips and notes ------------------------------------------------ */
+
+.oa-tip { font-family: var(--oa-font); font-size: 12px; line-height: 1.35; }
+.oa-tip b { display: block; margin-bottom: 3px; }
+.oa-tip table { border-collapse: collapse; }
+.oa-tip td { padding: 1px 0; }
+.oa-tip td.num { text-align: right; padding-left: 1em; }
+.oa-tip td.note { color: var(--oa-muted); }
+.oa-tip tr.total td { border-top: 1px solid #dedede; padding-top: 3px; }
+
+.bslib-has-full-screen .oa-tip { font-size: 17px; }
+.bslib-has-full-screen div[class^="tooltip_svg"] { padding: 12px 16px !important; }
+
+/* Note under a chart, shown only in the expanded card */
+.oa-note {
+  display: none;
+  max-width: 60em;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--oa-muted);
+}
+.oa-panel[data-full-screen="true"] .oa-note { display: block; }
+
+/* Chapter 1: bar column in the publisher table */
+.oa-bar { display: block; width: 100%; max-width: 180px; height: auto; cursor: default; }
+.oa-bar rect { transition: opacity 0.1s; }
+.oa-bar:hover rect { opacity: 0.45; }
+.oa-bar:hover rect:hover { opacity: 1; }
+.oa-float-tip {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  background: white;
+  color: var(--oa-ink);
+  padding: 6px 8px;
+  border: 1px solid #dedede;
+  border-radius: 3px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.oa-chapter .rt-search::placeholder { color: #A0A0A0; }
+.oa-chapter .rt-search:focus { outline: none; border-color: #6A6A6A !important; }
+/* Chart next to a searchable table: start level with the table header */
+.oa-beside-table { padding-top: 34px; }
+.oa-key-note { margin-left: 12px; }
+
+/* Chapter 3: tiny mix chart per row and the per-year drill-down */
+.oa-spark { display: block; width: 100%; max-width: 210px; height: auto; }
+.oa-spark g { transition: opacity 0.1s; }
+.oa-spark:hover g { opacity: 0.4; }
+.oa-spark:hover g:hover { opacity: 1; }
+.oa-drill { margin: 6px 0 12px 40px; font-size: 13px; font-variant-numeric: tabular-nums; border-collapse: collapse; }
+.oa-drill th { font-weight: 500; color: var(--oa-muted); text-align: right; padding: 4px 0 4px 20px; border-bottom: 1px solid #E2E2E2; }
+.oa-drill th:first-child, .oa-drill td:first-child { text-align: left; padding-left: 0; }
+.oa-drill td { padding: 3px 0 3px 20px; }
+.oa-drill td.num { text-align: right; }
+/* Drill-down rows: hairlines between years, grey on hover */
+.oa-drill tbody td { border-bottom: 1px solid #F0F0F0; }
+.oa-drill tbody tr:last-child td { border-bottom: 0; }
+.oa-drill tbody tr:hover td { background: #EFEFEF; }
+.oa-drill td:first-child { padding-left: 6px; }
+.oa-drill th:first-child { padding-left: 6px; }
+.oa-drill td:last-child, .oa-drill th:last-child { padding-right: 6px; }
+
+/* Chapter 5: publisher select, line sparklines and metadata cells */
+.oa-filter { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--oa-muted); }
+.oa-filter select {
+  font: inherit; font-size: 14px; color: var(--oa-ink);
+  padding: 3px 8px; border: 1px solid #E2E2E2; border-radius: 3px; background: white; max-width: 100%;
+}
+.oa-filter select:focus { outline: none; border-color: #6A6A6A; }
+/* The publisher column is filterable for the select; hide reactable's own filter row */
+#md-gap .rt-tr-filters, #md-cc .rt-tr-filters { display: none; }
+.oa-md-cell { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.oa-md-cell span { min-width: 2.6em; text-align: right; }
+.oa-md-cell .oa-spark { width: 61px; flex: none; }
+.oa-gap { max-width: 120px; }
+
+/* ---- Navigation between the two pages ---------------------------------- */
+.oa-nav { margin-left: auto; display: flex; gap: 24px; font-size: 14px; }
+.oa-nav a { color: var(--oa-muted); text-decoration: none; padding: 8px 0; }
+.oa-nav a:hover { color: var(--oa-ink); }
+.oa-nav a[aria-current="page"] { color: var(--oa-ink); border-bottom: 2px solid var(--oa-ink); }
+
+/* ---- Journal page (Observable Inputs) ---------------------------------- */
+.oa-journals-intro { padding-bottom: 24px; }
+
+/* Filters above the table: search and journal type in one row, publishers
+   in a collapsible list */
+.oa-journals { font-family: var(--oa-font); font-variant-numeric: tabular-nums; }
+.oa-jfilters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 40px; }
+.oa-jfilters > div { flex: none; }
+.oa-jfilters > div:first-child { flex: 0 1 360px; }
+.oa-jtable { min-width: 0; }
+
+.oa-journals form[class^="oi-"] {
+  font-family: var(--oa-font); font-size: 14px; color: var(--oa-ink);
+  --label-width: auto; --input-width: auto;
+}
+.oa-jfilters form[class^="oi-"] { display: block; width: 100%; margin: 0; }
+.oa-jfilters form[class^="oi-"] > label,
+.oa-jpubs summary {
+  display: block; width: 100%; padding: 0 0 6px;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--oa-muted);
+}
+.oa-journals input[type="search"] {
+  width: 100%; font: inherit; font-size: 14px; color: var(--oa-ink);
+  padding: 4px 8px; border: 1px solid #E2E2E2; border-radius: 3px; background: white;
+}
+.oa-journals input[type="search"]::placeholder { color: #A0A0A0; }
+.oa-journals input[type="search"]:focus { outline: none; border-color: #6A6A6A; }
+.oa-jfilters form[class*="radio"] > div { display: flex; gap: 16px; padding: 4px 0; }
+.oa-jfilters form[class*="radio"] > div label { margin: 0; display: inline-flex; align-items: center; }
+
+/* Publishers: closed by default; open, a grid of tick boxes in columns */
+.oa-jpubs { margin: 18px 0 14px; border-top: 1px solid #E7E7E7; border-bottom: 1px solid #E7E7E7; padding: 8px 0 2px; }
+.oa-jpubs summary { cursor: pointer; padding-bottom: 6px; }
+.oa-jpubs summary:hover { color: var(--oa-ink); }
+.oa-jpubs form[class^="oi-"] { width: 100%; max-width: none; margin: 0 0 8px; }
+.oa-jpubs form[class^="oi-"] > div {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 2px 24px;
+  max-height: 220px; overflow-y: auto;
+}
+.oa-jpubs form[class^="oi-"] > div label { margin: 0; display: flex; align-items: center; min-width: 0; }
+.oa-jpubs form[class^="oi-"] > div label > span:first-of-type { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.oa-jcount { margin-left: auto; padding-left: 8px; color: #A0A0A0; font-size: 12px; }
+
+/* Table: full width, fixed columns, checkbox column hidden */
+.oa-jcount-line { margin: 0 0 6px; font-size: 13px; color: var(--oa-muted); }
+.oa-jtable form[class*="table"] { max-height: 640px !important; }
+.oa-jtable table { width: 100%; table-layout: fixed; font-size: 14px; }
+.oa-jtable tr > :first-child { display: none; }
+.oa-jtable thead th {
+  font-weight: 500; font-size: 13px; color: var(--oa-muted);
+  border-bottom: 1px solid var(--oa-rule) !important; background: white; cursor: pointer;
+}
+.oa-jtable tbody td { border-bottom: 1px solid #E7E7E7 !important; padding-top: 6px !important; padding-bottom: 6px !important; }
+.oa-jtable tbody tr:hover td { background: #F5F5F5; }
+.oa-jtable td:nth-child(6) { font-weight: 700; }
+.oa-jtype { display: inline-flex; align-items: center; gap: 6px; }
+.oa-jtype i { width: 10px; height: 10px; display: inline-block; flex: none; }
+.oa-jspark { display: block; }
+
+/* ---- Reports: key figures under the title -------------------------------- */
+.oa-overview .oa-kicker { display: block; margin-bottom: 10px; }
+.oa-stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 20px 32px; border-top: 1px solid var(--oa-hair); padding-top: 20px;
+}
+.oa-stat-value { font-family: var(--oa-serif); font-size: 34px; line-height: 1.1; color: var(--oa-head); font-variant-numeric: lining-nums; }
+.oa-stat-label { font-size: 14px; color: var(--oa-muted); margin-top: 4px; max-width: 16em; }
+.oa-agr-list { margin-left: 0; font-size: 14px; }
+.oa-agr-list tbody tr:nth-child(odd) td { background: none; }
+/* Small multiples under the key figures of a report */
+.oa-report-grid { margin-top: 48px; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+
+/* ---- Reports: article list (Observable, same controls as the journal page) */
+.oa-alist .oa-jfilters { margin-top: 24px; }
+.oa-alist .oa-jfilters > div:first-child { flex: none; }
+.oa-alist .oa-jfilters > div:not(:has(form)) { display: none; }
+.oa-alist .oa-jfilters > div:has(input[type="search"]) { flex: 0 1 320px; }
+.oa-alist .oa-jtable { margin-top: 18px; }
+.oa-alist .oa-jtable td:nth-child(6) { font-weight: 400; }
+.oa-alist .oa-jcount-line a { color: var(--oa-muted); }
+
+/* ---- Agreements: breadcrumb on agreement pages, chooser (agreements.qmd) - */
+.oa-crumbs { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px; }
+.oa-crumbs .oa-kicker { white-space: normal; margin-bottom: 0; }
+.oa-crumbs a { color: var(--oa-muted); text-decoration: none; }
+.oa-crumbs a:hover { color: var(--oa-ink); text-decoration: underline; }
+.oa-periods { display: flex; gap: 20px; font-size: 14px; }
+.oa-periods:empty { display: none; }
+.oa-choice { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 40px; }
+.oa-choice label { display: flex; flex-direction: column; margin: 0; }
+.oa-choice label > span {
+  padding: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--oa-muted);
+}
+.oa-choice select {
+  font: inherit; font-size: 14px; color: var(--oa-ink); min-width: 240px; max-width: 100%;
+  padding: 4px 8px; border: 1px solid #E2E2E2; border-radius: 3px; background: white;
+}
+.oa-choice select:focus { outline: none; border-color: #6A6A6A; }
+.oa-choice-reset {
+  font: inherit; font-size: 14px; color: var(--oa-muted); background: none; border: 0; padding: 4px 0;
+  text-decoration: underline; cursor: pointer;
+}
+.oa-choice-reset:hover { color: var(--oa-ink); }
+.oa-chooser .oa-jfilters { margin-top: 8px; }
+.oa-chooser .oa-jfilters > div:first-child { flex: none; }
+/* League table: one row per agreement, articles as a bar split by access */
+.oa-league { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.oa-league th { text-align: left; font-weight: 500; color: var(--oa-muted); border-bottom: 1px solid var(--oa-rule); padding: 6px 10px; white-space: nowrap; }
+.oa-league th.num { text-align: right; }
+.oa-league th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.oa-league th button:hover, .oa-league th[aria-sort="ascending"] button, .oa-league th[aria-sort="descending"] button { color: var(--oa-ink); }
+.oa-league th button i { width: 10px; height: 10px; display: inline-block; }
+.oa-league td { padding: 8px 10px; border-bottom: 1px solid #E7E7E7; vertical-align: middle; }
+.oa-league td.num { text-align: right; white-space: nowrap; }
+.oa-league tbody tr:hover td { background: #F5F5F5; }
+.oa-league th:first-child, .oa-league td:first-child { padding-left: 0; }
+.oa-league td:nth-child(2) { width: 38%; min-width: 220px; }
+.oa-lname { font-weight: 600; color: var(--oa-head); text-decoration: none; }
+.oa-lname:hover { text-decoration: underline; }
+.oa-lsub { font-size: 12px; color: var(--oa-muted); margin-top: 2px; }
+.oa-lbar { display: flex; align-items: center; gap: 10px; }
+.oa-lbar > span { flex: none; min-width: 4.5em; text-align: right; }
+.oa-lbar-track { flex: 1; min-width: 100px; }
+.oa-lbar-track > div { display: flex; height: 12px; }
+.oa-lbar-track i { display: block; height: 100%; }

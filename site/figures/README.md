@@ -1,0 +1,20 @@
+# Tables behind the charts (draft)
+
+Data release 2026-11-18, CC0. Research articles and reviews, 2019 to 2025, at the 63 publishers whose hybrid journals account for at least 5% of their articles.
+
+| Column | Meaning |
+|---|---|
+| `hybrid_open_agreement`, `hybrid_open_other` | Articles in hybrid journals with a CC licence in Crossref, with and without a matching agreement |
+| `fully_open_agreement`, `fully_open_other` | Articles in fully open journals, with and without a matching agreement |
+| `hybrid_closed_agreement`, `hybrid_closed_other` | Other articles in hybrid journals, with and without a matching agreement |
+| `share_open` | Open articles divided by all articles |
+| `cc_by` to `cc_by_nc_nd`, `cc_licensed` | Articles by CC licence in Crossref. Fully open articles without one are not included |
+| `with_affiliation`, `with_orcid`, `with_funder`, `with_abstract` | Articles with this information in Crossref, for at least one author or funder. By publisher: of the articles in `cc_licensed`. By year and by country: of `articles_in_crossref`, open and closed |
+| `hybrid_share` | In `publishers-left-out.csv`: share of the publisher's articles in hybrid journals, 2019 to 2025 |
+| `hybrid_open_crossref`, `hybrid_open_openalex` | Open articles in hybrid journals by CC licence in Crossref, and according to OpenAlex |
+
+`chart-*.csv` are the numbers behind the charts of the overview. The SQL that produces them is in `sql/`, see `R/charts.R`. `agreement-countries.csv` has the country of each consortium, from the release or the OA Forward Registry.
+
+Matching agreement: the first author's institution and the journal were listed in an agreement that year.
+
+Add up counts first, then compute shares. Do not add up countries: an article counts once for each country of its first author. In the country table, agreements count for the country of their consortium.

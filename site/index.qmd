@@ -1,0 +1,10 @@
+---
+pagetitle: "HOAD"
+format:
+  html:
+    minimal: true
+    include-in-header:
+      text: '<meta http-equiv="refresh" content="0; url=overview/">'
+---
+
+[Hybrid Open Access Dashboard](overview/)

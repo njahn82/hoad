@@ -1,0 +1,217 @@
+income_group_els	income_group	lending_category	iso2c	iso3c	region	country_name
+	Upper middle income	IBRD	CN	CHN	East Asia & Pacific	China
+	Low income		KP	PRK	East Asia & Pacific	"Korea, Dem. People's Rep."
+High-income	High income		AS	ASM	East Asia & Pacific	American Samoa
+High-income	High income		AU	AUS	East Asia & Pacific	Australia
+High-income	High income		BN	BRN	East Asia & Pacific	Brunei Darussalam
+High-income	High income		PF	PYF	East Asia & Pacific	French Polynesia
+High-income	High income		GU	GUM	East Asia & Pacific	Guam
+High-income	High income		HK	HKG	East Asia & Pacific	"Hong Kong SAR, China"
+High-income	High income		JP	JPN	East Asia & Pacific	Japan
+High-income	High income		KR	KOR	East Asia & Pacific	"Korea, Rep."
+High-income	High income		MO	MAC	East Asia & Pacific	"Macao SAR, China"
+High-income	High income	IBRD	NR	NRU	East Asia & Pacific	Nauru
+High-income	High income		NC	NCL	East Asia & Pacific	New Caledonia
+High-income	High income		NZ	NZL	East Asia & Pacific	New Zealand
+High-income	High income		MP	MNP	East Asia & Pacific	Northern Mariana Islands
+High-income	High income	IBRD	PW	PLW	East Asia & Pacific	Palau
+High-income	High income		SG	SGP	East Asia & Pacific	Singapore
+High-income	High income		TW	TWN	East Asia & Pacific	"Taiwan, China"
+Lower-middle income 	Lower middle income	IDA	KH	KHM	East Asia & Pacific	Cambodia
+Lower-middle income 	Lower middle income	IDA	KI	KIR	East Asia & Pacific	Kiribati
+Lower-middle income 	Lower middle income	IDA	LA	LAO	East Asia & Pacific	Lao PDR
+Lower-middle income 	Lower middle income	IDA	FM	FSM	East Asia & Pacific	"Micronesia, Fed. Sts."
+Lower-middle income 	Lower middle income	IDA	MM	MMR	East Asia & Pacific	Myanmar
+Lower-middle income 	Lower middle income	Blend	PG	PNG	East Asia & Pacific	Papua New Guinea
+Lower-middle income 	Lower middle income	IBRD	PH	PHL	East Asia & Pacific	Philippines
+Lower-middle income 	Lower middle income	IDA	SB	SLB	East Asia & Pacific	Solomon Islands
+Lower-middle income 	Lower middle income	Blend	TL	TLS	East Asia & Pacific	Timor-Leste
+Lower-middle income 	Lower middle income	IDA	VU	VUT	East Asia & Pacific	Vanuatu
+Lower-middle income 	Lower middle income	IBRD	VN	VNM	East Asia & Pacific	Vietnam
+Upper-middle income 1 	Upper middle income	Blend	FJ	FJI	East Asia & Pacific	Fiji
+Upper-middle income 1 	Upper middle income	IBRD	ID	IDN	East Asia & Pacific	Indonesia
+Upper-middle income 1 	Upper middle income	IBRD	MN	MNG	East Asia & Pacific	Mongolia
+Upper-middle income 1 	Upper middle income	IDA	WS	WSM	East Asia & Pacific	Samoa
+Upper-middle income 1 	Upper middle income	IBRD	TH	THA	East Asia & Pacific	Thailand
+Upper-middle income 1 	Upper middle income	IDA	TO	TON	East Asia & Pacific	Tonga
+Upper-middle income 2 	Upper middle income	IDA	MH	MHL	East Asia & Pacific	Marshall Islands
+Upper-middle income 2 	Upper middle income	IDA	TV	TUV	East Asia & Pacific	Tuvalu
+Upper-middle income 3 	Upper middle income	IBRD	MY	MYS	East Asia & Pacific	Malaysia
+High-income	High income		AD	AND	Europe & Central Asia	Andorra
+High-income	High income		AT	AUT	Europe & Central Asia	Austria
+High-income	High income		BE	BEL	Europe & Central Asia	Belgium
+High-income	High income	IBRD	BG	BGR	Europe & Central Asia	Bulgaria
+High-income	High income	IBRD	HR	HRV	Europe & Central Asia	Croatia
+High-income	High income		CY	CYP	Europe & Central Asia	Cyprus
+High-income	High income		CZ	CZE	Europe & Central Asia	Czechia
+High-income	High income		DK	DNK	Europe & Central Asia	Denmark
+High-income	High income		EE	EST	Europe & Central Asia	Estonia
+High-income	High income		FO	FRO	Europe & Central Asia	Faroe Islands
+High-income	High income		FI	FIN	Europe & Central Asia	Finland
+High-income	High income		FR	FRA	Europe & Central Asia	France
+High-income	High income		DE	DEU	Europe & Central Asia	Germany
+High-income	High income		GI	GIB	Europe & Central Asia	Gibraltar
+High-income	High income		GR	GRC	Europe & Central Asia	Greece
+High-income	High income		GL	GRL	Europe & Central Asia	Greenland
+High-income	High income		HU	HUN	Europe & Central Asia	Hungary
+High-income	High income		IS	ISL	Europe & Central Asia	Iceland
+High-income	High income		IE	IRL	Europe & Central Asia	Ireland
+High-income	High income		IM	IMN	Europe & Central Asia	Isle of Man
+High-income	High income		IT	ITA	Europe & Central Asia	Italy
+High-income	High income		LV	LVA	Europe & Central Asia	Latvia
+High-income	High income		LI	LIE	Europe & Central Asia	Liechtenstein
+High-income	High income		LT	LTU	Europe & Central Asia	Lithuania
+High-income	High income		LU	LUX	Europe & Central Asia	Luxembourg
+High-income	High income		MC	MCO	Europe & Central Asia	Monaco
+High-income	High income		NL	NLD	Europe & Central Asia	Netherlands
+High-income	High income		NO	NOR	Europe & Central Asia	Norway
+High-income	High income	IBRD	PL	POL	Europe & Central Asia	Poland
+High-income	High income		PT	PRT	Europe & Central Asia	Portugal
+High-income	High income	IBRD	RO	ROU	Europe & Central Asia	Romania
+High-income	High income	IBRD	RU	RUS	Europe & Central Asia	Russian Federation
+High-income	High income		SM	SMR	Europe & Central Asia	San Marino
+High-income	High income		SK	SVK	Europe & Central Asia	Slovak Republic
+High-income	High income		SI	SVN	Europe & Central Asia	Slovenia
+High-income	High income		ES	ESP	Europe & Central Asia	Spain
+High-income	High income		SE	SWE	Europe & Central Asia	Sweden
+High-income	High income		CH	CHE	Europe & Central Asia	Switzerland
+High-income	High income		GB	GBR	Europe & Central Asia	United Kingdom
+Lower-middle income 	Lower middle income	IDA	KG	KGZ	Europe & Central Asia	Kyrgyz Republic
+Lower-middle income 	Lower middle income	IDA	TJ	TJK	Europe & Central Asia	Tajikistan
+Lower-middle income 	Lower middle income	Blend	UZ	UZB	Europe & Central Asia	Uzbekistan
+Upper-middle income 1 	Upper middle income	IBRD	AZ	AZE	Europe & Central Asia	Azerbaijan
+Upper-middle income 1 	Upper middle income	IBRD	MD	MDA	Europe & Central Asia	Moldova
+Upper-middle income 1 	Upper middle income	IBRD	UA	UKR	Europe & Central Asia	Ukraine
+Upper-middle income 2 	Upper middle income	IBRD	AL	ALB	Europe & Central Asia	Albania
+Upper-middle income 2 	Upper middle income	IBRD	AM	ARM	Europe & Central Asia	Armenia
+Upper-middle income 2 	Upper middle income	IBRD	BY	BLR	Europe & Central Asia	Belarus
+Upper-middle income 2 	Upper middle income	IBRD	BA	BIH	Europe & Central Asia	Bosnia and Herzegovina
+Upper-middle income 2 	Upper middle income	IBRD	GE	GEO	Europe & Central Asia	Georgia
+Upper-middle income 2 	Upper middle income	IBRD	MK	MKD	Europe & Central Asia	North Macedonia
+Upper-middle income 2 	Upper middle income	IBRD	TM	TKM	Europe & Central Asia	Turkmenistan
+Upper-middle income 3 	Upper middle income	IBRD	KZ	KAZ	Europe & Central Asia	Kazakhstan
+Upper-middle income 3 	Upper middle income	IBRD	ME	MNE	Europe & Central Asia	Montenegro
+Upper-middle income 3 	Upper middle income	IBRD	RS	SRB	Europe & Central Asia	Serbia
+Upper-middle income 3 	Upper middle income	IBRD	TR	TUR	Europe & Central Asia	Türkiye
+	Upper middle income	Blend	VC	VCT	Latin America & Caribbean	St. Vincent and the Grenadines
+		IBRD	VE	VEN	Latin America & Caribbean	"Venezuela, RB"
+High-income	High income	IBRD	AG	ATG	Latin America & Caribbean	Antigua and Barbuda
+High-income	High income		AW	ABW	Latin America & Caribbean	Aruba
+High-income	High income		BS	BHS	Latin America & Caribbean	"Bahamas, The"
+High-income	High income	IBRD	BB	BRB	Latin America & Caribbean	Barbados
+High-income	High income		VG	VGB	Latin America & Caribbean	British Virgin Islands
+High-income	High income		KY	CYM	Latin America & Caribbean	Cayman Islands
+High-income	High income	IBRD	CL	CHL	Latin America & Caribbean	Chile
+High-income	High income	IBRD	CR	CRI	Latin America & Caribbean	Costa Rica
+High-income	High income		CW	CUW	Latin America & Caribbean	Curaçao
+High-income	High income	IDA	GY	GUY	Latin America & Caribbean	Guyana
+High-income	High income	IBRD	PA	PAN	Latin America & Caribbean	Panama
+High-income	High income		PR	PRI	Latin America & Caribbean	Puerto Rico (U.S.)
+High-income	High income		SX	SXM	Latin America & Caribbean	Sint Maarten (Dutch part)
+High-income	High income	IBRD	KN	KNA	Latin America & Caribbean	St. Kitts and Nevis
+High-income	High income		MF	MAF	Latin America & Caribbean	St. Martin (French part)
+High-income	High income	IBRD	TT	TTO	Latin America & Caribbean	Trinidad and Tobago
+High-income	High income		TC	TCA	Latin America & Caribbean	Turks and Caicos Islands
+High-income	High income	IBRD	UY	URY	Latin America & Caribbean	Uruguay
+High-income	High income		VI	VIR	Latin America & Caribbean	Virgin Islands (U.S.)
+Lower-middle income 	Lower middle income	IBRD	BO	BOL	Latin America & Caribbean	Bolivia
+Lower-middle income 	Lower middle income	IDA	HT	HTI	Latin America & Caribbean	Haiti
+Lower-middle income 	Lower middle income	IDA	HN	HND	Latin America & Caribbean	Honduras
+Lower-middle income 	Lower middle income	IDA	NI	NIC	Latin America & Caribbean	Nicaragua
+Upper-middle income 1 	Upper middle income	Blend	BZ	BLZ	Latin America & Caribbean	Belize
+Upper-middle income 1 	Upper middle income	IBRD	CO	COL	Latin America & Caribbean	Colombia
+Upper-middle income 1 	Upper middle income	IBRD	EC	ECU	Latin America & Caribbean	Ecuador
+Upper-middle income 1 	Upper middle income	IBRD	SV	SLV	Latin America & Caribbean	El Salvador
+Upper-middle income 1 	Upper middle income	IBRD	GT	GTM	Latin America & Caribbean	Guatemala
+Upper-middle income 1 	Upper middle income	IBRD	JM	JAM	Latin America & Caribbean	Jamaica
+Upper-middle income 1 	Upper middle income	IBRD	PY	PRY	Latin America & Caribbean	Paraguay
+Upper-middle income 1 	Upper middle income	IBRD	PE	PER	Latin America & Caribbean	Peru
+Upper-middle income 1 	Upper middle income	Blend	SR	SUR	Latin America & Caribbean	Suriname
+Upper-middle income 2 	Upper middle income	IBRD	BR	BRA	Latin America & Caribbean	Brazil
+Upper-middle income 2 	Upper middle income		CU	CUB	Latin America & Caribbean	Cuba
+Upper-middle income 2 	Upper middle income	Blend	DM	DMA	Latin America & Caribbean	Dominica
+Upper-middle income 2 	Upper middle income	IBRD	DO	DOM	Latin America & Caribbean	Dominican Republic
+Upper-middle income 2 	Upper middle income	Blend	GD	GRD	Latin America & Caribbean	Grenada
+Upper-middle income 3 	Upper middle income	IBRD	AR	ARG	Latin America & Caribbean	Argentina
+Upper-middle income 3 	Upper middle income	IBRD	MX	MEX	Latin America & Caribbean	Mexico
+Upper-middle income 3 	Upper middle income	Blend	LC	LCA	Latin America & Caribbean	St. Lucia
+High-income	High income		BH	BHR	"Middle East, North Africa, Afghanistan & Pakistan"	Bahrain
+High-income	High income		IL	ISR	"Middle East, North Africa, Afghanistan & Pakistan"	Israel
+High-income	High income		KW	KWT	"Middle East, North Africa, Afghanistan & Pakistan"	Kuwait
+High-income	High income		MT	MLT	"Middle East, North Africa, Afghanistan & Pakistan"	Malta
+High-income	High income		OM	OMN	"Middle East, North Africa, Afghanistan & Pakistan"	Oman
+High-income	High income		QA	QAT	"Middle East, North Africa, Afghanistan & Pakistan"	Qatar
+High-income	High income		SA	SAU	"Middle East, North Africa, Afghanistan & Pakistan"	Saudi Arabia
+High-income	High income		AE	ARE	"Middle East, North Africa, Afghanistan & Pakistan"	United Arab Emirates
+Low-income 	Low income	IDA	AF	AFG	"Middle East, North Africa, Afghanistan & Pakistan"	Afghanistan
+Low-income 	Low income	IDA	SY	SYR	"Middle East, North Africa, Afghanistan & Pakistan"	Syrian Arab Republic
+Low-income 	Low income	IDA	YE	YEM	"Middle East, North Africa, Afghanistan & Pakistan"	"Yemen, Rep."
+Lower-middle income 	Lower middle income	IDA	DJ	DJI	"Middle East, North Africa, Afghanistan & Pakistan"	Djibouti
+Lower-middle income 	Lower middle income	IBRD	EG	EGY	"Middle East, North Africa, Afghanistan & Pakistan"	"Egypt, Arab Rep."
+Lower-middle income 	Lower middle income	IBRD	JO	JOR	"Middle East, North Africa, Afghanistan & Pakistan"	Jordan
+Lower-middle income 	Lower middle income	IBRD	LB	LBN	"Middle East, North Africa, Afghanistan & Pakistan"	Lebanon
+Lower-middle income 	Lower middle income	IBRD	MA	MAR	"Middle East, North Africa, Afghanistan & Pakistan"	Morocco
+Lower-middle income 	Lower middle income	Blend	PK	PAK	"Middle East, North Africa, Afghanistan & Pakistan"	Pakistan
+Lower-middle income 	Lower middle income	IBRD	TN	TUN	"Middle East, North Africa, Afghanistan & Pakistan"	Tunisia
+Lower-middle income 	Lower middle income		PS	PSE	"Middle East, North Africa, Afghanistan & Pakistan"	West Bank and Gaza
+Upper-middle income 1 	Upper middle income	IBRD	DZ	DZA	"Middle East, North Africa, Afghanistan & Pakistan"	Algeria
+Upper-middle income 1 	Upper middle income	IBRD	IR	IRN	"Middle East, North Africa, Afghanistan & Pakistan"	"Iran, Islamic Rep."
+Upper-middle income 1 	Upper middle income	IBRD	IQ	IRQ	"Middle East, North Africa, Afghanistan & Pakistan"	Iraq
+Upper-middle income 1 	Upper middle income	IBRD	LY	LBY	"Middle East, North Africa, Afghanistan & Pakistan"	Libya
+High-income	High income		BM	BMU	North America	Bermuda
+High-income	High income		CA	CAN	North America	Canada
+High-income	High income		US	USA	North America	United States
+Lower-middle income 	Lower middle income	IDA	BD	BGD	South Asia	Bangladesh
+Lower-middle income 	Lower middle income	IDA	BT	BTN	South Asia	Bhutan
+Lower-middle income 	Lower middle income	IBRD	IN	IND	South Asia	India
+Lower-middle income 	Lower middle income	IDA	NP	NPL	South Asia	Nepal
+Lower-middle income 	Lower middle income	IDA	LK	LKA	South Asia	Sri Lanka
+Upper-middle income 3 	Upper middle income	IDA	MV	MDV	South Asia	Maldives
+High-income	High income	IBRD	SC	SYC	Sub-Saharan Africa	Seychelles
+Low-income		IDA	ET	ETH	Sub-Saharan Africa	Ethiopia
+Low-income 	Low income	IDA	BF	BFA	Sub-Saharan Africa	Burkina Faso
+Low-income 	Low income	IDA	BI	BDI	Sub-Saharan Africa	Burundi
+Low-income 	Low income	IDA	CF	CAF	Sub-Saharan Africa	Central African Republic
+Low-income 	Low income	IDA	TD	TCD	Sub-Saharan Africa	Chad
+Low-income 	Low income	IDA	CD	COD	Sub-Saharan Africa	"Congo, Dem. Rep."
+Low-income 	Low income	IDA	ER	ERI	Sub-Saharan Africa	Eritrea
+Low-income 	Low income	IDA	GM	GMB	Sub-Saharan Africa	"Gambia, The"
+Low-income 	Low income	IDA	GW	GNB	Sub-Saharan Africa	Guinea-Bissau
+Low-income 	Low income	IDA	LR	LBR	Sub-Saharan Africa	Liberia
+Low-income 	Low income	IDA	MG	MDG	Sub-Saharan Africa	Madagascar
+Low-income 	Low income	IDA	MW	MWI	Sub-Saharan Africa	Malawi
+Low-income 	Low income	IDA	ML	MLI	Sub-Saharan Africa	Mali
+Low-income 	Low income	IDA	MZ	MOZ	Sub-Saharan Africa	Mozambique
+Low-income 	Low income	IDA	NE	NER	Sub-Saharan Africa	Niger
+Low-income 	Low income	IDA	RW	RWA	Sub-Saharan Africa	Rwanda
+Low-income 	Low income	IDA	SL	SLE	Sub-Saharan Africa	Sierra Leone
+Low-income 	Low income	IDA	SO	SOM	Sub-Saharan Africa	"Somalia, Fed. Rep."
+Low-income 	Low income	IDA	SS	SSD	Sub-Saharan Africa	South Sudan
+Low-income 	Low income	IDA	SD	SDN	Sub-Saharan Africa	Sudan
+Low-income 	Low income	IDA	TG	TGO	Sub-Saharan Africa	Togo
+Low-income 	Low income	IDA	UG	UGA	Sub-Saharan Africa	Uganda
+Lower-middle income 	Lower middle income	IBRD	AO	AGO	Sub-Saharan Africa	Angola
+Lower-middle income 	Lower middle income	IDA	BJ	BEN	Sub-Saharan Africa	Benin
+Lower-middle income 	Lower middle income	Blend	CM	CMR	Sub-Saharan Africa	Cameroon
+Lower-middle income 	Lower middle income	IDA	KM	COM	Sub-Saharan Africa	Comoros
+Lower-middle income 	Lower middle income	Blend	CG	COG	Sub-Saharan Africa	"Congo, Rep."
+Lower-middle income 	Lower middle income	Blend	CI	CIV	Sub-Saharan Africa	Côte d’Ivoire
+Lower-middle income 	Lower middle income	Blend	SZ	SWZ	Sub-Saharan Africa	Eswatini
+Lower-middle income 	Lower middle income	IDA	GH	GHA	Sub-Saharan Africa	Ghana
+Lower-middle income 	Lower middle income	IDA	GN	GIN	Sub-Saharan Africa	Guinea
+Lower-middle income 	Lower middle income	Blend	KE	KEN	Sub-Saharan Africa	Kenya
+Lower-middle income 	Lower middle income	IDA	LS	LSO	Sub-Saharan Africa	Lesotho
+Lower-middle income 	Lower middle income	IDA	MR	MRT	Sub-Saharan Africa	Mauritania
+Lower-middle income 	Lower middle income	IBRD	NA	NAM	Sub-Saharan Africa	Namibia
+Lower-middle income 	Lower middle income	Blend	NG	NGA	Sub-Saharan Africa	Nigeria
+Lower-middle income 	Lower middle income	IDA	ST	STP	Sub-Saharan Africa	São Tomé and Príncipe
+Lower-middle income 	Lower middle income	IDA	SN	SEN	Sub-Saharan Africa	Senegal
+Lower-middle income 	Lower middle income	IDA	TZ	TZA	Sub-Saharan Africa	Tanzania
+Lower-middle income 	Lower middle income	IDA	ZM	ZMB	Sub-Saharan Africa	Zambia
+Lower-middle income 	Lower middle income	Blend	ZW	ZWE	Sub-Saharan Africa	Zimbabwe
+Upper-middle income 1 	Upper middle income	Blend	CV	CPV	Sub-Saharan Africa	Cabo Verde
+Upper-middle income 1 	Upper middle income	IBRD	GQ	GNQ	Sub-Saharan Africa	Equatorial Guinea
+Upper-middle income 1 	Upper middle income	IBRD	GA	GAB	Sub-Saharan Africa	Gabon
+Upper-middle income 1 	Upper middle income	IBRD	ZA	ZAF	Sub-Saharan Africa	South Africa
+Upper-middle income 2 	Upper middle income	IBRD	BW	BWA	Sub-Saharan Africa	Botswana
+Upper-middle income 3 	Upper middle income	IBRD	MU	MUS	Sub-Saharan Africa	Mauritius

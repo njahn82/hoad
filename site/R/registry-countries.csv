@@ -1,0 +1,155 @@
+agreement_id,country_name,consortium
+ers2021eifl,"Albania, Armenia, Azerbaijan, Belarus, Botswana, Congo, Ethiopia, Fiji, Georgia, Ghana, Ivory Coast, Kenya, Kosovo, Kyrgyzstan, Laos, Lesotho, North Macedonia, Malawi, Maldives, Moldova, Myanmar, Namibia, Nepal, Palestine, Senegal, Serbia, Sudan, Tanzania, Uganda, Ukraine, Uzbekistan, Zambia, Zimbabwe",EIFL
+iwa2020eifl,"Albania, Armenia, Azerbaijan, Belarus, Congo, Ethiopia, Ghana, Ivory Coast, Kenya, Kosovo, Kyrgyzstan, Laos, Lesotho, North Macedonia, Malawi, Maldives, Moldova, Myanmar, Nepal, Senegal, Sudan, Tanzania, Uganda, Uzbekistan, Zambia, Zimbabwe",EIFL
+ers2024eifl,"Albania, Armenia, Azerbaijan, Botswana, Congo, Côte d’Ivoire, Ethiopia, Fiji, Georgia, Ghana, Kenya, Kosovo, Kyrgyzstan, Laos, Lesotho, Malawi, Maldives, Moldova, Myanmar, Namibia, Nepal, North Macedonia, Palestine, Senegal, Serbia, Sudan, Tanzania, Uganda, Ukraine, Uzbekistan, Zambia, Zimbabwe",EIFL
+iwa2024eifl,"Albania, Armenia, Azerbaijan, Congo (DR), Côte d’Ivoire, Ethiopia, Ghana, Kenya, Kosovo, Kyrgyzstan, Laos, Lesotho, Malawi, Maldives, Myanmar, Nepal, North Macedonia, Moldova, Senegal, Sudan, Uganda, Uzbekistan, Tanzania, Zambia, Zimbabwe",EIFL
+compbio2024eifl,"Albania, Armenia, Azerbaijan, Congo, Côte d’Ivoire, Ethiopia, Fiji, Georgia, Ghana, Kenya, Kosovo, Kyrgyzstan, Laos, Lesotho, Malawi, Maldives, Moldova, Myanmar, Namibia, Palestine, Nepal, North Macedonia, Ukraine, Senegal, Sudan, Uganda, Tanzania, Uzbekistan, Zambia, Zimbabwe",EIFL
+compbio2021eifl,"Albania, Armenia, Azerbaijan, Congo, Ethiopia, Fiji, Georgia, Ivory Coast, Kenya, Kosovo, Kyrgyzstan, Laos, Lesotho, North Macedonia, Malawi, Maldives, Moldova, Myanmar, Namibia, Nepal, Palestine, Senegal, Sudan, Tanzania, Uganda, Ukraine, Uzbekistan, Zambia, Zimbabwe",EIFL
+acm2025eifl,"Albania, Armenia, Azerbaijan, Congo, Ethiopia, Georgia, Ivory Coast, Kenya, Kosovo, Kyrgyzstan, Laos, Lesotho, Malawi, Moldova, Myanmar, Nepal, Palestine, Senegal, Sudan, Tanzania, Uganda, Ukraine, Uzbekistan, Zambia, Zimbabwe",EIFL
+aip2026caul,"Australia, New Zealand",CAUL
+apa2024caul,"Australia, New Zealand",CAUL
+asme2026caul,"Australia, New Zealand",CAUL
+brill2026caul,"Australia, New Zealand",CAUL
+cam2026caul,"Australia, New Zealand",CAUL
+dgb2026caul,"Australia, New Zealand",CAUL
+els2026caul,"Australia, New Zealand",CAUL
+iwa2026caul,"Australia, New Zealand",CAUL
+jbp2026caul,"Australia, New Zealand",CAUL
+kar2026caul,"Australia, New Zealand",CAUL
+mah2026caul,"Australia, New Zealand",CAUL
+microbio2026caul,"Australia, New Zealand",CAUL
+portpress2026caul,"Australia, New Zealand",CAUL
+sage2026caul,"Australia, New Zealand",CAUL
+sn2026caul,"Australia, New Zealand",CAUL
+tf2026caul,"Australia, New Zealand",CAUL
+compbio2026caul,"Australia, New Zealand",CAUL
+gsl2026caul,"Australia, New Zealand",CAUL
+trs2026caul,"Australia, New Zealand",CAUL
+wiley2026caul,"Australia, New Zealand",CAUL
+asm2026kemoe,Austria,KEMOE
+eme2026kemoe,Austria,KEMOE
+mdpi2025kemoe,Austria,KEMOE
+acs2026czelib,Czech Republic,CzechELib
+aps2026czelib,Czech Republic,CzechELib
+cam2026czelib,Czech Republic,CzechELib
+els2026czelib,Czech Republic,CzechELib
+eme2026czelib,Czech Republic,CzechELib
+iop2026czelib,Czech Republic,CzechELib
+oxf2026czelib,Czech Republic,CzechELib
+rsc2026czelib,Czech Republic,CzechELib
+sage2026czelib,Czech Republic,CzechELib
+sn2026czelib,Czech Republic,CzechELib
+tf2026czelib,Czech Republic,CzechELib
+wiley2026kb,Denmark,Royal Danish Library
+jmir2026utu,Finland,University of Turku
+spie2026vtt,Finland,VTT Technical Research Centre of Finland
+plos2025coup,France,Couperin
+wiley2026coup,France,Couperin
+dgb2026gac,Germany,"German Academic consortium, 82 participating institutions, administered by SUB Göttingen"
+dgb2026mpdl,Germany,MaxIT/Max Planck Digital Library
+ieee2026mpdl,Germany,Max Planck Digital Library
+ieee2026tub,Germany,Technische Universität Berlin
+iop2026tib,Germany,TIB Consortium
+jbp2025hub,Germany,Humboldt-Universität zu Berlin
+oxf2026mpdl,Germany,Max Planck Digital Library
+oxf2025braunschweig,Germany,Technische Universität Braunschweig
+oxf2025greifswald,Germany,Universität Greifswald
+portpress2026mpdl,Germany,Max Planck Digital Library
+ecs2026tib,Germany,TIB Consortium
+gsl2026zbmed,Germany,ZB MED
+acs2026eisz,Hungary,Electronic Information Service National Programme
+bmj2026eisz,Hungary,Electronic Information Service National Programme
+brill2026eisz,Hungary,Electronic Information Service National Programme
+cam2026eisz,Hungary,Electronic Information Service National Programme
+els2026eisz,Hungary,Electronic Information Service National Programme
+eme2026eisz,Hungary,Electronic Information Service National Programme
+iop2026eisz,Hungary,Electronic Information Service National Programme
+oxf2026eisz,Hungary,Electronic Information Service National Programme
+rsc2026eisz,Hungary,Electronic Information Service National Programme
+sage2026eisz,Hungary,Electronic Information Service National Programme
+sn2026eisz,Hungary,Electronic Information Service National Programme
+tf2026eisz,Hungary,Electronic Information Service National Programme
+degruy2026eisz,Hungary,Electronic Information Service National Programme
+wiley2026eisz,Hungary,Electronic Information Service National Programme
+lww2026eisz,Hungary,Electronic Information Service National Programme
+acs2023mahe,India,Manipal Academy of Higher Education
+bmj2025mahe,India,Manipal Academy of Higher Education
+cam2022mahe,India,Manipal Academy of Higher Education
+els2023mahe,India,Manipal Academy of Higher Education
+ieee2025mahe,India,Manipal Academy of Higher Education
+iop2023mahe,India,Manipal Academy of Higher Education
+kar2023mahe,India,Manipal Academy of Higher Education
+oxf2024mahe,India,Manipal Academy of Higher Education
+rsc2023mahe,India,Manipal Academy of Higher Education
+sn2021mahe,India,Manipal Academy of Higher Education
+tf2025mahe,India,Manipal Academy of Higher Education
+wiley2023mahe,India,Manipal Academy of Higher Education
+lww2024mahe,India,Manipal Academy of Higher Education
+aip2026ie,Ireland,IReL
+acm2026ie,Ireland,IReL
+cam2026ie,Ireland,IReL
+dgb2026ie,Ireland,IReL
+els2026ie,Ireland,IReL
+plos2026ie,Ireland,IReL
+dgb2026malmad,Israel,MALMAD
+dgb2026malmad2,Israel,MALMAD
+portpress2026malmad,Israel,MALMAD
+rsc2026malmad,Israel,MALMAD
+tf2026malmad,Israel,MALMAD
+compbio2026malmad,Israel,MALMAD
+trs2025malmad,Israel,MALMAD
+sn2026oase,Japan,OASE (Open Access for Scholarly Empowerment)
+tf2026oase,Japan,OASE (Open Access for Scholarly Empowerment)
+wiley2026oase,Japan,OASE (Open Access for Scholarly Empowerment)
+aip2026ukb,Netherlands,UKB/SURF
+acm2026uva,Netherlands,University of Amsterdam
+biosci2026uva,Netherlands,University of Amsterdam
+dgb2026ukb,Netherlands,UKB/SURF
+iop2026uva,Netherlands,University of Amsterdam
+jbp2026uva,Netherlands,University of Amsterdam
+microbio2026uva,Netherlands,University of Amsterdam
+plos2025ukb,Netherlands,UKB/SURF
+portpress2026uva,Netherlands,University of Amsterdam
+rup2026uva,Netherlands,University of Amsterdam
+spie2026uva,Netherlands,University of Amsterdam
+compbio2026uva,Netherlands,University of Amsterdam
+aip2026kaust,Saudi Arabia,KAUST
+acs2026kaust,Saudi Arabia,KAUST
+aims2026kaust,Saudi Arabia,KAUST
+acm2026kaust,Saudi Arabia,KAUST
+ir2026kaust,Saudi Arabia,KAUST
+iop2026kaust,Saudi Arabia,KAUST
+trs2026kaust,Saudi Arabia,KAUST
+sn2026slov,Slovenia,CONNECTK (Slovenian Consortium CTK)
+sn2026slov2,Slovenia,CONNECTK (Slovenian Consortium CTK)
+acm2026uv,Spain,University of Valencia
+bmj2026uv,Spain,University of Valencia
+cam2026cisug,Spain,CISUG (Interuniversitary Consortium of the Galician University System)
+cam2026uji,Spain,Universitat Jaume I
+cam2025uv,Spain,University of Valencia
+cp2026uab,Spain,Universitat Autonoma de Barcelona
+els2025csic,Spain,CSIC Spanish National Research Council
+iop2024uv,Spain,University of Valencia
+jbp2025uab,Spain,Universitat Autonoma de Barcelona
+jbp2026uji,Spain,Universitat Jaume I
+oxf2026cisug,Spain,CISUG (Interuniversitary Consortium of the Galician University System)
+gsl2025csic,Spain,CSIC Spanish National Research Council
+acs2026bibsam,Sweden,Bibsam Consortium
+microbio2025bibsam,Sweden,Bibsam Consortium
+pensoft2026bibsam,Sweden,Bibsam Consortium
+plos2024bibsam,Sweden,Bibsam Consortium
+acm2026csal,Switzerland,Consortium of Swiss Academic Libraries
+kar2026csal,Switzerland,Consortium of Swiss Academic Libraries
+cam2026tubitak,Turkey,EKUAL/TÜBITAK
+oxf2026tubitak,Turkey,EKUAL/TÜBITAK
+rsc2026tubitak,Turkey,EKUAL/TÜBITAK
+wiley2026tubitak,Turkey,EKUAL/TÜBITAK
+aip2026jisc,United Kingdom,Jisc
+aip2026jisc2,United Kingdom,Jisc
+acm2026jisc,United Kingdom,Jisc
+cam2026jisc,United Kingdom,Jisc
+jmir2026jisc,United Kingdom,Jisc
+mdpi2026jisc,United Kingdom,Jisc
+oxf2026jisc,United Kingdom,Jisc
+els2026cdl,United States,California Digital Library (University of California)
+sn2025cdl,United States,California Digital Library (University of California)

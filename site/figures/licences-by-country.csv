@@ -1,0 +1,2749 @@
+country_code,country,pub_year,journal_type,cc_by,cc_by_sa,cc_by_nd,cc_by_nc,cc_by_nc_sa,cc_by_nc_nd,cc_licensed,share_cc_by
+AD,Andorra,2021,hybrid,0,0,0,0,0,1,1,0
+AD,Andorra,2022,fully open,0,0,0,1,0,0,1,0
+AD,Andorra,2024,fully open,0,0,0,1,0,0,1,0
+AE,United Arab Emirates,2019,fully open,209,0,0,33,0,82,324,0.6451
+AE,United Arab Emirates,2019,hybrid,50,0,0,5,0,60,115,0.4348
+AE,United Arab Emirates,2020,fully open,352,0,0,75,0,172,599,0.5876
+AE,United Arab Emirates,2020,hybrid,129,0,0,16,0,97,242,0.5331
+AE,United Arab Emirates,2021,fully open,442,0,0,132,0,211,785,0.5631
+AE,United Arab Emirates,2021,hybrid,167,0,0,18,2,109,296,0.5642
+AE,United Arab Emirates,2022,fully open,526,0,0,100,0,259,885,0.5944
+AE,United Arab Emirates,2022,hybrid,232,0,0,16,1,156,405,0.5728
+AE,United Arab Emirates,2023,fully open,520,0,0,106,0,365,991,0.5247
+AE,United Arab Emirates,2023,hybrid,326,0,0,31,0,169,526,0.6198
+AE,United Arab Emirates,2024,fully open,611,0,1,232,0,553,1397,0.4374
+AE,United Arab Emirates,2024,hybrid,384,0,0,110,0,232,726,0.5289
+AE,United Arab Emirates,2025,fully open,819,0,0,247,0,808,1874,0.437
+AE,United Arab Emirates,2025,hybrid,593,0,0,124,1,293,1011,0.5865
+AF,Afghanistan,2019,fully open,6,0,0,1,0,3,10,0.6
+AF,Afghanistan,2020,fully open,9,0,0,1,0,13,23,0.3913
+AF,Afghanistan,2020,hybrid,1,0,0,0,0,1,2,0.5
+AF,Afghanistan,2021,fully open,32,0,0,15,0,26,73,0.4384
+AF,Afghanistan,2021,hybrid,6,0,0,0,0,2,8,0.75
+AF,Afghanistan,2022,fully open,35,0,0,15,0,11,61,0.5738
+AF,Afghanistan,2022,hybrid,4,0,0,0,0,2,6,0.6667
+AF,Afghanistan,2023,fully open,38,0,0,18,0,13,69,0.5507
+AF,Afghanistan,2023,hybrid,2,0,0,0,0,2,4,0.5
+AF,Afghanistan,2024,fully open,42,0,0,31,0,19,92,0.4565
+AF,Afghanistan,2024,hybrid,9,0,0,1,0,0,10,0.9
+AF,Afghanistan,2025,fully open,52,0,0,30,0,43,125,0.416
+AF,Afghanistan,2025,hybrid,5,0,0,3,0,2,10,0.5
+AG,Antigua & Barbuda,2019,fully open,1,0,0,1,0,0,2,0.5
+AG,Antigua & Barbuda,2020,fully open,4,0,0,4,0,0,8,0.5
+AG,Antigua & Barbuda,2020,hybrid,1,0,0,0,0,0,1,1
+AG,Antigua & Barbuda,2021,fully open,2,0,0,2,0,0,4,0.5
+AG,Antigua & Barbuda,2022,fully open,1,0,0,1,0,1,3,0.3333
+AG,Antigua & Barbuda,2022,hybrid,0,0,0,0,0,1,1,0
+AG,Antigua & Barbuda,2023,fully open,1,0,0,0,0,2,3,0.3333
+AG,Antigua & Barbuda,2023,hybrid,1,0,0,0,0,0,1,1
+AG,Antigua & Barbuda,2025,fully open,0,0,0,0,0,3,3,0
+AL,Albania,2019,fully open,5,0,0,1,0,11,17,0.2941
+AL,Albania,2019,hybrid,4,0,0,1,0,3,8,0.5
+AL,Albania,2020,fully open,11,0,1,0,0,3,15,0.7333
+AL,Albania,2020,hybrid,3,0,0,1,0,1,5,0.6
+AL,Albania,2021,fully open,23,0,0,3,0,7,33,0.697
+AL,Albania,2021,hybrid,4,0,0,2,0,1,7,0.5714
+AL,Albania,2022,fully open,13,0,0,2,0,11,26,0.5
+AL,Albania,2022,hybrid,8,0,0,1,0,1,10,0.8
+AL,Albania,2023,fully open,18,0,0,6,0,14,38,0.4737
+AL,Albania,2023,hybrid,8,0,0,2,0,3,13,0.6154
+AL,Albania,2024,fully open,13,0,0,8,0,15,36,0.3611
+AL,Albania,2024,hybrid,11,0,0,1,0,2,14,0.7857
+AL,Albania,2025,fully open,26,0,0,11,0,20,57,0.4561
+AL,Albania,2025,hybrid,16,0,0,1,0,3,20,0.8
+AM,Armenia,2019,fully open,18,0,0,0,0,4,22,0.8182
+AM,Armenia,2019,hybrid,42,0,0,0,0,1,43,0.9767
+AM,Armenia,2020,fully open,12,0,0,1,0,14,27,0.4444
+AM,Armenia,2020,hybrid,33,0,0,3,0,4,40,0.825
+AM,Armenia,2021,fully open,16,0,0,3,0,2,21,0.7619
+AM,Armenia,2021,hybrid,27,0,0,1,0,0,28,0.9643
+AM,Armenia,2022,fully open,26,0,0,5,0,3,34,0.7647
+AM,Armenia,2022,hybrid,32,0,0,1,0,2,35,0.9143
+AM,Armenia,2023,fully open,34,0,0,11,0,22,67,0.5075
+AM,Armenia,2023,hybrid,30,0,0,1,0,13,44,0.6818
+AM,Armenia,2024,fully open,45,0,0,16,0,19,80,0.5625
+AM,Armenia,2024,hybrid,74,0,0,1,0,7,82,0.9024
+AM,Armenia,2025,fully open,48,0,0,23,1,42,114,0.4211
+AM,Armenia,2025,hybrid,69,0,0,3,0,10,82,0.8415
+AO,Angola,2019,fully open,2,0,0,0,0,3,5,0.4
+AO,Angola,2019,hybrid,1,0,0,1,0,0,2,0.5
+AO,Angola,2020,fully open,2,0,0,1,0,1,4,0.5
+AO,Angola,2020,hybrid,1,0,0,0,0,1,2,0.5
+AO,Angola,2021,fully open,9,0,0,0,0,2,11,0.8182
+AO,Angola,2021,hybrid,1,0,0,0,0,2,3,0.3333
+AO,Angola,2022,fully open,4,0,0,2,0,3,9,0.4444
+AO,Angola,2022,hybrid,1,0,0,0,0,0,1,1
+AO,Angola,2023,fully open,3,0,0,1,0,4,8,0.375
+AO,Angola,2023,hybrid,2,0,0,1,0,3,6,0.3333
+AO,Angola,2024,fully open,7,0,0,3,0,6,16,0.4375
+AO,Angola,2024,hybrid,7,0,0,0,0,3,10,0.7
+AO,Angola,2025,fully open,10,0,0,2,0,8,20,0.5
+AO,Angola,2025,hybrid,11,0,0,0,0,3,14,0.7857
+AR,Argentina,2019,fully open,255,0,1,40,1,188,485,0.5258
+AR,Argentina,2019,hybrid,78,0,0,8,1,40,127,0.6142
+AR,Argentina,2020,fully open,268,0,1,54,0,236,559,0.4794
+AR,Argentina,2020,hybrid,85,0,0,19,0,68,172,0.4942
+AR,Argentina,2021,fully open,315,0,0,72,5,276,668,0.4716
+AR,Argentina,2021,hybrid,118,0,0,15,0,49,182,0.6484
+AR,Argentina,2022,fully open,313,1,1,55,3,240,613,0.5106
+AR,Argentina,2022,hybrid,145,0,0,16,0,81,242,0.5992
+AR,Argentina,2023,fully open,329,0,0,69,1,344,743,0.4428
+AR,Argentina,2023,hybrid,184,0,0,20,0,71,275,0.6691
+AR,Argentina,2024,fully open,394,0,0,83,0,280,757,0.5205
+AR,Argentina,2024,hybrid,233,1,0,50,1,98,383,0.6084
+AR,Argentina,2025,fully open,443,0,1,83,1,379,907,0.4884
+AR,Argentina,2025,hybrid,315,0,0,38,2,86,441,0.7143
+AS,American Samoa,2019,hybrid,1,0,0,0,0,0,1,1
+AS,American Samoa,2020,fully open,1,0,0,0,0,0,1,1
+AS,American Samoa,2024,hybrid,1,0,0,0,0,0,1,1
+AS,American Samoa,2025,fully open,0,0,0,0,0,1,1,0
+AS,American Samoa,2025,hybrid,2,0,0,0,0,0,2,1
+AT,Austria,2019,fully open,852,0,3,81,1,137,1074,0.7933
+AT,Austria,2019,hybrid,2303,0,1,272,2,573,3151,0.7309
+AT,Austria,2020,fully open,952,0,0,153,2,227,1334,0.7136
+AT,Austria,2020,hybrid,3005,0,1,351,1,891,4249,0.7072
+AT,Austria,2021,fully open,1081,0,3,146,4,307,1541,0.7015
+AT,Austria,2021,hybrid,3988,0,0,331,8,822,5149,0.7745
+AT,Austria,2022,fully open,1291,2,1,136,0,333,1763,0.7323
+AT,Austria,2022,hybrid,4087,1,1,331,4,658,5082,0.8042
+AT,Austria,2023,fully open,1375,0,1,152,0,311,1839,0.7477
+AT,Austria,2023,hybrid,4362,1,2,339,3,698,5405,0.807
+AT,Austria,2024,fully open,1609,0,1,217,0,532,2359,0.6821
+AT,Austria,2024,hybrid,4757,2,0,404,5,686,5854,0.8126
+AT,Austria,2025,fully open,1837,3,0,271,1,704,2816,0.6523
+AT,Austria,2025,hybrid,5182,0,0,328,1,652,6163,0.8408
+AU,Australia,2019,fully open,3466,1,5,394,51,1008,4925,0.7038
+AU,Australia,2019,hybrid,1017,0,0,215,2,837,2071,0.4911
+AU,Australia,2020,fully open,4129,0,6,1098,48,1430,6711,0.6153
+AU,Australia,2020,hybrid,1324,0,0,359,7,1127,2817,0.47
+AU,Australia,2021,fully open,4549,0,4,1274,46,2055,7928,0.5738
+AU,Australia,2021,hybrid,1613,0,1,457,4,1764,3839,0.4202
+AU,Australia,2022,fully open,4488,0,0,1234,54,2126,7902,0.568
+AU,Australia,2022,hybrid,6364,2,3,1518,11,3989,11887,0.5354
+AU,Australia,2023,fully open,4834,3,5,1074,47,2104,8067,0.5992
+AU,Australia,2023,hybrid,11337,1,1,2448,14,6502,20303,0.5584
+AU,Australia,2024,fully open,5771,5,7,1339,43,2276,9441,0.6113
+AU,Australia,2024,hybrid,15150,1,3,2601,29,6148,23932,0.633
+AU,Australia,2025,fully open,5964,1,8,1454,17,3133,10577,0.5639
+AU,Australia,2025,hybrid,16744,5,4,2564,18,6088,25423,0.6586
+AW,Aruba,2023,fully open,1,0,0,0,0,0,1,1
+AW,Aruba,2024,fully open,0,0,0,1,0,0,1,0
+AW,Aruba,2025,hybrid,1,0,0,0,0,0,1,1
+AX,Åland Islands,2019,fully open,1,0,0,0,0,0,1,1
+AX,Åland Islands,2019,hybrid,2,0,0,0,0,0,2,1
+AX,Åland Islands,2021,hybrid,1,0,0,0,0,0,1,1
+AX,Åland Islands,2022,hybrid,1,0,0,0,0,0,1,1
+AX,Åland Islands,2023,fully open,1,0,0,0,0,0,1,1
+AX,Åland Islands,2023,hybrid,1,0,0,0,0,0,1,1
+AX,Åland Islands,2025,fully open,0,0,0,1,0,0,1,0
+AX,Åland Islands,2025,hybrid,1,0,0,0,0,0,1,1
+AZ,Azerbaijan,2019,fully open,12,0,0,1,0,5,18,0.6667
+AZ,Azerbaijan,2019,hybrid,12,0,0,1,0,0,13,0.9231
+AZ,Azerbaijan,2020,fully open,15,0,0,0,0,12,27,0.5556
+AZ,Azerbaijan,2020,hybrid,7,0,0,0,0,2,9,0.7778
+AZ,Azerbaijan,2021,fully open,12,0,0,5,0,3,20,0.6
+AZ,Azerbaijan,2021,hybrid,10,0,0,0,0,5,15,0.6667
+AZ,Azerbaijan,2022,fully open,12,0,0,1,0,5,18,0.6667
+AZ,Azerbaijan,2022,hybrid,20,0,0,0,0,2,22,0.9091
+AZ,Azerbaijan,2023,fully open,11,0,0,3,0,14,28,0.3929
+AZ,Azerbaijan,2023,hybrid,19,0,0,2,0,6,27,0.7037
+AZ,Azerbaijan,2024,fully open,35,0,0,15,0,29,79,0.443
+AZ,Azerbaijan,2024,hybrid,59,0,0,1,0,6,66,0.8939
+AZ,Azerbaijan,2025,fully open,70,0,0,8,0,74,152,0.4605
+AZ,Azerbaijan,2025,hybrid,69,0,0,8,0,15,92,0.75
+BA,Bosnia & Herzegovina,2019,fully open,11,0,0,3,0,8,22,0.5
+BA,Bosnia & Herzegovina,2019,hybrid,6,0,0,0,0,2,8,0.75
+BA,Bosnia & Herzegovina,2020,fully open,28,0,0,2,0,9,39,0.7179
+BA,Bosnia & Herzegovina,2020,hybrid,17,0,0,1,0,9,27,0.6296
+BA,Bosnia & Herzegovina,2021,fully open,24,0,0,6,0,14,44,0.5455
+BA,Bosnia & Herzegovina,2021,hybrid,10,0,0,0,0,17,27,0.3704
+BA,Bosnia & Herzegovina,2022,fully open,29,0,0,4,0,16,49,0.5918
+BA,Bosnia & Herzegovina,2022,hybrid,23,0,0,2,0,12,37,0.6216
+BA,Bosnia & Herzegovina,2023,fully open,31,0,0,10,0,17,58,0.5345
+BA,Bosnia & Herzegovina,2023,hybrid,15,0,0,1,0,13,29,0.5172
+BA,Bosnia & Herzegovina,2024,fully open,34,0,0,13,0,20,67,0.5075
+BA,Bosnia & Herzegovina,2024,hybrid,18,0,0,1,0,11,30,0.6
+BA,Bosnia & Herzegovina,2025,fully open,31,0,0,8,0,27,66,0.4697
+BA,Bosnia & Herzegovina,2025,hybrid,21,0,0,2,0,13,36,0.5833
+BB,Barbados,2019,fully open,3,0,0,4,0,1,8,0.375
+BB,Barbados,2019,hybrid,1,0,0,1,0,1,3,0.3333
+BB,Barbados,2020,fully open,11,0,0,4,0,3,18,0.6111
+BB,Barbados,2020,hybrid,1,0,0,1,0,0,2,0.5
+BB,Barbados,2021,fully open,7,0,0,3,0,4,14,0.5
+BB,Barbados,2021,hybrid,1,0,0,0,0,0,1,1
+BB,Barbados,2022,fully open,9,0,0,3,0,3,15,0.6
+BB,Barbados,2022,hybrid,2,0,0,1,0,1,4,0.5
+BB,Barbados,2023,fully open,6,0,0,5,0,5,16,0.375
+BB,Barbados,2023,hybrid,7,0,0,0,0,1,8,0.875
+BB,Barbados,2024,fully open,4,0,0,5,0,3,12,0.3333
+BB,Barbados,2024,hybrid,3,0,0,2,0,1,6,0.5
+BB,Barbados,2025,fully open,6,0,0,2,0,7,15,0.4
+BB,Barbados,2025,hybrid,2,0,0,0,0,1,3,0.6667
+BD,Bangladesh,2019,fully open,245,0,0,26,0,102,373,0.6568
+BD,Bangladesh,2019,hybrid,71,0,0,6,0,30,107,0.6636
+BD,Bangladesh,2020,fully open,480,0,0,85,1,303,869,0.5524
+BD,Bangladesh,2020,hybrid,114,0,1,3,0,61,179,0.6369
+BD,Bangladesh,2021,fully open,780,0,0,154,3,584,1521,0.5128
+BD,Bangladesh,2021,hybrid,178,0,0,14,0,83,275,0.6473
+BD,Bangladesh,2022,fully open,899,0,0,162,2,668,1731,0.5194
+BD,Bangladesh,2022,hybrid,257,0,0,16,1,83,357,0.7199
+BD,Bangladesh,2023,fully open,1055,1,1,166,0,976,2199,0.4798
+BD,Bangladesh,2023,hybrid,276,1,1,28,4,122,432,0.6389
+BD,Bangladesh,2024,fully open,1356,1,2,574,3,1085,3021,0.4489
+BD,Bangladesh,2024,hybrid,310,0,0,36,2,92,440,0.7045
+BD,Bangladesh,2025,fully open,1723,0,3,564,3,1448,3741,0.4606
+BD,Bangladesh,2025,hybrid,485,0,0,43,6,127,661,0.7337
+BE,Belgium,2019,fully open,968,8,2,113,1,255,1347,0.7186
+BE,Belgium,2019,hybrid,605,0,0,141,2,343,1091,0.5545
+BE,Belgium,2020,fully open,1222,1,0,274,2,430,1929,0.6335
+BE,Belgium,2020,hybrid,821,0,0,175,9,493,1498,0.5481
+BE,Belgium,2021,fully open,1319,1,0,306,4,584,2214,0.5958
+BE,Belgium,2021,hybrid,987,0,0,195,5,622,1809,0.5456
+BE,Belgium,2022,fully open,1510,0,2,256,1,695,2464,0.6128
+BE,Belgium,2022,hybrid,1013,0,0,204,2,535,1754,0.5775
+BE,Belgium,2023,fully open,1589,0,2,385,2,679,2657,0.598
+BE,Belgium,2023,hybrid,1213,2,1,273,0,583,2072,0.5854
+BE,Belgium,2024,fully open,1637,0,2,523,2,943,3107,0.5269
+BE,Belgium,2024,hybrid,1483,0,0,373,5,636,2497,0.5939
+BE,Belgium,2025,fully open,1550,2,2,573,2,1402,3531,0.439
+BE,Belgium,2025,hybrid,1577,2,0,358,3,680,2620,0.6019
+BF,Burkina Faso,2019,fully open,48,0,0,10,0,12,70,0.6857
+BF,Burkina Faso,2019,hybrid,9,0,0,0,0,1,10,0.9
+BF,Burkina Faso,2020,fully open,53,0,0,3,0,12,68,0.7794
+BF,Burkina Faso,2020,hybrid,10,0,0,2,0,3,15,0.6667
+BF,Burkina Faso,2021,fully open,90,0,0,13,0,35,138,0.6522
+BF,Burkina Faso,2021,hybrid,12,0,0,1,0,6,19,0.6316
+BF,Burkina Faso,2022,fully open,85,0,0,10,0,24,119,0.7143
+BF,Burkina Faso,2022,hybrid,14,0,0,0,1,6,21,0.6667
+BF,Burkina Faso,2023,fully open,67,0,0,11,0,30,108,0.6204
+BF,Burkina Faso,2023,hybrid,12,0,0,0,0,4,16,0.75
+BF,Burkina Faso,2024,fully open,88,0,0,17,0,59,164,0.5366
+BF,Burkina Faso,2024,hybrid,16,0,0,7,0,10,33,0.4848
+BF,Burkina Faso,2025,fully open,103,0,0,21,0,95,219,0.4703
+BF,Burkina Faso,2025,hybrid,21,0,0,4,0,9,34,0.6176
+BG,Bulgaria,2019,fully open,95,0,0,9,0,26,130,0.7308
+BG,Bulgaria,2019,hybrid,19,0,0,3,0,12,34,0.5588
+BG,Bulgaria,2020,fully open,64,0,0,25,0,43,132,0.4848
+BG,Bulgaria,2020,hybrid,32,0,0,4,0,16,52,0.6154
+BG,Bulgaria,2021,fully open,101,0,1,12,0,34,148,0.6824
+BG,Bulgaria,2021,hybrid,47,0,0,9,0,16,72,0.6528
+BG,Bulgaria,2022,fully open,91,0,0,23,0,53,167,0.5449
+BG,Bulgaria,2022,hybrid,40,0,0,5,0,45,90,0.4444
+BG,Bulgaria,2023,fully open,104,0,0,48,0,57,209,0.4976
+BG,Bulgaria,2023,hybrid,62,0,0,7,1,76,146,0.4247
+BG,Bulgaria,2024,fully open,98,0,0,68,0,72,238,0.4118
+BG,Bulgaria,2024,hybrid,84,0,0,42,1,51,178,0.4719
+BG,Bulgaria,2025,fully open,70,0,0,40,1,68,179,0.3911
+BG,Bulgaria,2025,hybrid,110,0,0,27,1,46,184,0.5978
+BH,Bahrain,2019,fully open,23,0,0,5,0,8,36,0.6389
+BH,Bahrain,2019,hybrid,5,0,0,0,0,5,10,0.5
+BH,Bahrain,2020,fully open,29,0,0,9,0,20,58,0.5
+BH,Bahrain,2020,hybrid,4,0,0,0,0,7,11,0.3636
+BH,Bahrain,2021,fully open,57,0,0,10,0,22,89,0.6404
+BH,Bahrain,2021,hybrid,7,0,0,2,0,7,16,0.4375
+BH,Bahrain,2022,fully open,44,0,0,16,0,20,80,0.55
+BH,Bahrain,2022,hybrid,6,0,0,0,0,11,17,0.3529
+BH,Bahrain,2023,fully open,46,0,0,10,0,25,81,0.5679
+BH,Bahrain,2023,hybrid,10,0,0,2,0,8,20,0.5
+BH,Bahrain,2024,fully open,41,0,0,19,0,26,86,0.4767
+BH,Bahrain,2024,hybrid,13,0,0,3,0,1,17,0.7647
+BH,Bahrain,2025,fully open,44,0,1,14,0,57,116,0.3793
+BH,Bahrain,2025,hybrid,9,0,0,0,0,4,13,0.6923
+BI,Burundi,2019,fully open,12,0,0,0,0,0,12,1
+BI,Burundi,2019,hybrid,3,0,0,1,0,1,5,0.6
+BI,Burundi,2020,fully open,11,0,0,0,0,2,13,0.8462
+BI,Burundi,2020,hybrid,3,0,0,0,0,4,7,0.4286
+BI,Burundi,2021,fully open,14,0,0,1,0,4,19,0.7368
+BI,Burundi,2021,hybrid,2,0,0,0,0,1,3,0.6667
+BI,Burundi,2022,fully open,7,0,0,2,0,4,13,0.5385
+BI,Burundi,2022,hybrid,3,0,0,0,0,0,3,1
+BI,Burundi,2023,fully open,7,0,0,0,0,2,9,0.7778
+BI,Burundi,2023,hybrid,5,0,0,0,0,0,5,1
+BI,Burundi,2024,fully open,10,0,0,2,0,4,16,0.625
+BI,Burundi,2024,hybrid,4,0,0,0,0,1,5,0.8
+BI,Burundi,2025,fully open,12,0,0,2,0,13,27,0.4444
+BI,Burundi,2025,hybrid,5,0,0,0,0,0,5,1
+BJ,Benin,2019,fully open,42,1,0,3,1,7,54,0.7778
+BJ,Benin,2019,hybrid,20,0,0,0,1,2,23,0.8696
+BJ,Benin,2020,fully open,58,0,1,2,0,15,76,0.7632
+BJ,Benin,2020,hybrid,17,0,0,4,0,5,26,0.6538
+BJ,Benin,2021,fully open,58,0,0,10,0,25,93,0.6237
+BJ,Benin,2021,hybrid,21,0,0,2,0,8,31,0.6774
+BJ,Benin,2022,fully open,66,0,0,8,0,38,112,0.5893
+BJ,Benin,2022,hybrid,17,0,0,2,0,6,25,0.68
+BJ,Benin,2023,fully open,64,0,0,12,0,42,118,0.5424
+BJ,Benin,2023,hybrid,19,0,0,2,0,2,23,0.8261
+BJ,Benin,2024,fully open,77,0,0,16,0,44,137,0.562
+BJ,Benin,2024,hybrid,12,0,0,2,0,4,18,0.6667
+BJ,Benin,2025,fully open,86,0,0,18,0,77,181,0.4751
+BJ,Benin,2025,hybrid,22,0,0,3,1,12,38,0.5789
+BM,Bermuda,2020,fully open,1,0,0,0,0,0,1,1
+BM,Bermuda,2021,hybrid,0,0,0,0,0,1,1,0
+BM,Bermuda,2022,hybrid,0,0,0,0,0,1,1,0
+BM,Bermuda,2024,fully open,1,0,0,0,0,0,1,1
+BM,Bermuda,2024,hybrid,1,0,0,0,0,1,2,0.5
+BM,Bermuda,2025,hybrid,1,0,0,1,0,1,3,0.3333
+BN,Brunei,2019,fully open,12,0,0,3,0,4,19,0.6316
+BN,Brunei,2019,hybrid,1,0,0,0,0,2,3,0.3333
+BN,Brunei,2020,fully open,28,0,0,1,0,5,34,0.8235
+BN,Brunei,2020,hybrid,3,0,0,8,0,6,17,0.1765
+BN,Brunei,2021,fully open,27,0,0,6,0,7,40,0.675
+BN,Brunei,2021,hybrid,3,0,0,9,0,8,20,0.15
+BN,Brunei,2022,fully open,23,0,0,8,0,14,45,0.5111
+BN,Brunei,2022,hybrid,1,0,0,4,0,4,9,0.1111
+BN,Brunei,2023,fully open,38,0,0,6,0,29,73,0.5205
+BN,Brunei,2023,hybrid,4,0,0,1,0,8,13,0.3077
+BN,Brunei,2024,fully open,37,0,0,11,0,16,64,0.5781
+BN,Brunei,2024,hybrid,9,0,0,0,0,2,11,0.8182
+BN,Brunei,2025,fully open,20,0,0,8,0,30,58,0.3448
+BN,Brunei,2025,hybrid,4,0,0,2,0,8,14,0.2857
+BO,Bolivia,2019,fully open,7,0,0,0,0,3,10,0.7
+BO,Bolivia,2019,hybrid,11,0,0,1,0,7,19,0.5789
+BO,Bolivia,2020,fully open,11,0,0,0,0,3,14,0.7857
+BO,Bolivia,2020,hybrid,5,0,0,0,0,4,9,0.5556
+BO,Bolivia,2021,fully open,9,0,0,0,0,7,16,0.5625
+BO,Bolivia,2021,hybrid,7,0,0,0,0,6,13,0.5385
+BO,Bolivia,2022,fully open,11,0,0,0,0,5,16,0.6875
+BO,Bolivia,2022,hybrid,6,0,0,2,0,5,13,0.4615
+BO,Bolivia,2023,fully open,13,0,0,0,0,3,16,0.8125
+BO,Bolivia,2023,hybrid,10,0,0,0,0,3,13,0.7692
+BO,Bolivia,2024,fully open,14,0,0,1,1,4,20,0.7
+BO,Bolivia,2024,hybrid,15,0,0,1,0,4,20,0.75
+BO,Bolivia,2025,fully open,20,0,0,4,0,8,32,0.625
+BO,Bolivia,2025,hybrid,15,0,0,0,0,6,21,0.7143
+BR,Brazil,2019,fully open,2468,0,4,226,7,1388,4093,0.603
+BR,Brazil,2019,hybrid,1165,0,0,40,0,369,1574,0.7402
+BR,Brazil,2020,fully open,2951,0,0,365,3,1487,4806,0.614
+BR,Brazil,2020,hybrid,772,1,0,92,2,419,1286,0.6003
+BR,Brazil,2021,fully open,3443,0,3,372,10,2469,6297,0.5468
+BR,Brazil,2021,hybrid,875,0,0,83,3,430,1391,0.629
+BR,Brazil,2022,fully open,2993,0,0,329,2,2715,6039,0.4956
+BR,Brazil,2022,hybrid,877,3,1,82,1,374,1338,0.6555
+BR,Brazil,2023,fully open,2813,0,1,360,2,3114,6290,0.4472
+BR,Brazil,2023,hybrid,961,0,0,93,1,429,1484,0.6476
+BR,Brazil,2024,fully open,3826,0,2,684,3,2708,7223,0.5297
+BR,Brazil,2024,hybrid,1693,1,0,178,3,463,2338,0.7241
+BR,Brazil,2025,fully open,4257,1,2,630,2,2321,7213,0.5902
+BR,Brazil,2025,hybrid,4453,3,0,190,2,482,5130,0.868
+BS,Bahamas,2019,fully open,1,0,0,1,0,2,4,0.25
+BS,Bahamas,2020,fully open,1,0,0,0,0,1,2,0.5
+BS,Bahamas,2020,hybrid,1,0,0,0,0,0,1,1
+BS,Bahamas,2021,fully open,2,0,0,1,0,3,6,0.3333
+BS,Bahamas,2021,hybrid,3,0,0,0,0,1,4,0.75
+BS,Bahamas,2022,fully open,5,0,0,1,0,2,8,0.625
+BS,Bahamas,2022,hybrid,3,0,0,0,0,0,3,1
+BS,Bahamas,2023,fully open,5,0,0,1,0,1,7,0.7143
+BS,Bahamas,2023,hybrid,5,0,0,0,0,1,6,0.8333
+BS,Bahamas,2024,fully open,2,0,0,2,0,0,4,0.5
+BS,Bahamas,2024,hybrid,2,0,0,0,1,1,4,0.5
+BS,Bahamas,2025,fully open,8,0,0,2,0,1,11,0.7273
+BS,Bahamas,2025,hybrid,1,0,0,2,0,4,7,0.1429
+BT,Bhutan,2019,fully open,7,0,0,1,0,1,9,0.7778
+BT,Bhutan,2020,fully open,8,0,0,0,0,0,8,1
+BT,Bhutan,2020,hybrid,1,0,0,0,0,0,1,1
+BT,Bhutan,2021,fully open,15,0,0,3,0,4,22,0.6818
+BT,Bhutan,2021,hybrid,5,0,0,0,0,0,5,1
+BT,Bhutan,2022,fully open,13,0,0,4,0,9,26,0.5
+BT,Bhutan,2022,hybrid,6,0,0,0,0,0,6,1
+BT,Bhutan,2023,fully open,8,0,0,0,0,3,11,0.7273
+BT,Bhutan,2023,hybrid,0,0,0,1,0,0,1,0
+BT,Bhutan,2024,fully open,10,0,0,4,0,9,23,0.4348
+BT,Bhutan,2024,hybrid,3,0,0,0,0,1,4,0.75
+BT,Bhutan,2025,fully open,16,0,0,4,0,10,30,0.5333
+BT,Bhutan,2025,hybrid,1,0,0,0,1,1,3,0.3333
+BW,Botswana,2019,fully open,23,0,0,1,0,3,27,0.8519
+BW,Botswana,2019,hybrid,6,0,0,1,0,6,13,0.4615
+BW,Botswana,2020,fully open,33,0,0,7,0,19,59,0.5593
+BW,Botswana,2020,hybrid,10,0,0,2,0,4,16,0.625
+BW,Botswana,2021,fully open,46,0,0,8,0,17,71,0.6479
+BW,Botswana,2021,hybrid,8,0,0,4,0,8,20,0.4
+BW,Botswana,2022,fully open,55,0,0,8,0,18,81,0.679
+BW,Botswana,2022,hybrid,17,0,0,4,1,7,29,0.5862
+BW,Botswana,2023,fully open,71,0,0,8,0,29,108,0.6574
+BW,Botswana,2023,hybrid,27,0,0,7,0,5,39,0.6923
+BW,Botswana,2024,fully open,55,0,0,12,0,32,99,0.5556
+BW,Botswana,2024,hybrid,36,0,0,5,0,24,65,0.5538
+BW,Botswana,2025,fully open,45,0,0,19,0,53,117,0.3846
+BW,Botswana,2025,hybrid,42,0,0,5,0,27,74,0.5676
+BY,Belarus,2019,fully open,10,0,0,2,0,1,13,0.7692
+BY,Belarus,2019,hybrid,6,0,0,0,0,2,8,0.75
+BY,Belarus,2020,fully open,16,0,0,1,0,8,25,0.64
+BY,Belarus,2020,hybrid,10,0,0,1,0,3,14,0.7143
+BY,Belarus,2021,fully open,21,0,0,4,0,12,37,0.5676
+BY,Belarus,2021,hybrid,19,0,0,1,0,2,22,0.8636
+BY,Belarus,2022,fully open,16,0,0,2,0,10,28,0.5714
+BY,Belarus,2022,hybrid,20,0,0,0,0,4,24,0.8333
+BY,Belarus,2023,fully open,14,0,0,1,0,11,26,0.5385
+BY,Belarus,2023,hybrid,12,0,0,0,0,3,15,0.8
+BY,Belarus,2024,fully open,8,0,0,6,0,14,28,0.2857
+BY,Belarus,2024,hybrid,18,0,0,3,0,1,22,0.8182
+BY,Belarus,2025,fully open,17,0,0,3,0,14,34,0.5
+BY,Belarus,2025,hybrid,19,0,0,1,0,0,20,0.95
+BZ,Belize,2020,hybrid,0,0,0,1,0,0,1,0
+BZ,Belize,2021,fully open,0,0,0,1,0,1,2,0
+BZ,Belize,2022,fully open,1,0,0,0,0,0,1,1
+BZ,Belize,2022,hybrid,2,0,0,0,0,0,2,1
+BZ,Belize,2024,fully open,1,0,0,0,0,0,1,1
+BZ,Belize,2025,fully open,4,0,0,0,0,0,4,1
+CA,Canada,2019,fully open,3542,1,5,422,5,1118,5093,0.6955
+CA,Canada,2019,hybrid,1088,0,0,251,8,1108,2455,0.4432
+CA,Canada,2020,fully open,4385,1,6,1222,10,1707,7331,0.5981
+CA,Canada,2020,hybrid,1480,0,0,542,12,1343,3377,0.4383
+CA,Canada,2021,fully open,5289,0,4,1296,5,2366,8960,0.5903
+CA,Canada,2021,hybrid,2516,0,0,1288,21,1901,5726,0.4394
+CA,Canada,2022,fully open,5331,2,7,1278,6,2361,8985,0.5933
+CA,Canada,2022,hybrid,3544,1,1,1319,24,1820,6709,0.5282
+CA,Canada,2023,fully open,5531,1,4,1287,10,2710,9543,0.5796
+CA,Canada,2023,hybrid,4576,4,1,2000,28,3097,9706,0.4715
+CA,Canada,2024,fully open,5832,1,4,1736,7,3204,10784,0.5408
+CA,Canada,2024,hybrid,7183,4,1,3805,25,5741,16759,0.4286
+CA,Canada,2025,fully open,5426,1,9,2025,17,4131,11609,0.4674
+CA,Canada,2025,hybrid,9155,8,10,4077,31,6613,19894,0.4602
+CD,Congo - Kinshasa,2019,fully open,24,1,0,0,0,4,29,0.8276
+CD,Congo - Kinshasa,2019,hybrid,4,0,0,1,0,1,6,0.6667
+CD,Congo - Kinshasa,2020,fully open,35,0,0,5,0,11,51,0.6863
+CD,Congo - Kinshasa,2020,hybrid,6,0,0,3,0,5,14,0.4286
+CD,Congo - Kinshasa,2021,fully open,70,0,0,9,1,21,101,0.6931
+CD,Congo - Kinshasa,2021,hybrid,8,0,0,3,0,3,14,0.5714
+CD,Congo - Kinshasa,2022,fully open,51,0,0,13,0,34,98,0.5204
+CD,Congo - Kinshasa,2022,hybrid,5,0,0,3,0,8,16,0.3125
+CD,Congo - Kinshasa,2023,fully open,76,0,0,14,1,25,116,0.6552
+CD,Congo - Kinshasa,2023,hybrid,12,0,0,1,0,3,16,0.75
+CD,Congo - Kinshasa,2024,fully open,70,0,1,25,4,44,144,0.4861
+CD,Congo - Kinshasa,2024,hybrid,17,0,0,5,0,8,30,0.5667
+CD,Congo - Kinshasa,2025,fully open,75,0,0,30,0,121,226,0.3319
+CD,Congo - Kinshasa,2025,hybrid,26,0,0,8,0,12,46,0.5652
+CF,Central African Republic,2019,fully open,2,0,0,0,0,1,3,0.6667
+CF,Central African Republic,2020,fully open,6,0,0,1,0,0,7,0.8571
+CF,Central African Republic,2021,fully open,1,0,0,1,0,3,5,0.2
+CF,Central African Republic,2021,hybrid,1,0,0,0,0,0,1,1
+CF,Central African Republic,2022,fully open,3,0,0,0,0,2,5,0.6
+CF,Central African Republic,2022,hybrid,2,0,0,0,0,2,4,0.5
+CF,Central African Republic,2023,fully open,3,0,0,0,0,1,4,0.75
+CF,Central African Republic,2023,hybrid,0,0,0,0,0,1,1,0
+CF,Central African Republic,2024,fully open,1,0,0,1,0,1,3,0.3333
+CF,Central African Republic,2025,fully open,2,0,0,3,0,4,9,0.2222
+CF,Central African Republic,2025,hybrid,1,0,0,0,0,1,2,0.5
+CG,Congo - Brazzaville,2019,fully open,7,0,0,0,0,8,15,0.4667
+CG,Congo - Brazzaville,2019,hybrid,2,0,0,1,1,4,8,0.25
+CG,Congo - Brazzaville,2020,fully open,17,0,0,3,0,5,25,0.68
+CG,Congo - Brazzaville,2020,hybrid,6,0,0,1,0,1,8,0.75
+CG,Congo - Brazzaville,2021,fully open,19,0,0,1,1,8,29,0.6552
+CG,Congo - Brazzaville,2021,hybrid,0,0,0,1,0,1,2,0
+CG,Congo - Brazzaville,2022,fully open,23,0,0,2,1,10,36,0.6389
+CG,Congo - Brazzaville,2022,hybrid,0,0,0,1,0,1,2,0
+CG,Congo - Brazzaville,2023,fully open,16,0,0,8,1,3,28,0.5714
+CG,Congo - Brazzaville,2023,hybrid,3,0,0,0,0,0,3,1
+CG,Congo - Brazzaville,2024,fully open,14,0,0,4,0,9,27,0.5185
+CG,Congo - Brazzaville,2024,hybrid,4,0,0,1,0,2,7,0.5714
+CG,Congo - Brazzaville,2025,fully open,22,0,0,6,0,18,46,0.4783
+CG,Congo - Brazzaville,2025,hybrid,5,0,0,1,0,0,6,0.8333
+CH,Switzerland,2019,fully open,1726,1,2,197,6,321,2253,0.7661
+CH,Switzerland,2019,hybrid,1087,0,0,284,6,639,2016,0.5392
+CH,Switzerland,2020,fully open,2245,0,1,433,2,536,3217,0.6979
+CH,Switzerland,2020,hybrid,2403,2,0,454,4,1218,4081,0.5888
+CH,Switzerland,2021,fully open,2597,1,0,454,7,799,3858,0.6731
+CH,Switzerland,2021,hybrid,4155,0,1,737,10,2628,7531,0.5517
+CH,Switzerland,2022,fully open,2938,1,0,425,4,813,4181,0.7027
+CH,Switzerland,2022,hybrid,4949,1,1,852,6,2101,7910,0.6257
+CH,Switzerland,2023,fully open,3210,0,1,501,4,756,4472,0.7178
+CH,Switzerland,2023,hybrid,6069,8,1,855,15,1363,8311,0.7302
+CH,Switzerland,2024,fully open,3557,4,0,519,3,1012,5095,0.6981
+CH,Switzerland,2024,hybrid,7039,4,1,869,10,1149,9072,0.7759
+CH,Switzerland,2025,fully open,3907,0,1,514,8,1354,5784,0.6755
+CH,Switzerland,2025,hybrid,7985,3,0,535,4,755,9282,0.8603
+CI,Côte d’Ivoire,2019,fully open,23,0,0,4,0,12,39,0.5897
+CI,Côte d’Ivoire,2019,hybrid,13,0,0,0,0,10,23,0.5652
+CI,Côte d’Ivoire,2020,fully open,30,0,0,2,0,15,47,0.6383
+CI,Côte d’Ivoire,2020,hybrid,10,0,0,1,0,8,19,0.5263
+CI,Côte d’Ivoire,2021,fully open,41,0,0,7,0,15,63,0.6508
+CI,Côte d’Ivoire,2021,hybrid,17,0,0,1,0,5,23,0.7391
+CI,Côte d’Ivoire,2022,fully open,43,0,0,5,0,26,74,0.5811
+CI,Côte d’Ivoire,2022,hybrid,10,0,0,0,0,7,17,0.5882
+CI,Côte d’Ivoire,2023,fully open,52,0,0,6,0,31,89,0.5843
+CI,Côte d’Ivoire,2023,hybrid,19,0,0,1,0,6,26,0.7308
+CI,Côte d’Ivoire,2024,fully open,48,0,0,16,0,24,88,0.5455
+CI,Côte d’Ivoire,2024,hybrid,23,0,0,6,0,10,39,0.5897
+CI,Côte d’Ivoire,2025,fully open,54,0,0,32,0,51,137,0.3942
+CI,Côte d’Ivoire,2025,hybrid,23,0,0,4,0,9,36,0.6389
+CK,Cook Islands,2025,hybrid,1,0,0,0,0,1,2,0.5
+CL,Chile,2019,fully open,301,0,0,22,0,102,425,0.7082
+CL,Chile,2019,hybrid,129,0,0,12,0,63,204,0.6324
+CL,Chile,2020,fully open,437,0,0,61,0,128,626,0.6981
+CL,Chile,2020,hybrid,162,0,0,16,0,67,245,0.6612
+CL,Chile,2021,fully open,477,0,1,54,1,199,732,0.6516
+CL,Chile,2021,hybrid,192,0,0,29,1,114,336,0.5714
+CL,Chile,2022,fully open,449,0,0,61,0,143,653,0.6876
+CL,Chile,2022,hybrid,215,0,0,20,2,137,374,0.5749
+CL,Chile,2023,fully open,432,0,0,72,2,320,826,0.523
+CL,Chile,2023,hybrid,289,0,1,23,0,127,440,0.6568
+CL,Chile,2024,fully open,654,0,2,119,0,384,1159,0.5643
+CL,Chile,2024,hybrid,340,0,0,90,1,139,570,0.5965
+CL,Chile,2025,fully open,718,0,1,151,2,464,1336,0.5374
+CL,Chile,2025,hybrid,403,0,0,72,1,142,618,0.6521
+CM,Cameroon,2019,fully open,168,0,0,10,0,28,206,0.8155
+CM,Cameroon,2019,hybrid,43,0,0,3,0,11,57,0.7544
+CM,Cameroon,2020,fully open,202,0,0,29,0,70,301,0.6711
+CM,Cameroon,2020,hybrid,62,0,0,4,0,8,74,0.8378
+CM,Cameroon,2021,fully open,212,1,0,21,0,116,350,0.6057
+CM,Cameroon,2021,hybrid,73,0,0,5,0,17,95,0.7684
+CM,Cameroon,2022,fully open,246,0,0,22,0,159,427,0.5761
+CM,Cameroon,2022,hybrid,83,0,0,6,0,13,102,0.8137
+CM,Cameroon,2023,fully open,266,0,0,20,0,182,468,0.5684
+CM,Cameroon,2023,hybrid,75,0,0,8,0,16,99,0.7576
+CM,Cameroon,2024,fully open,240,0,2,92,0,204,538,0.4461
+CM,Cameroon,2024,hybrid,96,0,0,19,0,16,131,0.7328
+CM,Cameroon,2025,fully open,266,0,0,93,0,268,627,0.4242
+CM,Cameroon,2025,hybrid,98,0,0,21,0,22,141,0.695
+CN,China,2019,fully open,37984,0,40,7959,18,7125,53126,0.715
+CN,China,2019,hybrid,7856,0,2,674,14,3781,12327,0.6373
+CN,China,2020,fully open,52157,0,15,11450,42,11067,74731,0.6979
+CN,China,2020,hybrid,11668,0,3,993,16,4898,17578,0.6638
+CN,China,2021,fully open,53048,1,17,12102,31,17951,83150,0.638
+CN,China,2021,hybrid,16371,0,4,1006,7,6139,23527,0.6958
+CN,China,2022,fully open,56323,2,15,11735,22,25236,93333,0.6035
+CN,China,2022,hybrid,28053,2,1,1270,96,7655,37077,0.7566
+CN,China,2023,fully open,56771,24,32,13425,22,32815,103089,0.5507
+CN,China,2023,hybrid,12505,81,18,1911,49,8912,23476,0.5327
+CN,China,2024,fully open,61195,26,24,24536,20,49855,135656,0.4511
+CN,China,2024,hybrid,14224,210,37,3756,62,10434,28723,0.4952
+CN,China,2025,fully open,58559,23,44,27803,23,83814,170266,0.3439
+CN,China,2025,hybrid,16428,419,39,3741,123,12566,33316,0.4931
+CO,Colombia,2019,fully open,309,0,0,32,1,190,532,0.5808
+CO,Colombia,2019,hybrid,82,0,0,12,0,44,138,0.5942
+CO,Colombia,2020,fully open,388,0,0,93,0,285,766,0.5065
+CO,Colombia,2020,hybrid,121,0,0,15,0,66,202,0.599
+CO,Colombia,2021,fully open,468,0,0,80,2,387,937,0.4995
+CO,Colombia,2021,hybrid,151,0,0,24,0,112,287,0.5261
+CO,Colombia,2022,fully open,524,0,0,95,2,361,982,0.5336
+CO,Colombia,2022,hybrid,242,0,0,33,1,254,530,0.4566
+CO,Colombia,2023,fully open,478,0,0,130,2,399,1009,0.4737
+CO,Colombia,2023,hybrid,471,0,0,34,0,270,775,0.6077
+CO,Colombia,2024,fully open,519,0,1,242,1,496,1259,0.4122
+CO,Colombia,2024,hybrid,605,0,0,83,1,357,1046,0.5784
+CO,Colombia,2025,fully open,593,1,0,216,2,571,1383,0.4288
+CO,Colombia,2025,hybrid,651,0,0,106,1,358,1116,0.5833
+CR,Costa Rica,2019,fully open,25,0,0,2,0,8,35,0.7143
+CR,Costa Rica,2019,hybrid,7,0,0,0,0,5,12,0.5833
+CR,Costa Rica,2020,fully open,26,0,0,6,0,17,49,0.5306
+CR,Costa Rica,2020,hybrid,16,0,0,1,0,8,25,0.64
+CR,Costa Rica,2021,fully open,36,0,0,4,0,15,55,0.6545
+CR,Costa Rica,2021,hybrid,22,0,0,1,0,8,31,0.7097
+CR,Costa Rica,2022,fully open,41,0,0,3,0,7,51,0.8039
+CR,Costa Rica,2022,hybrid,16,0,0,3,0,9,28,0.5714
+CR,Costa Rica,2023,fully open,37,0,0,6,0,22,65,0.5692
+CR,Costa Rica,2023,hybrid,22,0,0,8,1,10,41,0.5366
+CR,Costa Rica,2024,fully open,43,0,0,6,0,26,75,0.5733
+CR,Costa Rica,2024,hybrid,32,0,0,3,0,15,50,0.64
+CR,Costa Rica,2025,fully open,44,0,0,13,0,26,83,0.5301
+CR,Costa Rica,2025,hybrid,30,0,0,3,0,12,45,0.6667
+CU,Cuba,2019,fully open,20,0,0,3,0,6,29,0.6897
+CU,Cuba,2019,hybrid,10,0,0,1,0,5,16,0.625
+CU,Cuba,2020,fully open,20,0,0,7,0,19,46,0.4348
+CU,Cuba,2020,hybrid,6,0,0,1,0,4,11,0.5455
+CU,Cuba,2021,fully open,28,0,0,3,1,18,50,0.56
+CU,Cuba,2021,hybrid,13,0,0,1,0,6,20,0.65
+CU,Cuba,2022,fully open,16,0,0,3,0,25,44,0.3636
+CU,Cuba,2022,hybrid,17,0,0,5,0,7,29,0.5862
+CU,Cuba,2023,fully open,19,0,0,4,0,11,34,0.5588
+CU,Cuba,2023,hybrid,6,0,0,6,0,9,21,0.2857
+CU,Cuba,2024,fully open,15,0,0,7,0,12,34,0.4412
+CU,Cuba,2024,hybrid,17,0,0,9,0,7,33,0.5152
+CU,Cuba,2025,fully open,11,0,0,5,0,14,30,0.3667
+CU,Cuba,2025,hybrid,18,0,0,3,0,9,30,0.6
+CV,Cape Verde,2019,fully open,4,0,0,0,0,1,5,0.8
+CV,Cape Verde,2019,hybrid,0,0,0,1,0,0,1,0
+CV,Cape Verde,2020,fully open,1,0,0,0,0,1,2,0.5
+CV,Cape Verde,2020,hybrid,0,0,0,1,0,0,1,0
+CV,Cape Verde,2021,fully open,2,0,0,0,0,1,3,0.6667
+CV,Cape Verde,2021,hybrid,0,0,0,1,0,0,1,0
+CV,Cape Verde,2022,fully open,1,0,0,0,0,0,1,1
+CV,Cape Verde,2022,hybrid,0,0,0,0,0,1,1,0
+CV,Cape Verde,2023,fully open,2,0,0,0,0,0,2,1
+CV,Cape Verde,2023,hybrid,0,0,0,0,0,1,1,0
+CV,Cape Verde,2024,fully open,3,0,0,0,0,1,4,0.75
+CV,Cape Verde,2024,hybrid,4,0,0,0,0,1,5,0.8
+CV,Cape Verde,2025,fully open,1,0,0,1,0,1,3,0.3333
+CV,Cape Verde,2025,hybrid,2,0,0,0,0,1,3,0.6667
+CW,Curaçao,2019,fully open,1,0,0,0,0,0,1,1
+CW,Curaçao,2019,hybrid,1,0,0,0,0,0,1,1
+CW,Curaçao,2020,fully open,0,0,0,1,0,0,1,0
+CW,Curaçao,2020,hybrid,1,0,0,0,0,0,1,1
+CW,Curaçao,2021,fully open,2,0,0,0,0,0,2,1
+CW,Curaçao,2021,hybrid,2,0,0,1,0,1,4,0.5
+CW,Curaçao,2022,fully open,2,0,0,1,0,1,4,0.5
+CW,Curaçao,2022,hybrid,2,0,0,0,0,3,5,0.4
+CW,Curaçao,2023,fully open,0,0,0,0,0,1,1,0
+CW,Curaçao,2023,hybrid,4,0,0,0,0,0,4,1
+CW,Curaçao,2024,fully open,4,0,0,4,0,2,10,0.4
+CW,Curaçao,2024,hybrid,3,0,0,1,0,2,6,0.5
+CW,Curaçao,2025,fully open,0,0,1,3,0,6,10,0
+CW,Curaçao,2025,hybrid,3,0,0,0,0,1,4,0.75
+CY,Cyprus,2019,fully open,82,0,0,7,0,15,104,0.7885
+CY,Cyprus,2019,hybrid,23,0,0,9,0,17,49,0.4694
+CY,Cyprus,2020,fully open,103,0,0,13,0,26,142,0.7254
+CY,Cyprus,2020,hybrid,50,0,0,8,0,37,95,0.5263
+CY,Cyprus,2021,fully open,142,0,1,16,0,38,197,0.7208
+CY,Cyprus,2021,hybrid,82,0,0,9,1,27,119,0.6891
+CY,Cyprus,2022,fully open,168,0,0,23,0,50,241,0.6971
+CY,Cyprus,2022,hybrid,103,0,0,22,1,44,170,0.6059
+CY,Cyprus,2023,fully open,141,0,0,30,1,68,240,0.5875
+CY,Cyprus,2023,hybrid,155,0,0,24,0,49,228,0.6798
+CY,Cyprus,2024,fully open,183,0,0,57,0,115,355,0.5155
+CY,Cyprus,2024,hybrid,224,0,0,25,1,73,323,0.6935
+CY,Cyprus,2025,fully open,199,0,0,54,0,138,391,0.509
+CY,Cyprus,2025,hybrid,243,0,0,38,2,68,351,0.6923
+CZ,Czechia,2019,fully open,537,2,4,69,0,85,697,0.7704
+CZ,Czechia,2019,hybrid,224,0,0,49,1,130,404,0.5545
+CZ,Czechia,2020,fully open,591,0,3,94,1,93,782,0.7558
+CZ,Czechia,2020,hybrid,341,1,0,70,0,146,558,0.6111
+CZ,Czechia,2021,fully open,684,0,5,122,2,189,1002,0.6826
+CZ,Czechia,2021,hybrid,414,0,0,71,2,288,775,0.5342
+CZ,Czechia,2022,fully open,811,0,0,93,1,239,1144,0.7089
+CZ,Czechia,2022,hybrid,515,0,0,74,1,321,911,0.5653
+CZ,Czechia,2023,fully open,828,0,2,132,1,322,1285,0.6444
+CZ,Czechia,2023,hybrid,1438,0,0,220,2,474,2134,0.6739
+CZ,Czechia,2024,fully open,1128,0,2,210,0,365,1705,0.6616
+CZ,Czechia,2024,hybrid,2010,0,0,250,4,369,2633,0.7634
+CZ,Czechia,2025,fully open,1348,0,1,204,0,555,2108,0.6395
+CZ,Czechia,2025,hybrid,2540,0,0,253,2,307,3102,0.8188
+DE,Germany,2019,fully open,6321,3,4,691,13,1118,8150,0.7756
+DE,Germany,2019,hybrid,6601,1,5,1453,18,2656,10734,0.615
+DE,Germany,2020,fully open,8055,3,5,1171,19,1668,10921,0.7376
+DE,Germany,2020,hybrid,17819,4,7,2795,27,4370,25022,0.7121
+DE,Germany,2021,fully open,9338,12,10,1442,18,2468,13288,0.7027
+DE,Germany,2021,hybrid,20434,2,5,3437,27,6791,30696,0.6657
+DE,Germany,2022,fully open,10056,9,5,1208,8,2583,13869,0.7251
+DE,Germany,2022,hybrid,20520,11,6,3142,25,6893,30597,0.6707
+DE,Germany,2023,fully open,10455,13,6,1370,9,2884,14737,0.7094
+DE,Germany,2023,hybrid,21572,8,20,3144,29,5946,30719,0.7022
+DE,Germany,2024,fully open,13820,13,5,1834,8,2486,18166,0.7608
+DE,Germany,2024,hybrid,28456,11,11,4089,28,6245,38840,0.7326
+DE,Germany,2025,fully open,16962,14,5,1700,12,2332,21025,0.8068
+DE,Germany,2025,hybrid,36684,20,16,1926,25,3266,41937,0.8747
+DJ,Djibouti,2019,fully open,0,0,0,0,0,1,1,0
+DJ,Djibouti,2020,fully open,1,0,0,0,0,0,1,1
+DJ,Djibouti,2022,fully open,0,0,0,0,0,1,1,0
+DJ,Djibouti,2023,fully open,1,0,0,0,0,2,3,0.3333
+DJ,Djibouti,2023,hybrid,1,0,0,0,0,2,3,0.3333
+DJ,Djibouti,2024,fully open,4,0,0,0,0,2,6,0.6667
+DJ,Djibouti,2024,hybrid,2,0,0,0,0,1,3,0.6667
+DJ,Djibouti,2025,fully open,4,0,0,1,0,2,7,0.5714
+DJ,Djibouti,2025,hybrid,2,0,0,0,0,0,2,1
+DK,Denmark,2019,fully open,1171,0,0,170,0,242,1583,0.7397
+DK,Denmark,2019,hybrid,496,0,0,123,1,314,934,0.531
+DK,Denmark,2020,fully open,1322,1,0,417,2,378,2120,0.6236
+DK,Denmark,2020,hybrid,637,2,1,188,3,434,1265,0.5036
+DK,Denmark,2021,fully open,1536,0,3,472,0,511,2522,0.609
+DK,Denmark,2021,hybrid,1756,0,0,229,5,528,2518,0.6974
+DK,Denmark,2022,fully open,1654,0,3,514,3,624,2798,0.5911
+DK,Denmark,2022,hybrid,2784,3,1,402,3,908,4101,0.6789
+DK,Denmark,2023,fully open,1563,0,3,556,1,652,2775,0.5632
+DK,Denmark,2023,hybrid,3497,2,0,513,4,905,4921,0.7106
+DK,Denmark,2024,fully open,1822,1,2,593,2,828,3248,0.561
+DK,Denmark,2024,hybrid,4229,2,2,538,7,1061,5839,0.7243
+DK,Denmark,2025,fully open,1660,0,0,641,6,1148,3455,0.4805
+DK,Denmark,2025,hybrid,4442,0,1,507,2,1059,6011,0.739
+DM,Dominica,2019,fully open,1,0,0,0,0,0,1,1
+DM,Dominica,2022,fully open,0,0,0,0,0,2,2,0
+DM,Dominica,2025,fully open,1,0,0,0,0,1,2,0.5
+DO,Dominican Republic,2019,fully open,3,0,0,1,0,2,6,0.5
+DO,Dominican Republic,2019,hybrid,3,0,0,0,0,0,3,1
+DO,Dominican Republic,2020,fully open,2,0,0,1,0,4,7,0.2857
+DO,Dominican Republic,2020,hybrid,4,0,0,0,0,1,5,0.8
+DO,Dominican Republic,2021,fully open,4,0,1,2,0,1,8,0.5
+DO,Dominican Republic,2021,hybrid,3,0,0,0,0,2,5,0.6
+DO,Dominican Republic,2022,fully open,7,0,0,0,0,6,13,0.5385
+DO,Dominican Republic,2022,hybrid,6,0,0,1,0,3,10,0.6
+DO,Dominican Republic,2023,fully open,6,0,0,0,0,1,7,0.8571
+DO,Dominican Republic,2023,hybrid,3,0,0,1,0,1,5,0.6
+DO,Dominican Republic,2024,fully open,7,0,0,0,0,10,17,0.4118
+DO,Dominican Republic,2024,hybrid,4,0,0,2,0,2,8,0.5
+DO,Dominican Republic,2025,fully open,9,0,0,3,0,9,21,0.4286
+DO,Dominican Republic,2025,hybrid,2,0,0,2,0,1,5,0.4
+DZ,Algeria,2019,fully open,80,0,0,3,0,39,122,0.6557
+DZ,Algeria,2019,hybrid,40,0,0,2,0,58,100,0.4
+DZ,Algeria,2020,fully open,141,0,0,13,0,53,207,0.6812
+DZ,Algeria,2020,hybrid,54,0,1,1,0,64,120,0.45
+DZ,Algeria,2021,fully open,225,0,1,18,0,82,326,0.6902
+DZ,Algeria,2021,hybrid,71,0,0,2,0,112,185,0.3838
+DZ,Algeria,2022,fully open,174,0,0,16,0,85,275,0.6327
+DZ,Algeria,2022,hybrid,123,0,0,8,0,141,272,0.4522
+DZ,Algeria,2023,fully open,186,0,0,22,0,130,338,0.5503
+DZ,Algeria,2023,hybrid,98,0,0,6,0,96,200,0.49
+DZ,Algeria,2024,fully open,274,0,1,93,0,226,594,0.4613
+DZ,Algeria,2024,hybrid,165,0,0,16,0,57,238,0.6933
+DZ,Algeria,2025,fully open,369,0,1,81,2,286,739,0.4993
+DZ,Algeria,2025,hybrid,197,0,0,23,0,52,272,0.7243
+EC,Ecuador,2019,fully open,89,0,0,24,0,32,145,0.6138
+EC,Ecuador,2019,hybrid,28,0,0,1,0,17,46,0.6087
+EC,Ecuador,2020,fully open,121,0,0,27,0,47,195,0.6205
+EC,Ecuador,2020,hybrid,39,0,0,8,0,15,62,0.629
+EC,Ecuador,2021,fully open,119,0,0,27,0,79,225,0.5289
+EC,Ecuador,2021,hybrid,68,0,0,8,0,34,110,0.6182
+EC,Ecuador,2022,fully open,112,0,0,22,0,77,211,0.5308
+EC,Ecuador,2022,hybrid,64,0,0,6,0,42,112,0.5714
+EC,Ecuador,2023,fully open,155,0,0,26,0,130,311,0.4984
+EC,Ecuador,2023,hybrid,81,0,0,19,1,57,158,0.5127
+EC,Ecuador,2024,fully open,168,0,0,84,1,163,416,0.4038
+EC,Ecuador,2024,hybrid,90,0,0,31,1,57,179,0.5028
+EC,Ecuador,2025,fully open,212,0,0,85,1,225,523,0.4054
+EC,Ecuador,2025,hybrid,95,0,0,18,0,51,164,0.5793
+EE,Estonia,2019,fully open,87,0,0,5,0,9,101,0.8614
+EE,Estonia,2019,hybrid,40,0,0,8,0,29,77,0.5195
+EE,Estonia,2020,fully open,92,0,0,11,0,19,122,0.7541
+EE,Estonia,2020,hybrid,81,0,0,6,0,37,124,0.6532
+EE,Estonia,2021,fully open,93,0,0,14,0,41,148,0.6284
+EE,Estonia,2021,hybrid,90,0,0,16,1,55,162,0.5556
+EE,Estonia,2022,fully open,138,0,0,16,0,35,189,0.7302
+EE,Estonia,2022,hybrid,128,0,0,19,0,59,206,0.6214
+EE,Estonia,2023,fully open,121,0,0,19,0,48,188,0.6436
+EE,Estonia,2023,hybrid,152,0,0,42,0,53,247,0.6154
+EE,Estonia,2024,fully open,132,0,1,44,0,65,242,0.5455
+EE,Estonia,2024,hybrid,153,0,0,43,1,52,249,0.6145
+EE,Estonia,2025,fully open,168,0,0,46,1,73,288,0.5833
+EE,Estonia,2025,hybrid,196,0,0,49,1,53,299,0.6555
+EG,Egypt,2019,fully open,1008,1,1,217,8,572,1807,0.5578
+EG,Egypt,2019,hybrid,192,0,0,16,0,229,437,0.4394
+EG,Egypt,2020,fully open,1762,0,0,370,0,800,2932,0.601
+EG,Egypt,2020,hybrid,325,0,0,15,0,303,643,0.5054
+EG,Egypt,2021,fully open,2095,0,0,473,2,1082,3652,0.5737
+EG,Egypt,2021,hybrid,435,0,0,29,1,399,864,0.5035
+EG,Egypt,2022,fully open,2744,0,1,435,2,1171,4353,0.6304
+EG,Egypt,2022,hybrid,1955,0,0,30,0,319,2304,0.8485
+EG,Egypt,2023,fully open,3142,1,1,421,2,1171,4738,0.6631
+EG,Egypt,2023,hybrid,2352,2,0,48,0,252,2654,0.8862
+EG,Egypt,2024,fully open,3890,1,0,633,2,1231,5757,0.6757
+EG,Egypt,2024,hybrid,1973,1,0,99,2,173,2248,0.8777
+EG,Egypt,2025,fully open,5049,2,1,552,4,1414,7022,0.719
+EG,Egypt,2025,hybrid,2113,0,0,101,3,167,2384,0.8863
+ER,Eritrea,2019,fully open,9,0,0,0,0,0,9,1
+ER,Eritrea,2019,hybrid,1,0,0,0,0,0,1,1
+ER,Eritrea,2020,fully open,14,0,0,1,0,0,15,0.9333
+ER,Eritrea,2021,fully open,5,0,0,4,0,1,10,0.5
+ER,Eritrea,2021,hybrid,0,0,0,0,0,1,1,0
+ER,Eritrea,2022,fully open,5,0,0,7,0,0,12,0.4167
+ER,Eritrea,2023,fully open,0,0,0,2,0,1,3,0
+ER,Eritrea,2023,hybrid,1,0,0,0,0,0,1,1
+ER,Eritrea,2024,fully open,3,0,0,1,0,1,5,0.6
+ER,Eritrea,2025,fully open,2,0,0,5,0,1,8,0.25
+ER,Eritrea,2025,hybrid,1,0,0,1,0,0,2,0.5
+ES,Spain,2019,fully open,2703,0,5,364,2,848,3922,0.6892
+ES,Spain,2019,hybrid,1022,0,2,244,3,730,2001,0.5107
+ES,Spain,2020,fully open,3274,0,1,637,4,1229,5145,0.6363
+ES,Spain,2020,hybrid,1339,1,1,386,4,976,2707,0.4946
+ES,Spain,2021,fully open,3696,2,5,715,31,1540,5989,0.6171
+ES,Spain,2021,hybrid,4658,0,1,680,10,4439,9788,0.4759
+ES,Spain,2022,fully open,3955,0,1,682,23,1890,6551,0.6037
+ES,Spain,2022,hybrid,6442,2,0,1100,6,5851,13401,0.4807
+ES,Spain,2023,fully open,4032,1,1,687,24,3210,7955,0.5069
+ES,Spain,2023,hybrid,7368,7,0,1663,14,6324,15376,0.4792
+ES,Spain,2024,fully open,4565,1,1,1245,22,3072,8906,0.5126
+ES,Spain,2024,hybrid,8210,3,0,3113,20,5629,16975,0.4837
+ES,Spain,2025,fully open,4566,4,0,1290,31,3976,9867,0.4628
+ES,Spain,2025,hybrid,9549,4,3,2690,15,5460,17721,0.5389
+ET,Ethiopia,2019,fully open,1081,1,0,80,1,85,1248,0.8662
+ET,Ethiopia,2019,hybrid,145,0,0,2,1,39,187,0.7754
+ET,Ethiopia,2020,fully open,1466,0,0,746,1,248,2461,0.5957
+ET,Ethiopia,2020,hybrid,344,0,1,9,0,32,386,0.8912
+ET,Ethiopia,2021,fully open,1659,0,0,1055,2,469,3185,0.5209
+ET,Ethiopia,2021,hybrid,315,0,0,12,0,40,367,0.8583
+ET,Ethiopia,2022,fully open,2194,0,0,1016,2,696,3908,0.5614
+ET,Ethiopia,2022,hybrid,327,0,0,13,0,49,389,0.8406
+ET,Ethiopia,2023,fully open,2169,0,3,891,3,798,3864,0.5613
+ET,Ethiopia,2023,hybrid,307,0,0,19,1,47,374,0.8209
+ET,Ethiopia,2024,fully open,2371,1,1,988,10,1436,4807,0.4932
+ET,Ethiopia,2024,hybrid,333,0,1,30,1,79,444,0.75
+ET,Ethiopia,2025,fully open,1740,1,3,604,3,2786,5137,0.3387
+ET,Ethiopia,2025,hybrid,384,0,2,65,0,98,549,0.6995
+FI,Finland,2019,fully open,738,0,1,62,0,117,918,0.8039
+FI,Finland,2019,hybrid,1260,0,0,143,6,460,1869,0.6742
+FI,Finland,2020,fully open,933,0,1,153,1,157,1245,0.7494
+FI,Finland,2020,hybrid,2078,0,0,209,2,707,2996,0.6936
+FI,Finland,2021,fully open,1136,0,1,156,3,233,1529,0.743
+FI,Finland,2021,hybrid,3789,0,0,254,5,930,4978,0.7611
+FI,Finland,2022,fully open,1343,0,0,182,1,287,1813,0.7408
+FI,Finland,2022,hybrid,4304,0,0,237,4,691,5236,0.822
+FI,Finland,2023,fully open,1390,1,0,225,1,329,1946,0.7143
+FI,Finland,2023,hybrid,4729,3,0,155,4,328,5219,0.9061
+FI,Finland,2024,fully open,1729,0,1,254,0,290,2274,0.7603
+FI,Finland,2024,hybrid,5072,2,0,280,7,356,5717,0.8872
+FI,Finland,2025,fully open,1871,0,1,448,0,463,2783,0.6723
+FI,Finland,2025,hybrid,5447,1,3,242,6,361,6060,0.8988
+FJ,Fiji,2019,fully open,13,0,0,0,0,2,15,0.8667
+FJ,Fiji,2019,hybrid,3,0,0,1,0,3,7,0.4286
+FJ,Fiji,2020,fully open,14,0,0,0,0,5,19,0.7368
+FJ,Fiji,2020,hybrid,1,0,0,0,0,2,3,0.3333
+FJ,Fiji,2021,fully open,13,0,0,4,0,5,22,0.5909
+FJ,Fiji,2021,hybrid,4,0,0,1,0,3,8,0.5
+FJ,Fiji,2022,fully open,18,0,0,2,0,12,32,0.5625
+FJ,Fiji,2022,hybrid,7,0,0,1,0,3,11,0.6364
+FJ,Fiji,2023,fully open,15,0,0,2,0,12,29,0.5172
+FJ,Fiji,2023,hybrid,8,0,0,2,0,3,13,0.6154
+FJ,Fiji,2024,fully open,14,0,0,2,0,18,34,0.4118
+FJ,Fiji,2024,hybrid,4,0,0,3,0,7,14,0.2857
+FJ,Fiji,2025,fully open,21,0,0,2,0,15,38,0.5526
+FJ,Fiji,2025,hybrid,8,0,0,3,0,3,14,0.5714
+FK,Falkland Islands,2019,fully open,1,0,0,0,0,0,1,1
+FK,Falkland Islands,2019,hybrid,0,0,0,0,0,1,1,0
+FK,Falkland Islands,2021,fully open,1,0,0,0,0,0,1,1
+FK,Falkland Islands,2021,hybrid,1,0,0,0,0,0,1,1
+FK,Falkland Islands,2022,hybrid,2,0,0,0,0,0,2,1
+FK,Falkland Islands,2023,fully open,1,0,0,0,0,0,1,1
+FK,Falkland Islands,2023,hybrid,1,0,0,0,0,0,1,1
+FK,Falkland Islands,2024,fully open,3,0,0,0,0,0,3,1
+FK,Falkland Islands,2024,hybrid,1,0,0,0,0,0,1,1
+FK,Falkland Islands,2025,fully open,1,0,0,0,0,0,1,1
+FK,Falkland Islands,2025,hybrid,0,0,0,0,0,1,1,0
+FM,Micronesia (Federated States of),2020,fully open,1,0,0,0,0,0,1,1
+FM,Micronesia (Federated States of),2023,fully open,0,0,0,1,0,0,1,0
+FO,Faroe Islands,2019,fully open,3,0,0,1,0,1,5,0.6
+FO,Faroe Islands,2019,hybrid,2,0,0,1,0,0,3,0.6667
+FO,Faroe Islands,2020,fully open,1,0,0,1,0,1,3,0.3333
+FO,Faroe Islands,2020,hybrid,2,0,0,0,0,0,2,1
+FO,Faroe Islands,2021,fully open,1,0,0,0,0,1,2,0.5
+FO,Faroe Islands,2021,hybrid,0,0,0,0,1,0,1,0
+FO,Faroe Islands,2022,fully open,2,0,0,1,0,4,7,0.2857
+FO,Faroe Islands,2022,hybrid,6,0,0,1,0,3,10,0.6
+FO,Faroe Islands,2023,fully open,6,0,0,6,0,0,12,0.5
+FO,Faroe Islands,2023,hybrid,0,0,0,1,0,3,4,0
+FO,Faroe Islands,2024,fully open,1,0,0,5,0,2,8,0.125
+FO,Faroe Islands,2024,hybrid,6,0,0,3,0,2,11,0.5455
+FO,Faroe Islands,2025,fully open,3,0,0,3,0,2,8,0.375
+FO,Faroe Islands,2025,hybrid,3,0,0,2,0,1,6,0.5
+FR,France,2019,fully open,3225,0,7,407,8,790,4437,0.7268
+FR,France,2019,hybrid,1640,7,0,223,6,860,2736,0.5994
+FR,France,2020,fully open,3821,0,5,766,6,1226,5824,0.6561
+FR,France,2020,hybrid,2044,1,0,338,3,989,3375,0.6056
+FR,France,2021,fully open,4103,3,6,814,10,1467,6403,0.6408
+FR,France,2021,hybrid,2391,0,1,369,6,1262,4029,0.5934
+FR,France,2022,fully open,4284,2,5,744,4,1707,6746,0.635
+FR,France,2022,hybrid,2797,0,1,751,10,1895,5454,0.5128
+FR,France,2023,fully open,4389,1,7,833,6,1961,7197,0.6098
+FR,France,2023,hybrid,3372,1,1,923,4,2085,6386,0.528
+FR,France,2024,fully open,4925,4,5,1095,4,2267,8300,0.5934
+FR,France,2024,hybrid,6585,3,2,1581,9,2965,11145,0.5908
+FR,France,2025,fully open,5660,3,9,1164,10,3142,9988,0.5667
+FR,France,2025,hybrid,9668,5,2,1243,16,2504,13438,0.7195
+GA,Gabon,2019,fully open,16,0,0,1,0,2,19,0.8421
+GA,Gabon,2019,hybrid,4,0,0,0,0,0,4,1
+GA,Gabon,2020,fully open,11,0,0,1,0,4,16,0.6875
+GA,Gabon,2020,hybrid,1,0,0,0,0,1,2,0.5
+GA,Gabon,2021,fully open,17,0,0,2,0,6,25,0.68
+GA,Gabon,2021,hybrid,4,0,0,3,0,0,7,0.5714
+GA,Gabon,2022,fully open,9,0,0,2,0,4,15,0.6
+GA,Gabon,2022,hybrid,5,0,0,2,0,3,10,0.5
+GA,Gabon,2023,fully open,18,0,0,0,0,5,23,0.7826
+GA,Gabon,2023,hybrid,1,0,0,0,0,1,2,0.5
+GA,Gabon,2024,fully open,22,0,0,0,0,11,33,0.6667
+GA,Gabon,2024,hybrid,6,0,0,1,0,1,8,0.75
+GA,Gabon,2025,fully open,16,0,0,3,0,9,28,0.5714
+GA,Gabon,2025,hybrid,6,0,0,3,0,1,10,0.6
+GB,United Kingdom,2019,fully open,8041,2,11,815,14,1706,10589,0.7594
+GB,United Kingdom,2019,hybrid,13107,2,3,774,17,1625,15528,0.8441
+GB,United Kingdom,2020,fully open,10510,0,2,1888,26,2134,14560,0.7218
+GB,United Kingdom,2020,hybrid,19132,2,1,2470,21,2406,24032,0.7961
+GB,United Kingdom,2021,fully open,12309,0,7,2102,29,2669,17116,0.7192
+GB,United Kingdom,2021,hybrid,23509,1,1,2426,42,5318,31297,0.7512
+GB,United Kingdom,2022,fully open,12287,1,6,1665,14,2514,16487,0.7453
+GB,United Kingdom,2022,hybrid,30110,3,3,2604,26,6473,39219,0.7677
+GB,United Kingdom,2023,fully open,12049,4,11,2010,13,2712,16799,0.7172
+GB,United Kingdom,2023,hybrid,32584,5,9,2660,39,6012,41309,0.7888
+GB,United Kingdom,2024,fully open,15160,6,11,1976,15,2760,19928,0.7607
+GB,United Kingdom,2024,hybrid,35719,10,13,2572,40,5386,43740,0.8166
+GB,United Kingdom,2025,fully open,17010,2,11,1971,16,3455,22465,0.7572
+GB,United Kingdom,2025,hybrid,36965,17,9,2200,29,5223,44443,0.8317
+GD,Grenada,2019,fully open,6,0,0,4,0,10,20,0.3
+GD,Grenada,2019,hybrid,1,0,0,0,0,1,2,0.5
+GD,Grenada,2020,fully open,9,0,0,4,0,9,22,0.4091
+GD,Grenada,2020,hybrid,2,0,0,0,0,2,4,0.5
+GD,Grenada,2021,fully open,14,0,0,3,0,9,26,0.5385
+GD,Grenada,2021,hybrid,2,0,0,1,0,4,7,0.2857
+GD,Grenada,2022,fully open,10,0,0,7,0,8,25,0.4
+GD,Grenada,2022,hybrid,1,0,0,0,0,3,4,0.25
+GD,Grenada,2023,fully open,8,0,0,2,0,7,17,0.4706
+GD,Grenada,2023,hybrid,2,0,0,0,0,2,4,0.5
+GD,Grenada,2024,fully open,9,0,0,2,0,9,20,0.45
+GD,Grenada,2024,hybrid,1,0,0,1,0,4,6,0.1667
+GD,Grenada,2025,fully open,15,0,0,4,1,8,28,0.5357
+GD,Grenada,2025,hybrid,5,0,0,1,0,7,13,0.3846
+GE,Georgia,2019,fully open,10,0,0,4,0,5,19,0.5263
+GE,Georgia,2019,hybrid,8,0,0,1,0,4,13,0.6154
+GE,Georgia,2020,fully open,9,0,0,2,0,6,17,0.5294
+GE,Georgia,2020,hybrid,7,0,0,1,0,0,8,0.875
+GE,Georgia,2021,fully open,17,0,0,5,1,4,27,0.6296
+GE,Georgia,2021,hybrid,13,0,0,1,0,3,17,0.7647
+GE,Georgia,2022,fully open,35,0,0,7,0,7,49,0.7143
+GE,Georgia,2022,hybrid,21,0,0,0,0,3,24,0.875
+GE,Georgia,2023,fully open,27,0,0,14,0,20,61,0.4426
+GE,Georgia,2023,hybrid,21,0,0,0,0,4,25,0.84
+GE,Georgia,2024,fully open,35,0,0,16,0,27,78,0.4487
+GE,Georgia,2024,hybrid,20,0,0,5,0,5,30,0.6667
+GE,Georgia,2025,fully open,47,0,0,22,0,44,113,0.4159
+GE,Georgia,2025,hybrid,20,0,0,2,0,6,28,0.7143
+GF,French Guiana,2019,fully open,13,0,0,1,0,4,18,0.7222
+GF,French Guiana,2019,hybrid,4,0,0,1,0,1,6,0.6667
+GF,French Guiana,2020,fully open,5,0,0,1,0,3,9,0.5556
+GF,French Guiana,2020,hybrid,3,0,0,4,0,1,8,0.375
+GF,French Guiana,2021,fully open,9,0,0,0,0,3,12,0.75
+GF,French Guiana,2021,hybrid,3,0,0,1,0,2,6,0.5
+GF,French Guiana,2022,fully open,3,0,0,0,0,2,5,0.6
+GF,French Guiana,2022,hybrid,8,0,0,0,0,2,10,0.8
+GF,French Guiana,2023,fully open,12,0,0,1,0,6,19,0.6316
+GF,French Guiana,2023,hybrid,2,0,0,1,0,6,9,0.2222
+GF,French Guiana,2024,fully open,10,0,0,1,0,3,14,0.7143
+GF,French Guiana,2024,hybrid,5,0,0,2,0,5,12,0.4167
+GF,French Guiana,2025,fully open,7,0,0,0,0,11,18,0.3889
+GF,French Guiana,2025,hybrid,8,0,0,1,0,6,15,0.5333
+GH,Ghana,2019,fully open,387,0,0,12,0,77,476,0.813
+GH,Ghana,2019,hybrid,86,0,0,5,1,21,113,0.7611
+GH,Ghana,2020,fully open,539,0,0,37,1,150,727,0.7414
+GH,Ghana,2020,hybrid,137,0,0,0,1,20,158,0.8671
+GH,Ghana,2021,fully open,586,0,0,72,1,263,922,0.6356
+GH,Ghana,2021,hybrid,148,0,0,10,0,27,185,0.8
+GH,Ghana,2022,fully open,739,0,0,100,0,355,1194,0.6189
+GH,Ghana,2022,hybrid,134,0,0,13,1,36,184,0.7283
+GH,Ghana,2023,fully open,962,0,0,143,0,410,1515,0.635
+GH,Ghana,2023,hybrid,133,0,0,9,2,34,178,0.7472
+GH,Ghana,2024,fully open,952,0,0,257,0,505,1714,0.5554
+GH,Ghana,2024,hybrid,162,0,0,15,0,40,217,0.7465
+GH,Ghana,2025,fully open,725,0,1,233,1,806,1766,0.4105
+GH,Ghana,2025,hybrid,182,0,0,41,0,50,273,0.6667
+GI,Gibraltar,2020,fully open,0,0,0,0,0,2,2,0
+GI,Gibraltar,2021,fully open,2,0,0,3,0,0,5,0.4
+GI,Gibraltar,2021,hybrid,1,0,0,0,0,0,1,1
+GI,Gibraltar,2022,fully open,0,0,0,1,0,0,1,0
+GI,Gibraltar,2023,hybrid,1,0,0,0,0,0,1,1
+GI,Gibraltar,2024,fully open,0,0,0,1,0,3,4,0
+GI,Gibraltar,2025,fully open,0,0,0,0,0,2,2,0
+GI,Gibraltar,2025,hybrid,0,0,0,0,0,1,1,0
+GL,Greenland,2019,fully open,1,0,0,6,0,1,8,0.125
+GL,Greenland,2019,hybrid,2,0,0,0,0,1,3,0.6667
+GL,Greenland,2020,fully open,4,0,0,1,0,0,5,0.8
+GL,Greenland,2020,hybrid,2,0,0,0,0,1,3,0.6667
+GL,Greenland,2021,fully open,5,0,0,7,0,0,12,0.4167
+GL,Greenland,2021,hybrid,5,0,0,1,0,3,9,0.5556
+GL,Greenland,2022,fully open,5,0,1,3,0,2,11,0.4545
+GL,Greenland,2022,hybrid,6,0,0,1,0,2,9,0.6667
+GL,Greenland,2023,fully open,4,0,0,15,0,0,19,0.2105
+GL,Greenland,2023,hybrid,11,0,0,1,0,1,13,0.8462
+GL,Greenland,2024,fully open,7,0,0,18,0,2,27,0.2593
+GL,Greenland,2024,hybrid,8,0,0,1,0,4,13,0.6154
+GL,Greenland,2025,fully open,9,0,0,8,0,1,18,0.5
+GL,Greenland,2025,hybrid,11,0,0,0,0,1,12,0.9167
+GM,Gambia,2019,fully open,15,0,0,0,0,1,16,0.9375
+GM,Gambia,2019,hybrid,7,0,0,0,0,2,9,0.7778
+GM,Gambia,2020,fully open,18,0,0,3,0,12,33,0.5455
+GM,Gambia,2020,hybrid,10,0,0,1,0,1,12,0.8333
+GM,Gambia,2021,fully open,27,0,0,3,0,8,38,0.7105
+GM,Gambia,2021,hybrid,12,0,0,1,0,3,16,0.75
+GM,Gambia,2022,fully open,25,0,0,4,0,2,31,0.8065
+GM,Gambia,2022,hybrid,5,0,0,0,0,2,7,0.7143
+GM,Gambia,2023,fully open,34,0,0,3,0,10,47,0.7234
+GM,Gambia,2023,hybrid,9,0,0,2,0,4,15,0.6
+GM,Gambia,2024,fully open,26,0,0,7,0,13,46,0.5652
+GM,Gambia,2024,hybrid,15,0,0,1,0,1,17,0.8824
+GM,Gambia,2025,fully open,20,0,0,6,0,29,55,0.3636
+GM,Gambia,2025,hybrid,10,0,0,1,1,2,14,0.7143
+GN,Guinea,2019,fully open,1,0,0,0,0,1,2,0.5
+GN,Guinea,2020,fully open,3,0,0,0,0,2,5,0.6
+GN,Guinea,2020,hybrid,3,0,0,0,0,0,3,1
+GN,Guinea,2021,fully open,8,0,0,1,0,4,13,0.6154
+GN,Guinea,2021,hybrid,1,0,0,0,0,2,3,0.3333
+GN,Guinea,2022,fully open,5,0,0,0,0,3,8,0.625
+GN,Guinea,2022,hybrid,0,0,0,0,0,1,1,0
+GN,Guinea,2023,fully open,6,0,0,1,1,3,11,0.5455
+GN,Guinea,2024,fully open,6,0,0,1,0,5,12,0.5
+GN,Guinea,2024,hybrid,0,0,0,0,0,1,1,0
+GN,Guinea,2025,fully open,11,0,0,5,0,6,22,0.5
+GN,Guinea,2025,hybrid,3,0,0,0,0,1,4,0.75
+GP,Guadeloupe,2019,fully open,13,0,0,2,0,1,16,0.8125
+GP,Guadeloupe,2019,hybrid,2,0,0,1,0,1,4,0.5
+GP,Guadeloupe,2020,fully open,7,0,1,1,0,1,10,0.7
+GP,Guadeloupe,2020,hybrid,2,0,0,0,0,4,6,0.3333
+GP,Guadeloupe,2021,fully open,10,0,0,0,0,4,14,0.7143
+GP,Guadeloupe,2021,hybrid,5,0,0,0,0,3,8,0.625
+GP,Guadeloupe,2022,fully open,19,0,0,0,0,10,29,0.6552
+GP,Guadeloupe,2022,hybrid,5,0,0,3,0,3,11,0.4545
+GP,Guadeloupe,2023,fully open,19,0,0,4,0,6,29,0.6552
+GP,Guadeloupe,2023,hybrid,10,0,0,4,0,7,21,0.4762
+GP,Guadeloupe,2024,fully open,15,0,0,1,0,11,27,0.5556
+GP,Guadeloupe,2024,hybrid,11,0,0,3,0,6,20,0.55
+GP,Guadeloupe,2025,fully open,13,0,0,7,0,14,34,0.3824
+GP,Guadeloupe,2025,hybrid,20,0,0,3,0,5,28,0.7143
+GQ,Equatorial Guinea,2020,fully open,1,0,0,0,0,0,1,1
+GQ,Equatorial Guinea,2022,fully open,1,0,0,0,0,0,1,1
+GQ,Equatorial Guinea,2023,hybrid,1,0,0,0,0,0,1,1
+GQ,Equatorial Guinea,2024,fully open,1,0,0,0,0,0,1,1
+GR,Greece,2019,fully open,376,0,2,92,0,136,606,0.6205
+GR,Greece,2019,hybrid,176,0,0,28,1,84,289,0.609
+GR,Greece,2020,fully open,498,0,1,166,1,207,873,0.5704
+GR,Greece,2020,hybrid,221,0,0,57,2,98,378,0.5847
+GR,Greece,2021,fully open,617,0,1,170,2,333,1123,0.5494
+GR,Greece,2021,hybrid,322,0,0,57,1,144,524,0.6145
+GR,Greece,2022,fully open,589,0,1,164,0,388,1142,0.5158
+GR,Greece,2022,hybrid,588,0,0,67,3,170,828,0.7101
+GR,Greece,2023,fully open,477,0,0,139,1,398,1015,0.47
+GR,Greece,2023,hybrid,1064,0,0,127,4,266,1461,0.7283
+GR,Greece,2024,fully open,702,0,0,181,0,391,1274,0.551
+GR,Greece,2024,hybrid,907,2,0,197,5,300,1411,0.6428
+GR,Greece,2025,fully open,759,1,1,224,0,494,1479,0.5132
+GR,Greece,2025,hybrid,2047,0,0,170,3,312,2532,0.8085
+GT,Guatemala,2019,fully open,6,0,0,0,0,3,9,0.6667
+GT,Guatemala,2019,hybrid,0,0,0,0,0,1,1,0
+GT,Guatemala,2020,fully open,13,0,0,5,0,2,20,0.65
+GT,Guatemala,2020,hybrid,1,0,0,2,0,2,5,0.2
+GT,Guatemala,2021,fully open,13,0,0,0,0,5,18,0.7222
+GT,Guatemala,2021,hybrid,6,0,0,0,0,1,7,0.8571
+GT,Guatemala,2022,fully open,11,0,0,1,0,8,20,0.55
+GT,Guatemala,2022,hybrid,3,0,0,0,0,2,5,0.6
+GT,Guatemala,2023,fully open,16,0,0,0,0,6,22,0.7273
+GT,Guatemala,2023,hybrid,8,0,0,0,0,0,8,1
+GT,Guatemala,2024,fully open,11,0,0,1,0,3,15,0.7333
+GT,Guatemala,2024,hybrid,1,0,0,1,0,4,6,0.1667
+GT,Guatemala,2025,fully open,27,0,1,3,0,7,38,0.7105
+GT,Guatemala,2025,hybrid,6,0,0,1,0,3,10,0.6
+GU,Guam,2019,fully open,2,0,0,0,0,0,2,1
+GU,Guam,2019,hybrid,1,0,0,0,0,0,1,1
+GU,Guam,2020,fully open,2,0,0,0,0,1,3,0.6667
+GU,Guam,2020,hybrid,1,0,0,2,0,0,3,0.3333
+GU,Guam,2021,fully open,1,0,0,0,0,1,2,0.5
+GU,Guam,2021,hybrid,1,0,0,1,0,1,3,0.3333
+GU,Guam,2022,fully open,4,0,0,0,0,1,5,0.8
+GU,Guam,2022,hybrid,3,0,0,1,0,2,6,0.5
+GU,Guam,2023,fully open,6,0,0,0,0,0,6,1
+GU,Guam,2023,hybrid,1,0,0,0,0,2,3,0.3333
+GU,Guam,2024,fully open,1,0,0,2,0,1,4,0.25
+GU,Guam,2024,hybrid,4,0,0,0,0,1,5,0.8
+GU,Guam,2025,fully open,4,0,0,1,0,1,6,0.6667
+GU,Guam,2025,hybrid,1,0,0,2,0,4,7,0.1429
+GW,Guinea-Bissau,2019,fully open,4,0,0,0,0,1,5,0.8
+GW,Guinea-Bissau,2019,hybrid,1,0,0,0,0,0,1,1
+GW,Guinea-Bissau,2020,fully open,3,0,0,3,0,1,7,0.4286
+GW,Guinea-Bissau,2020,hybrid,1,0,0,0,0,0,1,1
+GW,Guinea-Bissau,2021,fully open,4,0,0,3,0,3,10,0.4
+GW,Guinea-Bissau,2021,hybrid,4,0,0,0,0,0,4,1
+GW,Guinea-Bissau,2022,fully open,1,0,0,1,0,5,7,0.1429
+GW,Guinea-Bissau,2022,hybrid,3,0,0,1,0,1,5,0.6
+GW,Guinea-Bissau,2023,fully open,4,0,0,2,0,0,6,0.6667
+GW,Guinea-Bissau,2023,hybrid,2,0,0,0,0,1,3,0.6667
+GW,Guinea-Bissau,2024,fully open,3,0,0,2,0,4,9,0.3333
+GW,Guinea-Bissau,2024,hybrid,3,0,0,1,0,0,4,0.75
+GW,Guinea-Bissau,2025,fully open,3,0,0,0,0,3,6,0.5
+GW,Guinea-Bissau,2025,hybrid,7,0,0,0,0,3,10,0.7
+GY,Guyana,2019,fully open,1,0,0,0,0,0,1,1
+GY,Guyana,2020,fully open,4,0,0,0,0,2,6,0.6667
+GY,Guyana,2021,fully open,1,0,0,0,0,4,5,0.2
+GY,Guyana,2021,hybrid,1,0,0,0,0,0,1,1
+GY,Guyana,2022,fully open,4,0,0,1,0,3,8,0.5
+GY,Guyana,2022,hybrid,1,0,0,0,0,0,1,1
+GY,Guyana,2023,fully open,3,0,0,1,0,1,5,0.6
+GY,Guyana,2023,hybrid,0,0,0,0,0,1,1,0
+GY,Guyana,2024,fully open,5,0,0,3,0,5,13,0.3846
+GY,Guyana,2024,hybrid,0,0,0,1,0,0,1,0
+GY,Guyana,2025,fully open,3,0,0,3,0,4,10,0.3
+GY,Guyana,2025,hybrid,0,0,0,1,0,0,1,0
+HK,Hong Kong SAR China,2019,fully open,586,0,0,83,0,159,828,0.7077
+HK,Hong Kong SAR China,2019,hybrid,129,0,0,36,0,115,280,0.4607
+HK,Hong Kong SAR China,2020,fully open,806,0,0,174,1,328,1309,0.6157
+HK,Hong Kong SAR China,2020,hybrid,245,0,0,65,0,200,510,0.4804
+HK,Hong Kong SAR China,2021,fully open,1014,0,0,188,4,426,1632,0.6213
+HK,Hong Kong SAR China,2021,hybrid,304,0,0,79,0,286,669,0.4544
+HK,Hong Kong SAR China,2022,fully open,1122,0,0,206,3,513,1844,0.6085
+HK,Hong Kong SAR China,2022,hybrid,466,0,0,80,3,346,895,0.5207
+HK,Hong Kong SAR China,2023,fully open,1197,1,1,247,3,583,2032,0.5891
+HK,Hong Kong SAR China,2023,hybrid,709,0,0,206,4,575,1494,0.4746
+HK,Hong Kong SAR China,2024,fully open,1331,0,0,404,1,748,2484,0.5358
+HK,Hong Kong SAR China,2024,hybrid,1374,1,0,400,8,802,2585,0.5315
+HK,Hong Kong SAR China,2025,fully open,1534,0,1,459,3,1334,3331,0.4605
+HK,Hong Kong SAR China,2025,hybrid,2218,7,2,493,7,975,3702,0.5991
+HN,Honduras,2019,fully open,4,0,0,0,0,3,7,0.5714
+HN,Honduras,2019,hybrid,0,0,0,1,0,2,3,0
+HN,Honduras,2020,fully open,2,0,0,0,0,3,5,0.4
+HN,Honduras,2021,fully open,5,0,0,0,0,2,7,0.7143
+HN,Honduras,2021,hybrid,2,0,0,0,0,1,3,0.6667
+HN,Honduras,2022,fully open,4,0,0,1,0,1,6,0.6667
+HN,Honduras,2022,hybrid,4,0,0,0,0,1,5,0.8
+HN,Honduras,2023,fully open,4,0,0,2,0,3,9,0.4444
+HN,Honduras,2023,hybrid,3,0,0,0,0,0,3,1
+HN,Honduras,2024,fully open,11,0,0,3,0,3,17,0.6471
+HN,Honduras,2024,hybrid,4,0,0,2,0,0,6,0.6667
+HN,Honduras,2025,fully open,11,0,0,2,0,9,22,0.5
+HN,Honduras,2025,hybrid,7,0,0,3,0,5,15,0.4667
+HR,Croatia,2019,fully open,116,1,1,14,0,29,161,0.7205
+HR,Croatia,2019,hybrid,53,0,0,2,0,31,86,0.6163
+HR,Croatia,2020,fully open,148,0,1,28,0,22,199,0.7437
+HR,Croatia,2020,hybrid,97,0,0,5,0,26,128,0.7578
+HR,Croatia,2021,fully open,175,0,3,36,0,57,271,0.6458
+HR,Croatia,2021,hybrid,91,0,0,7,0,57,155,0.5871
+HR,Croatia,2022,fully open,202,0,1,17,0,83,303,0.6667
+HR,Croatia,2022,hybrid,112,0,0,10,0,62,184,0.6087
+HR,Croatia,2023,fully open,163,2,1,43,0,103,312,0.5224
+HR,Croatia,2023,hybrid,109,0,0,16,0,54,179,0.6089
+HR,Croatia,2024,fully open,221,1,0,51,1,102,376,0.5878
+HR,Croatia,2024,hybrid,130,0,0,29,0,38,197,0.6599
+HR,Croatia,2025,fully open,203,0,1,57,1,131,393,0.5165
+HR,Croatia,2025,hybrid,164,0,0,52,0,83,299,0.5485
+HT,Haiti,2019,fully open,0,0,0,0,0,2,2,0
+HT,Haiti,2020,fully open,2,0,0,1,0,3,6,0.3333
+HT,Haiti,2021,fully open,2,0,0,1,0,3,6,0.3333
+HT,Haiti,2022,fully open,1,0,0,0,0,3,4,0.25
+HT,Haiti,2022,hybrid,1,0,0,0,0,1,2,0.5
+HT,Haiti,2023,fully open,4,0,0,5,0,2,11,0.3636
+HT,Haiti,2023,hybrid,1,0,0,0,0,0,1,1
+HT,Haiti,2024,fully open,7,0,0,2,0,5,14,0.5
+HT,Haiti,2024,hybrid,2,0,0,0,0,3,5,0.4
+HT,Haiti,2025,fully open,3,0,0,2,0,3,8,0.375
+HT,Haiti,2025,hybrid,5,0,0,1,0,0,6,0.8333
+HU,Hungary,2019,fully open,387,0,2,47,0,41,477,0.8113
+HU,Hungary,2019,hybrid,929,0,0,65,2,225,1221,0.7609
+HU,Hungary,2020,fully open,565,0,3,78,1,75,722,0.7825
+HU,Hungary,2020,hybrid,1686,0,0,73,0,402,2161,0.7802
+HU,Hungary,2021,fully open,782,0,0,102,0,121,1005,0.7781
+HU,Hungary,2021,hybrid,1673,0,0,103,1,529,2306,0.7255
+HU,Hungary,2022,fully open,812,0,0,106,0,265,1183,0.6864
+HU,Hungary,2022,hybrid,1538,0,0,113,1,635,2287,0.6725
+HU,Hungary,2023,fully open,836,0,0,100,0,365,1301,0.6426
+HU,Hungary,2023,hybrid,1618,0,0,135,1,664,2418,0.6691
+HU,Hungary,2024,fully open,1108,0,0,198,0,449,1755,0.6313
+HU,Hungary,2024,hybrid,1642,0,1,260,0,596,2499,0.6571
+HU,Hungary,2025,fully open,1255,0,0,197,0,435,1887,0.6651
+HU,Hungary,2025,hybrid,1685,0,0,244,1,454,2384,0.7068
+ID,Indonesia,2019,fully open,531,0,0,80,1,181,793,0.6696
+ID,Indonesia,2019,hybrid,115,0,0,16,1,92,224,0.5134
+ID,Indonesia,2020,fully open,836,0,0,213,1,476,1526,0.5478
+ID,Indonesia,2020,hybrid,163,0,0,23,0,142,328,0.497
+ID,Indonesia,2021,fully open,1124,0,1,362,0,686,2173,0.5173
+ID,Indonesia,2021,hybrid,200,0,0,23,0,152,375,0.5333
+ID,Indonesia,2022,fully open,1321,1,0,369,1,722,2414,0.5472
+ID,Indonesia,2022,hybrid,333,0,0,27,2,163,525,0.6343
+ID,Indonesia,2023,fully open,1686,0,1,533,1,981,3202,0.5265
+ID,Indonesia,2023,hybrid,375,0,0,53,0,192,620,0.6048
+ID,Indonesia,2024,fully open,1970,0,1,813,3,1195,3982,0.4947
+ID,Indonesia,2024,hybrid,456,0,0,72,0,142,670,0.6806
+ID,Indonesia,2025,fully open,2306,1,1,941,2,1248,4499,0.5126
+ID,Indonesia,2025,hybrid,486,0,1,68,1,122,678,0.7168
+IE,Ireland,2019,fully open,501,0,0,43,1,113,658,0.7614
+IE,Ireland,2019,hybrid,178,0,0,34,0,134,346,0.5145
+IE,Ireland,2020,fully open,645,0,0,160,0,179,984,0.6555
+IE,Ireland,2020,hybrid,1037,0,0,68,2,192,1299,0.7983
+IE,Ireland,2021,fully open,849,0,0,178,1,274,1302,0.6521
+IE,Ireland,2021,hybrid,1864,0,0,229,2,650,2745,0.6791
+IE,Ireland,2022,fully open,984,1,3,148,0,278,1414,0.6959
+IE,Ireland,2022,hybrid,1930,0,0,246,2,577,2755,0.7005
+IE,Ireland,2023,fully open,1030,0,1,274,0,298,1603,0.6425
+IE,Ireland,2023,hybrid,2248,1,1,285,4,559,3098,0.7256
+IE,Ireland,2024,fully open,1145,0,0,280,0,472,1897,0.6036
+IE,Ireland,2024,hybrid,2237,0,0,332,7,583,3159,0.7081
+IE,Ireland,2025,fully open,1255,0,1,239,4,531,2030,0.6182
+IE,Ireland,2025,hybrid,2365,0,2,316,7,638,3328,0.7106
+IL,Israel,2019,fully open,692,1,0,109,0,176,978,0.7076
+IL,Israel,2019,hybrid,195,0,0,37,2,138,372,0.5242
+IL,Israel,2020,fully open,964,0,1,182,1,262,1410,0.6837
+IL,Israel,2020,hybrid,312,0,0,123,3,147,585,0.5333
+IL,Israel,2021,fully open,1055,0,1,225,1,347,1629,0.6476
+IL,Israel,2021,hybrid,564,0,0,183,7,228,982,0.5743
+IL,Israel,2022,fully open,1059,0,2,208,0,418,1687,0.6277
+IL,Israel,2022,hybrid,907,1,0,320,6,570,1804,0.5028
+IL,Israel,2023,fully open,1133,0,0,237,4,471,1845,0.6141
+IL,Israel,2023,hybrid,1100,1,1,398,2,968,2470,0.4453
+IL,Israel,2024,fully open,1102,1,4,355,0,605,2067,0.5331
+IL,Israel,2024,hybrid,1993,1,0,446,3,1065,3508,0.5681
+IL,Israel,2025,fully open,1095,0,1,366,1,978,2441,0.4486
+IL,Israel,2025,hybrid,2586,0,0,747,3,1408,4744,0.5451
+IM,Isle of Man,2019,fully open,0,0,0,0,0,1,1,0
+IM,Isle of Man,2021,fully open,0,0,0,0,0,1,1,0
+IM,Isle of Man,2021,hybrid,0,0,0,1,0,0,1,0
+IM,Isle of Man,2025,hybrid,1,0,0,0,0,0,1,1
+IN,India,2019,fully open,2584,0,8,525,141,1955,5213,0.4957
+IN,India,2019,hybrid,861,0,1,43,17,734,1656,0.5199
+IN,India,2020,fully open,3899,0,7,1187,82,2648,7823,0.4984
+IN,India,2020,hybrid,1245,0,1,98,16,1089,2449,0.5084
+IN,India,2021,fully open,5329,2,4,1317,38,4193,10883,0.4897
+IN,India,2021,hybrid,1701,0,1,79,10,991,2782,0.6114
+IN,India,2022,fully open,5716,0,11,1145,30,4860,11762,0.486
+IN,India,2022,hybrid,2608,1,1,179,1,1031,3821,0.6825
+IN,India,2023,fully open,6313,4,12,1393,89,5755,13566,0.4654
+IN,India,2023,hybrid,2386,7,2,261,9,1004,3669,0.6503
+IN,India,2024,fully open,8228,12,19,3495,15,7157,18926,0.4347
+IN,India,2024,hybrid,3277,8,2,603,10,1011,4911,0.6673
+IN,India,2025,fully open,9753,2,26,3205,15,10611,23612,0.4131
+IN,India,2025,hybrid,3230,3,9,792,15,1296,5345,0.6043
+IQ,Iraq,2019,fully open,236,0,1,23,0,109,369,0.6396
+IQ,Iraq,2019,hybrid,65,0,0,3,0,58,126,0.5159
+IQ,Iraq,2020,fully open,326,0,0,39,0,150,515,0.633
+IQ,Iraq,2020,hybrid,90,0,0,3,0,56,149,0.604
+IQ,Iraq,2021,fully open,305,0,0,39,0,193,537,0.568
+IQ,Iraq,2021,hybrid,115,0,0,6,1,82,204,0.5637
+IQ,Iraq,2022,fully open,581,0,0,56,0,237,874,0.6648
+IQ,Iraq,2022,hybrid,166,0,0,12,0,63,241,0.6888
+IQ,Iraq,2023,fully open,627,0,1,80,1,390,1099,0.5705
+IQ,Iraq,2023,hybrid,156,0,0,2,1,107,266,0.5865
+IQ,Iraq,2024,fully open,791,0,2,191,0,435,1419,0.5574
+IQ,Iraq,2024,hybrid,189,0,0,8,1,45,243,0.7778
+IQ,Iraq,2025,fully open,795,0,0,201,1,507,1504,0.5286
+IQ,Iraq,2025,hybrid,204,0,2,14,0,45,265,0.7698
+IR,Iran,2019,fully open,1855,0,2,415,1,460,2733,0.6787
+IR,Iran,2019,hybrid,470,0,0,14,1,450,935,0.5027
+IR,Iran,2020,fully open,3189,0,2,685,0,794,4670,0.6829
+IR,Iran,2020,hybrid,762,0,0,28,0,407,1197,0.6366
+IR,Iran,2021,fully open,5010,0,4,345,2,1289,6650,0.7534
+IR,Iran,2021,hybrid,1085,0,0,31,0,358,1474,0.7361
+IR,Iran,2022,fully open,5731,0,6,501,0,1538,7776,0.737
+IR,Iran,2022,hybrid,1156,1,0,42,0,323,1522,0.7595
+IR,Iran,2023,fully open,6365,0,14,615,8,2267,9269,0.6867
+IR,Iran,2023,hybrid,1157,2,1,48,4,324,1536,0.7533
+IR,Iran,2024,fully open,6375,3,13,1463,12,4126,11992,0.5316
+IR,Iran,2024,hybrid,1261,0,0,90,0,239,1590,0.7931
+IR,Iran,2025,fully open,6078,1,11,1499,19,8628,16236,0.3744
+IR,Iran,2025,hybrid,1259,1,1,96,1,296,1654,0.7612
+IS,Iceland,2019,fully open,55,0,0,7,0,7,69,0.7971
+IS,Iceland,2019,hybrid,25,0,0,9,0,16,50,0.5
+IS,Iceland,2020,fully open,57,0,0,7,0,6,70,0.8143
+IS,Iceland,2020,hybrid,32,0,0,12,1,17,62,0.5161
+IS,Iceland,2021,fully open,61,0,0,13,0,11,85,0.7176
+IS,Iceland,2021,hybrid,37,0,0,9,0,31,77,0.4805
+IS,Iceland,2022,fully open,77,0,0,16,0,13,106,0.7264
+IS,Iceland,2022,hybrid,64,0,0,12,0,26,102,0.6275
+IS,Iceland,2023,fully open,80,0,0,17,0,25,122,0.6557
+IS,Iceland,2023,hybrid,70,0,0,13,1,28,112,0.625
+IS,Iceland,2024,fully open,81,0,0,27,0,37,145,0.5586
+IS,Iceland,2024,hybrid,73,0,0,18,0,39,130,0.5615
+IS,Iceland,2025,fully open,87,0,0,21,0,36,144,0.6042
+IS,Iceland,2025,hybrid,81,0,0,18,0,53,152,0.5329
+IT,Italy,2019,fully open,3688,1,7,551,3,929,5179,0.7121
+IT,Italy,2019,hybrid,1586,0,1,251,12,956,2806,0.5652
+IT,Italy,2020,fully open,4443,0,7,1072,5,1535,7062,0.6291
+IT,Italy,2020,hybrid,4142,1,1,498,11,1132,5785,0.716
+IT,Italy,2021,fully open,4919,2,1,1039,9,1867,7837,0.6277
+IT,Italy,2021,hybrid,7396,1,0,709,10,1823,9939,0.7441
+IT,Italy,2022,fully open,5027,3,3,862,3,2462,8360,0.6013
+IT,Italy,2022,hybrid,8296,1,1,997,17,2245,11557,0.7178
+IT,Italy,2023,fully open,5300,5,2,1156,7,2921,9391,0.5644
+IT,Italy,2023,hybrid,13218,5,0,1231,12,3960,18426,0.7174
+IT,Italy,2024,fully open,6430,4,7,1694,6,3858,11999,0.5359
+IT,Italy,2024,hybrid,14351,4,2,1287,18,4926,20588,0.6971
+IT,Italy,2025,fully open,6718,1,4,1724,5,5131,13583,0.4946
+IT,Italy,2025,hybrid,17903,7,2,1105,23,4088,23128,0.7741
+JE,Jersey,2019,fully open,1,0,0,1,0,1,3,0.3333
+JE,Jersey,2019,hybrid,2,0,0,0,0,0,2,1
+JE,Jersey,2020,fully open,1,0,0,1,0,0,2,0.5
+JE,Jersey,2021,fully open,3,0,0,0,0,0,3,1
+JE,Jersey,2021,hybrid,4,0,0,0,0,0,4,1
+JE,Jersey,2022,fully open,4,0,0,1,1,1,7,0.5714
+JE,Jersey,2022,hybrid,1,0,0,0,0,0,1,1
+JE,Jersey,2023,fully open,0,0,0,0,0,1,1,0
+JE,Jersey,2023,hybrid,2,0,0,0,0,0,2,1
+JE,Jersey,2024,fully open,3,0,0,2,0,0,5,0.6
+JE,Jersey,2025,fully open,3,0,0,0,0,0,3,1
+JE,Jersey,2025,hybrid,5,0,0,1,0,1,7,0.7143
+JM,Jamaica,2019,fully open,4,0,0,3,0,7,14,0.2857
+JM,Jamaica,2019,hybrid,2,0,0,0,0,1,3,0.6667
+JM,Jamaica,2020,fully open,14,0,0,11,0,9,34,0.4118
+JM,Jamaica,2020,hybrid,6,0,0,1,0,1,8,0.75
+JM,Jamaica,2021,fully open,25,0,0,2,0,14,41,0.6098
+JM,Jamaica,2021,hybrid,4,0,0,2,0,6,12,0.3333
+JM,Jamaica,2022,fully open,18,0,0,4,0,8,30,0.6
+JM,Jamaica,2022,hybrid,6,0,0,1,0,2,9,0.6667
+JM,Jamaica,2023,fully open,20,0,0,6,0,7,33,0.6061
+JM,Jamaica,2023,hybrid,7,0,0,1,0,6,14,0.5
+JM,Jamaica,2024,fully open,16,0,0,9,0,7,32,0.5
+JM,Jamaica,2024,hybrid,9,0,0,0,0,3,12,0.75
+JM,Jamaica,2025,fully open,22,0,0,4,0,15,41,0.5366
+JM,Jamaica,2025,hybrid,3,0,0,2,0,3,8,0.375
+JO,Jordan,2019,fully open,163,0,0,72,0,52,287,0.5679
+JO,Jordan,2019,hybrid,38,0,0,0,0,28,66,0.5758
+JO,Jordan,2020,fully open,286,0,0,126,0,119,531,0.5386
+JO,Jordan,2020,hybrid,42,0,0,7,0,41,90,0.4667
+JO,Jordan,2021,fully open,325,0,0,113,0,179,617,0.5267
+JO,Jordan,2021,hybrid,71,0,0,0,0,55,126,0.5635
+JO,Jordan,2022,fully open,478,0,0,121,0,226,825,0.5794
+JO,Jordan,2022,hybrid,98,0,0,4,0,51,153,0.6405
+JO,Jordan,2023,fully open,480,0,2,145,1,271,899,0.5339
+JO,Jordan,2023,hybrid,94,0,0,11,0,75,180,0.5222
+JO,Jordan,2024,fully open,570,1,1,286,0,339,1197,0.4762
+JO,Jordan,2024,hybrid,150,0,0,14,1,34,199,0.7538
+JO,Jordan,2025,fully open,601,0,0,316,2,534,1453,0.4136
+JO,Jordan,2025,hybrid,162,0,0,14,0,49,225,0.72
+JP,Japan,2019,fully open,6955,2,5,1319,2,1870,10153,0.685
+JP,Japan,2019,hybrid,2245,0,2,429,11,1253,3940,0.5698
+JP,Japan,2020,fully open,8992,0,4,2166,6,2923,14091,0.6381
+JP,Japan,2020,hybrid,3143,1,2,566,7,1618,5337,0.5889
+JP,Japan,2021,fully open,10556,1,1,2378,8,3780,16724,0.6312
+JP,Japan,2021,hybrid,4043,1,2,714,5,2188,6953,0.5815
+JP,Japan,2022,fully open,10456,3,3,2251,3,3625,16341,0.6399
+JP,Japan,2022,hybrid,4307,2,1,775,8,2237,7330,0.5876
+JP,Japan,2023,fully open,9531,0,0,2100,5,3956,15592,0.6113
+JP,Japan,2023,hybrid,5182,2,1,1005,8,2367,8565,0.605
+JP,Japan,2024,fully open,9196,0,4,2410,3,5023,16636,0.5528
+JP,Japan,2024,hybrid,7931,3,1,1892,7,3348,13182,0.6017
+JP,Japan,2025,fully open,9662,5,10,2599,6,6630,18912,0.5109
+JP,Japan,2025,hybrid,10250,4,1,2088,9,4084,16436,0.6236
+KE,Kenya,2019,fully open,288,0,0,10,0,63,361,0.7978
+KE,Kenya,2019,hybrid,132,0,0,13,1,50,196,0.6735
+KE,Kenya,2020,fully open,434,0,0,38,0,88,560,0.775
+KE,Kenya,2020,hybrid,180,0,0,17,2,58,257,0.7004
+KE,Kenya,2021,fully open,427,0,0,40,2,160,629,0.6789
+KE,Kenya,2021,hybrid,165,0,0,14,4,61,244,0.6762
+KE,Kenya,2022,fully open,453,0,0,54,0,150,657,0.6895
+KE,Kenya,2022,hybrid,175,0,0,11,1,53,240,0.7292
+KE,Kenya,2023,fully open,462,0,0,59,0,194,715,0.6462
+KE,Kenya,2023,hybrid,168,0,0,24,0,65,257,0.6537
+KE,Kenya,2024,fully open,499,0,0,108,1,245,853,0.585
+KE,Kenya,2024,hybrid,174,0,0,26,1,46,247,0.7045
+KE,Kenya,2025,fully open,484,0,0,111,0,356,951,0.5089
+KE,Kenya,2025,hybrid,204,0,1,36,0,64,305,0.6689
+KG,Kyrgyzstan,2019,fully open,5,0,0,0,0,0,5,1
+KG,Kyrgyzstan,2019,hybrid,3,0,0,0,0,0,3,1
+KG,Kyrgyzstan,2020,fully open,4,0,0,0,0,3,7,0.5714
+KG,Kyrgyzstan,2020,hybrid,3,0,0,0,0,0,3,1
+KG,Kyrgyzstan,2021,fully open,9,0,0,2,0,9,20,0.45
+KG,Kyrgyzstan,2021,hybrid,4,0,0,0,1,0,5,0.8
+KG,Kyrgyzstan,2022,fully open,14,0,0,0,0,3,17,0.8235
+KG,Kyrgyzstan,2022,hybrid,7,0,0,1,0,0,8,0.875
+KG,Kyrgyzstan,2023,fully open,10,0,0,2,0,2,14,0.7143
+KG,Kyrgyzstan,2023,hybrid,6,0,0,0,0,0,6,1
+KG,Kyrgyzstan,2024,fully open,14,0,0,5,0,11,30,0.4667
+KG,Kyrgyzstan,2024,hybrid,5,1,0,0,0,0,6,0.8333
+KG,Kyrgyzstan,2025,fully open,39,0,0,11,0,10,60,0.65
+KG,Kyrgyzstan,2025,hybrid,13,0,0,4,0,3,20,0.65
+KH,Cambodia,2019,fully open,13,0,0,0,0,1,14,0.9286
+KH,Cambodia,2019,hybrid,5,0,0,1,0,2,8,0.625
+KH,Cambodia,2020,fully open,20,0,0,1,0,13,34,0.5882
+KH,Cambodia,2020,hybrid,3,0,0,1,0,2,6,0.5
+KH,Cambodia,2021,fully open,23,0,0,2,0,2,27,0.8519
+KH,Cambodia,2021,hybrid,3,0,0,0,0,1,4,0.75
+KH,Cambodia,2022,fully open,25,0,0,2,0,8,35,0.7143
+KH,Cambodia,2022,hybrid,7,0,0,1,0,1,9,0.7778
+KH,Cambodia,2023,fully open,32,0,0,6,0,21,59,0.5424
+KH,Cambodia,2023,hybrid,10,0,0,2,0,4,16,0.625
+KH,Cambodia,2024,fully open,30,0,1,6,0,13,50,0.6
+KH,Cambodia,2024,hybrid,8,0,0,1,0,4,13,0.6154
+KH,Cambodia,2025,fully open,32,0,0,8,0,21,61,0.5246
+KH,Cambodia,2025,hybrid,16,0,0,2,0,7,25,0.64
+KM,Comoros,2023,fully open,0,0,0,0,0,2,2,0
+KM,Comoros,2025,fully open,0,0,0,1,0,0,1,0
+KN,St. Kitts & Nevis,2019,fully open,5,0,0,0,0,2,7,0.7143
+KN,St. Kitts & Nevis,2019,hybrid,3,0,0,0,0,0,3,1
+KN,St. Kitts & Nevis,2020,fully open,5,0,0,0,0,1,6,0.8333
+KN,St. Kitts & Nevis,2020,hybrid,1,0,0,2,0,3,6,0.1667
+KN,St. Kitts & Nevis,2021,fully open,6,0,0,0,0,4,10,0.6
+KN,St. Kitts & Nevis,2021,hybrid,2,0,0,0,0,5,7,0.2857
+KN,St. Kitts & Nevis,2022,fully open,5,0,0,2,0,6,13,0.3846
+KN,St. Kitts & Nevis,2022,hybrid,1,0,0,0,0,0,1,1
+KN,St. Kitts & Nevis,2023,fully open,0,0,0,2,0,4,6,0
+KN,St. Kitts & Nevis,2023,hybrid,1,0,0,0,0,0,1,1
+KN,St. Kitts & Nevis,2024,fully open,2,0,0,5,0,2,9,0.2222
+KN,St. Kitts & Nevis,2024,hybrid,3,0,0,0,0,2,5,0.6
+KN,St. Kitts & Nevis,2025,fully open,0,0,0,1,0,4,5,0
+KN,St. Kitts & Nevis,2025,hybrid,2,0,0,1,0,3,6,0.3333
+KP,North Korea,2019,fully open,7,0,0,0,0,5,12,0.5833
+KP,North Korea,2019,hybrid,2,0,0,2,0,0,4,0.5
+KP,North Korea,2020,fully open,11,0,0,0,0,6,17,0.6471
+KP,North Korea,2020,hybrid,0,0,0,0,0,1,1,0
+KP,North Korea,2021,fully open,12,0,0,1,0,1,14,0.8571
+KP,North Korea,2021,hybrid,1,0,0,0,0,0,1,1
+KP,North Korea,2022,fully open,18,0,0,1,0,1,20,0.9
+KP,North Korea,2022,hybrid,4,0,0,1,0,3,8,0.5
+KP,North Korea,2023,fully open,14,0,0,3,0,4,21,0.6667
+KP,North Korea,2023,hybrid,3,0,0,0,0,2,5,0.6
+KP,North Korea,2024,fully open,17,0,0,4,0,5,26,0.6538
+KP,North Korea,2024,hybrid,5,0,0,0,0,2,7,0.7143
+KP,North Korea,2025,fully open,16,0,0,3,0,7,26,0.6154
+KP,North Korea,2025,hybrid,6,0,0,1,0,0,7,0.8571
+KR,South Korea,2019,fully open,4684,0,3,829,2,805,6323,0.7408
+KR,South Korea,2019,hybrid,911,0,0,226,7,511,1655,0.5505
+KR,South Korea,2020,fully open,6001,0,3,1173,15,1072,8264,0.7262
+KR,South Korea,2020,hybrid,991,0,0,180,0,657,1828,0.5421
+KR,South Korea,2021,fully open,6407,0,0,1296,92,1656,9451,0.6779
+KR,South Korea,2021,hybrid,1245,0,2,219,4,1099,2569,0.4846
+KR,South Korea,2022,fully open,6457,0,2,1280,80,1939,9758,0.6617
+KR,South Korea,2022,hybrid,1617,0,0,272,4,1231,3124,0.5176
+KR,South Korea,2023,fully open,6019,0,3,1179,72,3173,10446,0.5762
+KR,South Korea,2023,hybrid,1428,6,1,400,6,1386,3227,0.4425
+KR,South Korea,2024,fully open,5839,0,1,1763,0,4315,11918,0.4899
+KR,South Korea,2024,hybrid,2228,11,6,1012,15,1741,5013,0.4444
+KR,South Korea,2025,fully open,5882,4,5,1853,1,5597,13342,0.4409
+KR,South Korea,2025,hybrid,3123,9,0,1246,10,2294,6682,0.4674
+KW,Kuwait,2019,fully open,81,0,0,45,0,40,166,0.488
+KW,Kuwait,2019,hybrid,16,0,0,1,0,12,29,0.5517
+KW,Kuwait,2020,fully open,128,0,1,35,0,47,211,0.6066
+KW,Kuwait,2020,hybrid,19,0,0,4,1,24,48,0.3958
+KW,Kuwait,2021,fully open,126,0,0,45,0,92,263,0.4791
+KW,Kuwait,2021,hybrid,33,0,0,4,1,31,69,0.4783
+KW,Kuwait,2022,fully open,128,0,1,46,0,88,263,0.4867
+KW,Kuwait,2022,hybrid,36,0,0,5,0,36,77,0.4675
+KW,Kuwait,2023,fully open,121,0,2,33,0,74,230,0.5261
+KW,Kuwait,2023,hybrid,43,0,0,7,0,28,78,0.5513
+KW,Kuwait,2024,fully open,142,0,1,68,0,108,319,0.4451
+KW,Kuwait,2024,hybrid,54,0,0,8,0,20,82,0.6585
+KW,Kuwait,2025,fully open,176,0,0,55,0,136,367,0.4796
+KW,Kuwait,2025,hybrid,56,0,0,9,0,28,93,0.6022
+KY,Cayman Islands,2019,fully open,0,0,0,0,0,1,1,0
+KY,Cayman Islands,2021,fully open,1,0,0,0,0,0,1,1
+KY,Cayman Islands,2022,fully open,1,0,0,0,0,0,1,1
+KY,Cayman Islands,2023,fully open,1,0,0,0,0,0,1,1
+KY,Cayman Islands,2024,fully open,1,0,0,0,0,0,1,1
+KY,Cayman Islands,2024,hybrid,1,0,0,0,0,0,1,1
+KY,Cayman Islands,2025,fully open,0,0,0,0,0,1,1,0
+KZ,Kazakhstan,2019,fully open,45,0,0,5,0,8,58,0.7759
+KZ,Kazakhstan,2019,hybrid,14,0,0,2,0,7,23,0.6087
+KZ,Kazakhstan,2020,fully open,83,0,0,6,0,20,109,0.7615
+KZ,Kazakhstan,2020,hybrid,16,0,0,1,0,11,28,0.5714
+KZ,Kazakhstan,2021,fully open,97,0,0,22,0,34,153,0.634
+KZ,Kazakhstan,2021,hybrid,29,0,0,5,0,22,56,0.5179
+KZ,Kazakhstan,2022,fully open,127,0,0,19,0,44,190,0.6684
+KZ,Kazakhstan,2022,hybrid,40,0,0,2,0,27,69,0.5797
+KZ,Kazakhstan,2023,fully open,133,0,0,24,0,84,241,0.5519
+KZ,Kazakhstan,2023,hybrid,71,0,0,6,0,31,108,0.6574
+KZ,Kazakhstan,2024,fully open,231,0,0,76,0,145,452,0.5111
+KZ,Kazakhstan,2024,hybrid,90,0,0,24,0,37,151,0.596
+KZ,Kazakhstan,2025,fully open,266,0,0,79,0,187,532,0.5
+KZ,Kazakhstan,2025,hybrid,124,0,0,22,0,75,221,0.5611
+LA,Laos,2019,fully open,13,0,0,1,0,0,14,0.9286
+LA,Laos,2019,hybrid,10,0,0,0,0,1,11,0.9091
+LA,Laos,2020,fully open,25,0,0,0,0,10,35,0.7143
+LA,Laos,2020,hybrid,4,0,0,1,0,0,5,0.8
+LA,Laos,2021,fully open,8,0,0,1,0,4,13,0.6154
+LA,Laos,2021,hybrid,1,0,0,0,0,0,1,1
+LA,Laos,2022,fully open,18,0,0,0,0,1,19,0.9474
+LA,Laos,2022,hybrid,2,0,0,2,0,2,6,0.3333
+LA,Laos,2023,fully open,11,0,0,0,0,0,11,1
+LA,Laos,2023,hybrid,2,0,0,1,0,0,3,0.6667
+LA,Laos,2024,fully open,8,0,0,2,0,1,11,0.7273
+LA,Laos,2024,hybrid,3,0,0,1,0,1,5,0.6
+LA,Laos,2025,fully open,11,0,0,1,0,2,14,0.7857
+LA,Laos,2025,hybrid,5,0,0,0,0,1,6,0.8333
+LB,Lebanon,2019,fully open,159,0,0,30,0,74,263,0.6046
+LB,Lebanon,2019,hybrid,25,0,0,6,0,25,56,0.4464
+LB,Lebanon,2020,fully open,219,0,0,44,2,131,396,0.553
+LB,Lebanon,2020,hybrid,39,0,0,4,0,36,79,0.49370000000000003
+LB,Lebanon,2021,fully open,228,0,0,72,1,116,417,0.5468
+LB,Lebanon,2021,hybrid,54,0,0,8,0,32,94,0.5745
+LB,Lebanon,2022,fully open,233,0,0,69,1,87,390,0.5974
+LB,Lebanon,2022,hybrid,57,0,0,8,0,32,97,0.5876
+LB,Lebanon,2023,fully open,293,0,0,52,1,145,491,0.5967
+LB,Lebanon,2023,hybrid,89,0,0,7,0,23,119,0.7479
+LB,Lebanon,2024,fully open,310,0,0,111,1,255,677,0.4579
+LB,Lebanon,2024,hybrid,138,0,0,19,0,34,191,0.7225
+LB,Lebanon,2025,fully open,312,0,1,121,1,406,841,0.371
+LB,Lebanon,2025,hybrid,114,0,0,30,0,30,174,0.6552
+LC,St. Lucia,2023,fully open,1,0,0,0,0,0,1,1
+LC,St. Lucia,2025,fully open,0,0,0,0,0,1,1,0
+LI,Liechtenstein,2019,fully open,3,0,0,0,0,0,3,1
+LI,Liechtenstein,2019,hybrid,1,0,0,0,0,0,1,1
+LI,Liechtenstein,2020,fully open,3,0,0,0,0,0,3,1
+LI,Liechtenstein,2020,hybrid,4,0,0,0,0,4,8,0.5
+LI,Liechtenstein,2021,fully open,4,0,0,1,0,2,7,0.5714
+LI,Liechtenstein,2021,hybrid,7,0,0,0,0,2,9,0.7778
+LI,Liechtenstein,2022,fully open,1,0,0,2,0,2,5,0.2
+LI,Liechtenstein,2022,hybrid,8,0,0,1,0,3,12,0.6667
+LI,Liechtenstein,2023,fully open,4,0,0,0,0,3,7,0.5714
+LI,Liechtenstein,2023,hybrid,17,0,0,0,0,0,17,1
+LI,Liechtenstein,2024,fully open,3,0,0,3,0,3,9,0.3333
+LI,Liechtenstein,2024,hybrid,9,0,0,0,0,3,12,0.75
+LI,Liechtenstein,2025,fully open,3,0,0,3,0,2,8,0.375
+LI,Liechtenstein,2025,hybrid,18,0,0,1,0,2,21,0.8571
+LK,Sri Lanka,2019,fully open,190,0,0,8,1,34,233,0.8155
+LK,Sri Lanka,2019,hybrid,39,0,0,2,0,10,51,0.7647
+LK,Sri Lanka,2020,fully open,236,0,0,24,0,62,322,0.7329
+LK,Sri Lanka,2020,hybrid,57,0,0,2,0,16,75,0.76
+LK,Sri Lanka,2021,fully open,271,0,0,28,0,101,400,0.6775
+LK,Sri Lanka,2021,hybrid,56,0,0,6,0,22,84,0.6667
+LK,Sri Lanka,2022,fully open,231,0,0,52,0,103,386,0.5984
+LK,Sri Lanka,2022,hybrid,42,0,0,10,0,14,66,0.6364
+LK,Sri Lanka,2023,fully open,189,0,0,58,0,123,370,0.5108
+LK,Sri Lanka,2023,hybrid,68,0,0,11,0,26,105,0.6476
+LK,Sri Lanka,2024,fully open,196,0,0,74,0,142,412,0.4757
+LK,Sri Lanka,2024,hybrid,92,0,0,17,0,27,136,0.6765
+LK,Sri Lanka,2025,fully open,198,0,1,89,0,250,538,0.368
+LK,Sri Lanka,2025,hybrid,108,0,1,14,1,28,152,0.7105
+LR,Liberia,2019,fully open,3,0,0,0,0,0,3,1
+LR,Liberia,2020,fully open,3,0,0,2,0,2,7,0.4286
+LR,Liberia,2021,fully open,1,0,0,1,0,1,3,0.3333
+LR,Liberia,2022,fully open,4,0,0,0,0,2,6,0.6667
+LR,Liberia,2022,hybrid,1,0,0,0,0,0,1,1
+LR,Liberia,2023,fully open,5,0,0,1,0,3,9,0.5556
+LR,Liberia,2023,hybrid,0,0,0,0,0,1,1,0
+LR,Liberia,2024,fully open,11,0,0,2,0,5,18,0.6111
+LR,Liberia,2024,hybrid,1,0,0,0,0,0,1,1
+LR,Liberia,2025,fully open,8,0,0,1,0,12,21,0.381
+LR,Liberia,2025,hybrid,0,0,0,0,0,1,1,0
+LS,Lesotho,2019,fully open,1,0,0,0,0,1,2,0.5
+LS,Lesotho,2019,hybrid,2,0,0,0,0,0,2,1
+LS,Lesotho,2020,fully open,1,0,0,0,0,3,4,0.25
+LS,Lesotho,2020,hybrid,1,0,0,0,0,0,1,1
+LS,Lesotho,2021,fully open,1,0,0,0,0,3,4,0.25
+LS,Lesotho,2021,hybrid,1,0,0,0,0,0,1,1
+LS,Lesotho,2022,fully open,6,0,0,0,0,2,8,0.75
+LS,Lesotho,2022,hybrid,2,0,0,0,0,0,2,1
+LS,Lesotho,2023,fully open,6,0,0,1,0,2,9,0.6667
+LS,Lesotho,2023,hybrid,2,0,0,0,0,1,3,0.6667
+LS,Lesotho,2024,fully open,7,0,0,3,0,3,13,0.5385
+LS,Lesotho,2024,hybrid,2,0,0,0,0,1,3,0.6667
+LS,Lesotho,2025,fully open,8,0,0,1,0,9,18,0.4444
+LS,Lesotho,2025,hybrid,2,0,0,1,0,2,5,0.4
+LT,Lithuania,2019,fully open,118,0,3,11,0,22,154,0.7662
+LT,Lithuania,2019,hybrid,47,0,0,4,0,18,69,0.6812
+LT,Lithuania,2020,fully open,124,0,0,16,0,26,166,0.747
+LT,Lithuania,2020,hybrid,44,0,0,6,0,15,65,0.6769
+LT,Lithuania,2021,fully open,139,0,0,19,1,44,203,0.6847
+LT,Lithuania,2021,hybrid,81,0,0,12,0,21,114,0.7105
+LT,Lithuania,2022,fully open,116,0,1,25,0,33,175,0.6629
+LT,Lithuania,2022,hybrid,97,0,0,20,0,31,148,0.6554
+LT,Lithuania,2023,fully open,147,0,0,34,0,60,241,0.61
+LT,Lithuania,2023,hybrid,153,0,0,25,0,36,214,0.715
+LT,Lithuania,2024,fully open,173,0,0,58,0,85,316,0.5475
+LT,Lithuania,2024,hybrid,168,0,0,13,0,45,226,0.7434
+LT,Lithuania,2025,fully open,202,0,0,47,0,122,371,0.5445
+LT,Lithuania,2025,hybrid,178,0,0,17,0,52,247,0.7206
+LU,Luxembourg,2019,fully open,52,2,0,3,0,9,66,0.7879
+LU,Luxembourg,2019,hybrid,56,0,1,14,0,34,105,0.5333
+LU,Luxembourg,2020,fully open,87,0,0,14,0,11,112,0.7768
+LU,Luxembourg,2020,hybrid,105,0,0,19,0,52,176,0.5966
+LU,Luxembourg,2021,fully open,127,2,0,10,0,18,157,0.8089
+LU,Luxembourg,2021,hybrid,195,0,1,16,1,50,263,0.7414
+LU,Luxembourg,2022,fully open,109,1,0,9,0,23,142,0.7676
+LU,Luxembourg,2022,hybrid,230,0,0,14,0,34,278,0.8273
+LU,Luxembourg,2023,fully open,134,2,0,7,0,26,169,0.7929
+LU,Luxembourg,2023,hybrid,208,0,0,10,0,29,247,0.8421
+LU,Luxembourg,2024,fully open,162,2,0,12,0,44,220,0.7364
+LU,Luxembourg,2024,hybrid,235,0,0,24,0,43,302,0.7781
+LU,Luxembourg,2025,fully open,177,1,0,21,0,41,240,0.7375
+LU,Luxembourg,2025,hybrid,207,0,0,28,0,49,284,0.7289
+LV,Latvia,2019,fully open,31,0,0,4,0,12,47,0.6596
+LV,Latvia,2019,hybrid,14,0,0,2,0,4,20,0.7
+LV,Latvia,2020,fully open,55,0,0,12,0,13,80,0.6875
+LV,Latvia,2020,hybrid,17,0,0,1,0,15,33,0.5152
+LV,Latvia,2021,fully open,62,0,0,11,0,23,96,0.6458
+LV,Latvia,2021,hybrid,32,0,0,5,0,24,61,0.5246
+LV,Latvia,2022,fully open,84,0,0,9,0,25,118,0.7119
+LV,Latvia,2022,hybrid,36,0,0,9,0,20,65,0.5538
+LV,Latvia,2023,fully open,70,0,0,18,0,28,116,0.6034
+LV,Latvia,2023,hybrid,42,0,0,11,0,27,80,0.525
+LV,Latvia,2024,fully open,61,0,0,26,0,34,121,0.5041
+LV,Latvia,2024,hybrid,61,0,0,16,0,22,99,0.6162
+LV,Latvia,2025,fully open,79,0,0,28,0,55,162,0.4877
+LV,Latvia,2025,hybrid,74,0,0,18,0,46,138,0.5362
+LY,Libya,2019,fully open,5,0,0,2,0,14,21,0.2381
+LY,Libya,2019,hybrid,6,0,0,0,0,12,18,0.3333
+LY,Libya,2020,fully open,17,0,0,4,4,18,43,0.3953
+LY,Libya,2020,hybrid,7,0,0,0,0,17,24,0.2917
+LY,Libya,2021,fully open,19,0,0,5,1,10,35,0.5429
+LY,Libya,2021,hybrid,7,0,0,0,0,17,24,0.2917
+LY,Libya,2022,fully open,25,0,0,4,0,12,41,0.6098
+LY,Libya,2022,hybrid,16,0,0,1,0,13,30,0.5333
+LY,Libya,2023,fully open,33,0,0,3,0,11,47,0.7021
+LY,Libya,2023,hybrid,15,0,0,2,0,8,25,0.6
+LY,Libya,2024,fully open,37,0,0,11,0,18,66,0.5606
+LY,Libya,2024,hybrid,16,0,0,1,0,7,24,0.6667
+LY,Libya,2025,fully open,48,0,0,12,0,22,82,0.5854
+LY,Libya,2025,hybrid,20,0,0,3,0,3,26,0.7692
+MA,Morocco,2019,fully open,221,0,1,21,0,82,325,0.68
+MA,Morocco,2019,hybrid,87,0,0,2,0,59,148,0.5878
+MA,Morocco,2020,fully open,422,0,0,60,2,199,683,0.6179
+MA,Morocco,2020,hybrid,118,0,0,3,0,71,192,0.6146
+MA,Morocco,2021,fully open,591,0,0,65,0,390,1046,0.565
+MA,Morocco,2021,hybrid,122,0,0,3,0,109,234,0.5214
+MA,Morocco,2022,fully open,473,0,0,82,0,414,969,0.4881
+MA,Morocco,2022,hybrid,118,0,0,6,0,95,219,0.5388
+MA,Morocco,2023,fully open,380,0,0,123,2,592,1097,0.3464
+MA,Morocco,2023,hybrid,121,0,0,4,0,113,238,0.5084
+MA,Morocco,2024,fully open,587,0,1,334,1,811,1734,0.3385
+MA,Morocco,2024,hybrid,202,0,0,23,0,78,303,0.6667
+MA,Morocco,2025,fully open,793,0,2,237,0,862,1894,0.4187
+MA,Morocco,2025,hybrid,231,0,0,28,0,67,326,0.7086
+MC,Monaco,2019,fully open,6,0,0,2,0,1,9,0.6667
+MC,Monaco,2019,hybrid,0,0,0,0,0,2,2,0
+MC,Monaco,2020,fully open,4,0,0,1,0,1,6,0.6667
+MC,Monaco,2020,hybrid,3,0,0,0,0,2,5,0.6
+MC,Monaco,2021,fully open,7,0,0,1,0,1,9,0.7778
+MC,Monaco,2021,hybrid,2,0,0,1,0,2,5,0.4
+MC,Monaco,2022,fully open,5,0,0,4,0,3,12,0.4167
+MC,Monaco,2022,hybrid,1,0,0,0,0,2,3,0.3333
+MC,Monaco,2023,fully open,9,0,0,1,0,1,11,0.8182
+MC,Monaco,2023,hybrid,1,0,0,0,0,3,4,0.25
+MC,Monaco,2024,fully open,2,0,0,0,0,4,6,0.3333
+MC,Monaco,2024,hybrid,3,0,0,0,0,3,6,0.5
+MC,Monaco,2025,fully open,1,0,0,0,0,6,7,0.1429
+MC,Monaco,2025,hybrid,6,0,0,1,0,4,11,0.5455
+MD,Moldova,2019,fully open,1,0,0,1,0,1,3,0.3333
+MD,Moldova,2019,hybrid,8,0,0,0,0,0,8,1
+MD,Moldova,2020,fully open,4,0,0,0,0,1,5,0.8
+MD,Moldova,2020,hybrid,6,0,0,0,0,3,9,0.6667
+MD,Moldova,2021,fully open,6,0,0,4,0,7,17,0.3529
+MD,Moldova,2021,hybrid,7,0,0,1,0,4,12,0.5833
+MD,Moldova,2022,fully open,6,0,0,3,0,7,16,0.375
+MD,Moldova,2022,hybrid,6,0,0,1,0,3,10,0.6
+MD,Moldova,2023,fully open,3,0,0,3,0,7,13,0.2308
+MD,Moldova,2023,hybrid,1,0,0,1,0,5,7,0.1429
+MD,Moldova,2024,fully open,9,0,0,2,0,10,21,0.4286
+MD,Moldova,2024,hybrid,2,0,0,0,0,1,3,0.6667
+MD,Moldova,2025,fully open,18,0,0,4,0,5,27,0.6667
+MD,Moldova,2025,hybrid,10,0,0,0,0,2,12,0.8333
+ME,Montenegro,2019,fully open,7,0,0,0,0,1,8,0.875
+ME,Montenegro,2019,hybrid,3,0,0,0,0,2,5,0.6
+ME,Montenegro,2020,fully open,12,0,0,1,0,7,20,0.6
+ME,Montenegro,2020,hybrid,3,0,0,0,0,0,3,1
+ME,Montenegro,2021,fully open,9,0,0,1,0,4,14,0.6429
+ME,Montenegro,2021,hybrid,5,0,0,1,0,2,8,0.625
+ME,Montenegro,2022,fully open,9,0,0,1,0,2,12,0.75
+ME,Montenegro,2022,hybrid,5,0,0,1,0,0,6,0.8333
+ME,Montenegro,2023,fully open,4,0,0,0,0,2,6,0.6667
+ME,Montenegro,2023,hybrid,2,0,0,1,0,3,6,0.3333
+ME,Montenegro,2024,fully open,18,0,0,6,0,6,30,0.6
+ME,Montenegro,2024,hybrid,4,0,0,1,0,2,7,0.5714
+ME,Montenegro,2025,fully open,16,0,0,10,0,7,33,0.4848
+ME,Montenegro,2025,hybrid,8,0,0,1,0,2,11,0.7273
+MG,Madagascar,2019,fully open,10,0,0,1,0,1,12,0.8333
+MG,Madagascar,2019,hybrid,6,0,0,0,0,2,8,0.75
+MG,Madagascar,2020,fully open,21,0,0,5,0,4,30,0.7
+MG,Madagascar,2020,hybrid,4,0,0,1,0,1,6,0.6667
+MG,Madagascar,2021,fully open,22,0,0,8,0,13,43,0.5116
+MG,Madagascar,2021,hybrid,10,0,0,1,0,3,14,0.7143
+MG,Madagascar,2022,fully open,18,0,0,7,0,8,33,0.5455
+MG,Madagascar,2022,hybrid,9,0,0,0,0,1,10,0.9
+MG,Madagascar,2023,fully open,17,0,1,6,0,6,30,0.5667
+MG,Madagascar,2023,hybrid,6,0,0,1,0,0,7,0.8571
+MG,Madagascar,2024,fully open,18,0,0,7,0,12,37,0.4865
+MG,Madagascar,2024,hybrid,13,0,0,3,0,5,21,0.619
+MG,Madagascar,2025,fully open,19,0,0,6,1,14,40,0.475
+MG,Madagascar,2025,hybrid,10,0,0,1,0,1,12,0.8333
+MK,North Macedonia,2019,fully open,9,0,0,4,0,2,15,0.6
+MK,North Macedonia,2019,hybrid,5,0,0,1,0,3,9,0.5556
+MK,North Macedonia,2020,fully open,14,0,0,2,0,6,22,0.6364
+MK,North Macedonia,2020,hybrid,5,0,0,1,0,0,6,0.8333
+MK,North Macedonia,2021,fully open,17,0,0,4,0,4,25,0.68
+MK,North Macedonia,2021,hybrid,3,0,0,0,0,2,5,0.6
+MK,North Macedonia,2022,fully open,10,0,0,1,0,7,18,0.5556
+MK,North Macedonia,2022,hybrid,6,0,0,0,0,6,12,0.5
+MK,North Macedonia,2023,fully open,18,0,0,7,0,7,32,0.5625
+MK,North Macedonia,2023,hybrid,7,0,0,1,0,6,14,0.5
+MK,North Macedonia,2024,fully open,16,0,0,13,0,23,52,0.3077
+MK,North Macedonia,2024,hybrid,11,0,0,1,0,4,16,0.6875
+MK,North Macedonia,2025,fully open,19,0,0,9,0,24,52,0.3654
+MK,North Macedonia,2025,hybrid,17,0,0,1,0,1,19,0.8947
+ML,Mali,2019,fully open,11,0,0,0,0,3,14,0.7857
+ML,Mali,2019,hybrid,4,0,0,0,0,5,9,0.4444
+ML,Mali,2020,fully open,17,0,0,5,0,3,25,0.68
+ML,Mali,2020,hybrid,13,0,0,0,0,7,20,0.65
+ML,Mali,2021,fully open,23,0,0,1,0,10,34,0.6765
+ML,Mali,2021,hybrid,6,0,0,3,0,1,10,0.6
+ML,Mali,2022,fully open,18,0,0,0,0,9,27,0.6667
+ML,Mali,2022,hybrid,5,0,0,0,0,1,6,0.8333
+ML,Mali,2023,fully open,16,0,0,3,0,15,34,0.4706
+ML,Mali,2023,hybrid,6,0,0,0,0,4,10,0.6
+ML,Mali,2024,fully open,21,0,0,1,0,13,35,0.6
+ML,Mali,2024,hybrid,10,0,0,2,0,3,15,0.6667
+ML,Mali,2025,fully open,22,0,0,5,0,21,48,0.4583
+ML,Mali,2025,hybrid,7,0,0,2,0,3,12,0.5833
+MM,Myanmar (Burma),2019,fully open,13,0,0,1,0,6,20,0.65
+MM,Myanmar (Burma),2019,hybrid,2,0,0,0,0,5,7,0.2857
+MM,Myanmar (Burma),2020,fully open,29,0,0,6,0,20,55,0.5273
+MM,Myanmar (Burma),2020,hybrid,8,0,0,0,0,3,11,0.7273
+MM,Myanmar (Burma),2021,fully open,23,0,0,3,0,6,32,0.7188
+MM,Myanmar (Burma),2021,hybrid,3,0,0,0,0,1,4,0.75
+MM,Myanmar (Burma),2022,fully open,11,0,0,1,0,6,18,0.6111
+MM,Myanmar (Burma),2022,hybrid,3,0,0,1,0,2,6,0.5
+MM,Myanmar (Burma),2023,fully open,7,0,0,1,0,4,12,0.5833
+MM,Myanmar (Burma),2023,hybrid,4,0,0,0,0,5,9,0.4444
+MM,Myanmar (Burma),2024,fully open,10,0,0,3,0,1,14,0.7143
+MM,Myanmar (Burma),2024,hybrid,6,0,0,3,0,2,11,0.5455
+MM,Myanmar (Burma),2025,fully open,9,0,0,3,0,12,24,0.375
+MM,Myanmar (Burma),2025,hybrid,3,0,0,1,0,3,7,0.4286
+MN,Mongolia,2019,fully open,9,0,0,0,0,3,12,0.75
+MN,Mongolia,2019,hybrid,3,0,0,1,0,1,5,0.6
+MN,Mongolia,2020,fully open,10,0,0,1,0,3,14,0.7143
+MN,Mongolia,2020,hybrid,9,0,0,0,0,2,11,0.8182
+MN,Mongolia,2021,fully open,20,0,0,4,0,0,24,0.8333
+MN,Mongolia,2021,hybrid,6,0,0,0,0,5,11,0.5455
+MN,Mongolia,2022,fully open,17,0,0,3,0,5,25,0.68
+MN,Mongolia,2022,hybrid,12,0,0,1,0,1,14,0.8571
+MN,Mongolia,2023,fully open,31,0,0,7,0,7,45,0.6889
+MN,Mongolia,2023,hybrid,10,0,0,0,0,2,12,0.8333
+MN,Mongolia,2024,fully open,27,0,0,5,0,13,45,0.6
+MN,Mongolia,2024,hybrid,13,0,0,1,0,5,19,0.6842
+MN,Mongolia,2025,fully open,43,0,0,7,0,14,64,0.6719
+MN,Mongolia,2025,hybrid,14,0,0,0,0,4,18,0.7778
+MO,Macao SAR China,2019,fully open,79,0,0,10,1,14,104,0.7596
+MO,Macao SAR China,2019,hybrid,16,0,0,4,0,6,26,0.6154
+MO,Macao SAR China,2020,fully open,129,0,0,21,0,25,175,0.7371
+MO,Macao SAR China,2020,hybrid,17,0,0,5,1,9,32,0.5312
+MO,Macao SAR China,2021,fully open,139,0,0,19,0,42,200,0.695
+MO,Macao SAR China,2021,hybrid,60,0,0,6,0,18,84,0.7143
+MO,Macao SAR China,2022,fully open,145,0,0,24,0,66,235,0.617
+MO,Macao SAR China,2022,hybrid,102,0,0,6,1,16,125,0.816
+MO,Macao SAR China,2023,fully open,175,0,0,32,0,108,315,0.5556
+MO,Macao SAR China,2023,hybrid,50,0,0,6,0,33,89,0.5618
+MO,Macao SAR China,2024,fully open,209,0,0,77,0,149,435,0.4805
+MO,Macao SAR China,2024,hybrid,92,1,0,42,0,52,187,0.492
+MO,Macao SAR China,2025,fully open,265,0,0,117,0,297,679,0.3903
+MO,Macao SAR China,2025,hybrid,142,2,0,32,2,55,233,0.6094
+MP,Northern Mariana Islands,2020,hybrid,0,0,0,0,1,0,1,0
+MP,Northern Mariana Islands,2022,fully open,1,0,0,0,0,0,1,1
+MP,Northern Mariana Islands,2025,fully open,1,0,0,0,0,0,1,1
+MQ,Martinique,2019,fully open,5,0,0,1,0,4,10,0.5
+MQ,Martinique,2019,hybrid,0,0,0,1,0,0,1,0
+MQ,Martinique,2020,fully open,4,0,1,0,0,4,9,0.4444
+MQ,Martinique,2020,hybrid,0,0,0,0,0,1,1,0
+MQ,Martinique,2021,fully open,5,0,0,3,0,2,10,0.5
+MQ,Martinique,2022,fully open,5,0,0,2,0,4,11,0.4545
+MQ,Martinique,2022,hybrid,0,0,0,0,0,1,1,0
+MQ,Martinique,2023,fully open,10,0,0,1,0,1,12,0.8333
+MQ,Martinique,2023,hybrid,3,0,0,3,0,1,7,0.4286
+MQ,Martinique,2024,fully open,5,0,0,0,0,8,13,0.3846
+MQ,Martinique,2024,hybrid,6,0,0,0,0,1,7,0.8571
+MQ,Martinique,2025,fully open,8,0,0,3,0,5,16,0.5
+MQ,Martinique,2025,hybrid,12,0,0,1,0,0,13,0.9231
+MR,Mauritania,2019,hybrid,1,0,0,0,1,0,2,0.5
+MR,Mauritania,2020,fully open,5,0,0,0,0,2,7,0.7143
+MR,Mauritania,2021,fully open,1,0,0,0,0,0,1,1
+MR,Mauritania,2021,hybrid,1,0,0,0,0,1,2,0.5
+MR,Mauritania,2022,fully open,1,0,0,0,0,2,3,0.3333
+MR,Mauritania,2022,hybrid,1,0,0,0,0,0,1,1
+MR,Mauritania,2023,fully open,9,0,0,1,0,1,11,0.8182
+MR,Mauritania,2023,hybrid,2,0,0,0,0,3,5,0.4
+MR,Mauritania,2024,fully open,5,0,0,1,0,1,7,0.7143
+MR,Mauritania,2024,hybrid,3,0,0,2,0,0,5,0.6
+MR,Mauritania,2025,fully open,1,0,0,0,0,5,6,0.1667
+MS,Montserrat,2023,hybrid,2,0,0,0,0,0,2,1
+MT,Malta,2019,fully open,22,0,0,2,0,4,28,0.7857
+MT,Malta,2019,hybrid,12,0,0,0,0,0,12,1
+MT,Malta,2020,fully open,28,0,0,6,0,14,48,0.5833
+MT,Malta,2020,hybrid,13,0,0,0,0,7,20,0.65
+MT,Malta,2021,fully open,45,0,0,12,0,22,79,0.5696
+MT,Malta,2021,hybrid,14,0,0,5,0,14,33,0.4242
+MT,Malta,2022,fully open,35,0,0,13,0,15,63,0.5556
+MT,Malta,2022,hybrid,20,0,0,1,0,14,35,0.5714
+MT,Malta,2023,fully open,22,0,0,11,0,17,50,0.44
+MT,Malta,2023,hybrid,23,0,0,3,0,6,32,0.7188
+MT,Malta,2024,fully open,34,0,0,16,0,18,68,0.5
+MT,Malta,2024,hybrid,48,0,0,15,0,31,94,0.5106
+MT,Malta,2025,fully open,32,0,0,25,0,25,82,0.3902
+MT,Malta,2025,hybrid,67,0,0,25,0,27,119,0.563
+MU,Mauritius,2019,fully open,5,0,0,1,0,0,6,0.8333
+MU,Mauritius,2019,hybrid,4,0,0,0,0,0,4,1
+MU,Mauritius,2020,fully open,2,0,0,1,0,4,7,0.2857
+MU,Mauritius,2020,hybrid,9,0,0,0,0,0,9,1
+MU,Mauritius,2021,fully open,8,0,0,0,0,3,11,0.7273
+MU,Mauritius,2021,hybrid,4,0,0,0,0,0,4,1
+MU,Mauritius,2022,fully open,9,0,0,1,0,7,17,0.5294
+MU,Mauritius,2022,hybrid,3,0,0,0,0,2,5,0.6
+MU,Mauritius,2023,fully open,10,0,0,1,0,8,19,0.5263
+MU,Mauritius,2023,hybrid,6,0,0,1,0,2,9,0.6667
+MU,Mauritius,2024,fully open,6,0,0,5,0,6,17,0.3529
+MU,Mauritius,2024,hybrid,3,0,0,0,0,1,4,0.75
+MU,Mauritius,2025,fully open,8,0,0,1,0,9,18,0.4444
+MU,Mauritius,2025,hybrid,3,0,0,0,0,1,4,0.75
+MV,Maldives,2020,fully open,2,0,0,1,0,1,4,0.5
+MV,Maldives,2021,fully open,5,0,0,0,0,0,5,1
+MV,Maldives,2021,hybrid,1,0,0,0,0,0,1,1
+MV,Maldives,2022,fully open,6,0,0,1,0,2,9,0.6667
+MV,Maldives,2023,fully open,6,0,0,0,0,0,6,1
+MV,Maldives,2023,hybrid,2,0,0,0,0,0,2,1
+MV,Maldives,2024,fully open,1,0,0,4,0,4,9,0.1111
+MV,Maldives,2024,hybrid,4,0,0,0,0,0,4,1
+MV,Maldives,2025,fully open,2,0,0,3,0,5,10,0.2
+MW,Malawi,2019,fully open,45,0,0,0,0,4,49,0.9184
+MW,Malawi,2019,hybrid,26,0,0,1,2,1,30,0.8667
+MW,Malawi,2020,fully open,70,0,0,6,0,10,86,0.814
+MW,Malawi,2020,hybrid,32,0,0,2,0,8,42,0.7619
+MW,Malawi,2021,fully open,94,0,0,16,0,17,127,0.7402
+MW,Malawi,2021,hybrid,18,0,0,2,0,5,25,0.72
+MW,Malawi,2022,fully open,81,1,0,16,0,14,112,0.7232
+MW,Malawi,2022,hybrid,21,0,0,2,0,6,29,0.7241
+MW,Malawi,2023,fully open,105,0,1,19,0,22,147,0.7143
+MW,Malawi,2023,hybrid,27,0,0,6,0,4,37,0.7297
+MW,Malawi,2024,fully open,99,0,0,37,0,47,183,0.541
+MW,Malawi,2024,hybrid,33,0,0,3,0,9,45,0.7333
+MW,Malawi,2025,fully open,91,0,0,15,1,79,186,0.4892
+MW,Malawi,2025,hybrid,32,0,0,3,0,9,44,0.7273
+MX,Mexico,2019,fully open,750,0,0,95,0,280,1125,0.6667
+MX,Mexico,2019,hybrid,299,0,0,24,0,150,473,0.6321
+MX,Mexico,2020,fully open,873,0,0,126,0,415,1414,0.6174
+MX,Mexico,2020,hybrid,277,0,0,42,0,196,515,0.5379
+MX,Mexico,2021,fully open,841,0,0,186,8,521,1556,0.5405
+MX,Mexico,2021,hybrid,338,0,0,38,1,199,576,0.5868
+MX,Mexico,2022,fully open,844,0,1,146,3,615,1609,0.5245
+MX,Mexico,2022,hybrid,380,0,0,68,0,208,656,0.5793
+MX,Mexico,2023,fully open,789,0,2,189,3,654,1637,0.482
+MX,Mexico,2023,hybrid,832,0,0,94,2,220,1148,0.7247
+MX,Mexico,2024,fully open,1020,0,3,312,5,865,2205,0.4626
+MX,Mexico,2024,hybrid,1174,2,0,260,5,392,1833,0.6405
+MX,Mexico,2025,fully open,1161,1,1,321,7,948,2439,0.476
+MX,Mexico,2025,hybrid,1587,1,0,325,4,655,2572,0.617
+MY,Malaysia,2019,fully open,866,0,0,95,1,256,1218,0.711
+MY,Malaysia,2019,hybrid,167,0,0,12,0,155,334,0.5
+MY,Malaysia,2020,fully open,1185,0,0,201,1,596,1983,0.5976
+MY,Malaysia,2020,hybrid,221,0,0,26,0,180,427,0.5176
+MY,Malaysia,2021,fully open,1432,0,1,232,1,611,2277,0.6289
+MY,Malaysia,2021,hybrid,256,0,0,19,0,215,490,0.5224
+MY,Malaysia,2022,fully open,1298,0,0,187,0,684,2169,0.5984
+MY,Malaysia,2022,hybrid,483,0,0,46,0,209,738,0.6545
+MY,Malaysia,2023,fully open,1277,0,0,200,1,964,2442,0.5229
+MY,Malaysia,2023,hybrid,426,0,0,58,0,257,741,0.5749
+MY,Malaysia,2024,fully open,1494,1,0,506,1,1251,3253,0.4593
+MY,Malaysia,2024,hybrid,562,0,0,80,0,212,854,0.6581
+MY,Malaysia,2025,fully open,1796,0,0,484,1,1727,4008,0.4481
+MY,Malaysia,2025,hybrid,808,1,2,76,3,442,1332,0.6066
+MZ,Mozambique,2019,fully open,31,0,0,1,0,7,39,0.7949
+MZ,Mozambique,2019,hybrid,5,0,0,1,0,4,10,0.5
+MZ,Mozambique,2020,fully open,42,0,0,9,0,13,64,0.6562
+MZ,Mozambique,2020,hybrid,11,0,0,3,0,4,18,0.6111
+MZ,Mozambique,2021,fully open,31,0,0,5,0,5,41,0.7561
+MZ,Mozambique,2021,hybrid,11,0,0,1,0,5,17,0.6471
+MZ,Mozambique,2022,fully open,32,0,0,3,0,9,44,0.7273
+MZ,Mozambique,2022,hybrid,9,0,0,0,0,4,13,0.6923
+MZ,Mozambique,2023,fully open,29,0,0,1,0,12,42,0.6905
+MZ,Mozambique,2023,hybrid,17,0,0,2,0,4,23,0.7391
+MZ,Mozambique,2024,fully open,58,0,0,10,0,19,87,0.6667
+MZ,Mozambique,2024,hybrid,13,0,0,2,0,4,19,0.6842
+MZ,Mozambique,2025,fully open,37,0,0,9,0,42,88,0.4205
+MZ,Mozambique,2025,hybrid,33,0,0,2,0,7,42,0.7857
+NA,Namibia,2019,fully open,8,0,0,1,0,2,11,0.7273
+NA,Namibia,2019,hybrid,1,0,0,0,0,2,3,0.3333
+NA,Namibia,2020,fully open,13,0,0,4,0,8,25,0.52
+NA,Namibia,2020,hybrid,8,0,0,2,0,0,10,0.8
+NA,Namibia,2021,fully open,18,0,0,7,0,7,32,0.5625
+NA,Namibia,2021,hybrid,3,0,0,0,0,2,5,0.6
+NA,Namibia,2022,fully open,23,0,0,5,0,13,41,0.561
+NA,Namibia,2022,hybrid,9,0,0,6,0,4,19,0.4737
+NA,Namibia,2023,fully open,29,0,0,6,0,15,50,0.58
+NA,Namibia,2023,hybrid,25,0,0,5,0,8,38,0.6579
+NA,Namibia,2024,fully open,25,0,0,12,0,19,56,0.4464
+NA,Namibia,2024,hybrid,25,0,0,6,0,12,43,0.5814
+NA,Namibia,2025,fully open,34,0,0,5,0,29,68,0.5
+NA,Namibia,2025,hybrid,31,0,0,4,0,9,44,0.7045
+NC,New Caledonia,2019,fully open,6,0,0,0,0,0,6,1
+NC,New Caledonia,2019,hybrid,3,0,0,0,0,0,3,1
+NC,New Caledonia,2020,fully open,16,0,0,0,0,3,19,0.8421
+NC,New Caledonia,2020,hybrid,3,0,0,0,0,2,5,0.6
+NC,New Caledonia,2021,fully open,8,0,0,1,0,2,11,0.7273
+NC,New Caledonia,2021,hybrid,5,0,0,1,0,2,8,0.625
+NC,New Caledonia,2022,fully open,8,0,0,0,0,6,14,0.5714
+NC,New Caledonia,2022,hybrid,5,0,0,0,0,3,8,0.625
+NC,New Caledonia,2023,fully open,13,0,0,1,0,4,18,0.7222
+NC,New Caledonia,2023,hybrid,4,0,0,2,0,4,10,0.4
+NC,New Caledonia,2024,fully open,10,0,0,0,0,5,15,0.6667
+NC,New Caledonia,2024,hybrid,5,0,0,1,0,5,11,0.4545
+NC,New Caledonia,2025,fully open,2,0,0,1,0,5,8,0.25
+NC,New Caledonia,2025,hybrid,7,0,0,0,0,6,13,0.5385
+NE,Niger,2019,fully open,13,0,0,2,0,2,17,0.7647
+NE,Niger,2019,hybrid,3,0,0,0,0,0,3,1
+NE,Niger,2020,fully open,10,0,0,4,0,4,18,0.5556
+NE,Niger,2020,hybrid,3,0,0,1,0,1,5,0.6
+NE,Niger,2021,fully open,7,0,0,1,0,6,14,0.5
+NE,Niger,2021,hybrid,1,0,0,0,0,2,3,0.3333
+NE,Niger,2022,fully open,11,0,0,2,0,6,19,0.5789
+NE,Niger,2022,hybrid,0,0,0,2,0,0,2,0
+NE,Niger,2023,fully open,12,0,0,0,0,14,26,0.4615
+NE,Niger,2023,hybrid,0,0,0,1,0,1,2,0
+NE,Niger,2024,fully open,16,0,0,7,0,13,36,0.4444
+NE,Niger,2024,hybrid,4,0,0,0,0,0,4,1
+NE,Niger,2025,fully open,24,0,0,7,0,18,49,0.4898
+NE,Niger,2025,hybrid,5,0,0,1,0,1,7,0.7143
+NG,Nigeria,2019,fully open,567,0,0,58,0,279,904,0.6272
+NG,Nigeria,2019,hybrid,131,0,0,8,2,52,193,0.6788
+NG,Nigeria,2020,fully open,1050,0,0,132,0,617,1799,0.5837
+NG,Nigeria,2020,hybrid,193,0,0,12,0,61,266,0.7256
+NG,Nigeria,2021,fully open,1076,0,0,169,2,742,1989,0.541
+NG,Nigeria,2021,hybrid,169,0,0,13,0,87,269,0.6283
+NG,Nigeria,2022,fully open,1003,0,0,182,0,733,1918,0.5229
+NG,Nigeria,2022,hybrid,174,0,0,28,1,77,280,0.6214
+NG,Nigeria,2023,fully open,1068,2,4,215,3,854,2146,0.4977
+NG,Nigeria,2023,hybrid,272,0,0,25,0,80,377,0.7215
+NG,Nigeria,2024,fully open,1089,2,1,412,2,916,2422,0.4496
+NG,Nigeria,2024,hybrid,323,0,0,44,2,91,460,0.7022
+NG,Nigeria,2025,fully open,932,1,2,337,1,1329,2602,0.3582
+NG,Nigeria,2025,hybrid,411,0,0,48,2,118,579,0.7098
+NI,Nicaragua,2019,fully open,4,0,0,0,0,1,5,0.8
+NI,Nicaragua,2020,fully open,8,0,0,0,0,1,9,0.8889
+NI,Nicaragua,2021,fully open,5,0,0,3,0,3,11,0.4545
+NI,Nicaragua,2021,hybrid,2,0,0,0,0,0,2,1
+NI,Nicaragua,2022,fully open,3,0,0,2,0,3,8,0.375
+NI,Nicaragua,2022,hybrid,1,0,0,0,0,1,2,0.5
+NI,Nicaragua,2023,fully open,3,0,0,1,0,1,5,0.6
+NI,Nicaragua,2023,hybrid,1,0,0,0,0,0,1,1
+NI,Nicaragua,2024,fully open,5,0,0,3,0,6,14,0.3571
+NI,Nicaragua,2024,hybrid,3,0,0,0,0,0,3,1
+NI,Nicaragua,2025,fully open,3,0,0,2,0,4,9,0.3333
+NI,Nicaragua,2025,hybrid,2,0,0,1,0,4,7,0.2857
+NL,Netherlands,2019,fully open,2410,0,5,337,9,570,3331,0.7235
+NL,Netherlands,2019,hybrid,4713,0,0,1683,19,3478,9893,0.4764
+NL,Netherlands,2020,fully open,3008,1,5,667,9,646,4336,0.6937
+NL,Netherlands,2020,hybrid,8220,1,0,2130,35,3516,13902,0.5913
+NL,Netherlands,2021,fully open,3724,2,3,735,12,866,5342,0.6971
+NL,Netherlands,2021,hybrid,9728,0,2,1648,33,4112,15523,0.6267
+NL,Netherlands,2022,fully open,4067,0,3,773,6,1059,5908,0.6884
+NL,Netherlands,2022,hybrid,10484,4,0,1360,9,3061,14918,0.7028
+NL,Netherlands,2023,fully open,4291,1,7,832,6,1058,6195,0.6927
+NL,Netherlands,2023,hybrid,11207,3,4,1422,12,2804,15452,0.7253
+NL,Netherlands,2024,fully open,4897,2,3,904,2,1340,7148,0.6851
+NL,Netherlands,2024,hybrid,12197,3,2,1488,7,2318,16015,0.7616
+NL,Netherlands,2025,fully open,5168,0,4,830,10,1846,7858,0.6577
+NL,Netherlands,2025,hybrid,13457,1,4,1070,12,1578,16122,0.8347
+NO,Norway,2019,fully open,1131,0,0,115,2,162,1410,0.8021
+NO,Norway,2019,hybrid,1137,0,1,158,2,978,2276,0.4996
+NO,Norway,2020,fully open,1390,0,2,274,7,161,1834,0.7579
+NO,Norway,2020,hybrid,3245,2,0,307,4,1074,4632,0.7006
+NO,Norway,2021,fully open,1612,0,6,298,1,222,2139,0.7536
+NO,Norway,2021,hybrid,3684,0,0,363,3,1342,5392,0.6832
+NO,Norway,2022,fully open,1755,0,10,322,1,216,2304,0.7617
+NO,Norway,2022,hybrid,3570,0,1,402,6,1178,5157,0.6923
+NO,Norway,2023,fully open,1913,0,0,322,0,301,2536,0.7543
+NO,Norway,2023,hybrid,4364,0,1,356,2,748,5471,0.7977
+NO,Norway,2024,fully open,2148,0,0,320,0,311,2779,0.7729
+NO,Norway,2024,hybrid,4682,0,0,341,4,723,5750,0.8143
+NO,Norway,2025,fully open,2298,1,0,407,3,334,3043,0.7552
+NO,Norway,2025,hybrid,4460,1,1,247,5,559,5273,0.8458
+NP,Nepal,2019,fully open,163,0,1,34,1,37,236,0.6907
+NP,Nepal,2019,hybrid,17,0,0,1,0,12,30,0.5667
+NP,Nepal,2020,fully open,265,0,0,88,0,74,427,0.6206
+NP,Nepal,2020,hybrid,39,0,0,5,0,16,60,0.65
+NP,Nepal,2021,fully open,304,0,0,53,0,132,489,0.6217
+NP,Nepal,2021,hybrid,60,0,0,2,0,20,82,0.7317
+NP,Nepal,2022,fully open,308,0,0,68,0,206,582,0.5292
+NP,Nepal,2022,hybrid,41,0,0,4,0,11,56,0.7321
+NP,Nepal,2023,fully open,345,0,12,77,8,256,698,0.4943
+NP,Nepal,2023,hybrid,49,0,0,3,0,24,76,0.6447
+NP,Nepal,2024,fully open,420,5,24,129,12,317,907,0.4631
+NP,Nepal,2024,hybrid,61,1,0,6,1,14,83,0.7349
+NP,Nepal,2025,fully open,472,3,16,158,16,401,1066,0.4428
+NP,Nepal,2025,hybrid,70,0,0,11,0,26,107,0.6542
+NZ,New Zealand,2019,fully open,401,0,2,40,0,177,620,0.6468
+NZ,New Zealand,2019,hybrid,149,0,0,55,1,135,340,0.4382
+NZ,New Zealand,2020,fully open,419,0,0,104,4,237,764,0.5484
+NZ,New Zealand,2020,hybrid,197,0,0,73,0,149,419,0.4702
+NZ,New Zealand,2021,fully open,477,0,0,154,1,273,905,0.5271
+NZ,New Zealand,2021,hybrid,245,0,0,111,1,227,584,0.4195
+NZ,New Zealand,2022,fully open,546,0,0,132,1,329,1008,0.5417
+NZ,New Zealand,2022,hybrid,897,2,0,234,1,506,1640,0.547
+NZ,New Zealand,2023,fully open,557,0,0,137,1,294,989,0.5632
+NZ,New Zealand,2023,hybrid,1517,1,0,364,1,967,2850,0.5323
+NZ,New Zealand,2024,fully open,688,1,0,159,1,301,1150,0.5983
+NZ,New Zealand,2024,hybrid,1864,1,0,335,4,938,3142,0.5933
+NZ,New Zealand,2025,fully open,643,0,2,180,1,377,1203,0.5345
+NZ,New Zealand,2025,hybrid,1936,0,2,334,2,895,3169,0.6109
+OM,Oman,2019,fully open,52,0,0,7,1,42,102,0.5098
+OM,Oman,2019,hybrid,12,0,0,0,0,14,26,0.4615
+OM,Oman,2020,fully open,72,0,0,19,0,43,134,0.5373
+OM,Oman,2020,hybrid,21,0,0,3,0,10,34,0.6176
+OM,Oman,2021,fully open,95,0,0,16,0,48,159,0.5975
+OM,Oman,2021,hybrid,30,0,0,2,0,16,48,0.625
+OM,Oman,2022,fully open,110,0,0,7,0,42,159,0.6918
+OM,Oman,2022,hybrid,41,0,0,1,0,30,72,0.5694
+OM,Oman,2023,fully open,116,0,0,21,2,59,198,0.5859
+OM,Oman,2023,hybrid,28,0,0,5,0,27,60,0.4667
+OM,Oman,2024,fully open,140,0,0,33,0,100,273,0.5128
+OM,Oman,2024,hybrid,49,0,0,1,0,10,60,0.8167
+OM,Oman,2025,fully open,174,0,0,34,1,140,349,0.4986
+OM,Oman,2025,hybrid,61,0,0,3,0,16,80,0.7625
+PA,Panama,2019,fully open,23,0,0,2,0,3,28,0.8214
+PA,Panama,2019,hybrid,13,0,0,3,0,6,22,0.5909
+PA,Panama,2020,fully open,24,0,0,3,0,4,31,0.7742
+PA,Panama,2020,hybrid,19,0,0,2,0,15,36,0.5278
+PA,Panama,2021,fully open,23,0,0,7,0,12,42,0.5476
+PA,Panama,2021,hybrid,11,0,0,4,1,11,27,0.4074
+PA,Panama,2022,fully open,26,0,0,5,0,5,36,0.7222
+PA,Panama,2022,hybrid,20,0,0,2,1,6,29,0.6897
+PA,Panama,2023,fully open,13,0,0,3,0,15,31,0.4194
+PA,Panama,2023,hybrid,21,0,0,3,0,14,38,0.5526
+PA,Panama,2024,fully open,16,0,0,8,0,4,28,0.5714
+PA,Panama,2024,hybrid,21,0,0,10,0,17,48,0.4375
+PA,Panama,2025,fully open,18,0,0,6,0,14,38,0.4737
+PA,Panama,2025,hybrid,38,0,0,7,0,13,58,0.6552
+PE,Peru,2019,fully open,70,0,0,8,0,46,124,0.5645
+PE,Peru,2019,hybrid,20,0,0,7,0,9,36,0.5556
+PE,Peru,2020,fully open,105,0,0,15,1,95,216,0.4861
+PE,Peru,2020,hybrid,54,0,0,7,0,16,77,0.7013
+PE,Peru,2021,fully open,174,0,0,30,0,129,333,0.5225
+PE,Peru,2021,hybrid,48,0,0,3,1,29,81,0.5926
+PE,Peru,2022,fully open,188,0,0,42,1,141,372,0.5054
+PE,Peru,2022,hybrid,78,0,0,14,0,30,122,0.6393
+PE,Peru,2023,fully open,196,0,0,53,0,158,407,0.4816
+PE,Peru,2023,hybrid,74,0,0,12,2,16,104,0.7115
+PE,Peru,2024,fully open,248,0,0,102,2,220,572,0.4336
+PE,Peru,2024,hybrid,98,0,0,17,0,45,160,0.6125
+PE,Peru,2025,fully open,314,0,0,113,1,299,727,0.4319
+PE,Peru,2025,hybrid,141,0,0,21,1,58,221,0.638
+PF,French Polynesia,2019,fully open,17,0,0,0,0,5,22,0.7727
+PF,French Polynesia,2019,hybrid,1,0,0,1,0,3,5,0.2
+PF,French Polynesia,2020,fully open,10,0,0,1,0,1,12,0.8333
+PF,French Polynesia,2020,hybrid,4,0,0,0,0,3,7,0.5714
+PF,French Polynesia,2021,fully open,9,0,0,1,0,2,12,0.75
+PF,French Polynesia,2021,hybrid,3,0,0,1,0,5,9,0.3333
+PF,French Polynesia,2022,fully open,9,0,0,0,0,1,10,0.9
+PF,French Polynesia,2022,hybrid,3,0,0,2,0,2,7,0.4286
+PF,French Polynesia,2023,fully open,9,0,0,0,0,2,11,0.8182
+PF,French Polynesia,2023,hybrid,5,0,0,1,0,0,6,0.8333
+PF,French Polynesia,2024,fully open,9,0,0,0,0,2,11,0.8182
+PF,French Polynesia,2024,hybrid,6,0,0,4,0,6,16,0.375
+PF,French Polynesia,2025,fully open,11,0,0,0,0,5,16,0.6875
+PF,French Polynesia,2025,hybrid,3,0,0,2,0,4,9,0.3333
+PG,Papua New Guinea,2019,fully open,7,0,0,0,0,1,8,0.875
+PG,Papua New Guinea,2019,hybrid,2,0,0,1,0,0,3,0.6667
+PG,Papua New Guinea,2020,fully open,7,0,0,5,0,0,12,0.5833
+PG,Papua New Guinea,2020,hybrid,3,0,0,0,0,1,4,0.75
+PG,Papua New Guinea,2021,fully open,3,0,0,0,0,5,8,0.375
+PG,Papua New Guinea,2021,hybrid,2,0,0,0,0,0,2,1
+PG,Papua New Guinea,2022,fully open,11,0,0,4,0,0,15,0.7333
+PG,Papua New Guinea,2022,hybrid,3,0,0,1,0,0,4,0.75
+PG,Papua New Guinea,2023,fully open,5,0,0,3,0,1,9,0.5556
+PG,Papua New Guinea,2023,hybrid,1,0,0,1,0,2,4,0.25
+PG,Papua New Guinea,2024,fully open,9,0,0,4,0,2,15,0.6
+PG,Papua New Guinea,2024,hybrid,1,0,0,0,0,3,4,0.25
+PG,Papua New Guinea,2025,fully open,4,0,0,1,0,2,7,0.5714
+PG,Papua New Guinea,2025,hybrid,2,0,0,2,0,8,12,0.1667
+PH,Philippines,2019,fully open,91,0,0,13,0,64,168,0.5417
+PH,Philippines,2019,hybrid,36,0,0,3,0,10,49,0.7347
+PH,Philippines,2020,fully open,114,0,0,32,0,131,277,0.4116
+PH,Philippines,2020,hybrid,52,0,0,4,0,21,77,0.6753
+PH,Philippines,2021,fully open,157,0,0,39,0,131,327,0.4801
+PH,Philippines,2021,hybrid,68,0,0,9,1,24,102,0.6667
+PH,Philippines,2022,fully open,186,0,0,40,0,139,365,0.5096
+PH,Philippines,2022,hybrid,130,0,0,16,0,29,175,0.7429
+PH,Philippines,2023,fully open,197,0,0,57,0,140,394,0.5
+PH,Philippines,2023,hybrid,80,0,0,5,0,34,119,0.6723
+PH,Philippines,2024,fully open,231,0,0,98,0,173,502,0.4602
+PH,Philippines,2024,hybrid,104,0,0,16,0,54,174,0.5977
+PH,Philippines,2025,fully open,251,1,1,104,1,277,635,0.3953
+PH,Philippines,2025,hybrid,118,0,0,30,0,58,206,0.5728
+PK,Pakistan,2019,fully open,871,0,0,101,2,173,1147,0.7594
+PK,Pakistan,2019,hybrid,241,0,1,10,0,148,400,0.6025
+PK,Pakistan,2020,fully open,1564,0,0,156,0,469,2189,0.7145
+PK,Pakistan,2020,hybrid,352,0,0,17,2,231,602,0.5847
+PK,Pakistan,2021,fully open,2106,0,1,255,4,710,3076,0.6847
+PK,Pakistan,2021,hybrid,685,0,0,8,0,369,1062,0.645
+PK,Pakistan,2022,fully open,2096,0,2,333,2,701,3134,0.6688
+PK,Pakistan,2022,hybrid,949,0,0,22,0,301,1272,0.7461
+PK,Pakistan,2023,fully open,1985,1,4,420,3,1432,3845,0.5163
+PK,Pakistan,2023,hybrid,585,6,2,29,1,397,1020,0.5735
+PK,Pakistan,2024,fully open,2463,1,7,824,9,1899,5203,0.4734
+PK,Pakistan,2024,hybrid,622,1,0,49,1,236,909,0.6843
+PK,Pakistan,2025,fully open,2440,3,38,636,25,2506,5648,0.432
+PK,Pakistan,2025,hybrid,679,0,1,65,0,194,939,0.7231
+PL,Poland,2019,fully open,1118,0,6,197,0,172,1493,0.7488
+PL,Poland,2019,hybrid,2726,0,0,82,3,529,3340,0.8162
+PL,Poland,2020,fully open,1569,0,10,302,1,254,2136,0.7346
+PL,Poland,2020,hybrid,3102,0,0,112,4,956,4174,0.7432
+PL,Poland,2021,fully open,1869,0,10,346,0,354,2579,0.7247
+PL,Poland,2021,hybrid,3627,0,0,126,5,1103,4861,0.7461
+PL,Poland,2022,fully open,1849,1,1,211,0,409,2471,0.7483
+PL,Poland,2022,hybrid,2853,8,0,222,4,928,4015,0.7106
+PL,Poland,2023,fully open,1838,0,0,250,0,500,2588,0.7102
+PL,Poland,2023,hybrid,3826,2,1,253,3,779,4864,0.7866
+PL,Poland,2024,fully open,2115,0,3,356,0,807,3281,0.6446
+PL,Poland,2024,hybrid,3920,2,3,425,2,565,4917,0.7972
+PL,Poland,2025,fully open,2264,2,2,379,3,1445,4095,0.5529
+PL,Poland,2025,hybrid,3753,1,0,336,2,1182,5274,0.7116
+PR,Puerto Rico,2019,fully open,23,0,0,9,0,26,58,0.3966
+PR,Puerto Rico,2019,hybrid,11,0,0,0,0,5,16,0.6875
+PR,Puerto Rico,2020,fully open,45,0,0,10,0,34,89,0.5056
+PR,Puerto Rico,2020,hybrid,9,0,0,1,0,8,18,0.5
+PR,Puerto Rico,2021,fully open,54,0,0,12,0,35,101,0.5347
+PR,Puerto Rico,2021,hybrid,10,0,0,0,0,6,16,0.625
+PR,Puerto Rico,2022,fully open,46,0,0,11,0,50,107,0.4299
+PR,Puerto Rico,2022,hybrid,14,0,0,4,0,11,29,0.4828
+PR,Puerto Rico,2023,fully open,41,0,0,4,0,62,107,0.3832
+PR,Puerto Rico,2023,hybrid,18,0,0,2,0,9,29,0.6207
+PR,Puerto Rico,2024,fully open,40,0,0,12,0,67,119,0.3361
+PR,Puerto Rico,2024,hybrid,32,0,0,8,0,9,49,0.6531
+PR,Puerto Rico,2025,fully open,57,0,2,11,0,68,138,0.413
+PR,Puerto Rico,2025,hybrid,33,0,0,10,0,15,58,0.569
+PS,Palestinian Territories,2019,fully open,80,0,0,9,0,14,103,0.7767
+PS,Palestinian Territories,2019,hybrid,10,0,0,0,0,7,17,0.5882
+PS,Palestinian Territories,2020,fully open,85,0,0,7,0,8,100,0.85
+PS,Palestinian Territories,2020,hybrid,23,0,0,1,0,9,33,0.697
+PS,Palestinian Territories,2021,fully open,111,0,0,28,0,17,156,0.7115
+PS,Palestinian Territories,2021,hybrid,20,0,0,0,0,7,27,0.7407
+PS,Palestinian Territories,2022,fully open,128,0,0,28,0,39,195,0.6564
+PS,Palestinian Territories,2022,hybrid,19,0,0,0,0,29,48,0.3958
+PS,Palestinian Territories,2023,fully open,165,0,1,44,1,67,278,0.5935
+PS,Palestinian Territories,2023,hybrid,16,0,0,4,0,12,32,0.5
+PS,Palestinian Territories,2024,fully open,177,1,1,96,4,126,405,0.437
+PS,Palestinian Territories,2024,hybrid,31,0,0,3,0,8,42,0.7381
+PS,Palestinian Territories,2025,fully open,258,2,1,108,2,288,659,0.3915
+PS,Palestinian Territories,2025,hybrid,43,0,0,5,0,12,60,0.7167
+PT,Portugal,2019,fully open,613,0,1,87,0,378,1079,0.5681
+PT,Portugal,2019,hybrid,227,0,0,37,1,130,395,0.5747
+PT,Portugal,2020,fully open,761,0,1,142,1,516,1421,0.5355
+PT,Portugal,2020,hybrid,291,0,0,54,0,163,508,0.5728
+PT,Portugal,2021,fully open,1285,0,2,272,3,537,2099,0.6122
+PT,Portugal,2021,hybrid,413,1,0,77,5,270,766,0.5392
+PT,Portugal,2022,fully open,1174,0,0,247,0,672,2093,0.5609
+PT,Portugal,2022,hybrid,943,0,0,143,0,1363,2449,0.3851
+PT,Portugal,2023,fully open,1124,0,0,291,0,670,2085,0.5391
+PT,Portugal,2023,hybrid,2500,0,0,263,3,1129,3895,0.6418
+PT,Portugal,2024,fully open,1218,0,0,435,1,730,2384,0.5109
+PT,Portugal,2024,hybrid,3007,0,0,459,3,955,4424,0.6797
+PT,Portugal,2025,fully open,1298,0,2,374,1,813,2488,0.5217
+PT,Portugal,2025,hybrid,3416,1,1,274,2,884,4578,0.7462
+PW,Palau,2020,fully open,1,0,0,0,0,0,1,1
+PW,Palau,2021,fully open,1,0,0,0,0,0,1,1
+PW,Palau,2023,hybrid,0,0,0,0,0,1,1,0
+PW,Palau,2024,hybrid,1,0,0,0,0,1,2,0.5
+PW,Palau,2025,hybrid,1,0,0,0,0,0,1,1
+PY,Paraguay,2019,fully open,3,0,0,1,0,1,5,0.6
+PY,Paraguay,2019,hybrid,1,0,0,0,0,1,2,0.5
+PY,Paraguay,2020,fully open,6,0,0,1,0,7,14,0.4286
+PY,Paraguay,2020,hybrid,1,0,0,0,0,0,1,1
+PY,Paraguay,2021,fully open,4,0,0,3,0,9,16,0.25
+PY,Paraguay,2021,hybrid,1,0,0,0,0,0,1,1
+PY,Paraguay,2022,fully open,6,0,0,0,0,4,10,0.6
+PY,Paraguay,2022,hybrid,6,0,0,2,0,1,9,0.6667
+PY,Paraguay,2023,fully open,7,0,0,1,0,19,27,0.2593
+PY,Paraguay,2023,hybrid,3,0,0,0,0,3,6,0.5
+PY,Paraguay,2024,fully open,7,0,0,4,0,15,26,0.2692
+PY,Paraguay,2024,hybrid,3,0,0,3,0,1,7,0.4286
+PY,Paraguay,2025,fully open,11,0,0,7,0,8,26,0.4231
+PY,Paraguay,2025,hybrid,9,0,0,3,1,2,15,0.6
+QA,Qatar,2019,fully open,157,0,0,33,0,39,229,0.6856
+QA,Qatar,2019,hybrid,103,0,0,10,0,66,179,0.5754
+QA,Qatar,2020,fully open,316,0,0,117,0,67,500,0.632
+QA,Qatar,2020,hybrid,362,0,0,33,0,102,497,0.7284
+QA,Qatar,2021,fully open,497,0,0,82,0,108,687,0.7234
+QA,Qatar,2021,hybrid,406,0,0,18,1,75,500,0.812
+QA,Qatar,2022,fully open,448,0,0,63,0,89,600,0.7467
+QA,Qatar,2022,hybrid,389,0,0,22,0,95,506,0.7688
+QA,Qatar,2023,fully open,491,0,1,73,0,102,667,0.7361
+QA,Qatar,2023,hybrid,427,0,0,22,0,79,528,0.8087
+QA,Qatar,2024,fully open,462,0,1,85,1,170,719,0.6426
+QA,Qatar,2024,hybrid,576,0,0,23,0,45,644,0.8944
+QA,Qatar,2025,fully open,595,0,0,82,0,220,897,0.6633
+QA,Qatar,2025,hybrid,758,0,1,20,1,36,816,0.9289
+RE,Réunion,2019,fully open,22,0,0,2,0,7,31,0.7097
+RE,Réunion,2019,hybrid,6,0,0,0,0,4,10,0.6
+RE,Réunion,2020,fully open,25,0,0,1,0,1,27,0.9259
+RE,Réunion,2020,hybrid,2,0,0,1,0,1,4,0.5
+RE,Réunion,2021,fully open,26,0,0,0,0,6,32,0.8125
+RE,Réunion,2021,hybrid,8,0,0,1,0,7,16,0.5
+RE,Réunion,2022,fully open,20,0,0,5,0,9,34,0.5882
+RE,Réunion,2022,hybrid,7,0,0,3,0,6,16,0.4375
+RE,Réunion,2023,fully open,34,0,0,3,0,9,46,0.7391
+RE,Réunion,2023,hybrid,12,0,0,2,0,10,24,0.5
+RE,Réunion,2024,fully open,28,0,0,5,0,9,42,0.6667
+RE,Réunion,2024,hybrid,13,0,0,6,0,14,33,0.3939
+RE,Réunion,2025,fully open,35,0,0,8,0,19,62,0.5645
+RE,Réunion,2025,hybrid,34,0,0,0,0,11,45,0.7556
+RO,Romania,2019,fully open,207,0,0,47,0,61,315,0.6571
+RO,Romania,2019,hybrid,111,0,0,4,0,79,194,0.5722
+RO,Romania,2020,fully open,292,0,0,82,0,73,447,0.6532
+RO,Romania,2020,hybrid,153,0,0,10,0,104,267,0.573
+RO,Romania,2021,fully open,304,0,1,89,1,90,485,0.6268
+RO,Romania,2021,hybrid,160,0,0,7,0,180,347,0.4611
+RO,Romania,2022,fully open,327,1,0,76,0,143,547,0.5978
+RO,Romania,2022,hybrid,167,0,0,14,0,206,387,0.4315
+RO,Romania,2023,fully open,278,2,0,66,0,169,515,0.5398
+RO,Romania,2023,hybrid,184,0,0,27,1,199,411,0.4477
+RO,Romania,2024,fully open,326,1,0,136,0,213,676,0.4822
+RO,Romania,2024,hybrid,518,0,0,123,0,247,888,0.5833
+RO,Romania,2025,fully open,370,0,1,111,0,244,726,0.5096
+RO,Romania,2025,hybrid,683,0,0,149,0,339,1171,0.5833
+RS,Serbia,2019,fully open,85,0,3,22,0,23,133,0.6391
+RS,Serbia,2019,hybrid,78,0,0,5,1,36,120,0.65
+RS,Serbia,2020,fully open,112,0,0,34,0,36,182,0.6154
+RS,Serbia,2020,hybrid,75,0,0,7,1,35,118,0.6356
+RS,Serbia,2021,fully open,139,1,1,57,0,75,273,0.5092
+RS,Serbia,2021,hybrid,107,0,0,7,0,59,173,0.6185
+RS,Serbia,2022,fully open,189,0,0,54,0,106,349,0.5415
+RS,Serbia,2022,hybrid,135,0,0,10,0,51,196,0.6888
+RS,Serbia,2023,fully open,177,1,1,73,0,145,397,0.4458
+RS,Serbia,2023,hybrid,81,0,0,12,0,64,157,0.5159
+RS,Serbia,2024,fully open,201,0,1,97,0,148,447,0.4497
+RS,Serbia,2024,hybrid,123,0,0,23,0,62,208,0.5913
+RS,Serbia,2025,fully open,200,0,1,69,1,146,417,0.4796
+RS,Serbia,2025,hybrid,131,0,0,23,0,72,226,0.5796
+RU,Russia,2019,fully open,705,0,3,117,0,204,1029,0.6851
+RU,Russia,2019,hybrid,339,0,0,26,0,84,449,0.755
+RU,Russia,2020,fully open,911,0,2,139,0,324,1376,0.6621
+RU,Russia,2020,hybrid,452,0,0,43,1,172,668,0.6766
+RU,Russia,2021,fully open,1205,0,4,156,1,395,1761,0.6843
+RU,Russia,2021,hybrid,917,0,0,45,2,168,1132,0.8101
+RU,Russia,2022,fully open,997,0,1,90,0,450,1538,0.6482
+RU,Russia,2022,hybrid,1053,0,0,35,2,103,1193,0.8826
+RU,Russia,2023,fully open,601,0,1,84,0,433,1119,0.5371
+RU,Russia,2023,hybrid,1055,0,0,23,0,83,1161,0.9087
+RU,Russia,2024,fully open,699,0,0,142,0,434,1275,0.5482
+RU,Russia,2024,hybrid,944,0,0,60,1,94,1099,0.859
+RU,Russia,2025,fully open,642,0,0,131,0,528,1301,0.4935
+RU,Russia,2025,hybrid,962,1,0,66,0,80,1109,0.8674
+RW,Rwanda,2019,fully open,31,0,0,1,0,6,38,0.8158
+RW,Rwanda,2019,hybrid,8,0,0,4,0,6,18,0.4444
+RW,Rwanda,2020,fully open,42,0,0,8,0,18,68,0.6176
+RW,Rwanda,2020,hybrid,13,0,0,1,0,9,23,0.5652
+RW,Rwanda,2021,fully open,59,0,0,20,0,17,96,0.6146
+RW,Rwanda,2021,hybrid,12,0,0,2,0,9,23,0.5217
+RW,Rwanda,2022,fully open,78,0,0,20,0,38,136,0.5735
+RW,Rwanda,2022,hybrid,16,0,0,2,0,9,27,0.5926
+RW,Rwanda,2023,fully open,93,0,1,19,0,56,169,0.5503
+RW,Rwanda,2023,hybrid,25,1,0,4,2,32,64,0.3906
+RW,Rwanda,2024,fully open,135,0,1,35,0,53,224,0.6027
+RW,Rwanda,2024,hybrid,36,0,0,3,0,6,45,0.8
+RW,Rwanda,2025,fully open,129,1,0,52,0,164,346,0.3728
+RW,Rwanda,2025,hybrid,21,0,0,4,0,14,39,0.5385
+SA,Saudi Arabia,2019,fully open,1174,0,0,262,15,433,1884,0.6231
+SA,Saudi Arabia,2019,hybrid,288,0,0,30,1,398,717,0.4017
+SA,Saudi Arabia,2020,fully open,1977,0,0,529,9,809,3324,0.5948
+SA,Saudi Arabia,2020,hybrid,475,0,0,44,1,769,1289,0.3685
+SA,Saudi Arabia,2021,fully open,2301,0,0,768,12,1037,4118,0.5588
+SA,Saudi Arabia,2021,hybrid,778,0,0,60,0,839,1677,0.4639
+SA,Saudi Arabia,2022,fully open,2461,0,1,692,6,1081,4241,0.5803
+SA,Saudi Arabia,2022,hybrid,1199,0,0,55,0,647,1901,0.6307
+SA,Saudi Arabia,2023,fully open,2350,1,1,779,6,1592,4729,0.4969
+SA,Saudi Arabia,2023,hybrid,698,0,0,105,0,728,1531,0.4559
+SA,Saudi Arabia,2024,fully open,2728,1,0,1219,11,2253,6212,0.4392
+SA,Saudi Arabia,2024,hybrid,841,2,1,126,4,581,1555,0.5408
+SA,Saudi Arabia,2025,fully open,2935,1,3,1183,18,3479,7619,0.3852
+SA,Saudi Arabia,2025,hybrid,874,0,0,122,3,337,1336,0.6542
+SB,Solomon Islands,2023,fully open,1,0,0,0,0,0,1,1
+SB,Solomon Islands,2025,hybrid,0,0,0,0,0,1,1,0
+SC,Seychelles,2020,fully open,1,0,0,0,0,1,2,0.5
+SC,Seychelles,2021,fully open,1,0,0,0,0,1,2,0.5
+SC,Seychelles,2021,hybrid,1,0,0,0,0,0,1,1
+SC,Seychelles,2022,fully open,1,0,0,0,0,1,2,0.5
+SC,Seychelles,2023,fully open,1,0,0,0,0,1,2,0.5
+SC,Seychelles,2024,fully open,1,0,0,0,0,0,1,1
+SC,Seychelles,2024,hybrid,1,0,0,0,0,1,2,0.5
+SC,Seychelles,2025,fully open,0,0,0,0,0,1,1,0
+SC,Seychelles,2025,hybrid,1,0,0,0,0,0,1,1
+SD,Sudan,2019,fully open,62,0,0,9,0,14,85,0.7294
+SD,Sudan,2019,hybrid,16,0,0,2,0,3,21,0.7619
+SD,Sudan,2020,fully open,95,0,0,9,0,34,138,0.6884
+SD,Sudan,2020,hybrid,19,0,0,3,0,9,31,0.6129
+SD,Sudan,2021,fully open,94,0,0,15,0,42,151,0.6225
+SD,Sudan,2021,hybrid,19,0,0,4,0,10,33,0.5758
+SD,Sudan,2022,fully open,105,0,0,24,0,50,179,0.5866
+SD,Sudan,2022,hybrid,29,0,0,5,0,14,48,0.6042
+SD,Sudan,2023,fully open,100,0,2,37,2,40,181,0.5525
+SD,Sudan,2023,hybrid,25,0,0,2,0,6,33,0.7576
+SD,Sudan,2024,fully open,134,1,0,47,2,79,263,0.5095
+SD,Sudan,2024,hybrid,37,0,0,3,0,9,49,0.7551
+SD,Sudan,2025,fully open,177,0,1,40,2,187,407,0.4349
+SD,Sudan,2025,hybrid,35,0,0,7,0,8,50,0.7
+SE,Sweden,2019,fully open,1896,0,0,230,5,365,2496,0.7596
+SE,Sweden,2019,hybrid,2763,1,1,496,13,2007,5281,0.5232
+SE,Sweden,2020,fully open,2656,0,2,455,5,309,3427,0.775
+SE,Sweden,2020,hybrid,5408,1,0,765,17,2356,8547,0.6327
+SE,Sweden,2021,fully open,3192,0,0,346,5,371,3914,0.8155
+SE,Sweden,2021,hybrid,7028,0,0,799,5,2611,10443,0.673
+SE,Sweden,2022,fully open,3293,0,1,467,1,434,4196,0.7848
+SE,Sweden,2022,hybrid,7119,1,0,700,8,2252,10080,0.7062
+SE,Sweden,2023,fully open,3465,0,2,443,1,528,4439,0.7806
+SE,Sweden,2023,hybrid,7909,2,0,647,7,1415,9980,0.7925
+SE,Sweden,2024,fully open,4298,1,3,514,2,520,5338,0.8052
+SE,Sweden,2024,hybrid,8778,4,2,647,7,978,10416,0.8427
+SE,Sweden,2025,fully open,4997,2,2,482,5,489,5977,0.836
+SE,Sweden,2025,hybrid,9115,1,1,539,10,1040,10706,0.8514
+SG,Singapore,2019,fully open,752,0,1,99,2,178,1032,0.7287
+SG,Singapore,2019,hybrid,164,0,1,50,2,202,419,0.3914
+SG,Singapore,2020,fully open,946,0,1,279,1,335,1562,0.6056
+SG,Singapore,2020,hybrid,290,0,1,82,0,199,572,0.507
+SG,Singapore,2021,fully open,992,0,0,254,1,433,1680,0.5905
+SG,Singapore,2021,hybrid,303,0,0,88,1,242,634,0.4779
+SG,Singapore,2022,fully open,943,0,1,235,1,409,1589,0.5935
+SG,Singapore,2022,hybrid,420,0,1,148,2,263,834,0.5036
+SG,Singapore,2023,fully open,1013,3,0,231,1,450,1698,0.5966
+SG,Singapore,2023,hybrid,570,1,0,146,4,377,1098,0.5191
+SG,Singapore,2024,fully open,1020,2,0,303,1,646,1972,0.5172
+SG,Singapore,2024,hybrid,661,1,3,234,9,407,1315,0.5027
+SG,Singapore,2025,fully open,907,1,0,395,2,1024,2329,0.3894
+SG,Singapore,2025,hybrid,846,0,1,280,8,495,1630,0.519
+SI,Slovenia,2019,fully open,147,0,1,22,0,12,182,0.8077
+SI,Slovenia,2019,hybrid,99,0,0,11,0,65,175,0.5657
+SI,Slovenia,2020,fully open,176,0,0,25,0,31,232,0.7586
+SI,Slovenia,2020,hybrid,158,0,0,21,0,156,335,0.4716
+SI,Slovenia,2021,fully open,211,0,0,42,0,68,321,0.6573
+SI,Slovenia,2021,hybrid,311,0,0,32,0,175,518,0.6004
+SI,Slovenia,2022,fully open,187,0,0,28,0,60,275,0.68
+SI,Slovenia,2022,hybrid,331,0,0,60,0,270,661,0.5008
+SI,Slovenia,2023,fully open,203,0,0,42,0,88,333,0.6096
+SI,Slovenia,2023,hybrid,524,0,0,78,0,299,901,0.5816
+SI,Slovenia,2024,fully open,270,0,0,74,0,128,472,0.572
+SI,Slovenia,2024,hybrid,607,0,0,169,0,246,1022,0.5939
+SI,Slovenia,2025,fully open,294,0,1,85,1,182,563,0.5222
+SI,Slovenia,2025,hybrid,783,0,0,138,0,246,1167,0.671
+SJ,Svalbard & Jan Mayen,2019,fully open,2,0,0,0,0,0,2,1
+SJ,Svalbard & Jan Mayen,2019,hybrid,10,0,0,0,0,4,14,0.7143
+SJ,Svalbard & Jan Mayen,2020,fully open,3,0,0,0,0,0,3,1
+SJ,Svalbard & Jan Mayen,2020,hybrid,20,0,0,5,0,0,25,0.8
+SJ,Svalbard & Jan Mayen,2021,fully open,4,0,0,0,0,0,4,1
+SJ,Svalbard & Jan Mayen,2021,hybrid,11,0,0,0,0,4,15,0.7333
+SJ,Svalbard & Jan Mayen,2022,fully open,2,0,0,1,0,1,4,0.5
+SJ,Svalbard & Jan Mayen,2022,hybrid,11,0,0,1,0,0,12,0.9167
+SJ,Svalbard & Jan Mayen,2023,fully open,8,0,0,0,0,0,8,1
+SJ,Svalbard & Jan Mayen,2023,hybrid,21,0,0,1,0,1,23,0.913
+SJ,Svalbard & Jan Mayen,2024,fully open,20,0,0,0,0,0,20,1
+SJ,Svalbard & Jan Mayen,2024,hybrid,13,0,0,0,0,0,13,1
+SJ,Svalbard & Jan Mayen,2025,fully open,9,0,0,1,1,0,11,0.8182
+SJ,Svalbard & Jan Mayen,2025,hybrid,11,0,0,0,0,0,11,1
+SK,Slovakia,2019,fully open,106,0,1,12,0,14,133,0.797
+SK,Slovakia,2019,hybrid,44,0,0,9,0,31,84,0.5238
+SK,Slovakia,2020,fully open,126,0,0,19,0,23,168,0.75
+SK,Slovakia,2020,hybrid,77,0,0,3,0,37,117,0.6581
+SK,Slovakia,2021,fully open,162,0,0,27,0,23,212,0.7642
+SK,Slovakia,2021,hybrid,74,0,0,8,0,54,136,0.5441
+SK,Slovakia,2022,fully open,140,0,0,30,0,43,213,0.6573
+SK,Slovakia,2022,hybrid,93,0,0,6,0,39,138,0.6739
+SK,Slovakia,2023,fully open,153,0,3,34,0,98,288,0.5312
+SK,Slovakia,2023,hybrid,240,0,0,15,0,58,313,0.7668
+SK,Slovakia,2024,fully open,205,0,0,60,0,135,400,0.5125
+SK,Slovakia,2024,hybrid,388,0,0,43,0,63,494,0.7854
+SK,Slovakia,2025,fully open,350,0,0,58,0,202,610,0.5738
+SK,Slovakia,2025,hybrid,454,0,0,24,0,66,544,0.8346
+SL,Sierra Leone,2019,fully open,7,0,0,0,0,4,11,0.6364
+SL,Sierra Leone,2019,hybrid,1,0,0,0,0,0,1,1
+SL,Sierra Leone,2020,fully open,14,0,0,0,0,6,20,0.7
+SL,Sierra Leone,2020,hybrid,4,0,0,0,0,0,4,1
+SL,Sierra Leone,2021,fully open,6,0,0,5,0,2,13,0.4615
+SL,Sierra Leone,2021,hybrid,4,0,0,1,0,0,5,0.8
+SL,Sierra Leone,2022,fully open,16,0,0,2,0,8,26,0.6154
+SL,Sierra Leone,2022,hybrid,4,0,0,1,0,0,5,0.8
+SL,Sierra Leone,2023,fully open,22,0,0,7,0,3,32,0.6875
+SL,Sierra Leone,2023,hybrid,4,0,0,0,0,1,5,0.8
+SL,Sierra Leone,2024,fully open,23,0,0,9,0,19,51,0.451
+SL,Sierra Leone,2024,hybrid,3,0,0,0,0,1,4,0.75
+SL,Sierra Leone,2025,fully open,15,0,1,2,0,34,52,0.2885
+SL,Sierra Leone,2025,hybrid,6,0,0,0,0,0,6,1
+SM,San Marino,2019,hybrid,1,0,0,0,0,0,1,1
+SM,San Marino,2020,fully open,3,0,0,0,0,0,3,1
+SM,San Marino,2021,fully open,0,0,0,0,0,1,1,0
+SM,San Marino,2023,fully open,2,0,0,0,0,1,3,0.6667
+SM,San Marino,2023,hybrid,2,0,0,0,0,0,2,1
+SM,San Marino,2024,fully open,1,0,0,0,0,0,1,1
+SM,San Marino,2024,hybrid,2,0,0,0,0,0,2,1
+SM,San Marino,2025,fully open,1,0,0,0,0,0,1,1
+SM,San Marino,2025,hybrid,0,0,0,0,0,1,1,0
+SN,Senegal,2019,fully open,31,0,0,4,0,7,42,0.7381
+SN,Senegal,2019,hybrid,3,0,0,0,0,2,5,0.6
+SN,Senegal,2020,fully open,55,0,0,4,0,14,73,0.7534
+SN,Senegal,2020,hybrid,9,0,0,0,0,2,11,0.8182
+SN,Senegal,2021,fully open,62,0,0,5,0,25,92,0.6739
+SN,Senegal,2021,hybrid,12,0,0,1,0,2,15,0.8
+SN,Senegal,2022,fully open,55,0,0,6,0,40,101,0.5446
+SN,Senegal,2022,hybrid,13,0,0,2,1,5,21,0.619
+SN,Senegal,2023,fully open,50,0,0,10,0,31,91,0.5495
+SN,Senegal,2023,hybrid,18,0,0,5,0,5,28,0.6429
+SN,Senegal,2024,fully open,66,1,0,7,0,45,119,0.5546
+SN,Senegal,2024,hybrid,18,0,0,8,0,9,35,0.5143
+SN,Senegal,2025,fully open,62,0,0,14,0,56,132,0.4697
+SN,Senegal,2025,hybrid,24,0,0,4,0,7,35,0.6857
+SO,Somalia,2019,fully open,4,0,0,1,0,3,8,0.5
+SO,Somalia,2019,hybrid,1,0,0,0,0,1,2,0.5
+SO,Somalia,2020,fully open,4,0,0,5,0,3,12,0.3333
+SO,Somalia,2020,hybrid,1,0,0,0,0,0,1,1
+SO,Somalia,2021,fully open,11,0,0,3,0,5,19,0.5789
+SO,Somalia,2022,fully open,40,0,0,30,0,44,114,0.3509
+SO,Somalia,2022,hybrid,8,0,0,1,0,0,9,0.8889
+SO,Somalia,2023,fully open,28,0,0,22,1,21,72,0.3889
+SO,Somalia,2024,fully open,70,0,0,47,2,41,160,0.4375
+SO,Somalia,2024,hybrid,3,0,0,0,0,1,4,0.75
+SO,Somalia,2025,fully open,134,0,0,63,0,103,300,0.4467
+SO,Somalia,2025,hybrid,3,0,0,7,0,7,17,0.1765
+SR,Suriname,2019,fully open,1,0,0,0,0,0,1,1
+SR,Suriname,2020,fully open,3,0,0,2,0,0,5,0.6
+SR,Suriname,2020,hybrid,1,0,0,0,0,0,1,1
+SR,Suriname,2021,fully open,6,0,0,1,0,4,11,0.5455
+SR,Suriname,2021,hybrid,2,0,0,0,0,0,2,1
+SR,Suriname,2022,fully open,1,0,0,1,0,2,4,0.25
+SR,Suriname,2022,hybrid,1,0,0,1,0,0,2,0.5
+SR,Suriname,2023,hybrid,1,0,0,0,0,0,1,1
+SR,Suriname,2024,fully open,3,0,0,1,0,0,4,0.75
+SR,Suriname,2024,hybrid,1,0,0,0,0,0,1,1
+SR,Suriname,2025,fully open,0,0,0,0,0,2,2,0
+SR,Suriname,2025,hybrid,2,0,0,0,0,1,3,0.6667
+SS,South Sudan,2019,fully open,3,0,0,1,0,0,4,0.75
+SS,South Sudan,2020,fully open,4,0,0,0,0,0,4,1
+SS,South Sudan,2021,fully open,1,0,0,0,0,1,2,0.5
+SS,South Sudan,2022,fully open,1,0,0,0,0,2,3,0.3333
+SS,South Sudan,2023,fully open,1,0,0,0,0,2,3,0.3333
+SS,South Sudan,2023,hybrid,2,0,0,0,0,0,2,1
+SS,South Sudan,2024,fully open,7,0,0,1,0,1,9,0.7778
+SS,South Sudan,2025,fully open,3,0,0,0,0,2,5,0.6
+SS,South Sudan,2025,hybrid,1,0,0,0,0,0,1,1
+ST,São Tomé & Príncipe,2020,fully open,0,0,0,0,0,1,1,0
+ST,São Tomé & Príncipe,2023,hybrid,1,0,0,0,0,1,2,0.5
+ST,São Tomé & Príncipe,2024,fully open,0,0,0,1,0,0,1,0
+ST,São Tomé & Príncipe,2024,hybrid,1,0,0,0,0,0,1,1
+ST,São Tomé & Príncipe,2025,fully open,0,0,0,0,0,1,1,0
+ST,São Tomé & Príncipe,2025,hybrid,1,0,0,0,0,0,1,1
+SV,El Salvador,2019,fully open,1,0,0,0,0,0,1,1
+SV,El Salvador,2020,fully open,1,0,0,0,0,2,3,0.3333
+SV,El Salvador,2021,fully open,1,0,0,1,0,0,2,0.5
+SV,El Salvador,2021,hybrid,1,0,0,0,0,0,1,1
+SV,El Salvador,2022,fully open,2,0,0,0,0,2,4,0.5
+SV,El Salvador,2022,hybrid,1,0,0,0,0,1,2,0.5
+SV,El Salvador,2023,fully open,1,0,0,0,0,3,4,0.25
+SV,El Salvador,2023,hybrid,3,0,0,0,0,0,3,1
+SV,El Salvador,2024,fully open,2,0,0,2,0,1,5,0.4
+SV,El Salvador,2024,hybrid,3,0,0,1,0,1,5,0.6
+SV,El Salvador,2025,fully open,3,0,0,1,0,4,8,0.375
+SV,El Salvador,2025,hybrid,2,0,0,0,0,2,4,0.5
+SX,Sint Maarten,2020,fully open,1,0,0,1,0,2,4,0.25
+SX,Sint Maarten,2021,fully open,4,0,0,0,0,0,4,1
+SX,Sint Maarten,2021,hybrid,1,0,0,0,0,0,1,1
+SX,Sint Maarten,2022,fully open,5,0,0,0,0,2,7,0.7143
+SX,Sint Maarten,2022,hybrid,2,0,0,0,0,1,3,0.6667
+SX,Sint Maarten,2023,fully open,3,0,0,1,0,1,5,0.6
+SX,Sint Maarten,2023,hybrid,0,0,0,1,0,0,1,0
+SX,Sint Maarten,2024,fully open,1,0,0,0,0,0,1,1
+SX,Sint Maarten,2025,fully open,0,0,0,0,0,4,4,0
+SY,Syria,2019,fully open,46,0,0,20,0,7,73,0.6301
+SY,Syria,2019,hybrid,6,0,0,0,0,0,6,1
+SY,Syria,2020,fully open,96,0,0,32,0,21,149,0.6443
+SY,Syria,2020,hybrid,14,0,0,1,0,5,20,0.7
+SY,Syria,2021,fully open,139,0,0,25,0,80,244,0.5697
+SY,Syria,2021,hybrid,12,0,0,0,0,7,19,0.6316
+SY,Syria,2022,fully open,180,0,0,20,0,143,343,0.5248
+SY,Syria,2022,hybrid,11,0,0,2,1,7,21,0.5238
+SY,Syria,2023,fully open,199,2,0,57,6,164,428,0.465
+SY,Syria,2023,hybrid,18,0,0,2,0,10,30,0.6
+SY,Syria,2024,fully open,216,3,4,82,12,241,558,0.3871
+SY,Syria,2024,hybrid,23,2,0,0,0,22,47,0.4894
+SY,Syria,2025,fully open,196,2,2,120,3,290,613,0.3197
+SY,Syria,2025,hybrid,21,0,0,2,0,4,27,0.7778
+SZ,Eswatini,2019,fully open,8,0,0,0,0,3,11,0.7273
+SZ,Eswatini,2019,hybrid,1,0,0,0,0,1,2,0.5
+SZ,Eswatini,2020,fully open,5,0,0,0,0,2,7,0.7143
+SZ,Eswatini,2020,hybrid,1,0,0,0,0,0,1,1
+SZ,Eswatini,2021,fully open,4,0,0,1,0,5,10,0.4
+SZ,Eswatini,2021,hybrid,3,0,0,0,0,0,3,1
+SZ,Eswatini,2022,fully open,10,0,0,0,0,6,16,0.625
+SZ,Eswatini,2022,hybrid,1,0,0,0,0,1,2,0.5
+SZ,Eswatini,2023,fully open,9,0,0,0,0,2,11,0.8182
+SZ,Eswatini,2023,hybrid,2,0,0,0,0,0,2,1
+SZ,Eswatini,2024,fully open,7,0,0,1,0,0,8,0.875
+SZ,Eswatini,2025,fully open,6,0,0,1,0,1,8,0.75
+SZ,Eswatini,2025,hybrid,3,0,0,0,0,0,3,1
+TC,Turks & Caicos Islands,2021,hybrid,1,0,0,0,0,0,1,1
+TC,Turks & Caicos Islands,2022,fully open,1,0,0,0,0,0,1,1
+TC,Turks & Caicos Islands,2023,hybrid,0,0,0,0,0,1,1,0
+TC,Turks & Caicos Islands,2024,fully open,1,0,0,0,0,0,1,1
+TD,Chad,2019,fully open,3,0,0,0,0,1,4,0.75
+TD,Chad,2019,hybrid,1,0,0,0,0,0,1,1
+TD,Chad,2020,fully open,1,0,0,0,0,0,1,1
+TD,Chad,2020,hybrid,1,0,0,0,0,0,1,1
+TD,Chad,2021,fully open,1,0,0,0,0,3,4,0.25
+TD,Chad,2021,hybrid,0,0,0,0,0,3,3,0
+TD,Chad,2022,fully open,6,0,0,0,0,1,7,0.8571
+TD,Chad,2022,hybrid,0,0,0,0,0,2,2,0
+TD,Chad,2023,fully open,1,0,0,1,0,4,6,0.1667
+TD,Chad,2023,hybrid,3,0,0,0,0,0,3,1
+TD,Chad,2024,fully open,8,0,0,0,0,4,12,0.6667
+TD,Chad,2024,hybrid,1,0,0,0,0,0,1,1
+TD,Chad,2025,fully open,0,0,0,4,0,5,9,0
+TD,Chad,2025,hybrid,3,0,0,0,0,1,4,0.75
+TG,Togo,2019,fully open,15,1,0,1,0,5,22,0.6818
+TG,Togo,2019,hybrid,1,0,0,0,0,5,6,0.1667
+TG,Togo,2020,fully open,22,0,0,2,0,9,33,0.6667
+TG,Togo,2020,hybrid,4,0,0,0,0,4,8,0.5
+TG,Togo,2021,fully open,24,0,0,3,0,10,37,0.6486
+TG,Togo,2021,hybrid,2,0,0,0,0,4,6,0.3333
+TG,Togo,2022,fully open,27,0,0,1,0,14,42,0.6429
+TG,Togo,2022,hybrid,7,0,0,1,0,2,10,0.7
+TG,Togo,2023,fully open,34,0,0,5,0,9,48,0.7083
+TG,Togo,2023,hybrid,3,0,0,0,0,1,4,0.75
+TG,Togo,2024,fully open,31,0,0,9,0,17,57,0.5439
+TG,Togo,2024,hybrid,5,0,0,1,0,4,10,0.5
+TG,Togo,2025,fully open,25,0,0,11,0,26,62,0.4032
+TG,Togo,2025,hybrid,8,0,0,1,0,0,9,0.8889
+TH,Thailand,2019,fully open,699,0,0,175,1,255,1130,0.6186
+TH,Thailand,2019,hybrid,156,0,0,15,0,132,303,0.5149
+TH,Thailand,2020,fully open,1020,0,2,303,0,473,1798,0.5673
+TH,Thailand,2020,hybrid,206,0,0,20,0,121,347,0.5937
+TH,Thailand,2021,fully open,1343,0,0,382,2,643,2370,0.5667
+TH,Thailand,2021,hybrid,250,0,0,18,0,183,451,0.5543
+TH,Thailand,2022,fully open,1522,0,0,330,1,810,2663,0.5715
+TH,Thailand,2022,hybrid,366,0,0,39,3,180,588,0.6224
+TH,Thailand,2023,fully open,1514,0,0,341,2,997,2854,0.5305
+TH,Thailand,2023,hybrid,320,0,0,51,1,201,573,0.5585
+TH,Thailand,2024,fully open,1666,0,1,662,2,1424,3755,0.4437
+TH,Thailand,2024,hybrid,481,0,0,84,1,371,937,0.5133
+TH,Thailand,2025,fully open,1780,0,2,901,2,2341,5026,0.3542
+TH,Thailand,2025,hybrid,573,0,0,103,2,461,1139,0.5031
+TJ,Tajikistan,2019,fully open,2,0,0,0,0,1,3,0.6667
+TJ,Tajikistan,2020,fully open,0,0,0,1,0,1,2,0
+TJ,Tajikistan,2021,fully open,1,0,0,0,0,0,1,1
+TJ,Tajikistan,2022,fully open,0,0,0,0,0,2,2,0
+TJ,Tajikistan,2022,hybrid,0,0,0,0,0,2,2,0
+TJ,Tajikistan,2023,fully open,1,0,0,0,0,0,1,1
+TJ,Tajikistan,2024,fully open,1,0,0,0,0,1,2,0.5
+TJ,Tajikistan,2024,hybrid,1,0,0,0,0,0,1,1
+TJ,Tajikistan,2025,fully open,3,0,0,0,0,2,5,0.6
+TJ,Tajikistan,2025,hybrid,1,0,0,0,0,0,1,1
+TL,Timor-Leste,2021,fully open,0,0,0,1,0,0,1,0
+TL,Timor-Leste,2021,hybrid,0,0,0,0,0,1,1,0
+TL,Timor-Leste,2023,fully open,1,0,0,0,0,0,1,1
+TL,Timor-Leste,2023,hybrid,1,0,0,0,0,0,1,1
+TL,Timor-Leste,2024,fully open,1,0,0,0,0,0,1,1
+TL,Timor-Leste,2025,fully open,1,0,0,0,0,2,3,0.3333
+TL,Timor-Leste,2025,hybrid,2,0,0,0,0,0,2,1
+TN,Tunisia,2019,fully open,172,0,0,29,0,80,281,0.6121
+TN,Tunisia,2019,hybrid,93,0,0,0,0,71,164,0.5671
+TN,Tunisia,2020,fully open,263,0,0,66,0,146,475,0.5537
+TN,Tunisia,2020,hybrid,103,0,0,2,0,48,153,0.6732
+TN,Tunisia,2021,fully open,510,0,0,70,0,361,941,0.542
+TN,Tunisia,2021,hybrid,142,0,0,4,0,66,212,0.6698
+TN,Tunisia,2022,fully open,537,0,0,100,0,344,981,0.5474
+TN,Tunisia,2022,hybrid,156,0,0,8,0,59,223,0.6996
+TN,Tunisia,2023,fully open,489,0,0,127,2,364,982,0.498
+TN,Tunisia,2023,hybrid,110,0,0,13,0,63,186,0.5914
+TN,Tunisia,2024,fully open,541,1,1,233,1,495,1272,0.4253
+TN,Tunisia,2024,hybrid,147,0,0,34,0,91,272,0.5404
+TN,Tunisia,2025,fully open,530,0,0,201,0,387,1118,0.4741
+TN,Tunisia,2025,hybrid,205,0,1,27,0,78,311,0.6592
+TO,Tonga,2019,fully open,1,0,0,0,0,0,1,1
+TO,Tonga,2020,fully open,1,0,0,0,0,0,1,1
+TR,Turkey,2019,fully open,782,0,3,197,1,281,1264,0.6187
+TR,Turkey,2019,hybrid,241,0,0,21,0,216,478,0.5042
+TR,Turkey,2020,fully open,1014,0,0,232,0,388,1634,0.6206
+TR,Turkey,2020,hybrid,350,0,0,37,0,206,593,0.5902
+TR,Turkey,2021,fully open,1335,0,0,278,1,622,2236,0.597
+TR,Turkey,2021,hybrid,460,0,0,24,1,246,731,0.6293
+TR,Turkey,2022,fully open,1452,0,2,321,0,672,2447,0.5934
+TR,Turkey,2022,hybrid,691,0,0,67,5,223,986,0.7008
+TR,Turkey,2023,fully open,1817,2,5,401,3,979,3207,0.5666
+TR,Turkey,2023,hybrid,1066,1,0,181,2,529,1779,0.5992
+TR,Turkey,2024,fully open,2254,2,2,710,2,2440,5410,0.4166
+TR,Turkey,2024,hybrid,3746,0,0,411,0,827,4984,0.7516
+TR,Turkey,2025,fully open,3389,0,3,985,0,4094,8471,0.4001
+TR,Turkey,2025,hybrid,4151,0,0,427,5,702,5285,0.7854
+TT,Trinidad & Tobago,2019,fully open,15,0,0,5,0,9,29,0.5172
+TT,Trinidad & Tobago,2019,hybrid,1,0,0,0,0,2,3,0.3333
+TT,Trinidad & Tobago,2020,fully open,27,0,0,3,0,8,38,0.7105
+TT,Trinidad & Tobago,2020,hybrid,2,0,0,0,0,4,6,0.3333
+TT,Trinidad & Tobago,2021,fully open,30,0,0,10,0,13,53,0.566
+TT,Trinidad & Tobago,2021,hybrid,7,0,0,0,0,4,11,0.6364
+TT,Trinidad & Tobago,2022,fully open,29,0,0,6,0,25,60,0.4833
+TT,Trinidad & Tobago,2022,hybrid,7,0,0,2,0,3,12,0.5833
+TT,Trinidad & Tobago,2023,fully open,24,0,0,8,0,10,42,0.5714
+TT,Trinidad & Tobago,2023,hybrid,11,0,0,1,0,8,20,0.55
+TT,Trinidad & Tobago,2024,fully open,19,0,1,9,0,16,45,0.4222
+TT,Trinidad & Tobago,2024,hybrid,10,0,0,0,0,2,12,0.8333
+TT,Trinidad & Tobago,2025,fully open,24,0,0,9,0,20,53,0.4528
+TT,Trinidad & Tobago,2025,hybrid,9,0,0,4,0,5,18,0.5
+TV,Tuvalu,2023,fully open,0,0,0,0,0,1,1,0
+TV,Tuvalu,2025,fully open,1,0,0,0,0,0,1,1
+TW,Taiwan,2019,fully open,1812,0,0,331,1,535,2679,0.6764
+TW,Taiwan,2019,hybrid,355,0,1,50,1,255,662,0.5363
+TW,Taiwan,2020,fully open,2279,0,0,560,5,704,3548,0.6423
+TW,Taiwan,2020,hybrid,486,0,0,74,0,466,1026,0.4737
+TW,Taiwan,2021,fully open,2536,0,1,679,4,842,4062,0.6243
+TW,Taiwan,2021,hybrid,591,0,0,69,1,530,1191,0.4962
+TW,Taiwan,2022,fully open,2587,0,1,596,0,974,4158,0.6222
+TW,Taiwan,2022,hybrid,612,0,0,88,0,463,1163,0.5262
+TW,Taiwan,2023,fully open,2253,1,0,546,1,1329,4130,0.5455
+TW,Taiwan,2023,hybrid,550,2,2,108,1,560,1223,0.4497
+TW,Taiwan,2024,fully open,2338,1,1,775,0,1577,4692,0.4983
+TW,Taiwan,2024,hybrid,1325,4,3,223,5,593,2153,0.6154
+TW,Taiwan,2025,fully open,2587,0,0,1035,3,2133,5758,0.4493
+TW,Taiwan,2025,hybrid,1764,9,4,253,7,804,2841,0.6209
+TZ,Tanzania,2019,fully open,202,0,0,4,0,24,230,0.8783
+TZ,Tanzania,2019,hybrid,45,0,0,4,1,15,65,0.6923
+TZ,Tanzania,2020,fully open,267,0,0,54,0,50,371,0.7197
+TZ,Tanzania,2020,hybrid,64,0,0,4,1,27,96,0.6667
+TZ,Tanzania,2021,fully open,244,0,0,58,1,100,403,0.6055
+TZ,Tanzania,2021,hybrid,45,0,0,7,0,30,82,0.5488
+TZ,Tanzania,2022,fully open,288,0,0,55,1,140,484,0.595
+TZ,Tanzania,2022,hybrid,59,0,0,13,1,32,105,0.5619
+TZ,Tanzania,2023,fully open,329,0,1,76,0,172,578,0.5692
+TZ,Tanzania,2023,hybrid,76,0,0,18,0,24,118,0.6441
+TZ,Tanzania,2024,fully open,407,0,1,151,0,284,843,0.4828
+TZ,Tanzania,2024,hybrid,65,0,0,17,6,31,119,0.5462
+TZ,Tanzania,2025,fully open,457,0,0,169,0,471,1097,0.4166
+TZ,Tanzania,2025,hybrid,99,0,1,21,1,30,152,0.6513
+UA,Ukraine,2019,fully open,97,0,1,5,0,27,130,0.7462
+UA,Ukraine,2019,hybrid,53,0,0,7,0,12,72,0.7361
+UA,Ukraine,2020,fully open,148,0,3,16,0,31,198,0.7475
+UA,Ukraine,2020,hybrid,67,0,0,6,0,22,95,0.7053
+UA,Ukraine,2021,fully open,149,0,0,22,1,56,228,0.6535
+UA,Ukraine,2021,hybrid,86,0,0,5,0,30,121,0.7107
+UA,Ukraine,2022,fully open,174,0,0,23,1,83,281,0.6192
+UA,Ukraine,2022,hybrid,136,0,0,8,0,138,282,0.4823
+UA,Ukraine,2023,fully open,220,0,1,24,0,142,387,0.5685
+UA,Ukraine,2023,hybrid,196,0,1,14,0,186,397,0.49370000000000003
+UA,Ukraine,2024,fully open,295,0,0,70,0,171,536,0.5504
+UA,Ukraine,2024,hybrid,239,0,0,33,0,37,309,0.7735
+UA,Ukraine,2025,fully open,310,0,0,81,0,224,615,0.5041
+UA,Ukraine,2025,hybrid,280,0,0,20,1,54,355,0.7887
+UG,Uganda,2019,fully open,248,0,1,10,1,34,294,0.8435
+UG,Uganda,2019,hybrid,60,0,0,6,0,18,84,0.7143
+UG,Uganda,2020,fully open,336,0,0,41,0,60,437,0.7689
+UG,Uganda,2020,hybrid,82,0,0,6,2,17,107,0.7664
+UG,Uganda,2021,fully open,426,0,0,88,1,82,597,0.7136
+UG,Uganda,2021,hybrid,73,0,0,7,2,27,109,0.6697
+UG,Uganda,2022,fully open,374,1,0,107,0,99,581,0.6437
+UG,Uganda,2022,hybrid,67,0,0,2,0,26,95,0.7053
+UG,Uganda,2023,fully open,446,0,1,99,1,99,646,0.6904
+UG,Uganda,2023,hybrid,98,0,0,10,0,27,135,0.7259
+UG,Uganda,2024,fully open,502,0,1,160,1,250,914,0.5492
+UG,Uganda,2024,hybrid,83,0,0,10,0,25,118,0.7034
+UG,Uganda,2025,fully open,424,0,2,216,1,573,1216,0.3487
+UG,Uganda,2025,hybrid,100,0,0,23,0,28,151,0.6623
+US,United States,2019,fully open,20948,3,13,3222,62,11941,36189,0.5788
+US,United States,2019,hybrid,7127,5,3,1620,37,7088,15880,0.4488
+US,United States,2020,fully open,25670,1,14,6420,79,16448,48632,0.5278
+US,United States,2020,hybrid,9826,2,6,2609,47,8381,20871,0.4708
+US,United States,2021,fully open,29250,1,27,7328,86,17643,54335,0.5383
+US,United States,2021,hybrid,13751,6,9,2780,78,10749,27373,0.5024
+US,United States,2022,fully open,30143,6,18,6607,47,19499,56320,0.5352
+US,United States,2022,hybrid,17934,14,9,4274,83,14536,36850,0.4867
+US,United States,2023,fully open,32064,7,23,6847,55,20849,59845,0.5358
+US,United States,2023,hybrid,22907,18,24,5547,107,15870,44473,0.5151
+US,United States,2024,fully open,32033,14,45,8847,34,25370,66343,0.4828
+US,United States,2024,hybrid,33267,25,20,8291,137,19178,60918,0.5461
+US,United States,2025,fully open,37218,12,79,9784,68,31530,78691,0.473
+US,United States,2025,hybrid,42866,29,32,8826,133,24274,76160,0.5628
+UY,Uruguay,2019,fully open,25,0,0,3,0,23,51,0.4902
+UY,Uruguay,2019,hybrid,16,0,0,2,0,14,32,0.5
+UY,Uruguay,2020,fully open,32,0,0,3,0,19,54,0.5926
+UY,Uruguay,2020,hybrid,10,0,0,0,0,4,14,0.7143
+UY,Uruguay,2021,fully open,35,0,0,5,1,48,89,0.3933
+UY,Uruguay,2021,hybrid,30,0,0,0,0,10,40,0.75
+UY,Uruguay,2022,fully open,48,0,1,8,0,23,80,0.6
+UY,Uruguay,2022,hybrid,21,0,0,2,0,14,37,0.5676
+UY,Uruguay,2023,fully open,55,0,1,12,0,52,120,0.4583
+UY,Uruguay,2023,hybrid,36,0,0,4,0,10,50,0.72
+UY,Uruguay,2024,fully open,52,0,0,17,0,49,118,0.4407
+UY,Uruguay,2024,hybrid,23,0,0,6,0,8,37,0.6216
+UY,Uruguay,2025,fully open,70,0,0,10,0,59,139,0.5036
+UY,Uruguay,2025,hybrid,39,0,0,11,0,14,64,0.6094
+UZ,Uzbekistan,2019,fully open,8,0,0,0,0,0,8,1
+UZ,Uzbekistan,2019,hybrid,5,0,0,0,0,0,5,1
+UZ,Uzbekistan,2020,fully open,8,0,0,1,0,6,15,0.5333
+UZ,Uzbekistan,2020,hybrid,6,0,0,0,0,0,6,1
+UZ,Uzbekistan,2021,fully open,22,0,0,0,0,7,29,0.7586
+UZ,Uzbekistan,2021,hybrid,12,0,0,0,0,2,14,0.8571
+UZ,Uzbekistan,2022,fully open,19,0,0,3,0,10,32,0.5938
+UZ,Uzbekistan,2022,hybrid,14,0,0,1,1,4,20,0.7
+UZ,Uzbekistan,2023,fully open,22,0,0,3,0,21,46,0.4783
+UZ,Uzbekistan,2023,hybrid,14,0,0,1,0,7,22,0.6364
+UZ,Uzbekistan,2024,fully open,32,0,0,9,0,20,61,0.5246
+UZ,Uzbekistan,2024,hybrid,27,0,0,1,0,8,36,0.75
+UZ,Uzbekistan,2025,fully open,62,0,0,15,0,41,118,0.5254
+UZ,Uzbekistan,2025,hybrid,55,0,0,8,0,8,71,0.7746
+VA,Vatican City,2024,hybrid,0,0,0,0,0,1,1,0
+VA,Vatican City,2025,hybrid,1,0,0,0,0,0,1,1
+VC,St. Vincent & Grenadines,2019,fully open,1,0,0,0,0,0,1,1
+VC,St. Vincent & Grenadines,2020,fully open,0,0,0,1,0,0,1,0
+VC,St. Vincent & Grenadines,2025,fully open,11,0,0,0,0,1,12,0.9167
+VE,Venezuela,2019,fully open,14,0,0,3,0,5,22,0.6364
+VE,Venezuela,2019,hybrid,7,0,0,3,0,3,13,0.5385
+VE,Venezuela,2020,fully open,10,0,0,3,0,5,18,0.5556
+VE,Venezuela,2020,hybrid,4,0,0,1,0,2,7,0.5714
+VE,Venezuela,2021,fully open,19,0,0,2,1,16,38,0.5
+VE,Venezuela,2021,hybrid,9,0,0,3,0,7,19,0.4737
+VE,Venezuela,2022,fully open,16,0,0,1,0,19,36,0.4444
+VE,Venezuela,2022,hybrid,8,0,0,0,0,8,16,0.5
+VE,Venezuela,2023,fully open,23,0,0,5,0,14,42,0.5476
+VE,Venezuela,2023,hybrid,8,0,0,0,0,4,12,0.6667
+VE,Venezuela,2024,fully open,14,0,0,7,0,8,29,0.4828
+VE,Venezuela,2024,hybrid,14,0,0,4,0,7,25,0.56
+VE,Venezuela,2025,fully open,29,0,0,4,0,6,39,0.7436
+VE,Venezuela,2025,hybrid,18,0,0,1,0,7,26,0.6923
+VG,British Virgin Islands,2022,hybrid,0,0,0,0,0,1,1,0
+VG,British Virgin Islands,2025,fully open,0,0,0,0,0,1,1,0
+VI,U.S. Virgin Islands,2019,fully open,1,0,0,0,0,0,1,1
+VI,U.S. Virgin Islands,2019,hybrid,1,0,0,0,0,0,1,1
+VI,U.S. Virgin Islands,2021,fully open,3,0,0,0,0,0,3,1
+VI,U.S. Virgin Islands,2021,hybrid,2,0,0,0,0,0,2,1
+VI,U.S. Virgin Islands,2022,fully open,1,0,0,0,0,1,2,0.5
+VI,U.S. Virgin Islands,2022,hybrid,3,0,0,0,0,0,3,1
+VI,U.S. Virgin Islands,2023,fully open,2,0,0,0,0,1,3,0.6667
+VI,U.S. Virgin Islands,2023,hybrid,0,0,0,2,0,0,2,0
+VI,U.S. Virgin Islands,2024,hybrid,2,0,0,0,0,1,3,0.6667
+VI,U.S. Virgin Islands,2025,fully open,1,0,0,0,0,0,1,1
+VI,U.S. Virgin Islands,2025,hybrid,1,0,0,1,0,0,2,0.5
+VN,Vietnam,2019,fully open,364,0,0,50,2,71,487,0.7474
+VN,Vietnam,2019,hybrid,130,0,0,6,1,52,189,0.6878
+VN,Vietnam,2020,fully open,676,0,0,157,0,174,1007,0.6713
+VN,Vietnam,2020,hybrid,210,0,0,7,0,61,278,0.7554
+VN,Vietnam,2021,fully open,730,0,0,226,1,276,1233,0.5921
+VN,Vietnam,2021,hybrid,240,0,0,13,0,76,329,0.7295
+VN,Vietnam,2022,fully open,749,0,2,178,0,325,1254,0.5973
+VN,Vietnam,2022,hybrid,220,0,0,11,0,80,311,0.7074
+VN,Vietnam,2023,fully open,723,0,0,249,1,512,1485,0.4869
+VN,Vietnam,2023,hybrid,225,0,0,27,0,105,357,0.6303
+VN,Vietnam,2024,fully open,849,0,1,428,3,560,1841,0.4612
+VN,Vietnam,2024,hybrid,260,0,0,42,0,103,405,0.642
+VN,Vietnam,2025,fully open,1053,1,0,537,1,691,2283,0.4612
+VN,Vietnam,2025,hybrid,342,0,0,52,1,95,490,0.698
+VU,Vanuatu,2025,fully open,1,0,0,0,0,0,1,1
+WS,Samoa,2020,fully open,0,0,0,0,0,1,1,0
+WS,Samoa,2020,hybrid,1,0,0,0,0,0,1,1
+WS,Samoa,2021,fully open,1,0,0,0,0,1,2,0.5
+WS,Samoa,2022,hybrid,1,0,0,0,0,1,2,0.5
+WS,Samoa,2023,fully open,1,0,0,1,0,0,2,0.5
+WS,Samoa,2023,hybrid,0,0,0,0,0,1,1,0
+WS,Samoa,2024,fully open,0,0,0,1,0,0,1,0
+WS,Samoa,2025,fully open,2,0,0,0,0,0,2,1
+XK,XK,2019,fully open,13,0,1,2,0,2,18,0.7222
+XK,XK,2019,hybrid,4,0,0,1,0,0,5,0.8
+XK,XK,2020,fully open,14,0,1,0,0,4,19,0.7368
+XK,XK,2020,hybrid,6,0,0,1,0,4,11,0.5455
+XK,XK,2021,fully open,20,0,0,5,0,12,37,0.5405
+XK,XK,2021,hybrid,5,0,0,1,0,3,9,0.5556
+XK,XK,2022,fully open,29,0,0,7,0,20,56,0.5179
+XK,XK,2022,hybrid,10,0,0,0,0,1,11,0.9091
+XK,XK,2023,fully open,32,0,0,10,0,15,57,0.5614
+XK,XK,2023,hybrid,6,0,0,1,0,5,12,0.5
+XK,XK,2024,fully open,36,0,0,12,0,17,65,0.5538
+XK,XK,2024,hybrid,16,0,0,3,0,2,21,0.7619
+XK,XK,2025,fully open,36,0,0,9,0,16,61,0.5902
+XK,XK,2025,hybrid,10,0,0,4,0,1,15,0.6667
+YE,Yemen,2019,fully open,33,0,0,2,0,7,42,0.7857
+YE,Yemen,2019,hybrid,6,0,0,0,0,7,13,0.4615
+YE,Yemen,2020,fully open,64,0,0,10,0,20,94,0.6809
+YE,Yemen,2020,hybrid,13,0,0,0,0,13,26,0.5
+YE,Yemen,2021,fully open,105,0,0,15,0,37,157,0.6688
+YE,Yemen,2021,hybrid,21,0,0,0,0,7,28,0.75
+YE,Yemen,2022,fully open,104,0,0,14,0,29,147,0.7075
+YE,Yemen,2022,hybrid,24,0,0,0,0,10,34,0.7059
+YE,Yemen,2023,fully open,116,0,0,22,0,41,179,0.648
+YE,Yemen,2023,hybrid,13,0,0,2,0,4,19,0.6842
+YE,Yemen,2024,fully open,104,0,0,51,0,70,225,0.4622
+YE,Yemen,2024,hybrid,22,0,0,2,0,2,26,0.8462
+YE,Yemen,2025,fully open,91,0,0,45,0,135,271,0.3358
+YE,Yemen,2025,hybrid,20,0,1,1,0,5,27,0.7407
+ZA,South Africa,2019,fully open,1055,2,0,156,5,316,1534,0.6877
+ZA,South Africa,2019,hybrid,396,0,1,27,3,164,591,0.6701
+ZA,South Africa,2020,fully open,1425,0,1,265,0,582,2273,0.6269
+ZA,South Africa,2020,hybrid,509,0,0,64,3,210,786,0.6476
+ZA,South Africa,2021,fully open,1509,0,0,240,4,586,2339,0.6451
+ZA,South Africa,2021,hybrid,657,0,0,78,4,314,1053,0.6239
+ZA,South Africa,2022,fully open,1637,15,3,213,0,640,2508,0.6527
+ZA,South Africa,2022,hybrid,943,0,0,224,4,487,1658,0.5688
+ZA,South Africa,2023,fully open,1663,10,1,235,2,703,2614,0.6362
+ZA,South Africa,2023,hybrid,1871,0,0,322,2,884,3079,0.6077
+ZA,South Africa,2024,fully open,1970,13,0,481,2,846,3312,0.5948
+ZA,South Africa,2024,hybrid,2553,1,0,610,2,1671,4837,0.5278
+ZA,South Africa,2025,fully open,1990,13,2,460,1,1340,3806,0.5229
+ZA,South Africa,2025,hybrid,2917,0,0,561,6,1870,5354,0.5448
+ZM,Zambia,2019,fully open,41,0,0,2,0,6,49,0.8367
+ZM,Zambia,2019,hybrid,9,0,0,1,0,2,12,0.75
+ZM,Zambia,2020,fully open,52,0,0,3,0,18,73,0.7123
+ZM,Zambia,2020,hybrid,16,0,0,1,0,1,18,0.8889
+ZM,Zambia,2021,fully open,59,0,0,7,0,29,95,0.6211
+ZM,Zambia,2021,hybrid,21,0,0,5,0,5,31,0.6774
+ZM,Zambia,2022,fully open,68,0,0,10,0,18,96,0.7083
+ZM,Zambia,2022,hybrid,12,0,0,2,0,4,18,0.6667
+ZM,Zambia,2023,fully open,78,0,0,13,0,22,113,0.6903
+ZM,Zambia,2023,hybrid,21,0,0,2,0,9,32,0.6562
+ZM,Zambia,2024,fully open,99,0,0,17,0,27,143,0.6923
+ZM,Zambia,2024,hybrid,26,0,0,3,0,5,34,0.7647
+ZM,Zambia,2025,fully open,84,0,0,20,0,69,173,0.4855
+ZM,Zambia,2025,hybrid,29,0,0,3,0,11,43,0.6744
+ZW,Zimbabwe,2019,fully open,84,0,0,3,0,10,97,0.866
+ZW,Zimbabwe,2019,hybrid,21,0,0,0,0,7,28,0.75
+ZW,Zimbabwe,2020,fully open,111,0,0,5,0,23,139,0.7986
+ZW,Zimbabwe,2020,hybrid,30,0,0,2,0,4,36,0.8333
+ZW,Zimbabwe,2021,fully open,125,0,0,12,0,35,172,0.7267
+ZW,Zimbabwe,2021,hybrid,29,0,0,4,0,9,42,0.6905
+ZW,Zimbabwe,2022,fully open,119,2,0,9,0,33,163,0.7301
+ZW,Zimbabwe,2022,hybrid,24,0,0,7,0,8,39,0.6154
+ZW,Zimbabwe,2023,fully open,119,0,0,15,0,30,164,0.7256
+ZW,Zimbabwe,2023,hybrid,30,0,0,5,0,6,41,0.7317
+ZW,Zimbabwe,2024,fully open,113,0,0,25,0,28,166,0.6807
+ZW,Zimbabwe,2024,hybrid,31,0,0,3,0,15,49,0.6327
+ZW,Zimbabwe,2025,fully open,210,0,0,49,0,48,307,0.684
+ZW,Zimbabwe,2025,hybrid,37,0,0,3,0,17,57,0.6491

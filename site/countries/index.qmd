@@ -1,0 +1,30 @@
+---
+pagetitle: "Countries · HOAD"
+format:
+  html:
+    css: [../assets/styles.css, ../assets/components.css]
+    page-layout: full
+    title-block-style: none
+execute:
+  echo: false
+---
+
+```{r}
+#| label: head
+knitr::opts_knit$set(root.dir = normalizePath("../.."))
+```
+
+```{r}
+#| label: page
+suppressPackageStartupMessages({ library(tidyverse); library(ggiraph); library(htmltools) })
+source("R/helpers.R"); source("site/R/components.R")
+page_head("countries")
+```
+
+::: {.oa-page .oa-overview .oa-stub}
+
+# Countries {.unnumbered}
+
+This page moves into this folder next, in the design of the overview. Until then, the draft for Germany is in `draft-v2/country-v2-DE.html`.
+
+:::
