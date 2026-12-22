@@ -65,6 +65,13 @@ WHERE issn_l = ${q(p.issn)}
 ORDER BY pub_year;`,
   },
   {
+    id: 'country-publisher', fields: ['page_country', 'all_publisher'],
+    sql: (p, u) => `-- Open access at ${p.all_publisher || 'all publishers'}, articles with a first author in ${p.country_of(p.page_country)}
+SELECT *
+FROM '${u.figures}${p.page_country}/open-access-by-publisher.csv'${p.all_publisher ? `\nWHERE publisher = ${q(p.all_publisher)}` : ''}
+ORDER BY publisher, pub_year;`,
+  },
+  {
     id: 'country-journals', fields: ['page_country', 'year'],
     sql: (p, u) => `-- Open access by journal, articles with a first author in ${p.country_of(p.page_country)}, ${p.year}
 SELECT *
@@ -134,6 +141,17 @@ FROM '${u.figures}metadata-by-publisher.csv'
 WHERE pub_year = ${p.year} AND cc_licensed > 0
 ORDER BY cc_licensed DESC;`,
   },
+  // Agreements with a page of their own: the tables behind it
+  ...[['agreement-years', 'articles-by-year.csv', 'Articles in the agreements per year', []],
+    ['agreement-institutions', 'open-access-by-institution.csv', 'Articles in the agreement by institution', ['year']],
+    ['agreement-journals', 'open-access-by-journal.csv', 'Articles in the agreement by journal', ['year']],
+    ['agreement-articles', 'articles.parquet', 'Articles in the agreement', ['year']]].map(([id, file, title, fields]) => ({
+    id, fields: ['page_agreement', ...fields],
+    sql: (p, u) => `-- ${title}, ${p.page_agreement_name}${fields.length ? `, ${p.year}` : ''}
+SELECT *
+FROM '${u.figures}agreements/${p.page_agreement}/${file}'${fields.length ? `\nWHERE pub_year = ${p.year}` : ''}
+ORDER BY ${id === 'agreement-articles' ? 'journal, doi' : fields.length ? 'articles DESC' : 'pub_year'};`,
+  })),
   {
     id: 'articles', fields: ['agreement', 'year'],
     sql: (p, u) => `-- Articles covered by ${p.agreement} in ${p.year}, by first author
@@ -232,7 +250,7 @@ export const rorId = (x) => /^(?:https:\/\/ror\.org\/)?(0[a-z0-9]{8})$/.exec(x.t
 const target = (row, column, year) => (parts[column] && Number(row[column]) > 0
   ? { part: column, year: row.pub_year ?? String(year), publisher: row.publisher ?? '', country: row.country_code ?? '', issn: row.issn_l ?? '', ror: rorId(row.ror ?? ''), type: row.issn_l ? '' : row.journal_type?.replace('fully open', 'full_oa') ?? '' }
   : null);
-for (const id of ['publisher', 'country', 'country-licences', 'country-metadata', 'licences', 'journal-table', 'journal', 'country-journals', 'country-journal', 'country-institutions', 'institution']) questions.find((x) => x.id === id).behind = target;
+for (const id of ['publisher', 'country', 'country-licences', 'country-metadata', 'licences', 'journal-table', 'journal', 'country-publisher', 'country-journals', 'country-journal', 'country-institutions', 'institution']) questions.find((x) => x.id === id).behind = target;
 
 const scope = (u) => `scope AS (
   -- publishers with at least 5% of their articles in hybrid journals
@@ -246,7 +264,7 @@ const scope = (u) => `scope AS (
     >= 0.05 * sum(articles)
 )`;
 
-export const behindName = (b, country) => [b.issn ? `ISSN ${b.issn}` : b.ror ? `ROR ${b.ror}` : b.publisher || country(b.country), b.issn && b.country ? country(b.country) : '', b.year, { hybrid: 'hybrid journals', full_oa: 'fully open journals' }[b.type], parts[b.part].name].filter(Boolean).join(', ');
+export const behindName = (b, country) => [b.issn ? `ISSN ${b.issn}` : b.ror ? `ROR ${b.ror}` : b.publisher || country(b.country), (b.issn || b.publisher) && b.country ? country(b.country) : '', b.year, { hybrid: 'hybrid journals', full_oa: 'fully open journals' }[b.type], parts[b.part].name].filter(Boolean).join(', ');
 export const isIssn = (x) => /^\d{4}-\d{3}[\dX]$/.test(x);
 export const isBehind = (b) => Object.hasOwn(parts, b.part ?? '') && /^\d{4}$/.test(b.year) && (!b.issn || isIssn(b.issn)) && (!b.ror || (rorId(b.ror) && b.country));
 

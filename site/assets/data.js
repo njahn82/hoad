@@ -7,7 +7,6 @@ import { colour } from './sql-colours.js';
 const local = (file) => new URL(`duckdb/${file}`, import.meta.url).href;
 const DUCKDB = { module: local('duckdb.mjs'), worker: local('duckdb-browser-eh.worker.js'), wasm: local('duckdb-eh.wasm.gz'), mb: 7 };
 const WHOLE_FILE_MB = 50; // larger files are read in pieces instead
-const ASK_FIRST_MB = 60; // a list that needs more waits for "Run query"
 const ROWS_AT_ONCE = 200; // more follow while scrolling
 
 const $ = (id) => document.getElementById(id);
@@ -34,6 +33,8 @@ function picks() {
     ror: rorId($('f-ror').value) || undefined,
     agreement: optionOf(config.agreements, $('f-agreement').value)?.id,
     issn: isIssn($('f-issn').value.trim().toUpperCase()) ? $('f-issn').value.trim().toUpperCase() : undefined,
+    page_agreement: $('f-page_agreement').value,
+    page_agreement_name: $('f-page_agreement').selectedOptions[0]?.textContent ?? '',
     year: Number($('f-year').value),
     compare: $('f-compare').value,
     behind,
@@ -47,11 +48,12 @@ let backTo = null;
 let marked = null; // the number to point out: { column, row: { column: value } }
 let behind = null; // the number whose articles are listed: { part, year, publisher, country, issn, ror, type, from }
 
+// true if the choices made a query
 function showQuestion({ write = true } = {}) {
   const x = current();
   $('question').querySelector('[value=behind]').hidden = x.id !== 'behind';
   for (const el of document.querySelectorAll('[data-field]')) el.hidden = !x.fields.includes(el.dataset.field);
-  if (!write) return;
+  if (!write) return false;
   const p = picks();
   const bad = x.fields.includes('agreement') && !p.agreement;
   $('f-agreement').setAttribute('aria-invalid', bad);
@@ -62,7 +64,7 @@ function showQuestion({ write = true } = {}) {
   const noRor = x.fields.includes('ror') && !p.ror;
   $('f-ror').setAttribute('aria-invalid', noRor);
   $('ror-hint').hidden = !noRor;
-  if (bad || noIssn || noRor) return;
+  if (bad || noIssn || noRor) return false;
   $('sql').value = x.sql(p, urls);
   const query = new URLSearchParams({ question: x.id });
   for (const f of x.fields) if (p[f]) query.set(f, p[f]);
@@ -77,6 +79,7 @@ function showQuestion({ write = true } = {}) {
   } else guide();
   here = address;
   note();
+  return true;
 }
 let here = '';
 
@@ -110,11 +113,30 @@ function note() {
   if (state() === 'done' && !same) state('old');
   else if (state() === 'old' && same) { state('done'); say(''); }
   $('size').textContent = size ? `Downloads ${megabytes(size)}` : 'No download needed';
+  card();
+}
+
+// The card in the middle of the result: what is loading and how far it is, or that
+// the query waits for Run query
+let progress = null; // { done, total } in bytes; total 0: nothing left to load
+function card() {
+  const now = state(), size = toLoad();
+  $('wait').hidden = !['empty', 'old', 'busy'].includes(now);
+  $('wait-button').textContent = now === 'busy' ? 'Stop' : 'Run query';
+  $('wait-bar').hidden = now !== 'busy';
+  if (now === 'busy') {
+    const p = progress?.total ? progress : null, part = p ? Math.min(1, p.done / p.total) : 1;
+    $('wait-text').textContent = part === 1 ? 'Running the query …' : ['behind', 'articles'].includes(current().id) ? 'Loading the articles …' : 'Loading the data …';
+    if (part === 1) $('wait-bar').removeAttribute('value'); else $('wait-bar').value = part;
+    $('wait-size').textContent = p && part < 1 ? `${num(p.done / 1e6)} of ${num(p.total / 1e6)} MB` : '';
+  } else {
+    $('wait-text').textContent = now === 'old' ? 'The query has changed.' : 'The result appears here.';
+    $('wait-size').textContent = size ? `Downloads ${megabytes(size)}` : '';
+  }
 }
 
 function fromLink() {
   const query = new URLSearchParams(location.hash.slice(1));
-  if (running) running.stop();
   const b = Object.fromEntries(['part', 'year', 'publisher', 'country', 'issn', 'ror', 'type', 'from'].map((k) => [k, query.get(k) ?? '']));
   if (!b.from.startsWith('#question=')) b.from = ''; // only links within this page
   behind = isBehind(b) ? b : null;
@@ -128,23 +150,24 @@ function fromLink() {
     if (['income', 'countries'].includes(query.get('tab'))) keep.set('tab', query.get('tab'));
     if (query.get('wfind')) keep.set('wfind', query.get('wfind').slice(0, 80));
     // &at=countries/DE/ for a page other than the overview
-    const at = /^(?:countries\/(?:[A-Z]{2}\/)?|journals\/)$/.test(query.get('at') ?? '') ? query.get('at') : 'overview/';
+    const at = /^(?:countries\/(?:[A-Z]{2}\/)?|journals\/|agreements\/(?:[a-z-]+\/)?)$/.test(query.get('at') ?? '') ? query.get('at') : 'overview/';
     // the Journals page gets its choices back as they were: j.pub, j.year, …
     if (at === 'journals/') for (const [k, v] of query) if (/^j\.\w+$/.test(k)) keep.set(k.slice(2), v.slice(0, 120));
     backTo = `../${at}${keep.size ? '?' + keep : ''}#${query.get('back')}`;
   }
+  const clicked = query.has('back'); // from a link on another page; the address loses it below
   marked = markIn(query);
   if (query.get('question') === 'behind' && !behind) query.delete('question');
   if (questions.some((x) => x.id === query.get('question'))) $('question').value = query.get('question');
   if (isIssn(query.get('issn') ?? '')) $('f-issn').value = query.get('issn');
   if (rorId(query.get('ror') ?? '')) $('f-ror').value = query.get('ror');
-  for (const f of ['publisher', 'all_publisher', 'country', 'page_country', 'year', 'compare']) {
+  for (const f of ['publisher', 'all_publisher', 'country', 'page_country', 'page_agreement', 'year', 'compare']) {
     const v = query.get(f);
     if (v && [...$('f-' + f).options].some((o) => o.value === v)) $('f-' + f).value = v;
   }
   const agreement = config.agreements.find((x) => x.id === query.get('agreement'));
   if (agreement) $('f-agreement').value = agreement.label;
-  showQuestion();
+  return showQuestion() && clicked;
 }
 
 // ---- DuckDB ---------------------------------------------------------------------
@@ -177,6 +200,7 @@ async function start() {
   // Add-ons come from this site too, never from duckdb.org. Only Parquet is there.
   await conn.query(`SET custom_extension_repository = '${local('').replace(/\/$/, '')}'`);
   engine = { db, worker, conn };
+  if (progress) progress.done += DUCKDB.mb * 1e6;
   return engine;
 }
 
@@ -196,14 +220,23 @@ async function load(url, signal) {
     say(`${file} is large and is read in pieces. This can take a while …`);
     return;
   }
+  const chunks = [];
+  const mine = progress;
+  for (const reader = response.body.getReader(); ;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value);
+    mine.done += value.length;
+    if (mine === progress) card();
+  }
   const name = `f${loaded.size}_${file}`;
-  await engine.db.registerFileBuffer(name, new Uint8Array(await response.arrayBuffer()));
+  await engine.db.registerFileBuffer(name, new Uint8Array(await new Blob(chunks).arrayBuffer()));
   loaded.set(url, name);
 }
 
 // ---- Run ------------------------------------------------------------------------
 
-let running = null; // { stop }
+let running = null; // { stop, ended }
 let shownSql = ''; // the query that produced the table on screen
 let shown = null; // its result: { columns, rows so far, total, table in DuckDB, sort, from, behind }
 const earlier = new Map(); // complete results by address, for the way back
@@ -217,6 +250,7 @@ function state(next) {
   if (next === 'done') watch();
   if (next === 'old') say('Query changed. Run it to update.');
   if (next === 'empty' || next === 'error') $('count').textContent = '';
+  card();
 }
 // Both panes fit the window; scroll only if they are partly outside it
 function reveal() {
@@ -229,9 +263,11 @@ const say = (text) => { $('status').textContent = text; };
 async function run() {
   if (running) return running.stop();
   const abort = new AbortController();
+  let end;
   const stopped = new Promise((_, reject) => {
-    running = { stop: () => { abort.abort(); reject(new DOMException('', 'AbortError')); } };
+    running = { stop: () => { abort.abort(); reject(new DOMException('', 'AbortError')); }, ended: new Promise((resolve) => { end = resolve; }) };
   });
+  progress = { done: 0, total: toLoad() };
   $('run').textContent = 'Stop';
   state('busy');
   $('count').textContent = '';
@@ -272,6 +308,18 @@ async function run() {
   running = null;
   $('run').textContent = 'Run query';
   note();
+  end();
+}
+
+// Another question was chosen: stop what is running, then start the new one if it
+// was clicked, or if it needs nothing from outside this site. Everything else waits
+// for Run query, as it loads data from Hugging Face. On a phone the form is hidden.
+let turns = 0;
+async function next(clicked) {
+  const turn = ++turns;
+  while (running) { const { stop, ended } = running; stop(); await ended; }
+  if (turn !== turns || state() === 'done' || !$('query-form').getClientRects().length) return;
+  if (clicked || filesIn($('sql').value).every((u) => u.startsWith(urls.figures) || loaded.has(u))) run();
 }
 
 async function query(signal) {
@@ -370,7 +418,7 @@ function present(result) {
 
 // Where the charts are on the overview
 const CHAPTER = { 'chart-open': 'open', 'chart-licences': 'licences', 'chart-publishers': 'open', 'chart-countries': 'who', 'chart-metadata': 'metadata' };
-const BACK = [...new Set([...Object.values(CHAPTER), 'compare', 'publishers', 'agreements', 'map', 'journals', 'institutions'])];
+const BACK = [...new Set([...Object.values(CHAPTER), 'compare', 'publishers', 'agreements', 'map', 'journals', 'institutions', 'articles'])];
 
 // The line above a result: how to get to the articles, and back
 function guide() {
@@ -395,6 +443,7 @@ function guide() {
       back.textContent = backTo.startsWith('../overview/') ? '← Back to the overview' : '← Back to the country page';
       if (backTo.startsWith('../journals/')) back.textContent = '← Back to the journals';
       if (backTo.startsWith('../countries/#') || backTo.startsWith('../countries/?')) back.textContent = '← Back to all countries';
+      if (backTo.startsWith('../agreements/')) back.textContent = /^\.\.\/agreements\/[a-z]/.test(backTo) ? '← Back to the agreement page' : '← Back to the agreements';
       line.append(back);
     }
     if (shown.behind) line.append('Select a number to list its articles.');
@@ -402,15 +451,14 @@ function guide() {
   line.hidden = !line.childNodes.length || (['empty', 'error'].includes(state()) && x.id !== 'behind');
 }
 
-// A number was selected: write the query for its articles and run it, unless the
-// download is large. Lists by country need two article files of 30 to 45 MB.
+// A number was selected: write the query for its articles and run it. Lists by
+// country need two article files of 30 to 45 MB; the card shows the progress.
 function list(target, mark) {
   const from = shown.from + markLink(mark);
   history.replaceState(null, '', from); // the way back points out this number
   history.pushState(null, '', '#' + new URLSearchParams({ question: 'behind', ...target, from }));
   fromLink();
-  if (toLoad() > ASK_FIRST_MB * 1e6) say(`This list needs ${megabytes(toLoad())}. Press Run query to load it.`);
-  else run();
+  next(true);
 }
 
 const isNumeric = (c) => /INT|DOUBLE|FLOAT|DECIMAL/.test(c.type);
@@ -518,23 +566,21 @@ if ('CommandEvent' in window) {
 // ---- Wiring ------------------------------------------------------------------------
 
 $('query-form').addEventListener('submit', (e) => { e.preventDefault(); run(); });
-$('query-form').addEventListener('change', (e) => { if (e.target.id !== 'sql') { marked = null; showQuestion(); } });
+$('query-form').addEventListener('change', (e) => { if (e.target.id !== 'sql') { marked = null; if (showQuestion()) next(false); } });
+$('wait-button').addEventListener('click', run);
 $('sql').addEventListener('input', () => { note(); guide(); });
 $('sql').addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !running) { e.preventDefault(); run(); }
 });
 $('download').addEventListener('click', download);
-// Arriving from a link (a publisher in the overview table, say): run the query
-// at once, if the chart has not already given the numbers and it needs only the
-// files of this site. Queries on the full release wait for Run query, as they
-// load data from Hugging Face.
+// Arriving from a link (a publisher in the overview table, say): run the query at
+// once, if the chart has not already given the numbers. A reloaded or shared address
+// runs only if it needs just the files of this site.
 function arrive() {
   if (!location.hash.includes('question=')) return;
-  fromLink();
-  const sql = $('sql').value;
-  if (!sql || state() === 'done' || running) return;
-  if (filesIn(sql).every((u) => u.startsWith(urls.figures))) run();
+  const clicked = fromLink();
+  if ($('sql').value) next(clicked);
 }
 addEventListener('hashchange', arrive);
-$('run').disabled = false;
+$('run').disabled = $('wait-button').disabled = false;
 if (location.hash.includes('question=')) arrive(); else fromLink();

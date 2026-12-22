@@ -5,26 +5,86 @@ format:
     css: [../assets/styles.css, ../assets/components.css]
     page-layout: full
     title-block-style: none
+    html-table-processing: none
 execute:
   echo: false
+  warning: false
+  message: false
 ---
 
 ```{r}
-#| label: head
+#| label: root
 knitr::opts_knit$set(root.dir = normalizePath("../.."))
 ```
 
 ```{r}
-#| label: page
-suppressPackageStartupMessages({ library(tidyverse); library(ggiraph); library(htmltools) })
-source("R/helpers.R"); source("site/R/components.R")
-page_head("agreements")
+#| label: setup
+library(tidyverse)
+library(ggiraph)
+library(bslib)
+library(htmltools)
+source("R/theme_goe.R")
+years <- 2019:2025
+y0 <- min(years); y1 <- max(years)
+source("R/helpers.R")
+source("R/portfolio.R")
+source("site/R/components.R")
+release <- jsonlite::fromJSON("my_data/jn_release.json")$release
 ```
 
-::: {.oa-page .oa-overview .oa-stub}
+```{r}
+#| label: data
+d <- agreement_pages |> mutate(run = lapply(page, agreement_data, "agreements"), by_year = lapply(page, agreement_data, "articles-by-year"))
+n_pub <- nrow(figure_data("chart-publishers"))
+across <- lapply(seq_len(nrow(d)), \(i) list(page = d$page[i], name = d$publisher[i]))
+n_inst <- agreement_pages$page |> lapply(\(p) filter(agreement_data(p, "open-access-by-institution"), pub_year == y1)$ror) |> unlist() |> n_distinct()
+listed <- "first author at an institution on the agreement's list, journal on its list"
+```
 
-# Agreements {.unnumbered}
+```{r}
+#| label: page
+page_head("agreements")
+tables_js
+```
 
-This page moves into this folder next, in the design of the overview, with one folder per agreement, for example `agreements/els2023deal/`. Until then, the drafts are in `draft-v2/`.
+::: {.oa-page}
+
+::: {.oa-overview}
+
+# Open access in agreements by publisher, `r y1` {.unnumbered}
+
+[Pages so far: the DEAL agreements in Germany with `r knitr::combine_words(d$publisher, oxford_comma = FALSE)`. Independent analysis of publisher-provided open access, based on open research information.]{.oa-lede}
+
+```{r}
+#| label: publishers
+tagList(
+  div(class = "oa-draft", "Draft. The figures are provisional."),
+  div(id = "publishers",
+    p(class = "oa-intro", "An agreement and the one that continues it share a page. Click a publisher for its page."),
+    list_key(),
+    pages_table(d),
+    use_data(NULL, sprintf("Articles in the agreement: %s. An article on the lists of two agreements counts in both, so the rows do not add up. Institutions and journals listed: latest agreement. Lists differ in how they name institutes and hospitals, so a shorter list does not mean that fewer institutions take part.", listed), release,
+      limit = HTML(sprintf('Other agreements in Germany are listed on the <a href="%scountries/DE/#agreements">Germany</a> page.', site_root)))))
+```
+
+:::
+
+```{r}
+#| label: chapters
+tagList(
+  lists_data("DE", 20, folder = "agreements", agreement = TRUE, across = across),
+  div(class = "oa-chapters",
+  chapter("institutions",
+    sprintf("Open access by institution, %d", y1),
+    sprintf("All %s institutions with articles in these agreements, listed by number of articles. On the right: open access by publisher. Click a row for the publishers side by side.", comma(n_inst)),
+    country_list("Search institutions"),
+    use_data(setNames(file.path("agreements", d$page, "open-access-by-institution"), d$publisher), sprintf("Articles in the agreements: %s. An article on the lists of two agreements counts twice. An article with several listed institutions counts once for each. University hospitals with an entry of their own are listed on their own. Mini columns: the years of all agreements together.", listed), release,
+      limit = "Institution names come from the agreement lists and can be wrong.")),
+  how_block(release, n_pub, y0, y1, character(), leave_out = c("Publishers", "Income groups", "OpenAlex", "Countries", "Licences and metadata"),
+    intro = sprintf("Research articles and reviews, %d to %d.", y0, y1),
+    extra = tagList(
+      div(tags$b("Related agreements"), p("Consecutive agreements of the same consortium and publisher share a page, so the years run through. Agreements of the same consortium with other publishers stand side by side here. Agreements for other journals or by single institutions are named on the page of the publisher, but not added.")))),
+  tip_js))
+```
 
 :::

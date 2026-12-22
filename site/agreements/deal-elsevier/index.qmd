@@ -1,0 +1,24 @@
+---
+pagetitle: "DEAL and Elsevier | HOAD"
+format:
+  html:
+    css: [../../assets/styles.css, ../../assets/components.css]
+    page-layout: full
+    title-block-style: none
+    html-table-processing: none
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: agreement
+# The page itself is in ../_agreement.qmd. For another one: copy this folder, change
+# the code here and the title above, and add a row to `agreement_pages` in
+# site/R/components.R and site/R/figures.R and the page to _quarto.yml
+knitr::opts_knit$set(root.dir = normalizePath("../../.."))
+page <- "deal-elsevier"
+```
+
+{{< include ../_agreement.qmd >}}

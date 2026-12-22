@@ -9,6 +9,9 @@ project:
     - countries/index.qmd
     - countries/DE/index.qmd
     - agreements/index.qmd
+    - agreements/deal-elsevier/index.qmd
+    - agreements/deal-springer-nature/index.qmd
+    - agreements/deal-wiley/index.qmd
     - journals/index.qmd
     - data/index.qmd
   resources:

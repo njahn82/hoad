@@ -143,7 +143,11 @@ tagList(
     div(class = "oa-who-key", key_row(Subscription = pal[["closed"]], `Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]]), span("Mini columns: articles per year, scaled per row.")),
     who_data(pub_years, all_totals = transmute(all, pub_year, all_total = total)),
     who_table(pub_years, transmute(all, pub_year, all_total = total), "Publisher", NULL, "pub-table", "Search publishers"),
-    use_data(file.path(home, "open-access-by-publisher"), by_year_text, release, paste0(query("country-publishers", "publishers"), "&year=", y1), limit = limit)),
+    use_data(file.path(home, "open-access-by-publisher"), by_year_text, release, paste0(query("country-publishers", "publishers"), "&year=", y1), limit = limit),
+    h3(class = "oa-sub", sprintf("Change in articles by publisher, up to %d", y1)),
+    p(class = "oa-intro", sprintf("Change in articles from %s by journal type between a year you choose and %d, for all publishers and for each publisher, with its open access share in %d. Click a publisher for its numbers and articles.", the_country(home), y1, y1)),
+    change_block(all, pub_years, country = home, back = "publishers"),
+    use_data(file.path(home, "open-access-by-publisher"), by_year_text, release, sprintf("question=country-publisher&page_country=%s&back=publishers&%s", home, at))),
 
   chapter("journals",
     sprintf("Open access by journal, %d", y1),

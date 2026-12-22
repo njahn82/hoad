@@ -1,6 +1,7 @@
-// Journals and institutions of a country page. Each section reads one packed file,
-// figures/<CC>/journals.json.gz or institutions.json.gz (written by R/figures.R),
-// when the reader comes near it. The search filters the table; for institutions it
+// Journals and institutions of a country page or an agreement page. Each section reads
+// one packed file, journals.json.gz or institutions.json.gz in figures/<CC>/ or
+// figures/agreements/<page>/ (written by R/figures.R). The page Agreements reads the
+// institutions of several agreement pages and puts them side by side. They load when the reader comes near it. The search filters the table; for institutions it
 // also marks the dots above it.
 (() => {
   const D = JSON.parse(document.getElementById('lists-data').textContent);
@@ -17,15 +18,16 @@
     ['oa', 'Open access', 'num', (r) => `<b>${P(r.h + r.f, r.n)}</b>`, (r) => (r.h + r.f) / r.n],
   ];
   const last = [
-    ['listed', 'Listed in an agreement', grey, (r) => P(r.l, r.n), (r) => r.l / r.n],
+    // on an agreement page every article is listed
+    ...(D.agreement ? [] : [['listed', 'Listed in an agreement', grey, (r) => P(r.l, r.n), (r) => r.l / r.n]]),
     ['repo', 'Repository only', grey, (r) => P(r.r, r.n), (r) => r.r / r.n],
   ];
   const type = (y) => (full(y) ? 'Fully open access' : 'Hybrid');
   const KIND = {
     journals: {
-      file: 'journals', question: 'country-journal', field: 'issn',
+      file: 'journals', question: 'country-journal', field: 'issn', param: 'issn',
       columns: (J, name) => [name('Journal'),
-        ['pub', 'Publisher', 'oa-jpub', (r) => esc(J.pubs[J.p[r.j]]), (r) => J.pubs[J.p[r.j]]],
+        ...(D.agreement ? [] : [['pub', 'Publisher', 'oa-jpub', (r) => esc(J.pubs[J.p[r.j]]), (r) => J.pubs[J.p[r.j]]]]),
         ['type', 'Journal type', 'oa-jkind', (r) => `<i style="background:${full(r) ? D.col.full_oa : D.col.open}"></i>${type(r)}`, (r) => type(r)],
         articles, ...shares, ...last],
       years: [['Journal type', '', type]],
@@ -33,7 +35,7 @@
       hay: (J, j) => `${J.t[j]} ${J.pubs[J.p[j]]} ${J.i[j]} ${J.o[j]}`,
     },
     institutions: {
-      file: 'institutions', question: 'institution', field: 'ror',
+      file: 'institutions', question: 'institution', field: 'ror', param: 'inst',
       columns: (J, name) => [name('Institution'), articles, ...shares,
         ['hyb', 'Hybrid', 'num', (r) => P(r.h, r.n), (r) => r.h / r.n], ['full', 'Fully open access', 'num', (r) => P(r.f, r.n), (r) => r.f / r.n], ...last],
       years: [['Hybrid', 'num', (y) => P(y.h, y.n)], ['Fully open access', 'num', (y) => P(y.f, y.n)]],
@@ -41,6 +43,23 @@
       hay: (J, j) => `${J.t[j]} ${J.o[j]} ${J.i[j]}`,
     },
   };
+  if (D.across) {
+    // one row per institution, its years added up over the publishers
+    KIND.institutions.columns = (J, name) => [name('Institution'), articles, ...shares,
+      ...D.across.map((p, k) => { const y = (r) => J.part(r.j, k); return [`p${k}`, p.name, `num oa-jpart${k ? '' : ' first'}`, (r) => (y(r).n ? P(y(r).h + y(r).f, y(r).n) : '–'), (r) => (y(r).n ? (y(r).h + y(r).f) / y(r).n : -1)]; }), ...last];
+  }
+  function joined(files) {
+    const J = { years: files[0].years, t: [], i: [], o: [], parts: [], names: [] }, at = new Map();
+    files.forEach((F, k) => F.i.forEach((id, f) => {
+      if (!at.has(id)) { at.set(id, J.i.push(id) - 1); J.t.push(F.t[f]); J.o.push(''); J.parts.push([]); J.names.push([]); }
+      const j = at.get(id);
+      J.o[j] += ` ${F.t[f]} ${F.o[f]}`; J.names[j][k] = F.t[f];
+      J.parts[j][k] = F.v[f].split(';');
+    }));
+    J.part = (j, k) => unpack(J.parts[j][k]?.[J.years.indexOf(D.year)]);
+    J.v = J.parts.map((p) => J.years.map((_, y) => p.reduce((sum, v) => (v[y] ?? '').split(',').reduce((s, n, i) => { s[i] = (s[i] ?? 0) + Number(n); return s; }, sum), []).join(',')).join(';'));
+    return J;
+  }
   const articles = ['n', `Articles, ${D.year}`, 'num', (r) => C(r.n), (r) => r.n];
 
   function start(section) {
@@ -50,7 +69,7 @@
     const q = new URLSearchParams(location.hash === `#${kind}` ? location.search : '');
     find.value = q.get('find') ?? '';
 
-    load(`${D.root}figures/${D.country}/${K.file}.json.gz`).then((J) => {
+    (D.across ? Promise.all(D.across.map((p) => load(`${D.root}figures/agreements/${p.page}/${K.file}.json.gz`))).then(joined) : load(`${D.root}figures/${D.folder}/${K.file}.json.gz`)).then((J) => {
       const now = J.years.indexOf(D.year), per = [];
       const yearsOf = (j) => (per[j] ??= J.v[j].split(';').map(unpack));
       const all = J.t.flatMap((t, j) => { const y = yearsOf(j)[now]; return y.n ? [{ j, name: t, ...y }] : []; });
@@ -60,21 +79,26 @@
       const pages = pager(scroll, () => draw());
       pages.page = Math.max(0, (parseInt(q.get('page'), 10) || 1) - 1);
 
+      // on an agreement page a name leads to its articles further down, see articles.js
+      const here = (j) => `<a href="?${K.param}=${J.i[j]}#articles" data-${K.param}="${J.i[j]}"`;
       const link = (j) => `${D.root}data/#question=${K.question}&page_country=${D.country}&${K.field}=${J.i[j]}&back=${kind}&at=countries/${D.country}/` +
         (find.value.trim() ? `&find=${encodeURIComponent(find.value.trim())}` : '') + (pages.page ? `&page=${pages.page + 1}` : '');
-      const name = (title) => ['name', title, 'oa-jname', (r) => `<button type="button" class="oa-jopen" aria-expanded="${open.has(r.j)}" aria-label="Every year"></button><a href="${esc(link(r.j))}" title="${esc(r.name)}">${esc(r.name)}</a>`, (r) => r.name];
+      const name = (title) => ['name', title, 'oa-jname', (r) => `<button type="button" class="oa-jopen" aria-expanded="${open.has(r.j)}" aria-label="${D.across ? 'By publisher' : 'Every year'}"></button>${D.across ? '<span' : D.agreement ? here(r.j) : `<a href="${esc(link(r.j))}"`} title="${esc(r.name)}">${esc(r.name)}</${D.across ? 'span' : 'a'}>`, (r) => r.name];
       const columns = K.columns(J, name);
       const words = () => fold(find.value).split(/\s+/).filter(Boolean);
       const spark = (j) => trend(J.t[j], yearsOf(j).map((y) => [y.n, y.n - y.h - y.f, y.h, y.f]), { years: J.years, lab: D.lab, col: D.col });
 
       function perYear(j) {
         const cols = [...K.years, ['Articles', 'num', (y) => C(y.n)], ['Subscription', 'num', (y) => P(y.n - y.h - y.f, y.n)], ['Open access', 'num', (y) => `<b>${P(y.h + y.f, y.n)}</b>`],
-          ['Listed in an agreement', grey, (y) => P(y.l, y.n)], ['Repository only', grey, (y) => P(y.r, y.n)]];
+          ...(D.agreement ? [] : [['Listed in an agreement', grey, (y) => P(y.l, y.n)]]), ['Repository only', grey, (y) => P(y.r, y.n)]];
         // articles first, then the parts of open access
         if (kind === 'institutions') cols.unshift(...cols.splice(2, 3));
-        const body = yearsOf(j).map((y, i) => (y.n ? `<tr><td>${J.years[i]}</td>${cols.map(([, cls, f]) => `<td class="${cls}">${f(y)}</td>`).join('')}</tr>` : ''));
-        return `<p class="oa-jissn">${K.about(J, j)}<a href="${esc(link(j))}">Numbers and articles in the data viewer</a></p>` +
-          `<table class="oa-drill"><thead><tr><th>Year</th>${cols.map(([t, cls]) => `<th class="${cls.replace('num', '').trim()}">${t}</th>`).join('')}</tr></thead><tbody>${body.reverse().join('')}</tbody></table>`;
+        // the newest year first, or one row per publisher
+        const lines = D.across ? D.across.map((p, k) => [J.part(j, k), `<a href="${p.page}/?find=${encodeURIComponent(J.names[j][k] ?? '')}#institutions">${esc(p.name)}</a>`]).reverse() : yearsOf(j).map((y, i) => [y, J.years[i]]);
+        const body = lines.map(([y, first]) => (y.n ? `<tr><td>${first}</td>${cols.map(([, cls, f]) => `<td class="${cls}">${f(y)}</td>`).join('')}</tr>` : ''));
+        const more = D.across ? `Articles in ${D.year}. A publisher leads to every year.` : D.agreement ? `${here(j)}>Articles in ${D.year}</a>` : `<a href="${esc(link(j))}">Numbers and articles in the data viewer</a>`;
+        return `<p class="oa-jissn">${K.about(J, j)}${more}</p>` +
+          `<table class="oa-drill"><thead><tr><th>${D.across ? 'Publisher' : 'Year'}</th>${cols.map(([t, cls]) => `<th class="${cls.replace('num', '').trim()}">${t}</th>`).join('')}</tr></thead><tbody>${body.reverse().join('')}</tbody></table>`;
       }
 
       function draw() {
@@ -161,6 +185,9 @@
       table.tBodies[0].innerHTML = `<tr><td>${/^https?:$/.test(location.protocol) ? 'The table could not be loaded. Please reload the page.' : 'This page was opened as a file. Browsers only load this table from a web address.'}</td></tr>`;
     });
   }
+
+  // mini columns in a table written by R
+  for (const td of document.querySelectorAll('td[data-trend]')) td.innerHTML = trend(td.dataset.name, JSON.parse(td.dataset.trend), { years: Array.from({ length: 7 }, (_, i) => D.year - 6 + i), lab: D.lab, col: D.col });
 
   const near = new IntersectionObserver((seen) => {
     for (const x of seen) if (x.isIntersecting) { near.unobserve(x.target); start(x.target); }
