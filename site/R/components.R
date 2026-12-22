@@ -181,10 +181,12 @@ link_cards <- function(...) {
 chapter <- function(id, title, intro, ...) tags$section(id = id, class = "oa-chapter",
   h2(title), p(class = "oa-intro", intro), ...)
 
-# Wide chart for the desktop, narrow one for the phone; CSS shows one of them
+# Wide chart for the desktop, narrow one for the phone and, on a wider canvas,
+# for the tablet; CSS shows one of them
 # `alt` describes the chart for screen readers, which skip the text inside it
-both <- function(f, h, h_narrow = h, hover = hover_bar, w = 9, w_narrow = 4.2, class = NULL, alt = "Chart") tagList(
+both <- function(f, h, h_narrow = h, h_medium = h, hover = hover_bar, w = 9, w_narrow = 4.2, class = NULL, alt = "Chart") tagList(
   div(class = paste("oa-wide", class), role = "img", `aria-label` = alt, chapter_girafe(f("wide"), w = w * 7 / 6, h = h * 7 / 6, hover = hover)),
+  div(class = paste("oa-medium", class), role = "img", `aria-label` = alt, chapter_girafe(f("narrow"), w = 7, h = h_medium, hover = hover)),
   div(class = paste("oa-narrow", class), role = "img", `aria-label` = alt, chapter_girafe(f("narrow"), w = w_narrow, h = h_narrow, hover = hover)))
 # Wide charts are drawn 10.5 in wide and shown about 1072 px wide: text size 3 (mm)
 # and base size 10 (pt) come out at 12 px, the size of labels in the HTML

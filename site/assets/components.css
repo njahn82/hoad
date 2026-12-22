@@ -11,12 +11,24 @@ a.oa-wordmark { color: inherit; text-decoration: none; }
 .oa-toc a { color: var(--oa-muted); text-decoration: none; border-bottom: 1px solid var(--oa-hair); }
 .oa-toc a:hover { color: var(--oa-ink); border-color: var(--oa-ink); }
 
-/* Each chart is drawn twice, so the text stays readable on a phone */
-.oa-narrow { display: none; }
+/* A large chart is drawn three times, so its text stays readable on a tablet and a phone */
+.oa-narrow, .oa-medium { display: none; }
+@media (min-width: 641px) and (max-width: 960px) {
+  .oa-wide { display: none; }
+  .oa-medium { display: block; }
+}
 @media (max-width: 640px) {
   .oa-wide { display: none; }
   .oa-narrow { display: block; }
+  div.oa-narrow[role="img"] { max-width: 340px; }
   .oa-page h1 { font-size: 22px; }
+}
+/* Text in a chart grows with the chart. With fewer than four small charts in a
+   row they get wider, so their width is capped and their labels stay near 12 px.
+   6.8pt is the label size in the SVG; the shares in the licence columns are smaller */
+@media (max-width: 1100px) {
+  .oa-q-chart { max-width: 300px; }
+  .oa-q-chart svg text[font-size^="6.8"] { font-size: 7.8px; }
 }
 
 .oa-overview .oa-lede { margin-bottom: 20px; }
@@ -259,6 +271,11 @@ html.oa-zoomed body { overflow: hidden; }
 .oa-chg-track::before { content: ""; position: absolute; left: var(--z); top: -12px; bottom: -12px; border-left: 1px solid var(--oa-ink); }
 .oa-chg-track i { position: absolute; top: 10px; bottom: 10px; }
 .oa-chg-track b { position: absolute; top: 50%; transform: translateY(-50%); font-size: 14px; white-space: nowrap; }
+@media (max-width: 640px) {
+  .oa-chg-row { grid-template-columns: 9.2em 1fr; font-size: 13px; }
+  .oa-chg-track { margin-right: 30px; }  /* room for the numbers beside the bars */
+  .oa-chg-track b { font-size: 13px; }
+}
 .oa-chg-scroll { overflow-x: auto; }
 /* fixed widths, so the columns stay in place from page to page */
 .oa-chg-scroll .oa-chg-table { table-layout: fixed; min-width: 600px; }
