@@ -12,7 +12,7 @@ Started 21 December 2026 from the drafts in `../draft-v2/` and the style guide i
 | `agreements/` | `agreements/index.qmd` | placeholder; one folder per agreement planned, e.g. `agreements/els2023deal/` |
 | `journals/` | `journals/index.qmd` | placeholder |
 
-`index.qmd` at the top sends visitors to `overview/`. Shared files: `assets/` (CSS, Data page scripts, DuckDB), `figures/` (chart tables, CC0), `sql/` (the SQL behind each chart), `R/` (build scripts and page parts, not published).
+`index.qmd` at the top sends visitors to `overview/`. Shared files: `assets/` (CSS, the Public Sans font, Data page scripts, DuckDB), `figures/` (chart tables, CC0), `sql/` (the SQL behind each chart), `R/` (build scripts and page parts, not published).
 
 ## Look at it
 
