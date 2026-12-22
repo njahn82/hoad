@@ -216,11 +216,12 @@ by_size <- function(size, wide, narrow, small = narrow) switch(size, wide = wide
 
 # ---- Charts. Each returns function(size): "wide", "narrow" or "small" ----------
 
-# Open above the line, closed below, per year. `start`: date the agreement began.
-# Several agreements: vectors, with one label each.
+# Open above the line, closed below, per year. `start`, `end`: dates of the
+# agreements on the page, as vectors, with one label each. A light grey area behind
+# the columns shows the time of each, with its name and years at the top.
 # `question`: makes each part clickable, see to_number()
 # `h_wide`: height of the wide chart in inches, so the labels keep their spacing
-split_chart <- function(by_year, start = NULL, start_label = "agreement", question = NULL, h_wide = 4.2) {
+split_chart <- function(by_year, start = NULL, end = NULL, start_label = "agreement", question = NULL, h_wide = 4.2) {
   yy <- sort(by_year$pub_year); a <- min(yy); z <- max(yy)
   long <- by_year |> select(pub_year, all_of(names(part_col))) |> pivot_longer(-pub_year, names_to = "part", values_to = "n")
   up <- long |> filter(part %in% open_parts) |> arrange(pub_year, match(part, open_parts)) |>
@@ -238,11 +239,13 @@ split_chart <- function(by_year, start = NULL, start_label = "agreement", questi
     shown <- if (size == "small") filter(by_year, pub_year %in% c(a, z)) else by_year
     p <- ggplot(b)
     if (!is.null(start)) {
-      x <- as.integer(format(start, "%Y")) + (as.integer(format(start, "%j")) - 1) / 365 - 0.5
-      over <- if (length(start) > 1) 1.2 else 1.02  # above the shares of the years before
-      p <- p + annotate("segment", x = x, xend = x, y = -low, yend = top * over, colour = ref_col, linewidth = 0.4)
-      right <- x < a + by_size(size, -0.3, 0.7)  # no room for the label on the left
-      if (size != "small") p <- p + annotate("text", x = x + if_else(right, 0.08, -0.08), y = top * over, label = start_label, hjust = if_else(right, 0, 1), vjust = 1, size = fs, colour = ref_col, family = plot_font)
+      at <- \(d) as.integer(format(d, "%Y")) + (as.integer(format(d, "%j")) - 1) / 365 - 0.5
+      y <- top + span * by_size(size, 0.21, 0.23, 0.02)  # room for the name above the shares
+      # a white gap between two agreements in a row; to the edge if one runs on
+      run <- tibble(from = at(start) + 0.02, to = pmin(at(end) - 0.02, z + 0.42),
+                    label = sprintf("%s\n%s to %s", start_label, format(start, "%Y"), format(end, "%Y")))
+      p <- p + geom_rect(data = run, aes(xmin = from, xmax = to), ymin = -low - span * 0.02, ymax = y, fill = "#F3F3F3")
+      if (size != "small") p <- p + geom_text(data = run, aes(x = from + 0.07, label = label), y = y - span * 0.018, hjust = 0, vjust = 1, lineheight = 1, size = fs, colour = ink, family = plot_font)
     }
     p <- p +
       geom_rect(data = filter(b, n > span * 0.004), aes(xmin = pub_year - 0.33, xmax = pub_year + 0.33, ymin = lo + g, ymax = hi - g, fill = part)) +
@@ -256,11 +259,9 @@ split_chart <- function(by_year, start = NULL, start_label = "agreement", questi
         data = filter(b, n > 0) |> left_join(select(by_year, pub_year, tooltip), by = "pub_year") |>
           mutate(tooltip = paste0(tooltip, click_hint), go = to_number(question, part_column[part], pub_year = pub_year)),
         aes(xmin = pub_year - 0.33, xmax = pub_year + 0.33, ymin = lo, ymax = hi, tooltip = tooltip, data_id = paste(pub_year, part), onclick = go), fill = "transparent")) +
-      # white behind the number, so the start line does not cross it
-      geom_label(data = shown, aes(pub_year, oa, label = pct(oa / total)), vjust = -0.15, fontface = "bold", size = fs, colour = ink, fill = "white",
-                 linewidth = 0, label.padding = unit(1.2, "pt"), family = plot_font) +
+      geom_text(data = shown, aes(pub_year, oa, label = pct(oa / total)), vjust = -0.5, fontface = "bold", size = fs, colour = ink, family = plot_font) +
       scale_fill_manual(values = part_col) +
-      scale_y_continuous(breaks = c(0, grid_y), labels = \(x) fmt_axis(abs(x)), expand = expansion(mult = c(0.02, by_size(size, 0.1, 0.1, 0.16)))) +
+      scale_y_continuous(breaks = c(0, grid_y), labels = \(x) fmt_axis(abs(x)), expand = expansion(mult = if (is.null(start)) c(0.02, by_size(size, 0.1, 0.1, 0.16)) else c(0, 0))) +
       theme_chapter(by_size(size, 10, 9, 10.7)) +
       theme(panel.grid.major = element_blank(), axis.line.x = element_blank(), axis.ticks.x = element_blank())
     if (size == "small") {
@@ -617,19 +618,20 @@ licence_chart <- function(d, question = NULL) {
 
 # Licences per year by journal type, for all publishers or the one the reader
 # picks; drawn in the browser by assets/licences.js. `all`: chart-licences,
-# `pubs`: licences-by-publisher. `country`: code of the country on a country page
-licence_block <- function(all, pubs, n_pub, country = NULL) {
-  pubs <- mutate(pubs, other_cc = cc_by_sa + cc_by_nd + cc_by_nc + cc_by_nc_sa) |> filter(.by = publisher, sum(cc_licensed) > 0)
+# `pubs`: licences-by-publisher. `country`: code of the country on a country page.
+# Without `pubs`, as on the page of one publisher, there is no field to pick one
+licence_block <- function(all, pubs = NULL, n_pub = 1, country = NULL) {
+  if (!is.null(pubs)) pubs <- mutate(pubs, other_cc = cc_by_sa + cc_by_nd + cc_by_nc + cc_by_nc_sa) |> filter(.by = publisher, sum(cc_licensed) > 0)
   all <- mutate(all, journal_type = recode(journal_type, full_oa = "fully open"))
   three <- \(d) lapply(split(d, d$pub_year), \(r) c(sum(r$cc_by), sum(r$other_cc), sum(r$cc_by_nc_nd)))
   per <- \(d) list(hybrid = three(filter(d, journal_type == "hybrid")), full = three(filter(d, journal_type == "fully open")))
-  data <- list(years = sort(unique(all$pub_year)), n = n_pub, root = site_root, country = country,
+  data <- compact(list(years = sort(unique(all$pub_year)), n = n_pub, root = site_root, country = country,
     col = as.list(lic_col),
-    all = per(all), pubs = lapply(split(pubs, pubs$publisher), per))
+    all = per(all), pubs = if (!is.null(pubs)) lapply(split(pubs, pubs$publisher), per)))
   panel <- \(id, name) tags$figure(class = "oa-fig", tags$figcaption(name), div(id = id, class = "oa-lic-plot", role = "img", `aria-label` = paste("CC BY share per year in", tolower(name))))
   tagList(
     div(class = "oa-lic-head",
-      div(class = "oa-from", tags$label(`for` = "lic-pub", "Publisher"),
+      if (!is.null(pubs)) div(class = "oa-from", tags$label(`for` = "lic-pub", "Publisher"),
         # type to find a publisher; empty means all publishers
         tags$input(id = "lic-pub", type = "search", list = "lic-pubs", autocomplete = "off", spellcheck = "false",
           placeholder = sprintf("All %d publishers", n_pub)),

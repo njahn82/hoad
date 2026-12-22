@@ -57,7 +57,7 @@ md_all <- md_long |> summarise(.by = row, share = sum(share * n) / sum(n)) |> mu
 
 ```{r}
 #| label: charts
-c_all <- split_chart(all, start = run$start_date, start_label = run$agreement_id, h_wide = 3.4); c_area <- area_chart(all)
+c_all <- split_chart(all, start = run$start_date, end = run$end_date, start_label = run$agreement_id, h_wide = 3.4); c_area <- area_chart(all)
 c_inst <- swarm_chart(dots, fill = "#8C8C8C"); c_lic <- licence_chart(lic)
 c_md <- strip_chart(md_long, md_all, n_lab = 3, mark = paste0("m-", pub))
 ```
@@ -114,17 +114,17 @@ tagList(
   div(class = "oa-chapters",
   chapter("open",
     sprintf("Articles by publication model and agreement, %d to %d", y0, y1),
-    sprintf("Research articles and reviews with a first author in Germany in %s journals. Bold: open access share. Lines: start of the agreements. Listed in an agreement: the first author's institution and the journal were listed that year.", pub),
-    both(c_all, h = 3.4, h_narrow = 3.2, h_medium = 3.4, alt = sprintf("Articles from Germany in %s journals per year by publication model and agreement. Open access share: %s in %d, %s in %d.", pub, pct(a0$oa / a0$total), y0, pct(a1$oa / a1$total), y1)),
+    sprintf("Research articles and reviews with a first author in Germany in %s journals. Bold: open access share. Grey areas: term of each agreement. Listed in an agreement: the first author's institution and the journal were listed that year.", pub),
+    both(c_all, h = 3.4, h_narrow = 3.2, h_medium = 3.4, alt = sprintf("Articles from Germany in %s journals per year by publication model and agreement. Open access share: %s in %d, %s in %d. Agreements: %s.", pub, pct(a0$oa / a0$total), y0, pct(a1$oa / a1$total), y1,
+      paste(sprintf("%s from %s to %s", run$agreement_id, format(run$start_date, "%Y"), format(run$end_date, "%Y")), collapse = ", "))),
     div(class = "oa-narrow oa-medium", part_keys()),
     use_data(file.path(home, "open-access-by-publisher"), sprintf("An article counts as open access if its journal is fully open access, or if it is in a hybrid journal and has a Creative Commons licence in Crossref. This chart shows all articles from Germany in %s journals.", pub), release,
       sprintf("question=country-publisher&page_country=%s&all_publisher=%s&back=open&%s", home, URLencode(pub), at))),
 
   chapter("licences",
     sprintf("Creative Commons licences by journal type, %d to %d", y0, y1),
-    sprintf("Open access articles with a first author in Germany in %s journals and a Creative Commons licence in Crossref, in or outside an agreement. In the columns: CC BY share.", pub),
-    div(class = "oa-narrow oa-medium", do.call(key_row, setNames(as.list(lic_col[names(lic_name)]), lic_name))),
-    both(c_lic, h = 3, h_narrow = 5, h_medium = 5, alt = sprintf("Licence mix per year. CC BY share: %s in %d, %s in %d.", pct(by_share(y0)), y0, pct(by_share(y1)), y1)),
+    sprintf("Open access articles with a first author in Germany in %s journals and a Creative Commons licence in Crossref, in or outside an agreement. In the columns: CC BY share. Above them: CC-licensed articles.", pub),
+    licence_block(figure_data(file.path(home, "licences-by-publisher")) |> filter(publisher == pub) |> mutate(other_cc = cc_licensed - cc_by - cc_by_nc_nd)),
     use_data(file.path(home, "licences-by-publisher"), "Only articles with a Creative Commons licence in Crossref. Articles in fully open access journals without a recorded licence are left out here, but count as open access elsewhere on this page.", release)),
 
   chapter("journals",

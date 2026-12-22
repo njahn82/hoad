@@ -1,5 +1,6 @@
 // Licence columns per year (chapter 2 of the overview), for all publishers or
-// the one picked in the menu. Data from #lic-data, written by licence_block().
+// the one picked in the menu; on the page of one publisher there is no menu and
+// the numbers have no link. Data from #lic-data, written by licence_block().
 (function () {
   const D = JSON.parse(document.getElementById('lic-data').textContent);
   const pick = document.getElementById('lic-pub');
@@ -20,12 +21,13 @@
     const cols = [D.col.cc_by, D.col.other_cc, D.col.nc_nd];
     const last = D.years[D.years.length - 1];
     const room = Math.max(el.clientHeight - 47, 100); // px for the columns, without count and year
+    const narrow = matchMedia('(max-width: 760px)').matches; // smaller type, see components.css
     const bars = D.years.map((y) => {
       const v = (d && d[y]) || [0, 0, 0], t = v[0] + v[1] + v[2];
       const title = `${label}, ${y}`;
       if (!t) return `<div class='oa-lic-col' data-tip="${esc(`<div class='oa-tip'><b>${esc(title)}</b><table>${row('No CC-licensed articles', '', '')}</table></div>`)}"><span class='oa-lic-stack'><span class='oa-lic-n'>0</span></span><span class='oa-lic-year'>${y}</span></div>`;
       // the number of CC-licensed articles, linked to the row in the data viewer
-      const go = pub
+      const go = !pick ? '' : pub
         ? D.country ? '' : `${D.root}data/#question=licences&back=licences&pub=${enc(pub)}&all_publisher=${enc(pub)}&mark=cc_licensed&row.pub_year=${y}&row.journal_type=${type === 'full' ? 'fully%20open' : 'hybrid'}`
         : D.country ? `${country}&mark=cc_licensed&row.pub_year=${y}&row.journal_type=${type === 'full' ? 'fully%20open' : 'hybrid'}`
         : `${D.root}data/#question=chart-licences&mark=cc_licensed&row.pub_year=${y}&row.journal_type=${type === 'full' ? 'full_oa' : 'hybrid'}`;
@@ -33,7 +35,7 @@
       const rows = [2, 1, 0].map((i) => row(names[i], C(v[i]), P(v[i] / t), cols[i])).join('') + row('CC-licensed', C(t), '', '', 'total');
       const by = v[0] / t;
       // the share in bold where the CC BY part is tall enough to hold it
-      const fits = (room * v[0]) / max >= 20 || (by < 0.12 && (room * t) / max >= 40);
+      const fits = (room * v[0]) / max >= (narrow ? 17 : 20) || (by < 0.12 && (room * t) / max >= 40);
       const seg = v.map((n, i) => `<i style='height:${(100 * n) / t}%;background:${cols[i]}'>${i === 0 && fits ? `<b class='${by < 0.12 ? 'low' : ''}'>${P(by)}</b>` : ''}</i>`).join('');
       return `<div class='oa-lic-col'><span class='oa-lic-stack'>${n}<span class='oa-lic-bar' style='height:calc((100% - 22px) * ${(t / max).toFixed(4)})' data-tip="${esc(`<div class='oa-tip'><b>${esc(title)}</b><table>${rows}</table></div>`)}">${seg}</span></span><span class='oa-lic-year'>${y}</span></div>`;
     });
@@ -45,7 +47,7 @@
   }
 
   // the field takes a publisher's name, typed or picked from the suggestions
-  const names2 = Object.keys(D.pubs);
+  const names2 = Object.keys(D.pubs || {});
   const find = (text, loose) => {
     const t = text.trim().toLowerCase();
     if (!t) return '';
@@ -56,7 +58,7 @@
   };
   let shown = null;
   function draw() {
-    const pub = find(pick.value);
+    const pub = pick ? find(pick.value) : '';
     if (pub === undefined || pub === shown) return;
     shown = pub;
     const d = pub ? D.pubs[pub] : D.all;
@@ -65,9 +67,10 @@
     panel(document.getElementById('lic-full'), d && d.full, 'full', 'Fully open journals', pub, max);
     // the query under the chart follows the menu; the way back keeps the pick
     const q = document.querySelector('#licences .oa-open-query');
-    if (q && !D.country) q.href = pub ? `${D.root}data/#question=licences&back=licences&pub=${enc(pub)}&all_publisher=${enc(pub)}` : `${D.root}data/#question=chart-licences`;
+    if (q && pick && !D.country) q.href = pub ? `${D.root}data/#question=licences&back=licences&pub=${enc(pub)}&all_publisher=${enc(pub)}` : `${D.root}data/#question=chart-licences`;
   }
 
+  if (!pick) return draw();
   const back = new URLSearchParams(location.search).get('pub');
   if (back && D.pubs[back]) pick.value = back;
   pick.addEventListener('input', draw);
