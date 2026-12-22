@@ -76,9 +76,9 @@ COPY (SELECT * EXCLUDE (doi, journal, issn_l) FROM t ORDER BY institution_ids, p
 ", c("\\{y\\}" = as.character(y), "\\{out\\}" = out))
 
 small <- str_replace_all("
--- the most frequent name and country, the first in the alphabet if there are several
-CREATE TEMP TABLE listed AS SELECT id, name FROM (SELECT short(ror) AS id, inst_name AS name, count(*) AS n FROM 'my_data/agreement_institutions.parquet' WHERE inst_name IS NOT NULL GROUP BY ALL)
-  QUALIFY row_number() OVER (PARTITION BY id ORDER BY n DESC, name) = 1;
+-- the name in OpenAlex, or else on an agreement list, and the most frequent country
+CREATE TEMP TABLE listed AS SELECT short(ror) AS id, coalesce(any_value(i.name), min(a.inst_name)) AS name
+  FROM 'my_data/institutions.parquet' i FULL JOIN 'my_data/agreement_institutions.parquet' a USING (ror) GROUP BY 1;
 COPY (
   WITH used AS (SELECT DISTINCT unnest(list_concat(institution_ids, [split_part(x, ':', 2) FOR x IN eligible_through])) AS institution_id FROM '{out}/places-*.parquet'),
   place AS (SELECT institution_id, country FROM (SELECT institution_id, country, count(*) AS n FROM first_authors GROUP BY ALL) QUALIFY row_number() OVER (PARTITION BY institution_id ORDER BY n DESC, country) = 1)

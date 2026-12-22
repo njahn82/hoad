@@ -45,7 +45,7 @@ For a country, compare the agreements with the [OA Forward Registry](https://oaf
 
 ## New data release
 
-Change `data_release` in `site/R/settings.R`, then run all steps.
+Change `data_release` in `site/R/settings.R`, then run all steps and `node site/R/skill.mjs`.
 
 The years are set in the same file. `y1` is the last complete year. The numbers at the top of a page, the rankings and the changes use it. `so_far` is a year the release covers in part; the charts per year and the year menus show it as "2026 so far". With the first release of 2027, set `y1 <- 2026` and `so_far <- NULL`.
 
@@ -55,6 +55,7 @@ The years are set in the same file. `y1` is the last complete year. The numbers 
 |---|---|
 | `site/overview/`, `countries/`, `publishers/`, `agreements/`, `journals/`, `data/` | the pages; `_country.qmd`, `_publisher.qmd` and `_agreement.qmd` are shared by all pages of their kind |
 | `site/R/` | settings, lists, scripts, charts and page elements |
+| `skills/hoad-open-access/` | agent skill: lets a language model answer questions with queries on the article table |
 | `site/assets/` | styles, fonts, scripts of the tables and the data viewer, DuckDB |
 | `data/` | two tables the data release does not have yet |
 

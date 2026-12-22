@@ -144,17 +144,17 @@ tagList(
 
   chapter("institutions",
     sprintf("Open access by institution, %d", y1),
-    paste0(if (kb) "Institutions and sectors as coded by the Kompetenznetzwerk Bibliometrie (KB). " else "Institutions on the list of an agreement. ",
+    paste0(if (kb) "Institutions and sectors as coded by the Kompetenznetzwerk Bibliometrie (KB). " else "",
       if (has_dots) sprintf("One dot per institution with %d or more articles, sized by articles. Table: all ", min_dot) else "All ",
-      sprintf("%s institutions, listed by number of articles. ", comma(nrow(named))), if (kb) "Click a row for its university hospital or its institutes." else "Click a row for every year."),
+      sprintf("%s institutions of first authors, listed by number of articles, with and without an agreement. ", comma(nrow(named))), if (kb) "Click a row for its university hospital or its institutes." else "Click a row for every year."),
     country_list("Search institutions", dots = has_dots),
     use_data(file.path(home, "open-access-by-institution"), paste("Research articles and reviews by the first author's institutions, as assigned by OpenAlex. An article with several of them counts once for each, so the rows do not add up to the country.",
-      if (kb) "A university counts with its hospital, Max Planck and Fraunhofer with their institutes; Helmholtz centres and Leibniz institutes stand on their own. An article with the hospital counts there, not as \"without university hospital\", also if the author names both. NA: no institute given, or an institution the KB does not have."
-      else "University hospitals and institutes with an ID of their own are listed on their own. NA: institutions on no agreement list, because their names are not in the data.",
+      if (kb) "A university counts with its hospital, Max Planck and Fraunhofer with their institutes; Helmholtz centres and Leibniz institutes stand on their own. An article with the hospital counts there, not as \"without university hospital\", also if the author names both. Sector NA: an institution the KB does not have. It is listed under its own ROR ID, also if it belongs to a university."
+      else "University hospitals and institutes with an ID of their own are listed on their own.",
       "Eligible (est.): one of the first author's institutions and the journal were listed that year."), release,
       query("institution", back = "institutions", year = y1),
-      limit = paste("Articles without a record in Crossref are left out here. Most of them are repository copies counted as articles.",
-        if (kb) "A few hospitals and institutes missing in the KB were added by hand." else "Institution names come from the agreement lists and can be wrong."))),
+      limit = paste("Articles without a record in Crossref are left out here. Most of them are repository copies counted as articles. NA: articles for which OpenAlex gives no institution of the first author in the country.",
+        if (kb) "A few hospitals and institutes missing in the KB were added by hand."))),
 
   chapter("agreements",
     "Agreements by end date",

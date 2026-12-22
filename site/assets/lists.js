@@ -44,7 +44,7 @@
         articles, ...shares,
         ['hyb', 'Hybrid', 'num', (r) => P(r.h, r.n), (r) => r.h / r.n], ['full', 'Fully open access', 'num', (r) => P(r.f, r.n), (r) => r.f / r.n], ...last],
       years: [['Hybrid', 'num', (y) => P(y.h, y.n)], ['Fully open access', 'num', (y) => P(y.f, y.n)]],
-      about: (J, j) => (J.i[j] ? `ROR <a href="https://ror.org/${J.i[j]}">${J.i[j]}</a> | ` : `Articles whose first author has no institution with ${J.s ? 'a KB code or ' : ''}a name in the agreement lists.`),
+      about: (J, j) => (J.i[j] ? `ROR <a href="https://ror.org/${J.i[j]}">${J.i[j]}</a> | ` : 'Articles for which OpenAlex gives no institution of the first author.'),
       hay: (J, j) => `${J.t[j]} ${J.o[j]} ${J.i[j]} ${D.publisher ? J.countries[J.c[j]] : ''} ${J.s ? J.sectors[J.s[j]] : ''}`,
     },
   };
@@ -132,7 +132,8 @@
         // a full name, as after a click on a dot, finds this one only
         const same = all.filter((r) => r.name === find.value.trim());
         rows = same.length ? same : w.length ? all.filter((r) => w.every((x) => hay[r.j].includes(x))) : [...all];
-        rows.sort((a, b) => { const [x, y] = [by(a), by(b)]; return turn * (typeof x === 'string' ? x.localeCompare(y, 'en') : x - y) || b.n - a.n || a.j - b.j; });
+        // articles without an institution always come last
+        rows.sort((a, b) => { if (!a.i !== !b.i) return a.i ? -1 : 1; const [x, y] = [by(a), by(b)]; return turn * (typeof x === 'string' ? x.localeCompare(y, 'en') : x - y) || b.n - a.n || a.j - b.j; });
         const page = pages.show(rows);
         table.tHead.innerHTML = `<tr>${columns.map(([k, title, cls]) => `<th scope="col" class="${cls}" data-k="${k}" ${sort === k ? `aria-sort="${up ? 'ascending' : 'descending'}"` : ''}><button type="button" data-sort="${k}">${title}</button></th>`).join('')}<th scope="col" class="oa-jmini">${J.years[0]} to ${J.years.at(-1)}</th></tr>`;
         table.tBodies[0].innerHTML = page.map((r) => `<tr data-j="${r.j}">${columns.map(([, , cls, f]) => `<td class="${cls}">${f(r)}</td>`).join('')}<td class="oa-jmini">${spark(r.j)}</td></tr>` +

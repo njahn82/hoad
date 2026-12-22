@@ -5,7 +5,7 @@ suppressPackageStartupMessages(library(tidyverse))
 source("site/R/settings.R")
 jnanalytics::jn_download("my_data", release = data_release)
 jnanalytics::jn_download("my_data", release = data_release, tables = "article_first_authors")
-# Two tables that are not in the release yet, see data/README.md
+# Tables that are not in the release yet, see data/README.md
 for (file in list.files("data", "parquet$")) if (!file.exists(file.path("my_data", file))) file.copy(file.path("data", file), "my_data")
 
 # Eligible articles by country: the country of the participating institution counts, not

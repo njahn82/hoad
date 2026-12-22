@@ -72,7 +72,7 @@ tagList(
     sprintf("All %s institutions with articles eligible under %s agreements, listed by number of articles. On the right: open access by publisher. Click a row for the publishers side by side.", comma(n_inst), if (only_side) "these" else "the DEAL"),
     country_list("Search institutions"),
     use_data(setNames(file.path("agreements", side$page, "open-access-by-institution"), side$publisher), sprintf("Eligible (est.): %s. An article on the lists of two agreements counts twice. An article with several listed institutions counts once for each. A university counts with its hospital, Max Planck and Fraunhofer with their institutes, as coded by the Kompetenznetzwerk Bibliometrie (KB). Mini columns: the years of all agreements together.", listed), release,
-      limit = "Institutions the KB does not have keep the name from the agreement lists, which can be wrong.")),
+      limit = "Institutions the KB does not have keep their name in OpenAlex.")),
   how_block(release, n_pub, character(), leave_out = c("Publishers", "Income groups", "OpenAlex", "Countries", "Licences and metadata"),
     intro = sprintf("Research articles and reviews, %d to %d.", y0, y2),
     extra = tagList(

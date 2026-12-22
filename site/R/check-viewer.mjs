@@ -6,6 +6,7 @@
 import { spawnSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { columnsOf, countSql, definitions, listSql, VIEWS } from '../assets/viewer-sql.js';
+import { files as skill, folder } from './skill.mjs';
 
 const F = 'site/figures/', [part = 0, parts = 1] = process.argv.slice(2).map(Number);
 const years = readdirSync(`${F}viewer`).map((f) => /^counts-(\d+)/.exec(f)?.[1]).filter(Boolean).map(Number);
@@ -50,7 +51,7 @@ for (const { page, publisher } of rows('publisher-pages')) {
   add({ by: 'country', show: 'agreements', publisher, year: y1 }, csv(`publishers/${page}/open-access-by-country`), 'country', at);
   add({ by: 'country', show: 'metadata', publisher, year: y1 }, csv(`publishers/${page}/metadata-by-country`), 'country', at);
   add({ by: 'agreement', show: 'access' }, csv(`publishers/${page}/agreements`), 'agreement_id', 'articles > 0', ['articles']);
-  add({ by: 'institution', show: 'access', publisher, year: y1 }, csv(`publishers/${page}/open-access-by-institution`), 'ror', `${at} AND country <> 'Germany'`);
+  add({ by: 'institution', show: 'access', publisher, year: y1 }, parquet(`publishers/${page}/open-access-by-institution`), 'ror', `${at} AND ror IS NOT NULL AND country <> 'Germany'`);
 }
 for (const { page, agreements } of rows('agreement-pages')) {
   // each year belongs to one agreement of the page
@@ -59,6 +60,8 @@ for (const { page, agreements } of rows('agreement-pages')) {
   add({ by: 'journal', show: 'access', agreement, year: y1 }, csv(`agreements/${page}/open-access-by-journal`), 'issn_l', `pub_year = ${y1}`);
   add({ by: 'institution', show: 'access', agreement, year: y1 }, csv(`agreements/${page}/open-access-by-institution`), 'ror', `pub_year = ${y1}`);
 }
+// the agent skill has the views and queries of the viewer, see skill.mjs
+for (const [name, text] of Object.entries(skill)) if (readFileSync(folder + name, 'utf8') !== text) { console.error(`${folder}${name} is out of date: run node site/R/skill.mjs`); process.exitCode = 1; }
 // names of the columns in the tables, where they differ
 const SAME = { hybrid_open: 'hybrid_open_agreement + hybrid_open_other', fully_open: 'fully_open_agreement + fully_open_other', subscription: 'hybrid_closed_agreement + hybrid_closed_other', eligible_est: 'hybrid_open_agreement + fully_open_agreement + hybrid_closed_agreement' };
 const KEY = { pub_year: 'year', ror: "'https://ror.org/' || institution_id" };

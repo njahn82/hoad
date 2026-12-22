@@ -138,7 +138,7 @@ tagList(
     country_list("Search institutions", dots = has_dots),
     use_data(file.path("agreements", page, "open-access-by-institution"), sprintf("Eligible (est.): %s. An article with several listed institutions counts once for each, so the rows do not add up. %s Repository only: subscription articles whose only free copy is in a repository, according to OpenAlex. They are not part of open access.", listed,
         if (kb) "A university counts with its hospital, Max Planck and Fraunhofer with their institutes, as on the Germany page." else "University hospitals and institutes with an ID of their own are listed on their own."), release,
-      in_agreement("institution", "institutions"), limit = if (kb) "Institutions the KB does not have keep the name from the agreement lists, which can be wrong." else "Institution names come from the agreement lists and can be wrong.")),
+      in_agreement("institution", "institutions"), limit = if (kb) "Institutions the KB does not have keep their name in OpenAlex." else "Institution names come from the agreement lists and can be wrong.")),
 
   chapter("articles",
     sprintf("Articles by access type and institution, %d to %d", min(by_year$pub_year), max(by_year$pub_year)),

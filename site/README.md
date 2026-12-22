@@ -15,7 +15,7 @@ How to build the site and add pages is in the [README](../README.md) of the repo
 
 In Germany, institutions and sectors follow the Kompetenznetzwerk Bibliometrie (KB): a university counts with its hospital, Max Planck and Fraunhofer with their institutes. A click on a row shows these parts. Helmholtz centres and Leibniz institutes have rows of their own.
 
-In other countries and on the publisher pages, there is one row per ROR ID, named as in the agreement lists. Institutions on no list have no name in the data and share one row, "NA". The lists of ended agreements date from March 2024, those of current ones from November 2026, and they name institutes and hospitals differently. The number of listed institutions therefore says little about who takes part.
+In other countries and on the publisher pages, there is one row per ROR ID. Names come from OpenAlex (table `institutions` of jn_analytics). The tables list all institutions of first authors, also those without an agreement. Articles for which OpenAlex gives no institution share one row, "NA". The agreement lists of ended agreements date from March 2024, those of current ones from November 2026, and they name institutes and hospitals differently. The number of listed institutions therefore says little about who takes part.
 
 ## Agreements
 
@@ -52,3 +52,5 @@ All numbers in the data viewer are counted from one table, `articles`, with one 
 DuckDB runs in the browser and loads only the years and columns a query needs: one year takes 2 MB for counts, 4 MB by institution and up to 16 MB for lists of articles, plus 7 MB for DuckDB. A link that needs more than 45 MB waits for "Run query".
 
 Links come from `viewer()` in `R/components.R`, for example `data/#by=publisher&show=agreements&year=2025&country=DE`.
+
+`skills/hoad-open-access/` is an agent skill for Claude and other assistants that read the format. It explains the article table and the counting rules, has the queries of the data viewer, and runs new ones with DuckDB (`scripts/hoad.py`). `node site/R/skill.mjs` writes its views and queries from `assets/viewer-sql.js`; `check-viewer.mjs` stops the build if they are out of date. When the site is public, put its address into `SITE` in `hoad.py`.
