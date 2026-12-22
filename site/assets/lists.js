@@ -25,7 +25,7 @@
   const type = (y) => (full(y) ? 'Fully open access' : 'Hybrid');
   const KIND = {
     journals: {
-      file: 'journals', question: 'country-journal', field: 'issn', param: 'issn',
+      file: 'journals', field: 'issn', param: 'issn',
       columns: (J, name) => [name('Journal'),
         ...(D.agreement || D.publisher ? [] : [['pub', 'Publisher', 'oa-jpub', (r) => esc(J.pubs[J.p[r.j]]), (r) => J.pubs[J.p[r.j]]]]),
         ['type', 'Journal type', 'oa-jkind', (r) => `<i style="background:${full(r) ? D.col.full_oa : D.col.open}"></i>${type(r)}`, (r) => type(r)],
@@ -35,7 +35,7 @@
       hay: (J, j) => `${J.t[j]} ${J.pubs[J.p[j]]} ${J.i[j]} ${J.o[j]}`,
     },
     institutions: {
-      file: 'institutions', question: 'institution', field: 'ror', param: 'inst',
+      file: 'institutions', field: 'institution', param: 'inst',
       columns: (J, name) => [name('Institution'),
         // worldwide on a publisher page
         ...(D.publisher ? [['country', 'Country', 'oa-jpub', (r) => esc(J.countries[J.c[r.j]]), (r) => J.countries[J.c[r.j]]]] : []),
@@ -91,9 +91,10 @@
 
       // on an agreement page a name leads to its articles further down, see articles.js
       const here = (j) => `<a href="?${K.param}=${J.i[j]}#articles" data-${K.param}="${J.i[j]}"`;
-      const ask = D.publisher ? (kind === 'journals' ? 'journal' : `publisher-institution&page_publisher=${D.publisher}`) : `${K.question}&page_country=${D.country}`;
+      // publisher pages list hospitals and institutes on their own: "u:" in the data viewer
+      const scope = !D.publisher ? `country=${D.country}` : kind === 'journals' ? '' : `publisher=${encodeURIComponent(D.name)}`;
       const at = D.publisher ? `publishers/${D.publisher}/` : `countries/${D.country}/`;
-      const link = (j) => `${D.root}data/#question=${ask}&${K.field}=${J.i[j]}&back=${kind}&at=${at}` +
+      const link = (j) => `${D.root}data/#by=year&show=agreements&${scope}&${K.field}=${D.publisher && kind === 'institutions' ? 'u:' : ''}${J.i[j]}&back=${kind}&at=${at}` +
         (find.value.trim() ? `&find=${encodeURIComponent(find.value.trim())}` : '') + (pages.page ? `&page=${pages.page + 1}` : '');
       const name = (title) => ['name', title, 'oa-jname', (r) => r.i === '' ? `<button type="button" class="oa-jopen" aria-expanded="${wide(r)}" aria-label="Every year"></button><span>${esc(r.name)}</span>` : `<button type="button" class="oa-jopen" aria-expanded="${wide(r)}" aria-label="${D.across ? 'By publisher' : 'Every year'}"></button>${D.across ? '<span' : D.agreement ? here(r.j) : `<a href="${esc(link(r.j))}"`} title="${esc(r.name)}">${esc(r.name)}</${D.across ? 'span' : 'a'}>`, (r) => r.name];
       const columns = K.columns(J, name);

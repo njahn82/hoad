@@ -68,12 +68,14 @@ jobs:
         id: figures
         with:
           path: site/figures
-          key: figures-${{ hashFiles('site/R/**', 'site/sql/**', 'data/*.parquet', 'DESCRIPTION') }}
+          key: figures-${{ hashFiles('site/R/**', 'site/assets/viewer-sql.js', 'data/*.parquet', 'DESCRIPTION') }}
       - name: Chart tables
         if: steps.figures.outputs.cache-hit != 'true'
         run: |
           Rscript site/R/figures.R
-          Rscript site/R/charts.R
+          Rscript site/R/viewer.R
+          for part in 0 1; do node site/R/check-viewer.mjs $part 2 & pids="$pids $!"; done
+          for pid in $pids; do wait $pid; done
 
       - name: Pages
         run: |

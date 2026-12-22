@@ -10,10 +10,17 @@
 #   use_data()        download and counting rule under a chart
 #   link_cards()      where to go from here
 
-# The pages read published tables only. chart-*.csv are the results of the SQL in
-# site/sql/, which the data viewer shows too; the others come from R/figures.R.
+# The pages read published tables only, written by R/figures.R. The queries of the data
+# viewer count the same from its article table, see R/check-viewer.mjs.
 # NA is Namibia in the country codes, so only empty cells are missing
 figure_data <- function(name) read_csv(sprintf("site/figures/%s.csv", name), na = "", show_col_types = FALSE)
+# What the overview shows: all years, or publishers and countries in the last complete year
+chart_data <- function(name) switch(name,
+  open = figure_data("open-access-by-year"),
+  licences = figure_data("licences-by-year") |> mutate(other_cc = cc_licensed - cc_by - cc_by_nc_nd, journal_type = recode(journal_type, `fully open` = "full_oa")) |> arrange(desc(journal_type), pub_year),
+  publishers = figure_data("open-access-by-publisher") |> filter(pub_year == y1, articles > 0) |> arrange(desc(articles), publisher),
+  countries = figure_data("open-access-by-country") |> filter(pub_year == y1, articles >= 100) |> arrange(desc(articles), country_code),
+  metadata = figure_data("metadata-by-publisher") |> filter(pub_year == y1, cc_licensed > 0) |> select(publisher, cc_licensed, starts_with("with_")) |> arrange(desc(cc_licensed), publisher))
 as_parts <- function(d) d |> mutate(
   agr = hybrid_open_agreement, other = hybrid_open_other, full_agr = fully_open_agreement, full_other = fully_open_other,
   covered = hybrid_closed_agreement, uncovered = hybrid_closed_other, total = articles,
@@ -42,17 +49,27 @@ part_lab2 <- c(agr = "Hybrid, eligible (est.)", other = "Hybrid, other",
 # From the zero line up: both blues together, so that hybrid reads as one
 open_parts   <- c("agr", "other", "full_agr", "full_other")
 closed_parts <- c("covered", "uncovered")
-# The same parts as columns of the chart tables, see site/sql/
+# The same parts as columns of the chart tables and in the data viewer
 part_column <- c(agr = "hybrid_open_agreement", full_agr = "fully_open_agreement", full_other = "fully_open_other", other = "hybrid_open_other",
                  covered = "hybrid_closed_agreement", uncovered = "hybrid_closed_other")
 
-# From a bar or dot to its number in the data viewer: `question`, the column, and
-# what identifies the row. Only in the wide charts, as phones have no query form.
-to_number <- function(question, column, ...) {
-  enc <- function(x) gsub("'", "%27", vapply(as.character(x), URLencode, "", reserved = TRUE), fixed = TRUE)
+# What the data viewer counts, as in its form: `by` year, publisher, journal, country,
+# institution or agreement; `show` agreements, access, licences, metadata or openapc.
+# Then the filters year, access, publisher, issn, country, institution and agreement, and
+# the way back: `back` the chapter, `at` the page, e.g. "countries/DE/". See assets/viewer.js
+enc <- function(x) gsub("'", "%27", vapply(as.character(x), URLencode, "", reserved = TRUE, USE.NAMES = FALSE), fixed = TRUE)
+viewer <- function(by, show = "agreements", ...) {
+  x <- compact(list(by = by, show = show, ...))
+  paste0(names(x), "=", vapply(x, enc, ""), collapse = "&")
+}
+viewer_url <- function(query) paste0(site_root, "data/#", query)
+
+# From a bar or dot to its number in the data viewer: `query` from viewer(), the column,
+# and what identifies the row. Only in the wide charts, as phones have no query form.
+to_number <- function(query, column, ...) {
   row <- list(...)
   # backticks: ggiraph turns straight quotes into curly ones
-  sprintf("location.href=`%sdata/#question=%s&mark=%s%s`", site_root, question, column,
+  sprintf("location.href=`%s&mark=%s%s`", viewer_url(query), column,
           do.call(paste0, unname(Map(\(k, v) paste0("&row.", k, "=", enc(v)), names(row), row))))
 }
 click_hint <- '<div style="margin-top:4px;font-size:11px;color:#6A6A6A">Click for the numbers</div>'
@@ -174,9 +191,9 @@ year_options <- function(yy, selected = y1) lapply(sort(yy, decreasing = TRUE), 
 # Open above the line, closed below, per year. `start`, `end`: dates of the
 # agreements on the page, as vectors, with one label each. A light grey area behind
 # the columns shows the time of each, with its name and years at the top.
-# `question`: makes each part clickable, see to_number()
+# `query`: makes each part clickable, see to_number()
 # `h_wide`: height of the wide chart in inches, so the labels keep their spacing
-split_chart <- function(by_year, start = NULL, end = NULL, start_label = "agreement", question = NULL, h_wide = 4.2) {
+split_chart <- function(by_year, start = NULL, end = NULL, start_label = "agreement", query = NULL, h_wide = 4.2) {
   yy <- sort(by_year$pub_year); a <- min(yy); z <- max(yy)
   long <- by_year |> select(pub_year, all_of(names(part_col))) |> pivot_longer(-pub_year, names_to = "part", values_to = "n")
   up <- long |> filter(part %in% open_parts) |> arrange(pub_year, match(part, open_parts)) |>
@@ -210,9 +227,9 @@ split_chart <- function(by_year, start = NULL, end = NULL, start_label = "agreem
       annotate("segment", x = a - 0.5, xend = z + 0.33, y = 0, yend = 0, colour = ink, linewidth = 0.5) +
       geom_rect_interactive(data = by_year, aes(xmin = pub_year - 0.45, xmax = pub_year + 0.45, ymin = -closed, ymax = oa,
                                                 tooltip = tooltip, data_id = pub_year), fill = "transparent") +
-      (if (!is.null(question) && size == "wide") geom_rect_interactive(
+      (if (!is.null(query) && size == "wide") geom_rect_interactive(
         data = filter(b, n > 0) |> left_join(select(by_year, pub_year, tooltip), by = "pub_year") |>
-          mutate(tooltip = paste0(tooltip, click_hint), go = to_number(question, part_column[part], pub_year = pub_year)),
+          mutate(tooltip = paste0(tooltip, click_hint), go = to_number(query, part_column[part], year = pub_year)),
         aes(xmin = pub_year - 0.33, xmax = pub_year + 0.33, ymin = lo, ymax = hi, tooltip = tooltip, data_id = paste(pub_year, part), onclick = go), fill = "transparent")) +
       geom_text(data = shown, aes(pub_year, oa, label = pct(oa / total)), vjust = -0.5, fontface = "bold", size = fs, colour = ink, family = plot_font) +
       scale_fill_manual(values = part_col) +
@@ -337,7 +354,7 @@ change_block <- function(totals, pubs, n_pub = NULL, country = NULL, back = "ope
   yy <- sort(unique(totals$pub_year)); z <- max(yy); many <- c(publisher = "publishers", country = "countries")[[by]]
   three <- \(d) unname(as.list(as.data.frame(t(as.matrix(d[, names(type_col)])))))
   data <- list(end = z, all = all %||% paste(c("All", n_pub, "publishers"), collapse = " "), back = back, by = by, codes = as.list(codes), pages = own_pages(by),
-    link = link %||% paste0(site_root, "data/#question=", if (is.null(country)) "publisher" else sprintf("country-publisher&page_country=%s&at=countries/%s/", country, country)),
+    link = link %||% viewer_url(viewer("year", country = country, at = if (!is.null(country)) sprintf("countries/%s/", country))),
     col = as.list(type_col), lab = as.list(type_lab),
     total = setNames(three(arrange(totals, pub_year)), arrange(totals, pub_year)$pub_year),
     pubs = lapply(split(arrange(pubs, pub_year), arrange(pubs, pub_year)[[by]]), \(d) setNames(three(d), d$pub_year)))
@@ -417,7 +434,7 @@ document.addEventListener('DOMContentLoaded', function(){
       var t = tip(r.n, row('Articles ' + y0, C(r.from)) + row('Articles ' + z, C(r.to)) +
         keys.map(function(k, i){ return row(D.lab[k], sign(r.d[i], C), D.col[k]); }).join('') + row('Change', sign(r.change, C), null, 'total'));
       var own = D.pages[r.n];
-      return \"<tr><td><a class='oa-chg-link\" + (own ? ' oa-own' : '') + \"' title='\" + esc(r.n) + (own ? ' has its own page' : ': numbers in the data viewer') + \"' href='\" + (own || D.link + '&' + keep() + (D.by === 'country' ? '&country=' + D.codes[r.n] : '&all_publisher=' + enc(r.n))) + \"'>\" + esc(r.n) + '</a></td>' + \"<td class='num'>\" + C(r.to) + \"</td><td class='num'><b>\" + (r.oa == null ? '\u2013' : Math.round(100 * r.oa) + '%') + \"</b></td><td class='num'>\" + sign(r.change, C) + '</td>' +
+      return \"<tr><td><a class='oa-chg-link\" + (own ? ' oa-own' : '') + \"' title='\" + esc(r.n) + (own ? ' has its own page' : ': numbers in the data viewer') + \"' href='\" + (own || D.link + '&' + keep() + (D.by === 'country' ? '&country=' + D.codes[r.n] : '&publisher=' + enc(r.n))) + \"'>\" + esc(r.n) + '</a></td>' + \"<td class='num'>\" + C(r.to) + \"</td><td class='num'><b>\" + (r.oa == null ? '\u2013' : Math.round(100 * r.oa) + '%') + \"</b></td><td class='num'>\" + sign(r.change, C) + '</td>' +
         \"<td class='bar'><svg viewBox='0 0 160 20' width='160' height='20' role='img' aria-label='Change by journal type' data-tip=\\\"\" + esc(t) + \"\\\">\" + rects +
         \"<line x1='\" + S(0).toFixed(2) + \"' x2='\" + S(0).toFixed(2) + \"' y1='0' y2='20' stroke='#333333'/></svg></td></tr>\";
     }).join('') || \"<tr><td colspan='5' class='oa-fig-note'>No \" + D.by + \" found.</td></tr>\";
@@ -467,7 +484,7 @@ strip_chart <- function(d, marks, n_lab = 6, mark = NULL) {
 }
 
 # Licence mix per year as 100% columns. `d`: pub_year, group, cc_by, other_cc,
-# nc_nd. The small chart adds the groups up. `question`: as in split_chart()
+# nc_nd. The small chart adds the groups up. `query`: as in split_chart()
 lic_name <- c(cc_by = "CC BY", other_cc = "Other CC licence", nc_nd = "CC BY-NC-ND")
 # Licences on a diverging scale, the same in every licence chart: CC BY
 # salmon red (as in V1), the only strong colour; other CC licences and CC BY-NC-ND in soft greys.
@@ -475,7 +492,7 @@ lic_name <- c(cc_by = "CC BY", other_cc = "Other CC licence", nc_nd = "CC BY-NC-
 lic_col <- c(cc_by = "#BF5A48", other_cc = "#E6E6E6", nc_nd = "#BDBDBD")
 type_text <- c(`Hybrid journals` = ink, `Fully open journals` = ink)
 lic_fill <- function(part, group) unname(lic_col[part])
-licence_chart <- function(d, question = NULL) {
+licence_chart <- function(d, query = NULL) {
   d <- filter(d, pub_year <= y1)
   shape <- function(d) d |> pivot_longer(c(cc_by, other_cc, nc_nd), names_to = "part", values_to = "n") |>
     mutate(.by = c(pub_year, group), share = n / sum(n), hi = cumsum(share), lo = hi - share)
@@ -490,9 +507,9 @@ licence_chart <- function(d, question = NULL) {
       geom_rect(aes(xmin = pub_year - 0.36, xmax = pub_year + 0.36, ymin = lo + 0.004, ymax = hi - 0.004, fill = fill)) +
       geom_text(data = lab, aes(pub_year, hi - 0.03, label = pct(share)), vjust = 1, colour = "white", fontface = "bold", size = by_size(size, 3, 2.4, 1.9), family = plot_font) +
       geom_rect_interactive(data = tips, aes(xmin = pub_year - 0.48, xmax = pub_year + 0.48, ymin = 0, ymax = 1, tooltip = tooltip, data_id = paste(group, pub_year)), fill = "transparent") +
-      (if (!is.null(question) && size == "wide") geom_rect_interactive(
+      (if (!is.null(query) && size == "wide") geom_rect_interactive(
         data = filter(b, n > 0) |> left_join(tips, by = c("pub_year", "group")) |>
-          mutate(tooltip = paste0(tooltip, click_hint), go = to_number(question, recode(part, nc_nd = "cc_by_nc_nd"), pub_year = pub_year, journal_type = if_else(group == "Hybrid journals", "hybrid", "full_oa"))),
+          mutate(tooltip = paste0(tooltip, click_hint), go = to_number(paste0(query, "&access=", if_else(group == "Hybrid journals", "hybrid", "fully"), "%20open%20access"), recode(part, nc_nd = "cc_by_nc_nd"), year = pub_year)),
         aes(xmin = pub_year - 0.36, xmax = pub_year + 0.36, ymin = lo, ymax = hi, tooltip = tooltip, data_id = paste(group, pub_year, part), onclick = go), fill = "transparent")) +
       scale_fill_identity() + scale_y_continuous(breaks = NULL, expand = expansion(0.01)) +
       coord_cartesian(clip = "off") + theme_chapter(by_size(size, 10, 9, 10.7)) + theme(panel.grid.major = element_blank(), axis.line.x = element_blank(), axis.ticks.x = element_blank())
@@ -512,18 +529,17 @@ licence_chart <- function(d, question = NULL) {
 }
 
 # Licences per year by journal type, for all publishers or the one the reader
-# picks; drawn in the browser by assets/licences.js. `all`: chart-licences,
-# `pubs`: licences-by-publisher. `country`: code of the country on a country page.
-# Without `pubs`, as on the page of one publisher, there is no field to pick one
-# `by`: "country" on a publisher page, where the reader picks a country; `query`: the
-# link of the page's own numbers in the data viewer
-licence_block <- function(all, pubs = NULL, n_pub = 1, country = NULL, by = "publisher", query = NULL) {
+# picks; drawn in the browser by assets/licences.js. `query`: the numbers in the data
+# viewer, from viewer(). `all`: chart_data("licences"), `pubs`: licences-by-publisher.
+# Without `pubs`, as on the page of an agreement, there is no field to pick one.
+# `by`: "country" on a publisher page, where the reader picks a country
+licence_block <- function(query, all, pubs = NULL, n_pub = 1, by = "publisher") {
   if (by == "country") pubs <- mutate(select(pubs, -publisher), publisher = country)
   if (!is.null(pubs)) pubs <- mutate(pubs, other_cc = cc_by_sa + cc_by_nd + cc_by_nc + cc_by_nc_sa) |> filter(.by = publisher, sum(cc_licensed) > 0)
   all <- mutate(all, journal_type = recode(journal_type, full_oa = "fully open"))
   three <- \(d) lapply(split(d, d$pub_year), \(r) c(sum(r$cc_by), sum(r$other_cc), sum(r$cc_by_nc_nd)))
   per <- \(d) list(hybrid = three(filter(d, journal_type == "hybrid")), full = three(filter(d, journal_type == "fully open")))
-  data <- compact(list(years = sort(unique(all$pub_year)), n = n_pub, root = site_root, country = country, query = query,
+  data <- compact(list(years = sort(unique(all$pub_year)), n = n_pub, by = by, link = viewer_url(query),
     col = as.list(lic_col),
     all = per(all), pubs = if (!is.null(pubs)) lapply(split(pubs, pubs$publisher), per)))
   panel <- \(id, name) tags$figure(class = "oa-fig", tags$figcaption(name), div(id = id, class = "oa-lic-plot", role = "img", `aria-label` = paste("CC BY share per year in", tolower(name))))
@@ -544,8 +560,7 @@ licence_block <- function(all, pubs = NULL, n_pub = 1, country = NULL, by = "pub
 
 # One line below each chart, the same everywhere: source, release, counting,
 # then the data, the query and how it is counted (style guide p. 9 and 10).
-# `query`: the matching question of the data viewer, e.g. "question=chart-open".
-# Two queries behind one chart: c(Publishers = "question=…", Countries = "question=…")
+# `query`: the same numbers in the data viewer, from viewer()
 # `limit`: what the data cannot show, right at the chart
 source_text <- function(release, more = NULL) sprintf("Source: OA Forward Registry, Journal Checker Tool, Crossref, OpenAlex%s. Release %s. First authors.", if (is.null(more)) "" else paste0(", ", more), release)
 use_data <- function(file, text, release, query = NULL, dir = paste0(site_root, "figures"), limit = NULL, more = NULL) div(class = "oa-use",
@@ -553,7 +568,7 @@ use_data <- function(file, text, release, query = NULL, dir = paste0(site_root, 
   div(class = "oa-source-line", span(class = "oa-use-rel", source_text(release, more)), " ",
     span(class = "oa-use-links",
       # "Data viewer" opens the numbers there, as in the top menu; "CSV" downloads the file
-      if (!is.null(query)) Map(\(q, l) a(class = "oa-open-query", href = paste0(site_root, "data/#", q), l), query, if (length(query) > 1) paste("Data viewer:", tolower(names(query))) else "Data viewer") |> unname(),
+      if (!is.null(query)) a(class = "oa-open-query", href = viewer_url(query), "Data viewer"),
       lapply(file, \(f) if (endsWith(f, ".parquet")) a(href = paste0(dir, "/", f), download = NA, title = paste("Download", f), "Parquet, all years") else a(href = sprintf("%s/%s.csv", dir, f), download = NA, title = paste0("Download ", f, ".csv"), if (length(file) > 1) paste("CSV", names(file)[file == f] %||% sub("^.*-by-", "by ", f)) else "CSV")),
       tags$details(tags$summary("How it is counted"), p(text, " ", if (!is.null(file)) a(href = paste0(site_root, "figures/README.md"), "All columns"))))))
 
@@ -581,7 +596,7 @@ how_block <- function(release, n_pub, left_out, leave_out = NULL, extra = NULL,
     if (!"Countries" %in% leave_out) div(tags$b("Countries"), p("By the first author's institution. An article with first-author affiliations in several countries counts once for each.")),
     extra,
     if (!"Income groups" %in% leave_out) div(tags$b("Income groups"), p("As used by Elsevier, based on the World Bank classification. Elsevier splits upper-middle-income countries into three groups, 1 to 3. China has no group and is shown on its own.")),
-    div(tags$b("Behind each figure"), p("The data viewer shows its numbers and the query that produced them. A number there leads to the articles behind it. CSV downloads the numbers. How it is counted explains the figure and links to all columns.")),
+    div(tags$b("Behind each figure"), p("The data viewer counts its numbers from one table with one row per article and shows the query. A number there leads to its articles. CSV downloads the numbers. How it is counted explains the figure and links to all columns.")),
     about_block(release)$children[[4]]),
   p(class = "oa-how-links", "More detail: ",
     a(href = paste0(site_root, "countries/"), "Countries"), " | ", a(href = paste0(site_root, "publishers/"), "Publishers"), " | ", a(href = paste0(site_root, "agreements/"), "Agreements"), " | ",
@@ -597,15 +612,15 @@ short_country <- function(cc) recode(country_name(cc), `United Kingdom` = "UK", 
 # "in the United States", but "in Germany"
 the_country <- function(cc) paste0(if_else(cc %in% c("US", "GB", "NL", "AE", "CZ", "PH"), "the ", ""), country_name(cc))
 # Where a country leads: to its page if it has one, else to the data viewer
-country_href <- function(cc) if_else(cc %in% country_pages$country_code, paste0(site_root, "countries/", cc, "/"), paste0(site_root, "data/#question=country&country=", cc))
+country_href <- function(cc) if_else(cc %in% country_pages$country_code, paste0(site_root, "countries/", cc, "/"), viewer_url(paste0(viewer("year"), "&country=", cc)))
 
 publisher_href <- function(pub) {
   page <- publisher_pages$page[match(pub, publisher_pages$publisher)]
-  if_else(is.na(page), paste0(site_root, "data/#question=publisher&all_publisher=", vapply(pub, URLencode, "", reserved = TRUE)), paste0(site_root, "publishers/", page, "/"))
+  if_else(is.na(page), viewer_url(paste0(viewer("year"), "&publisher=", enc(pub))), paste0(site_root, "publishers/", page, "/"))
 }
 # On a country or publisher page: to the page if there is one, else to the numbers of
-# this pair. `query`: the address in the data viewer, up to the name or code
-or_viewer <- function(href, query) \(x) { h <- href(x); if_else(str_detect(h, fixed("/data/#")), paste0(site_root, "data/#", query, vapply(x, URLencode, "", reserved = TRUE)), h) }
+# this pair. `query`: from viewer(), `what`: "publisher" or "country"
+or_viewer <- function(href, query, what) \(x) { h <- href(x); if_else(str_detect(h, fixed("/data/#")), viewer_url(paste0(query, "&", what, "=", enc(x))), h) }
 # A name in a table. Same rule everywhere: a name with a page leads to it and is
 # set in bold (.oa-own in components.css); any other link leads to the data viewer
 name_link <- function(href, name) {
@@ -804,7 +819,7 @@ md_table <- function(mdp, link = TRUE, what = "Publisher") {
         cell = \(value) {
           page <- own_pages(str_to_lower(what))[[value]]
           if (!is.null(page)) name_link(page, value)
-          else if (link) name_link(paste0(site_root, "data/#question=metadata&year=", y1, "&back=metadata&mark=cc_licensed&row.publisher=", URLencode(value, reserved = TRUE)), value)
+          else if (link) name_link(viewer_url(viewer("publisher", "metadata", year = y1, back = "metadata", mark = "cc_licensed", row.publisher = value)), value)
           else value
         }),
       cc_licensed = reactable::colDef(name = paste0("CC-licensed, ", y1), align = "right", width = 150, searchable = FALSE,
@@ -894,7 +909,7 @@ agreement_table <- function(d, until, by = "publisher") {
 # `publisher`: the page in publisher_pages, for the worldwide lists of a publisher page.
 # `across`: pages whose institutions the table puts side by side, each with page and name
 lists_data <- function(country, min_dot, folder = country, agreement = NULL, across = NULL, publisher = NULL) tagList(
-  json_data("lists-data", compact(list(root = site_root, country = country, folder = folder, agreement = agreement, publisher = publisher, across = across, year = y1, years = years, min = min_dot, col = as.list(type_col), lab = list(closed = "Subscription", open = "Hybrid open access", full_oa = "Fully open access")))),
+  json_data("lists-data", compact(list(root = site_root, country = country, folder = folder, agreement = agreement, publisher = publisher, name = if (!is.null(publisher)) publisher_pages$publisher[publisher_pages$page == publisher], across = across, year = y1, years = years, min = min_dot, col = as.list(type_col), lab = list(closed = "Subscription", open = "Hybrid open access", full_oa = "Fully open access")))),
   tags$script(src = paste0(site_root, "assets/lists.js"), defer = NA))
 list_key <- function() div(class = "oa-who-key", key_row(Subscription = pal[["closed"]], `Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]]), span("Mini columns: articles per year, scaled per row."))
 country_list <- function(search, dots = FALSE) div(class = "oa-list",

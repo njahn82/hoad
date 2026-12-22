@@ -30,12 +30,12 @@ source("site/R/map.R")
 min_country <- 100  # articles a country needs to get a dot
 
 # 1. Open or closed
-all <- figure_data("chart-open") |> as_parts()
+all <- chart_data("open") |> as_parts()
 a0 <- all[1, ]; a1 <- filter(all, pub_year == y1)
 pub_years <- figure_data("open-access-by-publisher") |> as_parts()
 
 # 2. Licences
-lic <- figure_data("chart-licences") |>
+lic <- chart_data("licences") |>
   transmute(pub_year, group = factor(journal_type, c("hybrid", "full_oa"), c("Hybrid journals", "Fully open journals")),
             cc_by, nc_nd = cc_by_nc_nd, other_cc, cc_licensed)
 full_nolic <- a1$full_oa - sum(lic$cc_licensed[lic$pub_year == y1 & lic$group == "Fully open journals"])  # fully open articles without a licence in Crossref
@@ -47,8 +47,8 @@ lic_pub <- figure_data("licences-by-publisher") |> filter(pub_year %in% c(y0, y1
   mutate(across(where(is.double), ~ if_else(is.finite(.x), .x, NA_real_))) |> filter(n > 0)
 
 # 3. Publishers and countries
-p1 <- figure_data("chart-publishers") |> as_parts() |> rename(name = publisher)
-c1 <- figure_data("chart-countries") |> as_parts() |> mutate(name = country_name(country_code))
+p1 <- chart_data("publishers") |> as_parts() |> rename(name = publisher)
+c1 <- chart_data("countries") |> as_parts() |> mutate(name = country_name(country_code))
 country_years <- figure_data("open-access-by-country") |> as_parts()
 countries <- country_years |> filter(country_code %in% c1$country_code) |> mutate(key = country_code, name = country_name(country_code))
 country_all <- country_years |> summarise(.by = pub_year, all_total = sum(total))
@@ -59,17 +59,17 @@ who <- bind_rows(mutate(p1, row = row_lab[1], id = paste0("p-", name)), mutate(c
   mutate(row = factor(row, row_lab), n = total, share = oa / total,
          name = recode(name, `United States` = "USA", `United Kingdom` = "UK"))
 who$tooltip <- vapply(seq_len(nrow(who)), \(i) split_tip(who$name[i], who[i, ]), "")
-who$go <- c(to_number("chart-publishers", "share_open", publisher = p1$name), to_number("chart-countries", "share_open", country_code = c1$country_code))
+who$go <- c(to_number(viewer("publisher", year = y1, back = "who"), "share_open", publisher = p1$name), to_number(viewer("country", year = y1, back = "who"), "share_open", country = c1$name))
 who_mark <- who |> summarise(.by = row, share = median(share)) |> mutate(label = paste("median", pct(share)))
 top_rows <- function(d, k, rest) bind_rows(d[seq_len(k), ], d[-seq_len(k), ] |> split_sum() |> mutate(name = rest))
 top3 <- p1[1:3, ]
 
 # 4. Open metadata
 md_vars <- c(with_orcid = "ORCID iDs", with_funder = "Funders", with_abstract = "Abstracts", with_affiliation = "Affiliations")
-md <- figure_data("chart-metadata")
+md <- chart_data("metadata")
 missing <- figure_data("metadata-by-publisher") |> filter(pub_year == y1)  # licences missing in Crossref
 md_long <- md |> pivot_longer(all_of(names(md_vars)), names_to = "var", values_to = "k") |>
-  transmute(row = factor(md_vars[var], md_vars), go = to_number("chart-metadata", var, publisher = publisher), id = paste0("m-", publisher), name = publisher, n = cc_licensed, share = k / n,
+  transmute(row = factor(md_vars[var], md_vars), go = to_number(viewer("publisher", "metadata", year = y1, back = "metadata"), var, publisher = publisher), id = paste0("m-", publisher), name = publisher, n = cc_licensed, share = k / n,
             tooltip = tip(name, tip_row(as.character(row), pct(share)), tip_row("Articles with a CC licence", comma(n), class = "total")))
 md_all <- md_long |> summarise(.by = row, share = sum(share * n) / sum(n)) |> mutate(label = paste("all articles", pct(share)), short = pct(share))
 md_s <- \(k) pct(md_all$share[md_all$row == k])
@@ -79,7 +79,7 @@ md_rows <- md |> left_join(select(missing, publisher, starts_with("hybrid_")), b
             gap = if_else(hybrid_articles > 0, round(100 * (hybrid_open_crossref - hybrid_open_openalex) / hybrid_articles) + 0, NA_real_))
 big3 <- md_long |> filter(row == "Abstracts") |> slice_max(n, n = 3)
 
-c_all <- split_chart(all, question = "chart-open", h_wide = 2.6); c_area <- area_chart(all); c_lic <- licence_chart(lic, question = "chart-licences"); c_who <- strip_chart(who, who_mark, n_lab = 7); c_md <- strip_chart(md_long, md_all, n_lab = 3)
+c_all <- split_chart(all, query = viewer("year", back = "open"), h_wide = 2.6); c_area <- area_chart(all); c_lic <- licence_chart(lic, query = viewer("year", "licences", back = "licences")); c_who <- strip_chart(who, who_mark, n_lab = 7); c_md <- strip_chart(md_long, md_all, n_lab = 3)
 c_map <- country_map(c1)
 ```
 
@@ -143,17 +143,17 @@ tagList(
     HTML(sprintf('Research articles and reviews in journals of %d publishers. Bold: open access share. Eligible (est.): the first author\'s institution and the journal were listed that year.', n_pub)),
     both(c_all, h = 2.6, h_narrow = 2.6, w_narrow = 3, h_medium = 3.2, alt = sprintf("Articles per year by publication model and agreement. Open access share: %s in %d, %s in %d.", pct(a0$oa / a0$total), y0, pct(a1$oa / a1$total), y1)),
     div(class = "oa-narrow oa-medium", part_keys()),
-    use_data("open-access-by-year", by_year_text, release, "question=chart-open", limit = limit),
+    use_data("open-access-by-year", by_year_text, release, viewer("year", back = "open"), limit = limit),
     h3(class = "oa-sub", sprintf("Change in articles by publisher, up to %d", y1)),
     p(class = "oa-intro", sprintf("Change in articles by journal type between a year you choose and %d, for all publishers and for each publisher, with its open access share in %d. Click a publisher for its numbers in the data viewer.", y1, y1), own_note("Publishers")),
     change_block(all, pub_years, n_pub),
-    use_data(c("open-access-by-year", "open-access-by-publisher"), by_year_text, release, "question=chart-publishers")),
+    use_data(c("open-access-by-year", "open-access-by-publisher"), by_year_text, release, viewer("publisher", year = y1, back = "open"))),
 
   chapter("licences",
     sprintf("Creative Commons licences by journal type, %d to %d", y0, y2),
     "Open access articles with a Creative Commons licence in Crossref. In the columns: CC BY share. Above them: CC-licensed articles, linked to the numbers.",
-    licence_block(figure_data("chart-licences"), figure_data("licences-by-publisher"), n_pub),
-    use_data(c("licences-by-year", "licences-by-publisher"), "Only articles with a Creative Commons licence in Crossref. Articles in fully open access journals without a recorded licence are left out here, but count as open access elsewhere on this page.", release, "question=chart-licences")),
+    licence_block(viewer("year", "licences", back = "licences"), chart_data("licences"), figure_data("licences-by-publisher"), n_pub),
+    use_data(c("licences-by-year", "licences-by-publisher"), "Only articles with a Creative Commons licence in Crossref. Articles in fully open access journals without a recorded licence are left out here, but count as open access elsewhere on this page.", release, viewer("year", "licences", back = "licences"))),
 
   chapter("who",
     sprintf("Open access by income group and by country, %d", y1),
@@ -165,7 +165,7 @@ tagList(
       Countries = who_table(countries,
         country_all, "Country", country_href, "who-countries", "Search countries")),
     who_js,
-    use_data("open-access-by-country", paste("An article counts once for each country of its first author, so countries do not add up to the total. Agreements count for the country of their consortium.", income_text), release, "question=chart-countries")),
+    use_data("open-access-by-country", paste("An article counts once for each country of its first author, so countries do not add up to the total. An eligible article counts for the country of the participating institution.", income_text), release, viewer("country", year = y1, back = "who"))),
 
   chapter("metadata",
     sprintf("Open metadata in Crossref by publisher, %d", y1),
@@ -177,7 +177,7 @@ tagList(
     h3(class = "oa-sub", "Metadata of open access articles"),
     p(class = "oa-intro", sprintf("Share of CC-licensed articles in %d whose Crossref record has this information. Mini columns: %d to %d, on a scale from 0 to 100%%; hover for the year.", y1, y0, y2)),
     md_table(figure_data("metadata-by-publisher")),
-    use_data("metadata-by-publisher", "An article counts if the information is there for at least one author or funder. Publishers deposit these records in Crossref.", release, "question=chart-metadata")),
+    use_data("metadata-by-publisher", "An article counts if the information is there for at least one author or funder. Publishers deposit these records in Crossref.", release, viewer("publisher", "metadata", year = y1, back = "metadata"))),
   how_block(release, n_pub, figure_data("publishers-left-out")$publisher),
   tip_js))
 ```

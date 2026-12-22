@@ -19,12 +19,4 @@ publisher_pages <- page_list("publisher-pages")
 agreement_pages <- page_list("agreement-pages")  # agreements: IDs of consecutive agreements, separated by "|"
 if (!all(agreement_pages$country_code %in% country_pages$country_code)) stop("agreement-pages.csv: each country needs a row in country-pages.csv")
 
-# The SQL of an overview chart with the years filled in. A line with {year} is repeated
-# for each year
-chart_sql <- function(name) {
-  x <- read_lines(sprintf("site/sql/%s.sql", name))
-  each <- \(l) if (str_detect(l, fixed("{year}"))) paste0(str_replace_all(l, fixed("{year}"), as.character(years)), c(rep(",", length(years) - 1), "")) else l
-  unlist(lapply(x, each)) |> str_replace_all(c("\\{y0\\}" = as.character(y0), "\\{y1\\}" = as.character(y1), "\\{y2\\}" = as.character(y2))) |> paste0("\n", collapse = "")
-}
-
-country_name <- function(x) coalesce(countrycode::countrycode(x, "iso2c", "country.name", warn = FALSE), x)
+country_name <- function(x) coalesce(countrycode::countrycode(x, "iso2c", "country.name", warn = FALSE, custom_match = c(XK = "Kosovo")), x)

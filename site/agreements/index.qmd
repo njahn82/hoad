@@ -25,7 +25,7 @@ source("site/R/setup.R")
 ```{r}
 #| label: data
 d <- agreement_pages |> mutate(run = lapply(page, agreement_data, "agreements"), by_year = lapply(page, agreement_data, "articles-by-year"))
-n_pub <- nrow(figure_data("chart-publishers"))
+n_pub <- nrow(chart_data("publishers"))
 # The publishers of one consortium side by side, by institution
 side <- filter(d, consortium == "DEAL")
 across <- lapply(seq_len(nrow(side)), \(i) list(page = side$page[i], name = side$publisher[i]))

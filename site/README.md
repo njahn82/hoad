@@ -8,8 +8,8 @@ How to build the site and add pages is in the [README](../README.md) of the repo
 - An article is open access if its journal is fully open access, or if it is in a hybrid journal and has a Creative Commons licence in Crossref. All other articles in hybrid journals are subscription.
 - "Eligible (est.)": the first author's institution and the journal were listed in an agreement that year. This includes subscription articles, because article caps can leave eligible articles closed. Whether an agreement paid for an article is not known.
 - "Repository only": subscription articles with the OpenAlex status green. They have a grey column of their own and are never added to open access.
-- Countries come from the first author's institutions. An article counts once for each country, so countries do not add up. Agreements count for the country of their consortium.
-- Tables by institution leave out articles without a record in Crossref. Most of these are repository copies counted as articles; they would lower the share of RWTH Aachen, Jülich or Bayreuth by up to 30 points. The totals of a country still include them.
+- Countries come from the first author's institutions. An article counts once for each country, so countries do not add up. An eligible article counts for the country of the participating institution, not of the consortium: Australia also negotiates for New Zealand.
+- Tables by institution and by agreement leave out articles without a record in Crossref. Most of these are repository copies counted as articles; they would lower the share of RWTH Aachen, Jülich or Bayreuth by up to 30 points. The totals of a country still include them.
 
 ## Institutions
 
@@ -45,4 +45,10 @@ They cover the publishers of DEAL, those with a publish and read agreement in th
 
 ## Data viewer
 
-DuckDB runs in the browser and shows the query behind each number; a number leads to its articles. Lists for a country load `articles` and `article_first_authors` for one year, 65 to 95 MB. A reloaded or shared address waits for "Run query".
+All numbers in the data viewer are counted from one table, `articles`, with one row per article (`R/viewer.R`, in `figures/viewer/`). Views of it give one row per country, institution or agreement of an article. The form writes the query (`assets/viewer-sql.js`), and the reader can change it. The list of articles behind a number is derived from the query on screen, so it also works for a changed query that counts with `count(*)` and `GROUP BY`.
+
+`R/check-viewer.mjs` compares the queries with the tables behind the charts and stops the build if a number differs. It also checks that a list has as many articles as its number says.
+
+DuckDB runs in the browser and loads only the years and columns a query needs: one year takes 2 MB for counts, 4 MB by institution and up to 16 MB for lists of articles, plus 7 MB for DuckDB. A link that needs more than 45 MB waits for "Run query".
+
+Links come from `viewer()` in `R/components.R`, for example `data/#by=publisher&show=agreements&year=2025&country=DE`.

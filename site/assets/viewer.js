@@ -1,0 +1,390 @@
+// Page of the data viewer. The form writes a query, DuckDB runs it in the reader's
+// browser. Whole files are loaded, only those a query needs, see filesFor() in
+// viewer-sql.js. The address holds the choices, so every page can link to its numbers:
+//   #by=publisher&show=agreements&year=2025&country=DE
+//   &mark=articles&row.publisher=Wiley   points out a number
+//   &back=who&at=countries/DE/           the way back to a chapter, see wayBack()
+import { colour } from './sql-colours.js';
+import { columnsOf, countSql, definitions, filesFor, listSql, SHOW, snippets, tableFile } from './viewer-sql.js';
+
+const $ = (id) => document.getElementById(id);
+const config = JSON.parse($('viewer-config').textContent);
+const base = new URL('../figures/viewer/', location.href).href;
+const local = (file) => new URL(`duckdb/${file}`, import.meta.url).href;
+const ROWS_AT_ONCE = 200, DUCKDB_BYTES = 7e6;
+const ASK_FIRST = 45e6; // a link that needs more waits for "Run query"
+const FIELDS = ['by', 'show', 'year', 'access', 'publisher', 'issn', 'country', 'institution', 'agreement'];
+const num = (x, digits = 0) => x.toLocaleString('en-US', { maximumFractionDigits: digits });
+const mb = (bytes) => (bytes < 1e6 ? 'less than 1 MB' : `${num(bytes / 1e6)} MB`);
+const say = (text) => { $('status').textContent = text; };
+const unzip = async (response) => {
+  const file = await response.blob(), [a, b] = new Uint8Array(await file.slice(0, 2).arrayBuffer());
+  return a === 0x1f && b === 0x8b ? file.stream().pipeThrough(new DecompressionStream('gzip')) : file.stream();
+};
+
+// ---- Form ---------------------------------------------------------------------------
+
+const country = (x) => [...$('f-country').options].find((o) => o.value && (o.value === x || o.dataset.code === x));
+const listed = (list, text) => list.find((x) => x.label === text || x.id === text);
+let journals = null; // { byIssn, all: [{ id, label, hay }] }, loaded when the field is used
+const loadJournals = () => (journals ??= (async () => {
+  const J = JSON.parse(await new Response(await unzip(await fetch(new URL('../figures/journals.json.gz', location.href)))).text());
+  const all = J.i.map((id, k) => ({ id, name: J.t[k], label: `${J.t[k]}, ${id}`, hay: `${J.t[k]} ${id} ${J.o[k]}`.toLowerCase(), n: J.v[k].length }));
+  return { all, byIssn: new Map(all.flatMap((x, k) => [x.id, ...J.o[k].split(' ')].filter(Boolean).map((issn) => [issn, x]))) };
+})().catch(() => { journals = null; return { all: [], byIssn: new Map() }; }));
+let lists = { institutions: [], agreements: [] };
+
+// The choices as countSql() takes them; `bad`: a field with a text that is not in its list
+function picks() {
+  const p = Object.fromEntries(FIELDS.map((f) => [f, $(`f-${f}`).value.trim()])), bad = [];
+  if (p.institution) {
+    const hit = listed(lists.institutions, p.institution), id = hit?.id ?? /(?:^|\/|\s)((?:u:)?0[a-z0-9]{8})$/.exec(p.institution)?.[1];
+    // "u:" is only for institutions that count with a larger one, all of them in the list
+    if (id) { p.institution = hit ? id : id.replace('u:', ''); p.institutionName = hit?.label; } else bad.push('institution');
+  }
+  if (p.agreement) {
+    const id = listed(lists.agreements, p.agreement)?.id ?? (/^[a-z]+\d{4}\w+(\|[a-z]+\d{4}\w+)*$/.test(p.agreement) ? p.agreement : '');
+    if (id) p.agreement = id; else bad.push('agreement');
+  }
+  if (p.issn) {
+    const id = /(\d{4}-\d{3}[\dX])$/i.exec(p.issn)?.[1].toUpperCase();
+    if (id) { p.journal = p.issn.length > 9 ? p.issn.slice(0, -11) : undefined; p.issn = id; } else bad.push('issn');
+  }
+  for (const f of ['issn', 'institution', 'agreement']) $(`f-${f}`).setAttribute('aria-invalid', bad.includes(f));
+  return { ...p, bad };
+}
+// OpenAPC has fewer choices: some countries, no institutions and agreements
+function limits() {
+  const openapc = $('f-show').value === 'openapc';
+  for (const o of $('f-by').options) o.disabled = openapc && !SHOW.openapc.by.includes(o.value);
+  if ($('f-by').selectedOptions[0].disabled) $('f-by').value = 'year';
+  if (openapc && !config.openapc.includes($('f-country').value)) [$('f-country').value] = config.openapc;
+  for (const f of ['institution', 'agreement']) { $(`f-${f}`).disabled = openapc; if (openapc) $(`f-${f}`).value = ''; }
+}
+function setSql(sql) { $('sql').value = sql; colour(sql, $('sql-colours')); }
+const written = () => countSql(picks());
+
+// ---- Address ------------------------------------------------------------------------
+
+let backTo = null, marked = null; // { column, row }
+const same = (a, b) => a.trim().replace(/;\s*$/, '') === b.trim().replace(/;\s*$/, '');
+function address() {
+  const p = picks(), at = new URLSearchParams();
+  for (const f of FIELDS) if (p[f] && !p.bad.includes(f)) at.set(f, f === 'country' ? country(p[f])?.dataset.code ?? p[f] : p[f]);
+  if (!same($('sql').value, countSql(p))) at.set('sql', $('sql').value);
+  else if (marked) { at.set('mark', marked.column); for (const [k, v] of Object.entries(marked.row)) at.set(`row.${k}`, v); }
+  return `#${at}`;
+}
+// Links from other pages name the chapter they come from (&back=who&at=countries/DE/) and
+// what was typed or chosen there, so that the reader finds it as it was
+const CHAPTERS = ['open', 'licences', 'who', 'metadata', 'publishers', 'countries', 'agreements', 'map', 'journals', 'institutions', 'articles', 'openapc'];
+function wayBack(at) {
+  if (!CHAPTERS.includes(at.get('back'))) {
+    const from = at.size && document.referrer.startsWith(location.origin) && /\/((?:overview|journals|(?:countries|publishers|agreements)(?:\/[A-Za-z-]+)?)\/)(?:index\.html)?$/.exec(new URL(document.referrer).pathname);
+    return from ? `../${from[1]}` : null;
+  }
+  const keep = new URLSearchParams();
+  if (/^\d{4}$/.test(at.get('since') ?? '')) keep.set('since', at.get('since'));
+  if (at.get('sort') === 'change') keep.set('sort', 'change');
+  if (/^\d{1,3}$/.test(at.get('page') ?? '')) keep.set('page', at.get('page'));
+  if (['income', 'countries'].includes(at.get('tab'))) keep.set('tab', at.get('tab'));
+  for (const [k, n] of [['find', 80], ['pub', 120], ['wfind', 80]]) if (at.get(k)) keep.set(k, at.get(k).slice(0, n));
+  const page = /^(?:countries\/(?:[A-Z]{2}\/)?|publishers\/(?:[a-z-]+\/)?|journals\/|agreements\/(?:[a-z-]+\/)?)$/.test(at.get('at') ?? '') ? at.get('at') : 'overview/';
+  if (page === 'journals/') for (const [k, v] of at) if (/^j\.\w+$/.test(k)) keep.set(k.slice(2), v.slice(0, 120));
+  return `../${page}${keep.size ? `?${keep}` : ''}#${at.get('back')}`;
+}
+const backText = (to) => (to.startsWith('../overview/') ? '← Back to the overview' : to.startsWith('../journals/') ? '← Back to the journals'
+  : /^\.\.\/countries\/[A-Z]/.test(to) ? '← Back to the country page' : to.startsWith('../countries/') ? '← Back to all countries'
+  : /^\.\.\/publishers\/[a-z]/.test(to) ? '← Back to the publisher page' : to.startsWith('../publishers/') ? '← Back to all publishers'
+  : /^\.\.\/agreements\/[a-z]/.test(to) ? '← Back to the agreement page' : '← Back to the agreements');
+
+async function arrive() {
+  const at = new URLSearchParams(location.hash.slice(1));
+  backTo = wayBack(at) ?? history.state?.back ?? null;
+  marked = at.get('mark') ? { column: at.get('mark'), row: Object.fromEntries([...at].filter(([k]) => k.startsWith('row.')).map(([k, v]) => [k.slice(4), v])) } : null;
+  if ([...at.keys()].length) for (const f of FIELDS) {
+    const field = $(`f-${f}`), v = at.get(f) ?? '';
+    if (f === 'country') field.value = country(v)?.value ?? '';
+    else if (field.options) { if ([...field.options].some((o) => o.value === v)) field.value = v; } else field.value = listed(lists[`${f}s`] ?? [], v)?.label ?? v.slice(0, 200);
+  }
+  if ($('f-issn').value) $('f-issn').value = (await loadJournals()).byIssn.get($('f-issn').value)?.label ?? $('f-issn').value;
+  limits();
+  setSql(at.get('sql') ?? written());
+  history.replaceState({ ...history.state, back: backTo }, '', address());
+  lastBy = $('f-by').value;
+  if (!$('query-form').getClientRects().length) return; // on a phone there is only the note
+  // a query in a link runs by itself only if it reads nothing from elsewhere
+  if (toLoad() > ASK_FIRST || /https?:|hf:|s3:/i.test(at.get('sql') ?? '')) { stop(); shown = null; state('empty'); $('guide').hidden = true; } else run();
+}
+
+// ---- DuckDB -------------------------------------------------------------------------
+
+let engine = null, abort = new AbortController();
+const loaded = new Map(); // name of a file -> promise
+const ready = new Set();
+const start = () => (engine ??= (async () => {
+  if (!('DecompressionStream' in window)) throw new Error('Please update your browser to run queries here. The tables below can still be downloaded.');
+  const [duckdb, wasm] = await Promise.all([import(local('duckdb.mjs')), fetch(local('duckdb-eh.wasm.gz')).then(async (r) => {
+    if (!r.ok) throw new Error(`DuckDB could not be loaded (${r.status}).`);
+    return new Response(await unzip(r), { headers: { 'content-type': 'application/wasm' } }).blob();
+  })]);
+  const worker = new Worker(local('duckdb-browser-eh.worker.js')), url = URL.createObjectURL(wasm);
+  const db = new duckdb.AsyncDuckDB(new duckdb.VoidLogger(), worker);
+  await db.instantiate(url);
+  URL.revokeObjectURL(url);
+  const conn = await db.connect();
+  // Add-ons come from this site too, never from duckdb.org. Only Parquet is there
+  await conn.query(`SET custom_extension_repository = '${local('').replace(/\/$/, '')}'`);
+  ready.add('duckdb');
+  return { db, conn, worker };
+})().catch((e) => { engine = null; throw e; }));
+let progress = null; // { done, total } in bytes
+const load = (name) => {
+  if (!loaded.has(name)) loaded.set(name, (async () => {
+    const response = await fetch(base + name, { signal: abort.signal });
+    if (!response.ok) throw new Error(`${name} could not be loaded (${response.status}).`);
+    const chunks = [];
+    for (const reader = response.body.getReader(); ;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      if (progress) { progress.done += value.length; card(); }
+    }
+    await (await start()).db.registerFileBuffer(name, new Uint8Array(await new Blob(chunks).arrayBuffer()));
+    ready.add(name);
+  })().catch((e) => { loaded.delete(name); throw e; }));
+  return loaded.get(name);
+};
+// The files of a query. A complete file also answers a query that needs a smaller one
+function needs(sql) {
+  const f = filesFor(sql, config.years), names = f.years.map((y) => (ready.has(`articles-${y}.parquet`) ? `articles-${y}.parquet` : `${f.kind}-${y}.parquet`));
+  return { ...f, names, files: [...names, ...f.tables.map(tableFile)] };
+}
+const toLoad = () => needs($('sql').value).files.filter((f) => !ready.has(f)).reduce((s, f) => s + (config.sizes[f] ?? 0), 0) + (ready.has('duckdb') ? 0 : DUCKDB_BYTES);
+
+// ---- Run ----------------------------------------------------------------------------
+
+let turn = 0, shown = null, querying = false;
+function state(next) {
+  if (!next) return $('result').dataset.state;
+  $('result').dataset.state = next;
+  $('error').hidden = next !== 'error';
+  $('download').disabled = next !== 'done';
+  $('rows').inert = next !== 'done';
+  if (next === 'busy' || next === 'empty') $('count').textContent = '';
+  $('run').textContent = next === 'busy' ? 'Stop' : 'Run query';
+  card();
+}
+// In the middle of the result: what is loading, or that the query waits
+function card() {
+  const now = state(), p = progress?.total ? progress : null, part = p ? Math.min(1, p.done / p.total) : 1;
+  $('wait').hidden = !['empty', 'old', 'busy'].includes(now);
+  if ($('wait').hidden) return;
+  $('wait-button').textContent = now === 'busy' ? 'Stop' : 'Run query';
+  $('wait-bar').hidden = now !== 'busy';
+  if (now === 'busy') {
+    $('wait-text').textContent = part === 1 ? 'Running the query …' : 'Loading the data …';
+    if (part === 1) $('wait-bar').removeAttribute('value'); else $('wait-bar').value = part;
+    $('wait-size').textContent = part < 1 ? `${num(p.done / 1e6)} of ${num(p.total / 1e6)} MB` : '';
+  } else {
+    const size = toLoad();
+    $('wait-text').textContent = now === 'old' ? 'The query has changed.' : 'The result appears here.';
+    $('wait-size').textContent = size ? `Loads ${mb(size)}, once` : '';
+  }
+}
+// DuckDB cannot be interrupted here, so a query that still runs is ended with its worker
+function stop() {
+  turn++;
+  abort.abort(); abort = new AbortController();
+  if (querying) { engine?.then((e) => e.worker.terminate()); engine = null; loaded.clear(); ready.clear(); querying = false; shown = null; }
+}
+async function run() {
+  stop();
+  const mine = turn, sql = $('sql').value.trim().replace(/;\s*$/, ''), need = needs(sql), size = toLoad();
+  progress = { done: 0, total: size };
+  state('busy'); say('');
+  try {
+    const { conn } = await start();
+    if (mine !== turn) return;
+    progress.done += DUCKDB_BYTES * (size > 0 && !need.files.some((f) => ready.has(f)));
+    await Promise.all(need.files.map(load));
+    if (mine !== turn) return;
+    progress = null; card();
+    querying = true;
+    const began = performance.now();
+    for (const x of definitions(need, (f) => f, need.names)) await conn.query(x);
+    await conn.query(`CREATE OR REPLACE TEMP TABLE result AS FROM (\n${sql}\n)`);
+    const columns = (await conn.query('DESCRIBE result')).toArray().map((r) => ({ name: r.column_name, type: r.column_type }));
+    const total = Number((await conn.query('SELECT count(*) AS n FROM result')).toArray()[0].n);
+    const next = { sql, columns, total, sort: null, links: columnsOf(sql) };
+    // the number to point out has to be among the rows on screen
+    next.rows = await part(next, 0, marked ? Math.min(total, 2000) : ROWS_AT_ONCE);
+    if (mine !== turn) return;
+    querying = false; shown = next;
+    state('done'); show(); pointOut();
+    say(`${num((performance.now() - began) / 1000, 1)} seconds`);
+  } catch (e) {
+    if (mine !== turn) return;
+    querying = false; progress = null;
+    const text = String(e.message ?? e), addOn = /Extension Autoloading Error[^']*'(\w+)'/.exec(text)?.[1];
+    $('error').textContent = addOn ? `This query needs the DuckDB add-on “${addOn}”, which this page does not include. Copy the query and run it in DuckDB, R or Python.` : text;
+    state('error'); say('The query did not run.'); $('guide').hidden = true;
+  }
+}
+
+const quoted = (name) => `"${name.replaceAll('"', '""')}"`;
+async function part({ columns, sort }, from, n = ROWS_AT_ONCE) {
+  const text = columns.map((c, i) => `${quoted(c.name)}::VARCHAR AS c${i}`).join(', ');
+  const order = sort ? `${quoted(sort.name)} ${sort.up ? 'ASC' : 'DESC'} NULLS LAST, rowid` : 'rowid';
+  const rows = await (await start()).conn.query(`SELECT ${text} FROM result ORDER BY ${order} LIMIT ${n} OFFSET ${from}`);
+  return rows.toArray().map((r) => columns.map((c, i) => r[`c${i}`]));
+}
+
+// ---- Result -------------------------------------------------------------------------
+
+const isNumeric = (c) => /INT|DOUBLE|FLOAT|DECIMAL/.test(c.type) && !/\[\]$/.test(c.type);
+function show() {
+  const head = document.createElement('tr');
+  for (const c of shown.columns) {
+    const th = document.createElement('th'), button = document.createElement('button'), known = config.colours[c.name];
+    th.scope = 'col'; button.type = 'button';
+    if (known) { th.style.setProperty('--part', known.colour); button.title = known.name; }
+    button.setAttribute('aria-description', known ? `${known.name}. Sortable` : 'Sortable');
+    c.name.split(/(?<=_)/).forEach((x, k) => button.append(...(k ? [document.createElement('wbr')] : []), x));
+    button.addEventListener('click', async () => {
+      const now = shown;
+      now.sort = { name: c.name, up: now.sort?.name === c.name ? !now.sort.up : !isNumeric(c) };
+      const rows = await part(now, 0);
+      if (now !== shown || state() !== 'done') return;
+      now.rows = rows; show();
+    });
+    if (shown.sort?.name === c.name) th.setAttribute('aria-sort', shown.sort.up ? 'ascending' : 'descending');
+    th.classList.toggle('num', isNumeric(c));
+    th.append(button); head.append(th);
+  }
+  $('rows').tHead.replaceChildren(head);
+  $('rows').tBodies[0].replaceChildren(...shown.rows.map(tableRow));
+  $('count').textContent = `${num(shown.total)} ${shown.total === 1 ? 'row' : 'rows'}`;
+  document.querySelector('.oa-pane-body').scrollTo(0, 0);
+  guide();
+  near.disconnect(); near.observe($('more'));
+}
+function tableRow(values) {
+  const tr = document.createElement('tr'), row = Object.fromEntries(shown.columns.map((c, i) => [c.name, values[i]]));
+  shown.columns.forEach((c, i) => {
+    const td = document.createElement('td'), v = values[i], numeric = isNumeric(c);
+    if (numeric) td.className = 'num'; else if (/^(issn_l|institution_id)$/.test(c.name)) td.className = 'id';
+    const text = v === null ? '–' : numeric && !/year/i.test(c.name) ? num(Number(v), 4) : c.type.endsWith('[]') ? v.replace(/^\[|\]$/g, '') : v;
+    if (numeric && Number(v) > 0 && shown.links?.cols.some((x) => x.name === c.name && x.count)) {
+      const button = document.createElement('button');
+      button.type = 'button'; button.textContent = text;
+      button.setAttribute('aria-label', `${text}, list these articles`);
+      button.addEventListener('click', () => list(row, c.name));
+      td.append(button);
+    } else if (/^doi$/i.test(c.name) && v) {
+      const a = document.createElement('a');
+      a.href = `https://doi.org/${encodeURI(v)}`; a.textContent = v; td.append(a);
+    } else td.textContent = text;
+    tr.append(td);
+  });
+  return tr;
+}
+// A number was selected: its articles. The way back points out the number
+function list(row, column) {
+  marked = { column, row: Object.fromEntries(shown.links.cols.filter((x) => x.key).map((x) => [x.name, row[x.name] ?? ''])) };
+  if (same(shown.sql, written())) history.replaceState(history.state, '', address());
+  setSql(listSql(shown.sql, row, column));
+  history.pushState({ back: backTo, list: true }, '', address());
+  marked = null;
+  run();
+}
+function pointOut() {
+  if (!marked) return;
+  const at = (name) => shown.columns.findIndex((c) => c.name === name);
+  const r = shown.rows.findIndex((v) => Object.entries(marked.row).every(([k, x]) => at(k) < 0 || (v[at(k)] ?? '') === x));
+  const tr = $('rows').tBodies[0].rows[r], td = tr?.cells[at(marked.column)];
+  if (!td) return;
+  tr.classList.add('marked'); td.classList.add('marked');
+  const pane = document.querySelector('.oa-pane-body'); // scroll only the table, not the page
+  pane.scrollTop += tr.getBoundingClientRect().top - pane.getBoundingClientRect().top - pane.clientHeight / 2;
+}
+// The line above a result: the way back, and that numbers lead to articles
+function guide() {
+  const line = $('guide'), link = (text, href, click) => { const a = document.createElement('a'); a.textContent = text; a.href = href; if (click) a.addEventListener('click', (e) => { e.preventDefault(); click(); }); return a; };
+  const own = !same(shown.sql, written()), articles = shown.columns.some((c) => c.name === 'doi');
+  line.replaceChildren();
+  if (own) line.append(link('← Back to the numbers', '#', () => { if (history.state?.list) history.back(); else { setSql(written()); go(); } }));
+  else if (backTo) line.append(link(backText(backTo), backTo));
+  if (shown.links?.cols.some((x) => x.count)) line.append('Select a number to list its articles.');
+  else if (own && !articles && shown.columns.some(isNumeric)) line.append('Numbers lead to their articles if the query counts with count(*) and GROUP BY, without subqueries.');
+  line.hidden = !line.childNodes.length;
+}
+const near = new IntersectionObserver(async (seen) => {
+  const now = shown;
+  if (!seen.some((x) => x.isIntersecting) || !now || now.more || state() !== 'done' || now.rows.length >= now.total) return;
+  now.more = true;
+  const { sort } = now, rows = await part(now, now.rows.length);
+  now.more = false;
+  if (now !== shown || sort !== now.sort || state() !== 'done') return;
+  now.rows.push(...rows); $('rows').tBodies[0].append(...rows.map(tableRow));
+  near.disconnect(); near.observe($('more'));
+}, { root: document.querySelector('.oa-pane-body'), rootMargin: '0px 0px 1200px 0px' });
+
+async function download() {
+  const { db, conn } = await start();
+  await conn.query("COPY result TO 'result.csv' (HEADER)");
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([await db.copyFileToBuffer('result.csv')], { type: 'text/csv' }));
+  a.download = `hoad-${config.date}.csv`; a.click();
+  await db.dropFile('result.csv');
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+// ---- Wiring -------------------------------------------------------------------------
+
+let lastBy = 'publisher';
+window.viewerStarted = true; // else the page says that the form could not be loaded
+function go() { history.pushState({ back: backTo }, '', address()); run(); }
+$('query-form').addEventListener('change', (e) => {
+  if (e.target.id === 'sql') return;
+  marked = null;
+  limits();
+  // a count by year needs all years, the others start with the last complete one
+  const by = $('f-by').value;
+  if (by !== lastBy) { if (by === 'year') $('f-year').value = ''; else if (lastBy === 'year' && !$('f-year').value) $('f-year').value = String(config.y1); }
+  lastBy = by;
+  const { bad } = picks();
+  if (bad.length) { stop(); state(shown ? 'old' : 'empty'); say(`Choose ${{ issn: 'a journal', institution: 'an institution', agreement: 'an agreement' }[bad[0]]} from the list, or type its ${{ issn: 'ISSN', institution: 'ROR ID', agreement: 'ID' }[bad[0]]}.`); return; }
+  setSql(written());
+  go();
+});
+$('query-form').addEventListener('submit', (e) => { e.preventDefault(); if (state() === 'busy') halt(); else go(); });
+$('wait-button').addEventListener('click', () => (state() === 'busy' ? halt() : go()));
+function halt() { stop(); progress = null; state(shown ? 'old' : 'empty'); say('Stopped.'); }
+$('sql').addEventListener('input', () => {
+  colour($('sql').value, $('sql-colours'));
+  if (shown && ['done', 'old'].includes(state())) { const now = same($('sql').value, shown.sql); state(now ? 'done' : 'old'); say(''); }
+});
+$('sql').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); go(); } });
+$('download').addEventListener('click', download);
+// 17,000 journals: the list under the field has only those that fit what was typed
+$('f-issn').addEventListener('focus', loadJournals);
+$('f-issn').addEventListener('input', async () => {
+  const text = $('f-issn').value.trim().toLowerCase(), words = text.split(/\s+/);
+  const hits = text.length < 2 ? [] : (await loadJournals()).all.filter((x) => words.every((w) => x.hay.includes(w)));
+  if (text !== $('f-issn').value.trim().toLowerCase()) return;
+  hits.sort((a, b) => b.name.toLowerCase().startsWith(text) - a.name.toLowerCase().startsWith(text) || a.name.length - b.name.length);
+  $('issn-list').replaceChildren(...hits.slice(0, 40).map((x) => new Option(x.label)));
+});
+for (const b of document.querySelectorAll('[data-copy]')) b.addEventListener('click', async () => {
+  const sql = $('sql').value.trim(), f = filesFor(sql, config.years);
+  let text = 'Copied';
+  try { await navigator.clipboard.writeText(snippets[b.dataset.copy](definitions(f, (x) => base + x), sql)); } catch { text = 'Copy failed'; }
+  $('copy-tip').textContent = text;
+  setTimeout(() => { $('copy-tip').textContent = ''; }, 2000);
+});
+addEventListener('popstate', arrive);
+fetch(`${base}lists.json`).then((r) => r.json()).then((x) => {
+  lists = x;
+  for (const f of ['institution', 'agreement']) $(`${f}-list`).replaceChildren(...lists[`${f}s`].map((o) => new Option(o.label)));
+}).catch(() => {}).finally(() => { $('run').disabled = $('wait-button').disabled = false; arrive(); });

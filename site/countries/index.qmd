@@ -26,12 +26,12 @@ source("site/R/map.R")
 ```{r}
 #| label: data
 min_country <- 100  # articles a country needs, as on the overview
-n_pub <- nrow(figure_data("chart-publishers"))
-c1 <- figure_data("chart-countries") |> as_parts()
+n_pub <- nrow(chart_data("publishers"))
+c1 <- chart_data("countries") |> as_parts()
 country_years <- figure_data("open-access-by-country") |> as_parts()
 countries <- country_years |> filter(country_code %in% c1$country_code) |> mutate(key = country_code, name = country_name(country_code))
 country_all <- country_years |> summarise(.by = pub_year, all_total = sum(total))
-c_map <- country_map(c1, back = "&back=map&at=countries/")
+c_map <- country_map(c1, query = viewer("country", year = y1, back = "map", at = "countries/"))
 ```
 
 ```{r}
@@ -74,7 +74,7 @@ tagList(
     who_data(countries, all_totals = country_all),
     who_table(countries, country_all, "Country", country_href, "who-countries", "Search countries"),
     who_js,
-    use_data("open-access-by-country", "An article counts once for each country of its first author, so countries do not add up to the total. Agreements count for the country of their consortium.", release, "question=chart-countries&back=who&at=countries/",
+    use_data("open-access-by-country", "An article counts once for each country of its first author, so countries do not add up to the total. An eligible article counts for the country of the participating institution.", release, viewer("country", year = y1, back = "who", at = "countries/"),
       limit = "Not every eligible article is published open access under an agreement, for example because of article caps. Agreements without an open record are missing.")),
   how_block(release, n_pub, figure_data("publishers-left-out")$publisher, leave_out = c("Income groups", "OpenAlex")),
   tip_js))

@@ -24,7 +24,7 @@ source("site/R/setup.R")
 
 ```{r}
 #| label: data
-p1 <- figure_data("chart-publishers") |> as_parts() |> mutate(name = publisher)
+p1 <- chart_data("publishers") |> as_parts() |> mutate(name = publisher)
 p1$tooltip <- vapply(seq_len(nrow(p1)), \(i) split_tip(p1$name[i], p1[i, ]), "")
 n_pub <- nrow(p1)
 publisher_years <- figure_data("open-access-by-publisher") |> as_parts() |> mutate(key = publisher, name = publisher)
@@ -69,7 +69,7 @@ tagList(
     who_data(publisher_years, all_totals = publisher_all),
     who_table(publisher_years, publisher_all, "Publisher", publisher_href, "who-publishers", "Search publishers"),
     who_js,
-    use_data("open-access-by-publisher", "Research articles and reviews in journals of the publisher. Eligible (est.): the first author's institution and the journal were listed in an agreement that year.", release, "question=chart-publishers&back=who&at=publishers/",
+    use_data("open-access-by-publisher", "Research articles and reviews in journals of the publisher. Eligible (est.): the first author's institution and the journal were listed in an agreement that year.", release, viewer("publisher", year = y1, back = "who", at = "publishers/"),
       limit = "Not every eligible article is published open access under an agreement, for example because of article caps. Agreements without an open record are missing.")),
   how_block(release, n_pub, figure_data("publishers-left-out")$publisher, leave_out = c("Income groups", "OpenAlex", "Countries")),
   tip_js))

@@ -125,7 +125,7 @@
   }
   // the way back from the data viewer keeps the choices, as j.pub, j.year, …
   const back = () => '&back=journals&at=journals/' + [...state()].map(([k, v]) => `&j.${k}=${encodeURIComponent(v)}`).join('');
-  const link = (j) => `${D.root}data/#question=journal&issn=${J.i[j]}${back()}`;
+  const link = (j) => `${D.root}data/#by=year&show=agreements&issn=${J.i[j]}${back()}`;
 
   // ---- Draw -------------------------------------------------------------------------
   const scroll = document.querySelector('.oa-jscroll');
@@ -143,7 +143,7 @@
     $('jn-clear').hidden = !(pub >= 0 || agr >= 0 || $('jn-type').value || text('jn-find'));
     $('jn-csv').disabled = !rows.length;
     const query = document.querySelector('.oa-journals .oa-open-query');
-    if (query) query.href = `${D.root}data/#question=journal-table&year=${$('jn-year').value}${pub >= 0 ? `&all_publisher=${encodeURIComponent(J.pubs[pub])}` : ''}${back()}`;
+    if (query) query.href = `${D.root}data/#by=journal&show=agreements&year=${$('jn-year').value}${pub >= 0 ? `&publisher=${encodeURIComponent(J.pubs[pub])}` : ''}${agr >= 0 ? `&agreement=${A.id[agr]}` : ''}${back()}`;
   }
   function summary(rows) {
     const y = $('jn-year').value, sum = (k) => rows.reduce((s, r) => s + r[k], 0), n = sum('n');

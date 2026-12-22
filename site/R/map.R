@@ -68,7 +68,7 @@ map_labels <- tribble(~country_code, ~side, ~dx,
 publisher_labels <- function(large) map_labels |> mutate(dx = if_else(country_code == "GB", -0.4, dx)) |>
   bind_rows(filter(tibble(country_code = "RU", side = "below", dx = 0), country_code %in% large))
 
-# `d`: chart-countries as_parts() with name, go (where a click leads), tooltip
+# `d`: chart_data("countries") as_parts() with name, go (where a click leads), tooltip
 # (large map) and tooltip_small. The tooltip hangs on one clear circle per
 # country and not on its wedges, which keeps the page small. `r_max`: radius of the
 # largest pie, `r_min`: of the smallest, both in 1000 km
@@ -109,16 +109,15 @@ map_chart <- function(d, labels = map_labels, r_max = c(wide = 1.45, small = 2.1
   }
 }
 
-# The map of the overview, the countries page and the publisher pages. `d`: chart-countries
+# The map of the overview, the countries page and the publisher pages. `d`: chart_data("countries")
 # or open-access-by-country of a publisher, as_parts().
 # A country leads to its page, or to its numbers in the data viewer.
 hover_map <- "stroke:#1E1E1E;stroke-width:0.8px;"
-# `back`: the way back from the data viewer, if not to the overview
-# `question`: where the numbers are in the data viewer
-country_map <- function(d, back = "", question = "chart-countries", labels = map_labels) {
+# `query`: the numbers in the data viewer, from viewer()
+country_map <- function(d, query = viewer("country", year = y1, back = "who"), labels = map_labels) {
   d$tooltip <- vapply(seq_len(nrow(d)), \(i) split_tip(recode(country_name(d$country_code[i]), `United States` = "USA", `United Kingdom` = "UK"), d[i, ]), "")
   d |> mutate(name = short_country(country_code),
-    go = if_else(country_code %in% country_pages$country_code, sprintf("location.href=`%s`", country_href(country_code)), to_number(paste0(question, back), "share_open", country_code = country_code)),
+    go = if_else(country_code %in% country_pages$country_code, sprintf("location.href=`%s`", country_href(country_code)), to_number(query, "share_open", country = country_name(country_code))),
     tooltip_small = tip(name, tip_row(type_lab[["full_oa"]], pct(full_oa / total), colour = type_col[["full_oa"]]),
       tip_row(type_lab[["open"]], pct(open / total), colour = type_col[["open"]]), tip_row(type_lab[["closed"]], pct(closed / total), colour = type_col[["closed"]]),
       tip_row("All articles", comma(total), class = "total"))) |> map_chart(labels)

@@ -1,0 +1,98 @@
+// Runs the queries of the data viewer and compares them with the tables behind the
+// charts, which figures.R counts another way: both must agree. Then, for some numbers of
+// each query, the list of articles must be exactly as long as the number.
+// Run from the project root, after viewer.R: node site/R/check-viewer.mjs [part] [parts]
+// `parts` splits the comparisons, to run them side by side
+import { spawnSync } from 'node:child_process';
+import { readdirSync, readFileSync } from 'node:fs';
+import { columnsOf, countSql, definitions, listSql, VIEWS } from '../assets/viewer-sql.js';
+
+const F = 'site/figures/', [part = 0, parts = 1] = process.argv.slice(2).map(Number);
+const years = readdirSync(`${F}viewer`).map((f) => /^counts-(\d+)/.exec(f)?.[1]).filter(Boolean).map(Number);
+const y1 = Number(/y1 <- (\d+)/.exec(readFileSync('site/R/settings.R', 'utf8'))[1]), some = [years[0], y1, years.at(-1)];
+const csv = (name) => `read_csv('${F}${name}.csv', nullstr = '', sample_size = -1)`, parquet = (name) => `'${F}${name}.parquet'`;
+const rows = (name) => { const [head, ...lines] = readFileSync(`site/R/${name}.csv`, 'utf8').trim().split('\n').map((l) => l.trim().split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map((x) => x.replace(/^"|"$/g, ''))); return lines.map((l) => Object.fromEntries(head.map((h, i) => [h, l[i]]))); };
+const countryName = (cc) => new RegExp(`^${cc},([^,]+),${y1},`, 'm').exec(readFileSync(`${F}open-access-by-country.csv`, 'utf8'))[1];
+
+// p: choices of the form, table: what to compare with, key: column of the table for the rows
+// only: the columns to compare, if the table has fewer
+const checks = [], add = (p, table, key, where = '', only = null) => checks.push({ p, table, key, where, only });
+const type = { 'hybrid open access': 'hybrid', 'fully open access': 'fully open' };
+add({ by: 'year', show: 'agreements' }, csv('open-access-by-year'), 'pub_year');
+for (const access of Object.keys(type)) add({ by: 'year', show: 'licences', access }, csv('licences-by-year'), 'pub_year', `journal_type = '${type[access]}'`);
+for (const year of years) {
+  const at = `pub_year = ${year}`;
+  add({ by: 'publisher', show: 'agreements', year }, csv('open-access-by-publisher'), 'publisher', at);
+  add({ by: 'country', show: 'agreements', year }, csv('open-access-by-country'), 'country', at);
+  add({ by: 'publisher', show: 'metadata', year }, csv('metadata-by-publisher'), 'publisher', `${at} AND cc_licensed > 0`);
+  add({ by: 'country', show: 'metadata', year }, csv('metadata-by-country'), 'country', at);
+}
+for (const year of some) {
+  add({ by: 'journal', show: 'agreements', year }, parquet('open-access-by-journal'), 'issn_l', `pub_year = ${year}`);
+  add({ by: 'journal', show: 'access', year }, parquet('open-access-by-journal'), 'issn_l', `pub_year = ${year}`);
+  for (const access of Object.keys(type)) for (const by of ['publisher', 'country']) add({ by, show: 'licences', year, access }, csv(`licences-by-${by}`), by, `pub_year = ${year} AND journal_type = '${type[access]}'`);
+}
+for (const { country_code: cc, openapc } of rows('country-pages')) {
+  const country = countryName(cc);
+  add({ by: 'year', show: 'agreements', country }, csv('open-access-by-country'), 'pub_year', `country_code = '${cc}'`);
+  for (const year of some) {
+    const at = `pub_year = ${year}`;
+    add({ by: 'publisher', show: 'agreements', country, year }, csv(`${cc}/open-access-by-publisher`), 'publisher', at);
+    add({ by: 'journal', show: 'agreements', country, year }, parquet(`${cc}/open-access-by-journal`), 'issn_l', at);
+    for (const show of ['agreements', 'access']) add({ by: 'institution', show, country, year }, csv(`${cc}/open-access-by-institution`), 'ror', `${at} AND ror LIKE 'http%'`);
+    add({ by: 'publisher', show: 'metadata', country, year }, csv(`${cc}/metadata-by-publisher`), 'publisher', at);
+  }
+  add({ by: 'agreement', show: 'access' }, csv(`${cc}/agreements`), 'agreement_id', 'articles > 0', ['articles']);
+  if (openapc === 'TRUE') for (const year of some.filter((y) => y <= y1)) add({ by: 'publisher', show: 'openapc', country, year }, csv(`${cc}/openapc-by-publisher`), 'publisher', `pub_year = ${year}`);
+}
+for (const { page, publisher } of rows('publisher-pages')) {
+  const at = `pub_year = ${y1}`;
+  add({ by: 'country', show: 'agreements', publisher, year: y1 }, csv(`publishers/${page}/open-access-by-country`), 'country', at);
+  add({ by: 'country', show: 'metadata', publisher, year: y1 }, csv(`publishers/${page}/metadata-by-country`), 'country', at);
+  add({ by: 'agreement', show: 'access' }, csv(`publishers/${page}/agreements`), 'agreement_id', 'articles > 0', ['articles']);
+  add({ by: 'institution', show: 'access', publisher, year: y1 }, csv(`publishers/${page}/open-access-by-institution`), 'ror', `${at} AND country <> 'Germany'`);
+}
+for (const { page, agreements } of rows('agreement-pages')) {
+  // each year belongs to one agreement of the page
+  const agreement = agreements.split('|').find((a) => new RegExp(`^${a},${y1},`, 'm').test(readFileSync(`${F}agreements/${page}/articles-by-year.csv`, 'utf8')));
+  add({ by: 'year', show: 'access', agreement, year: y1 }, csv(`agreements/${page}/articles-by-year`), 'pub_year', `pub_year = ${y1}`);
+  add({ by: 'journal', show: 'access', agreement, year: y1 }, csv(`agreements/${page}/open-access-by-journal`), 'issn_l', `pub_year = ${y1}`);
+  add({ by: 'institution', show: 'access', agreement, year: y1 }, csv(`agreements/${page}/open-access-by-institution`), 'ror', `pub_year = ${y1}`);
+}
+// names of the columns in the tables, where they differ
+const SAME = { hybrid_open: 'hybrid_open_agreement + hybrid_open_other', fully_open: 'fully_open_agreement + fully_open_other', subscription: 'hybrid_closed_agreement + hybrid_closed_other', eligible_est: 'hybrid_open_agreement + fully_open_agreement + hybrid_closed_agreement' };
+const KEY = { pub_year: 'year', ror: "'https://ror.org/' || institution_id" };
+
+const setup = `SET memory_limit = '3GB'; SET threads = ${parts > 1 ? 2 : 4};
+${definitions({ kind: 'articles', years, tables: ['institutions', 'agreement_names', 'openapc'], views: Object.keys(VIEWS) }, (f) => `${F}viewer/${f}`).join('\n')}`;
+function run(sql) {
+  const r = spawnSync('duckdb', ['-no-agent', '-jsonlines', '-bail'], { input: setup + sql, encoding: 'utf8', maxBuffer: 1 << 30 });
+  if (r.status !== 0) throw new Error(r.stderr.slice(0, 2000));
+  return r.stdout.split('\n').filter(Boolean).map((l) => JSON.parse(l));
+}
+const mine = checks.filter((_, i) => i % parts === part), queries = mine.map((c) => countSql(c.p));
+const compare = mine.map(({ p, table, key, where, only }, i) => {
+  const cols = columnsOf(queries[i]).cols.filter((c) => c.count).map((c) => c.name), fixed = p.agreement ? { hybrid_open: 'hybrid_open_agreement', fully_open: 'fully_open_agreement', subscription: 'hybrid_closed_agreement', eligible_est: 'articles' } : SAME;
+  const has = p.show === 'licences' ? cols.filter((c) => c !== 'other_cc') : p.by === 'publisher' || p.show !== 'access' || p.agreement || /by-(journal|institution)/.test(table) ? cols : cols.filter((c) => c !== 'repository_only');
+  const some = only ?? has;
+  return `CREATE TEMP TABLE r${i} AS ${queries[i].replace(/;$/, '')};
+SELECT 'table' AS what, ${i} AS i, count(*) AS n, count(*) FILTER (${some.map((c) => `coalesce(a.${c}, 0) <> coalesce(b.${c}, 0)`).join(' OR ')}) AS bad,
+  sum(abs(coalesce(a.${some[0]}, 0) - coalesce(b.${some[0]}, 0))) AS off, any_value(b.k) FILTER (${some.map((c) => `coalesce(a.${c}, 0) <> coalesce(b.${c}, 0)`).join(' OR ')}) AS example
+FROM (SELECT ${KEY[key] ?? key} AS k, * FROM r${i}) a ${p.by === 'institution' || only ? 'RIGHT' : 'FULL'} JOIN (SELECT ${key} AS k, ${some.map((c) => `${fixed[c] ?? c} AS ${c}`).join(', ')} FROM ${table}${where ? ` WHERE ${where}` : ''}) b ON a.k = b.k;
+SELECT 'row' AS what, ${i} AS i, * FROM (SELECT * EXCLUDE (n), n FROM (SELECT *, row_number() OVER () AS n, count(*) OVER () AS all_rows FROM r${i}) WHERE n = 1 OR n = all_rows // 2);`;
+}).join('\n');
+const out = run(compare), problems = [];
+for (const r of out.filter((x) => x.what === 'table')) if (r.bad || (!r.n && !/publishers\//.test(mine[r.i].table))) problems.push(`${JSON.stringify(mine[r.i].p)}: ${r.bad} of ${r.n} rows differ, by ${r.off} in the first number, e.g. ${r.example}`);
+const lists = [];
+for (const r of out.filter((x) => x.what === 'row')) {
+  const row = Object.fromEntries(Object.entries(r).map(([k, v]) => [k, v === null ? null : String(v)]));
+  for (const c of columnsOf(queries[r.i]).cols.filter((x) => x.count)) if (mine[r.i].p.year || r.n === 1) lists.push({ number: r[c.name], name: c.name, sql: listSql(queries[r.i], row, c.name), p: mine[r.i].p });
+}
+// a tenth of the lists is enough here, each kind of query has several
+const sample = lists.filter((_, i) => i % 7 === 0);
+for (const r of run(sample.map((l, i) => `SELECT ${i} AS i, count(*) AS n, count(DISTINCT doi) AS d FROM (${l.sql.replace(/ORDER BY journal, doi;$/, '')});`).join('\n'))) {
+  const l = sample[r.i];
+  if (r.n !== l.number || r.d !== r.n) problems.push(`${JSON.stringify(l.p)}, ${l.name}: the number is ${l.number}, the list has ${r.n} articles`);
+}
+console.log(`${mine.length} tables and ${sample.length} lists of articles compared with the data viewer`);
+if (problems.length) { console.error(`${problems.length} problems:\n${problems.slice(0, 40).join('\n')}`); process.exit(1); }

@@ -62,8 +62,8 @@ const oaTables = (() => {
       const start = `<tr><td>${esc(r.id)}</td>${td(r.s)}${td(r.e)}`;
       if (!r.lists) return `${start}<td class="num oa-later" colspan="3">no journal and institution lists on record</td></tr>`;
       if (!r.a) return `${start}${td('–')}${td('–')}${td('–')}</tr>`;
-      const go = `${D.root}data/#question=articles&agreement=${encodeURIComponent(r.id)}&year=${r.y}&back=agreements&at=${/(?:countries\/[A-Z]{2}|publishers\/[a-z-]+)\//.exec(location.pathname)?.[0] ?? ''}`;
-      return `${start}${td(C(r.i))}${td(`<a href="${esc(go)}" title="List the eligible articles of ${r.y} in the data viewer">${C(r.a)}</a>`)}${td(P(r.o, r.a))}</tr>`;
+      const go = `${D.root}data/#by=year&show=access&agreement=${encodeURIComponent(r.id)}&back=agreements&at=${/(?:countries\/[A-Z]{2}|publishers\/[a-z-]+)\//.exec(location.pathname)?.[0] ?? ''}`;
+      return `${start}${td(C(r.i))}${td(`<a href="${esc(go)}" title="Per year in the data viewer, with the articles">${C(r.a)}</a>`)}${td(P(r.o, r.a))}</tr>`;
     });
     return `<table class="oa-drill"><thead><tr>${head}</tr></thead><tbody>${body.join('')}</tbody></table>`;
   }
