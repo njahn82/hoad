@@ -98,5 +98,14 @@ const oaTables = (() => {
       },
     };
   }
-  return { whoTrend, whoYears, metadata, month, agreements, pager, trend, count: C, share: P, esc };
+  // Packed JSON. Some servers unpack .gz files on the way, so look at the first bytes
+  async function load(url) {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`${url}: ${response.status}`);
+    const blob = await response.blob();
+    const [a, b] = new Uint8Array(await blob.slice(0, 2).arrayBuffer());
+    const plain = a === 0x1f && b === 0x8b ? blob.stream().pipeThrough(new DecompressionStream('gzip')) : blob.stream();
+    return new Response(plain).json();
+  }
+  return { whoTrend, whoYears, metadata, month, agreements, pager, trend, tip, tipRow: row, load, count: C, share: P, esc };
 })();

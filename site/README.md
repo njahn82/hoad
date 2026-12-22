@@ -44,11 +44,14 @@ cd site && quarto render   # writes _site/, the folder to publish
 
 ## Country pages
 
-- Same order and parts as the overview: four small charts, then publication model, licences, publishers, agreements, open metadata, how it works.
+- Same order and parts as the overview: four small charts, then publication model, licences, publishers, journals, institutions, agreements, open metadata, how it works.
 - Readers choose the countries to compare. Black is the country of the page; there are no ranks.
 - Agreements are a table, one row per publisher and consortium, sorted by end date. `R/registry-DE.csv` lists by hand the registry entries that the release lacks or has with inferred dates. "No later record": the latest agreement ends in the year of the release or before.
 - Metadata cover CC-licensed articles, as on the overview. The country comes from `article_first_authors`; the totals match `licences-by-country` in every year.
 - In the data viewer every number of a country leads to its articles. These lists load `articles` and `article_first_authors` for one year, 65 to 95 MB in total, so they wait for "Run query". Totals, licences and metadata match the number exactly. "Not listed" can be slightly longer: agreement articles count for the country of the consortium, also if the first author is elsewhere.
+- Journals and institutions: `assets/lists.js` draws both from `figures/<CC>/journals.json.gz` and `institutions.json.gz` when the reader comes near. Same columns as the Journals page. They are counted article by article, so the article lists in the data viewer match every number exactly.
+- Institutions: one grey dot each from 50 articles, without names in the chart; the search marks dots and filters the table. Sorted by number of articles, no ranks. Articles without a record in Crossref are left out, because repository DOIs would lower the share of RWTH, Jülich or Bayreuth by up to 30 points. The totals of the page still include them.
+- Institution names come from the agreement lists of the release. Wrong or mixed names are corrected in `jn_analytics` (`data-raw/data_issues.md`), not here.
 - Another country: copy `countries/DE/`, change the code and the title, add the code to `country_pages` in `R/components.R` and `R/figures.R` and the page to `_quarto.yml`, run `figures.R`. Check its agreements against the registry first and write a `registry-<CC>.csv`.
 
 ## What the overview takes from the style guide
@@ -73,6 +76,6 @@ cd site && quarto render   # writes _site/, the folder to publish
 - Name of the maker in the byline, if wanted (now: "Independent analysis of open data. Not prepared by publishers or consortia.").
 - Move the agreement pages into their folder.
 - Articles page: filters for one institution, journal or agreement.
-- Institutions of a country: move to the agreement pages, after the repository DOIs are sorted out.
+- Institutions of a country: count all articles again once the repository DOIs are gone from the release, and check "Repository only" at Göttingen.
 - Publisher table with 2019 and 2025 (style guide p. 15), licence chart by publisher (p. 14).
 - Column names in the data viewer in the words of the charts.

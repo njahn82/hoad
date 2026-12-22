@@ -158,7 +158,7 @@ agr_names <- jn_tbl(src, "agreements") |> distinct(agreement_id, agreement_name)
 agr_packed <- agr_journals |> arrange(agreement_id, pub_year, j) |>
   summarise(.by = c(agreement_id, pub_year), v = paste(j, n, oa, sep = ",", collapse = ";")) |>
   complete(agreement_id, pub_year = years, fill = list(v = "")) |> arrange(agreement_id, pub_year) |> summarise(.by = agreement_id, v = list(v)) |>
-  left_join(agr_journals |> mutate(p = packed$publisher[j + 1]) |> summarise(.by = agreement_id, p = list(match(unique(p), pub_names) - 1L)), by = "agreement_id") |>
+  left_join(agr_journals |> mutate(p = packed$publisher[j + 1]) |> summarise(.by = agreement_id, p = list(match(sort(unique(p)), pub_names) - 1L)), by = "agreement_id") |>
   left_join(agr_names, by = "agreement_id") |> arrange(agreement_name, desc(agreement_id))
 pack(list(id = agr_packed$agreement_id, name = agr_packed$agreement_name, p = lapply(agr_packed$p, I), v = agr_packed$v), "journals-agreements.json.gz")
 
@@ -175,6 +175,21 @@ short_consortium <- function(x) case_when(
   # one spelling per institution, so that a renewal is found: without what follows a comma or stands in brackets
   TRUE ~ x |> str_remove(" \\(.*\\)$") |> str_remove(",.*$") |> str_replace("Universitaet", "Universität") |> str_replace("Duesseldorf", "Düsseldorf"))
 same_publisher <- c("De Gruyter Brill" = "Walter de Gruyter", "Taylor & Francis" = "Taylor and Francis")
+# One name per institution, from the agreement lists of the release, which spell it
+# in many ways: the English form if there is one, else the most common, and not the
+# name of the library. Wrong names in the lists stay wrong here; they are corrected
+# in jnanalytics (data-raw/data_issues.md), not on this site. `other_words`: words
+# of the other spellings, for the search
+institution_names <- function(ids) {
+  words <- \(x) unique(unlist(str_split(str_to_lower(x), "[^[:alnum:]]+")))
+  jn_tbl(src, "agreement_institutions") |> collect() |> filter(ror %in% ror[agreement_id %in% ids], !is.na(inst_name)) |>
+    mutate(name = inst_name |> str_replace_all("[\u2010-\u2013]", "-") |> str_squish() |> str_remove(",? \\(?(g?GmbH|e\\.? ?V\\.?)\\)?$")) |>
+    count(ror, name, name = "lists") |>
+    mutate(library = str_detect(name, regex("bibliothek|library|^(SUB|ULB|UB) |\\bamt\\b|fakult", ignore_case = TRUE)),
+           english = lists > 1 & str_detect(name, "University|Institute|Hospital|Cent(re|er)|Society|School")) |>  # once only can be a mix-up
+    arrange(ror, library, desc(english), desc(lists), name) |>
+    summarise(.by = ror, institution = first(name), other_words = paste(setdiff(words(name), c("", words(first(name)))), collapse = " "))
+}
 for (cc in country_pages) {
   dir.create(file.path(out, cc), showWarnings = FALSE)
   keys <- c("publisher", "pub_year")
@@ -201,6 +216,53 @@ for (cc in country_pages) {
     reg |> filter(!in_data) |> transmute(agreement_id, publisher = recode(publisher, !!!same_publisher), consortium, start_date, end_date, lists = FALSE)) |>
     filter(publisher %in% in_scope) |> mutate(consortium = short_consortium(consortium)) |>
     left_join(counts, by = "agreement_id") |> arrange(publisher, consortium, start_date), file.path(cc, "agreements"))
+
+  # By journal and by institution, counted article by article: first author in the
+  # country, listed if the article is matched to one of the country's agreements
+  listed <- filter(matched, agreement_id %in% !!ids) |> distinct(doi) |> mutate(listed = 1L)
+  own_articles <- jn_tbl(src, "articles") |>
+    filter(pub_year %in% !!years, work_type %in% c("article", "review")) |>
+    select(doi, issn_l, pub_year, cc_license, oa_status, is_in_crossref) |>
+    inner_join(journal_pub, by = "issn_l") |>
+    inner_join(jn_tbl(src, "journal_year") |> distinct(issn_l, pub_year, oa_model), by = c("issn_l", "pub_year")) |>
+    left_join(listed, by = "doi") |>
+    mutate(listed = coalesce(listed, 0L), hybrid = if_else(oa_model == "hybrid", 1L, 0L), cc = if_else(is.na(cc_license), 0L, 1L),
+           green = if_else(oa_status == "green", 1L, 0L, missing = 0L))
+  first_here <- jn_tbl(src, "article_first_authors") |> filter(country_code == cc, pub_year %in% !!years) |> distinct(doi, ror)
+  six <- function(d, by) d |> group_by(across(all_of(by))) |>
+    summarise(hybrid_open_agreement = sum(hybrid * cc * listed), hybrid_open_other = sum(hybrid * cc * (1L - listed)),
+              fully_open_agreement = sum((1L - hybrid) * listed), fully_open_other = sum((1L - hybrid) * (1L - listed)),
+              hybrid_closed_agreement = sum(hybrid * (1L - cc) * listed), hybrid_closed_other = sum(hybrid * (1L - cc) * (1L - listed)),
+              articles = n(), repository_only = sum(hybrid * (1L - cc) * green), .groups = "drop") |>
+    collect() |> mutate(across(!any_of(c("issn_l", "ror")), as.integer), country_code = cc,
+      share_open = round((articles - hybrid_closed_agreement - hybrid_closed_other) / articles, 4))
+  # One string per row of the page's table, years separated by ";":
+  # articles, hybrid open access, fully open access, listed, repository only
+  by_row <- function(d, id) d |>
+    transmute(id = .data[[id]], pub_year, v = paste(articles, hybrid_open_agreement + hybrid_open_other, fully_open_agreement + fully_open_other,
+      hybrid_open_agreement + fully_open_agreement + hybrid_closed_agreement, repository_only, sep = ",")) |>
+    mutate(v = str_remove(v, "(,0)+$")) |> complete(id, pub_year = years, fill = list(v = "")) |> arrange(id, pub_year) |> summarise(.by = id, v = paste(v, collapse = ";"))
+
+  own_journals <- six(semi_join(own_articles, first_here, by = "doi"), c("issn_l", "pub_year")) |> inner_join(titles, by = "issn_l") |>
+    mutate(journal_type = if_else(fully_open_agreement + fully_open_other > 0, "fully open", "hybrid")) |>
+    select(country_code, title, issn_l, publisher, pub_year, journal_type, hybrid_open_agreement:articles, share_open, repository_only) |> arrange(issn_l, pub_year)
+  stopifnot(!anyDuplicated(own_journals[c("issn_l", "pub_year")]), sum(own_journals$articles) == sum(oa$articles))
+  arrow::write_parquet(own_journals, file.path(out, cc, "open-access-by-journal.parquet"), compression = "zstd")
+  message(cc, "/open-access-by-journal: ", nrow(own_journals), " rows")
+  p <- by_row(own_journals, "issn_l") |> inner_join(titles, by = c(id = "issn_l")) |> left_join(rename(other_issns, id = issn_l), by = "id")
+  own_pubs <- sort(unique(p$publisher))
+  pack(list(years = years, pubs = own_pubs, t = p$title, i = p$id, o = coalesce(p$issns, ""), p = match(p$publisher, own_pubs) - 1L, v = p$v), file.path(cc, "journals.json.gz"))
+
+  # Institutions that take part in one of the country's agreements. Articles without
+  # a record in Crossref are left out: most of them are repository copies counted as
+  # articles, which would lower the share of some institutions by up to 40 points
+  inst <- institution_names(ids)
+  own_inst <- own_articles |> filter(is_in_crossref) |> inner_join(filter(first_here, !is.na(ror)), by = "doi") |> six(c("ror", "pub_year")) |>
+    inner_join(inst, by = "ror") |>
+    select(country_code, institution, ror, pub_year, hybrid_open_agreement:articles, share_open, repository_only) |> arrange(institution, ror, pub_year)
+  save(own_inst, file.path(cc, "open-access-by-institution"))
+  p <- by_row(own_inst, "ror") |> inner_join(inst, by = c(id = "ror")) |> arrange(institution)
+  pack(list(years = years, t = p$institution, i = str_remove(p$id, "https://ror.org/"), o = p$other_words, v = p$v), file.path(cc, "institutions.json.gz"))
 }
 
 # ---- What the columns mean --------------------------------------------------------
@@ -220,10 +282,11 @@ writeLines(c(
   "| `hybrid_share` | In `publishers-left-out.csv`: share of the publisher's articles in hybrid journals, 2019 to 2025 |",
   "| `hybrid_open_crossref`, `hybrid_open_openalex` | Open articles in hybrid journals by CC licence in Crossref, and according to OpenAlex |",
   "| `repository_only`, `journal_type` | In `open-access-by-journal.parquet`: subscription articles whose only free copy is in a repository according to OpenAlex, also counted in `hybrid_closed_*` and not in `share_open`; type of the journal in that year |",
+  "| `repository_only`, `institution`, `ror` | In the tables by journal and by institution of a country: as above; institution of the first author with its ROR ID. An article with first-author affiliations at several institutions counts once for each. The institutions are those that take part in an agreement, named as in the agreement lists. Articles without a record in Crossref are left out by institution |",
   "| `institutions`, `articles`, `open_access`, `lists` | In `agreements.csv` of a country: participating institutions with first-author articles, these articles in the years above, those of them that are open access, and whether the release has the agreement's journal and institution lists |",
   "| `cc_crossref`, `open_openalex` | In `licences-crossref-openalex.csv`: articles in all journals of the publisher with a CC licence in Crossref, and open access at the publisher according to OpenAlex |", "",
-  "Folders such as `DE/` have the tables of a country page: articles with a first author in that country, by publisher.", "",
-  "`journals.json.gz` and `journals-agreements.json.gz` hold the numbers of the Journals page in a packed form. Use `open-access-by-journal.parquet` instead.", "",
+  "Folders such as `DE/` have the tables of a country page: articles with a first author in that country, by publisher, journal and institution. By journal and institution, an article counts as listed if the article itself is matched to an agreement of the country. By publisher, matched articles with a first author elsewhere count too, so the listed articles are slightly more.", "",
+  "`journals.json.gz`, `journals-agreements.json.gz` and `institutions.json.gz` hold the numbers of the pages in a packed form. Use `open-access-by-journal.parquet` and `open-access-by-institution.csv` instead.", "",
   "`chart-*.csv` are the numbers behind the charts of the overview. The SQL that produces them is in `sql/`, see `R/charts.R`. `agreement-countries.csv` has the country of each consortium, from the release or the OA Forward Registry.", "",
   "Matching agreement: the first author's institution and the journal were listed in an agreement that year.", "",
   "Add up counts first, then compute shares. Do not add up countries: an article counts once for each country of its first author. In the country table, agreements count for the country of their consortium."),

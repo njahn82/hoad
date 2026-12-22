@@ -1,6 +1,6 @@
 // Query form of the data viewer. DuckDB runs in the reader's browser; it is
 // loaded on the first run only.
-import { addCharts, behindName, isBehind, isIssn, questions, snippets } from './data-questions.js';
+import { addCharts, behindName, isBehind, isIssn, questions, rorId, snippets } from './data-questions.js';
 import { colour } from './sql-colours.js';
 
 // DuckDB and its Parquet reader are served with this site, see duckdb/README.md
@@ -30,6 +30,8 @@ function picks() {
     all_publisher: $('f-all_publisher').value,
     country: country.value,
     country_name: country.selectedOptions[0]?.textContent ?? '',
+    page_country: $('f-page_country').value,
+    ror: rorId($('f-ror').value) || undefined,
     agreement: optionOf(config.agreements, $('f-agreement').value)?.id,
     issn: isIssn($('f-issn').value.trim().toUpperCase()) ? $('f-issn').value.trim().toUpperCase() : undefined,
     year: Number($('f-year').value),
@@ -43,7 +45,7 @@ function picks() {
 // search and order of its table, for the way back
 let backTo = null;
 let marked = null; // the number to point out: { column, row: { column: value } }
-let behind = null; // the number whose articles are listed: { part, year, publisher, country, issn, type, from }
+let behind = null; // the number whose articles are listed: { part, year, publisher, country, issn, ror, type, from }
 
 function showQuestion({ write = true } = {}) {
   const x = current();
@@ -57,7 +59,10 @@ function showQuestion({ write = true } = {}) {
   const noIssn = x.fields.includes('issn') && !p.issn;
   $('f-issn').setAttribute('aria-invalid', noIssn);
   $('issn-hint').hidden = !noIssn;
-  if (bad || noIssn) return;
+  const noRor = x.fields.includes('ror') && !p.ror;
+  $('f-ror').setAttribute('aria-invalid', noRor);
+  $('ror-hint').hidden = !noRor;
+  if (bad || noIssn || noRor) return;
   $('sql').value = x.sql(p, urls);
   const query = new URLSearchParams({ question: x.id });
   for (const f of x.fields) if (p[f]) query.set(f, p[f]);
@@ -110,7 +115,7 @@ function note() {
 function fromLink() {
   const query = new URLSearchParams(location.hash.slice(1));
   if (running) running.stop();
-  const b = Object.fromEntries(['part', 'year', 'publisher', 'country', 'issn', 'type', 'from'].map((k) => [k, query.get(k) ?? '']));
+  const b = Object.fromEntries(['part', 'year', 'publisher', 'country', 'issn', 'ror', 'type', 'from'].map((k) => [k, query.get(k) ?? '']));
   if (!b.from.startsWith('#question=')) b.from = ''; // only links within this page
   behind = isBehind(b) ? b : null;
   if (BACK.includes(query.get('back'))) {
@@ -118,7 +123,7 @@ function fromLink() {
     if (/^\d{4}$/.test(query.get('since') ?? '')) keep.set('since', query.get('since'));
     if (query.get('find')) keep.set('find', query.get('find').slice(0, 80));
     if (query.get('sort') === 'change') keep.set('sort', 'change');
-    if (/^\d{1,2}$/.test(query.get('page') ?? '')) keep.set('page', query.get('page'));
+    if (/^\d{1,3}$/.test(query.get('page') ?? '')) keep.set('page', query.get('page'));
     if (query.get('pub')) keep.set('pub', query.get('pub').slice(0, 120));
     if (['income', 'countries'].includes(query.get('tab'))) keep.set('tab', query.get('tab'));
     if (query.get('wfind')) keep.set('wfind', query.get('wfind').slice(0, 80));
@@ -132,7 +137,8 @@ function fromLink() {
   if (query.get('question') === 'behind' && !behind) query.delete('question');
   if (questions.some((x) => x.id === query.get('question'))) $('question').value = query.get('question');
   if (isIssn(query.get('issn') ?? '')) $('f-issn').value = query.get('issn');
-  for (const f of ['publisher', 'all_publisher', 'country', 'year', 'compare']) {
+  if (rorId(query.get('ror') ?? '')) $('f-ror').value = query.get('ror');
+  for (const f of ['publisher', 'all_publisher', 'country', 'page_country', 'year', 'compare']) {
     const v = query.get(f);
     if (v && [...$('f-' + f).options].some((o) => o.value === v)) $('f-' + f).value = v;
   }
@@ -364,7 +370,7 @@ function present(result) {
 
 // Where the charts are on the overview
 const CHAPTER = { 'chart-open': 'open', 'chart-licences': 'licences', 'chart-publishers': 'open', 'chart-countries': 'who', 'chart-metadata': 'metadata' };
-const BACK = [...new Set([...Object.values(CHAPTER), 'compare', 'publishers', 'agreements', 'map', 'journals'])];
+const BACK = [...new Set([...Object.values(CHAPTER), 'compare', 'publishers', 'agreements', 'map', 'journals', 'institutions'])];
 
 // The line above a result: how to get to the articles, and back
 function guide() {

@@ -446,3 +446,24 @@ a.oa-lic-n:hover { color: var(--oa-ink); text-decoration: underline; text-underl
 .oa-jissn { margin: 0 0 6px; font-size: 13px; color: var(--oa-muted); }
 @media (max-width: 960px) { .oa-jfs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .oa-jfs { grid-template-columns: minmax(0, 1fr); } }
+
+/* Country pages: journals and institutions, drawn by lists.js. The heights keep the
+   place of ten rows and of the dots, so nothing moves when they arrive */
+.oa-list-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; margin: 0 0 8px; }
+.oa-list .oa-who-key { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; }
+.oa-list .oa-who-key .oa-keys { margin: 0; }
+.oa-list .oa-who-key > span { font-size: 13px; color: #8A8A8A; }
+.oa-list-note { font-size: 13px; color: var(--oa-muted); }
+.oa-list { min-height: 420px; }
+.oa-list:has(.oa-swarm) { min-height: 695px; }
+.oa-list .oa-jscroll { min-height: 345px; }
+.oa-swarm { min-height: 230px; margin: 0 0 14px; }
+.oa-swarm svg { display: block; overflow: visible; }
+.oa-swarm text { font: 400 12px var(--oa-font); fill: var(--oa-muted); text-anchor: middle; }
+.oa-swarm :is(.axis, .tick) { stroke: #BDBDBD; }
+.oa-swarm line.median { stroke: var(--oa-ink); pointer-events: none; }
+.oa-swarm text.median { fill: var(--oa-ink); }
+.oa-swarm circle { fill: #3a3a3a; fill-opacity: .4; stroke: #fff; stroke-width: 0.6px; cursor: pointer; }
+.oa-swarm circle:hover { stroke: var(--oa-ink); stroke-width: 1.5px; }
+.oa-swarm.has-pick circle { fill-opacity: .15; }
+.oa-swarm.has-pick circle.pick { fill: #111; fill-opacity: 1; }

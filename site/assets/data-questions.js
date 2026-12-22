@@ -65,6 +65,39 @@ WHERE issn_l = ${q(p.issn)}
 ORDER BY pub_year;`,
   },
   {
+    id: 'country-journals', fields: ['page_country', 'year'],
+    sql: (p, u) => `-- Open access by journal, articles with a first author in ${p.country_of(p.page_country)}, ${p.year}
+SELECT *
+FROM '${u.figures}${p.page_country}/open-access-by-journal.parquet'
+WHERE pub_year = ${p.year}
+ORDER BY articles DESC, title;`,
+  },
+  {
+    id: 'country-journal', fields: ['page_country', 'issn'],
+    sql: (p, u) => `-- Open access per year in the journal with the ISSN ${p.issn},
+-- articles with a first author in ${p.country_of(p.page_country)}
+SELECT *
+FROM '${u.figures}${p.page_country}/open-access-by-journal.parquet'
+WHERE issn_l = ${q(p.issn)}
+ORDER BY pub_year;`,
+  },
+  {
+    id: 'country-institutions', fields: ['page_country', 'year'],
+    sql: (p, u) => `-- Open access by institution of the first author in ${p.country_of(p.page_country)}, ${p.year}
+SELECT *
+FROM '${u.figures}${p.page_country}/open-access-by-institution.csv'
+WHERE pub_year = ${p.year}
+ORDER BY articles DESC, institution;`,
+  },
+  {
+    id: 'institution', fields: ['page_country', 'ror'],
+    sql: (p, u) => `-- Open access per year at the institution with the ROR ID ${p.ror}
+SELECT *
+FROM '${u.figures}${p.page_country}/open-access-by-institution.csv'
+WHERE ror = ${q(`https://ror.org/${p.ror}`)}
+ORDER BY pub_year;`,
+  },
+  {
     id: 'compare', fields: ['compare', 'year'],
     sql: (p, u) => {
       const col = p.compare === 'countries' ? 'country' : 'publisher';
@@ -178,9 +211,9 @@ const licence = { cc_by: 'CC BY', cc_by_sa: 'CC BY-SA', cc_by_nd: 'CC BY-ND', cc
 const hybrid = "y.oa_model = 'hybrid'";
 // Each number: its name, and either the filter on agreement matches or on all articles
 const parts = {
-  hybrid_open_agreement: { name: 'open access in hybrid journals, listed in an agreement', matched: "a.oa_model = 'hybrid' AND a.is_oa" },
-  fully_open_agreement: { name: 'in fully open access journals, listed in an agreement', matched: "a.oa_model = 'full_oa'" },
-  hybrid_closed_agreement: { name: 'subscription articles in hybrid journals, listed in an agreement', matched: "a.oa_model = 'hybrid' AND NOT a.is_oa" },
+  hybrid_open_agreement: { name: 'open access in hybrid journals, listed in an agreement', matched: "a.oa_model = 'hybrid' AND a.is_oa", where: `${hybrid} AND a.cc_license IS NOT NULL` },
+  fully_open_agreement: { name: 'in fully open access journals, listed in an agreement', matched: "a.oa_model = 'full_oa'", where: "y.oa_model = 'full_oa'" },
+  hybrid_closed_agreement: { name: 'subscription articles in hybrid journals, listed in an agreement', matched: "a.oa_model = 'hybrid' AND NOT a.is_oa", where: `${hybrid} AND a.cc_license IS NULL` },
   hybrid_open_other: { name: 'open access in hybrid journals, not listed', where: `${hybrid} AND a.cc_license IS NOT NULL`, unmatched: true },
   fully_open_other: { name: 'in fully open access journals, not listed', where: "y.oa_model = 'full_oa'", unmatched: true },
   hybrid_closed_other: { name: 'subscription articles in hybrid journals, not listed', where: `${hybrid} AND a.cc_license IS NULL`, unmatched: true },
@@ -193,10 +226,13 @@ const parts = {
     .map(([k, v]) => [k, { name: `with a CC licence and ${v} in Crossref`, where: `a.cc_license IS NOT NULL AND a.${k.replace('with', 'has')}` }])),
 };
 
+// 01y9bpm73 from https://ror.org/01y9bpm73; empty if it is no ROR ID
+export const rorId = (x) => /^(?:https:\/\/ror\.org\/)?(0[a-z0-9]{8})$/.exec(x.trim().toLowerCase())?.[1] ?? '';
+
 const target = (row, column, year) => (parts[column] && Number(row[column]) > 0
-  ? { part: column, year: row.pub_year ?? String(year), publisher: row.publisher ?? '', country: row.country_code ?? '', issn: row.issn_l ?? '', type: row.issn_l ? '' : row.journal_type?.replace('fully open', 'full_oa') ?? '' }
+  ? { part: column, year: row.pub_year ?? String(year), publisher: row.publisher ?? '', country: row.country_code ?? '', issn: row.issn_l ?? '', ror: rorId(row.ror ?? ''), type: row.issn_l ? '' : row.journal_type?.replace('fully open', 'full_oa') ?? '' }
   : null);
-for (const id of ['publisher', 'country', 'country-licences', 'country-metadata', 'licences', 'journal-table', 'journal']) questions.find((x) => x.id === id).behind = target;
+for (const id of ['publisher', 'country', 'country-licences', 'country-metadata', 'licences', 'journal-table', 'journal', 'country-journals', 'country-journal', 'country-institutions', 'institution']) questions.find((x) => x.id === id).behind = target;
 
 const scope = (u) => `scope AS (
   -- publishers with at least 5% of their articles in hybrid journals
@@ -210,9 +246,9 @@ const scope = (u) => `scope AS (
     >= 0.05 * sum(articles)
 )`;
 
-export const behindName = (b, country) => [b.issn ? `ISSN ${b.issn}` : b.publisher || country(b.country), b.year, { hybrid: 'hybrid journals', full_oa: 'fully open journals' }[b.type], parts[b.part].name].filter(Boolean).join(', ');
+export const behindName = (b, country) => [b.issn ? `ISSN ${b.issn}` : b.ror ? `ROR ${b.ror}` : b.publisher || country(b.country), b.issn && b.country ? country(b.country) : '', b.year, { hybrid: 'hybrid journals', full_oa: 'fully open journals' }[b.type], parts[b.part].name].filter(Boolean).join(', ');
 export const isIssn = (x) => /^\d{4}-\d{3}[\dX]$/.test(x);
-export const isBehind = (b) => Object.hasOwn(parts, b.part ?? '') && /^\d{4}$/.test(b.year) && (!b.issn || isIssn(b.issn));
+export const isBehind = (b) => Object.hasOwn(parts, b.part ?? '') && /^\d{4}$/.test(b.year) && (!b.issn || isIssn(b.issn)) && (!b.ror || (rorId(b.ror) && b.country));
 
 function behindSql(b, u, country) {
   const part = parts[b.part];
@@ -220,7 +256,11 @@ function behindSql(b, u, country) {
   const inScope = b.publisher || b.issn ? '' : 'SEMI JOIN scope USING (publisher)\n';
   const withScope = b.publisher || b.issn ? '' : `WITH ${scope(u)}\n`;
   const publisher = b.issn ? `\n  AND a.issn_l = ${q(b.issn)}` : b.publisher ? `\n  AND j.publisher = ${q(b.publisher)}` : '';
-  if (part.matched) return `${head}${b.country ? '\n-- Agreements count for the country of their consortium. The list can be longer than\n-- the number, because the chart never shows more than the country\'s own articles.' : ''}
+  // journals and institutions of a country are counted article by article, so these
+  // lists are exactly as long as the number
+  const exact = b.ror || (b.issn && b.country);
+  const agreements = part.matched ? 'SEMI' : part.unmatched ? 'ANTI' : '';
+  if (part.matched && !exact) return `${head}${b.country ? '\n-- Agreements count for the country of their consortium. The list can be longer than\n-- the number, because the chart never shows more than the country\'s own articles.' : ''}
 ${withScope}SELECT
   a.doi,
   j.title AS journal,${b.publisher ? '' : '\n  j.publisher,'}
@@ -233,7 +273,7 @@ ${b.country ? `JOIN '${u.figures}agreement-countries.csv' c USING (agreement_id)
   AND ${part.matched}${publisher}${b.country ? `\n  AND c.country_code = ${q(b.country)}` : ''}
 GROUP BY ALL
 ORDER BY journal, doi;`;
-  return `${head}${b.country && part.unmatched ? '\n-- The list can be longer than the number: agreement articles count for the country\n-- of the consortium, also if the first author is in another country.' : ''}
+  return `${head}${b.ror ? '\n-- Only articles with a record in Crossref, as in the table' : ''}${b.country && part.unmatched && !exact ? '\n-- The list can be longer than the number: agreement articles count for the country\n-- of the consortium, also if the first author is in another country.' : ''}
 ${withScope}SELECT
   a.doi,
   j.title AS journal,${b.publisher ? '' : '\n  j.publisher,'}
@@ -248,16 +288,16 @@ JOIN (
   WHERE pub_year = ${b.year}
 ) y USING (issn_l)
 ${inScope}${b.country ? `SEMI JOIN (
-  -- first authors in ${country(b.country)}
+  -- first authors ${b.ror ? 'at this institution' : `in ${country(b.country)}`}
   SELECT doi
   FROM '${u.release}article_first_authors/article_first_authors_${b.year}.parquet'
-  WHERE country_code = ${q(b.country)}
-) f USING (doi)\n` : ''}${part.unmatched ? `ANTI JOIN (
+  WHERE country_code = ${q(b.country)}${b.ror ? `\n    AND ror = ${q(`https://ror.org/${b.ror}`)}` : ''}
+) f USING (doi)\n` : ''}${agreements ? `${agreements} JOIN (
   -- articles covered by an agreement${b.country ? ' of this country' : ''}
   SELECT doi
   FROM '${u.release}agreement_articles/agreement_articles_${b.year}.parquet'${b.country ? `\n  JOIN '${u.figures}agreement-countries.csv' USING (agreement_id)` : ''}
   WHERE author_role = 'first'${b.country ? `\n    AND country_code = ${q(b.country)}` : ''}
-) g USING (doi)\n` : ''}WHERE a.${research}${part.where ? `\n  AND ${part.where}` : ''}${publisher}${b.type ? `\n  AND y.oa_model = ${q(b.type)}` : ''}
+) g USING (doi)\n` : ''}WHERE a.${research}${b.ror ? '\n  AND a.is_in_crossref' : ''}${part.where ? `\n  AND ${part.where}` : ''}${publisher}${b.type ? `\n  AND y.oa_model = ${q(b.type)}` : ''}
 ORDER BY journal, doi;`;
 }
 questions.push({ id: 'behind', fields: [], sql: (p, u) => behindSql(p.behind, u, p.country_of) });

@@ -9,15 +9,7 @@
   let J, A; // journals and agreements
   let years = [], sort = 'n', up = false, open = new Set();
 
-  // Some servers unpack .gz files on the way, so look at the first bytes
-  async function read(file) {
-    const response = await fetch(`${D.root}figures/${file}`);
-    if (!response.ok) throw new Error(`${file}: ${response.status}`);
-    const blob = await response.blob();
-    const [a, b] = new Uint8Array(await blob.slice(0, 2).arrayBuffer());
-    const plain = a === 0x1f && b === 0x8b ? blob.stream().pipeThrough(new DecompressionStream('gzip')) : blob.stream();
-    return new Response(plain).json();
-  }
+  const read = (file) => oaTables.load(`${D.root}figures/${file}`);
 
   // One journal-year: n articles, o open access, lo and lc listed in an agreement
   // (open access and subscription), r repository only, full: fully open access

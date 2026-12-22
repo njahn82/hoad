@@ -894,6 +894,21 @@ agreement_table <- function(d, until) {
       share = col("Open access", 92, format = reactable::colFormat(percent = TRUE, digits = 0, locales = "en-US"), na = "–"))))
 }
 
+# Journals and institutions of a country page, drawn by assets/lists.js from
+# figures/<CC>/journals.json.gz and institutions.json.gz when the reader comes near.
+# One search per section, at the right above its table; for institutions it also
+# marks the dots. `min_dot`: articles an institution needs for a dot.
+lists_data <- function(country, min_dot) tagList(
+  json_data("lists-data", list(root = site_root, country = country, year = y1, min = min_dot, col = as.list(type_col), lab = list(closed = "Subscription", open = "Hybrid open access", full_oa = "Fully open access"))),
+  tags$script(src = paste0(site_root, "assets/lists.js"), defer = NA))
+list_key <- function() div(class = "oa-who-key", key_row(Subscription = pal[["closed"]], `Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]]), span("Mini columns: articles per year, scaled per row."))
+country_list <- function(search, dots = FALSE) div(class = "oa-list",
+  div(class = "oa-list-head",
+    if (dots) span(class = "oa-list-note", "Open access share. Click a dot to mark it.") else list_key(),
+    tags$input(type = "search", class = "oa-list-find oa-chg-search", `aria-label` = search, placeholder = search, autocomplete = "off", spellcheck = "false", disabled = NA)),
+  if (dots) tagList(div(class = "oa-swarm"), list_key()),
+  div(class = "oa-jscroll", tags$table(class = "oa-jt", tags$thead(), tags$tbody(tags$tr(tags$td("Loading \u2026"))))))
+
 # ---- Journals --------------------------------------------------------------------
 
 # Filters and table of the Journals page, drawn by assets/journals.js from

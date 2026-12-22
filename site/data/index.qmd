@@ -55,7 +55,8 @@ colours <- c(
 # File sizes, so the page can say what a query downloads
 files <- list.files("my_data", "parquet$", recursive = TRUE)
 figs <- list.files(fig_dir, "(csv|parquet)$")
-sizes <- as.list(c(setNames(file.size(file.path("my_data", files)), files), setNames(file.size(file.path(fig_dir, figs)), paste0("figures/", figs))))
+all_figs <- list.files(fig_dir, "(csv|parquet)$", recursive = TRUE)  # with those of the country pages
+sizes <- as.list(c(setNames(file.size(file.path("my_data", files)), files), setNames(file.size(file.path(fig_dir, all_figs)), paste0("figures/", all_figs))))
 
 # Table overview from the README of the release
 readme <- read_lines("my_data/README.md")
@@ -91,6 +92,10 @@ starters <- tribble(~id, ~group, ~title,
   "journal-table", "tables", "Open access by journal",
   "journal", "tables", "Open access in one journal",
   "country", "tables", "Open access in one country",
+  "country-journals", "tables", "Open access by journal in one country",
+  "country-journal", "tables", "Open access in one journal and country",
+  "country-institutions", "tables", "Open access by institution",
+  "institution", "tables", "Open access at one institution",
   "country-licences", "tables", "Licences in one country",
   "country-metadata", "tables", "Open metadata in one country",
   "compare", "tables", "Publishers or countries in another year",
@@ -152,6 +157,11 @@ tags$section(id = "query", class = "oa-bench", `aria-label` = "Query",
       field("publisher", "Publisher", pick_list("publisher", pubs)),
       field("all_publisher", "Publisher", pick_list("all_publisher", c("", pubs), c("All publishers", pubs), "")),
       field("country", "Country", pick_list("country", ccs$country_code, ccs$country, "DE")),
+      # countries with a page of their own, which have tables by journal and institution
+      field("page_country", "Country", pick_list("page_country", country_pages, country_name(country_pages))),
+      field("ror", "ROR ID of the institution", tagList(
+        tags$input(id = "f-ror", autocomplete = "off", spellcheck = "false", maxlength = "25", `aria-describedby` = "ror-hint", value = "01y9bpm73"),
+        span(id = "ror-hint", class = "oa-hint", hidden = NA, "Nine characters, starting with 0. The country page has a link for each institution."))),
       field("agreement", "Agreement", tagList(
         tags$input(id = "f-agreement", list = "agreement-list", autocomplete = "off", `aria-describedby` = "agreement-hint", value = agreements$label[agreements$id == "els2023deal"]),
         tags$datalist(id = "agreement-list", lapply(agreements$label, \(l) tags$option(value = l))),
