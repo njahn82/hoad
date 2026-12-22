@@ -628,8 +628,8 @@ use_data <- function(file, text, release, query = NULL, dir = "../figures", limi
       tags$details(tags$summary("How it is counted"), p(text, " ", if (!is.null(file)) a(href = sprintf("%s/README.md", dir), "All columns"))))))
 
 about_block <- function(release = "2026-11-18") div(class = "oa-about",
-  div(tags$b("Open access"), p("All articles in fully open access journals, and articles in hybrid journals with a Creative Commons licence in Crossref.")),
-  div(tags$b("Subscription"), p("Articles in hybrid journals without a Creative Commons licence in Crossref.")),
+  div(tags$b("Open access"), p("Publisher-provided open access: all articles in fully open access journals, and articles in hybrid journals with a Creative Commons licence in Crossref. Repository copies are not counted.")),
+  div(tags$b("Subscription"), p("Articles in hybrid journals without a Creative Commons licence in Crossref. Some may be available in a repository.")),
   div(tags$b("Listed in an agreement"), p("The first author's institution and the journal were both listed in an agreement that year. We do not know whether the agreement paid for the article: article types, quotas and the corresponding author can rule it out. In fully open access journals, an agreement can mean a discount instead of full payment. Some agreements have no open record, so the listed articles are a minimum.")),
   div(tags$b("Sources"), p(sprintf("OA Forward Registry, Journal Checker Tool, Crossref, OpenAlex. Data release %s, CC0. An independent analysis of open data, not prepared by publishers or consortia.", release))))
 

@@ -135,7 +135,7 @@ tables_js
 
 # Open access in hybrid and fully open access journals, `r y0` to `r y1` {.unnumbered}
 
-[Independent analysis of open research information about journals in the OA Forward Registry. It covers `r n_pub` publishers with a portfolio of hybrid journals.]{.oa-lede}
+[Independent analysis of publisher-provided open access, based on open research information. It covers `r n_pub` publishers with a portfolio of hybrid journals in the OA Forward Registry.]{.oa-lede}
 
 ```{r}
 #| label: top
