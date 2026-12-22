@@ -63,13 +63,7 @@ c1 <- figure_data("chart-countries") |> as_parts() |> mutate(name = country_name
 country_years <- figure_data("open-access-by-country") |> as_parts()
 countries <- country_years |> filter(country_code %in% c1$country_code) |> mutate(key = country_code, name = country_name(country_code))
 country_all <- country_years |> summarise(.by = pub_year, all_total = sum(total))
-# Income groups as used by Elsevier (based on the World Bank), as in V1; China
-# has no Elsevier group and is shown on its own
-income_levels <- c("High-income", "China", "Upper-middle income 1", "Upper-middle income 2", "Upper-middle income 3", "Lower-middle income", "Low-income", "Not classified")
-income_years <- country_years |>
-  left_join(read_tsv("wb_data.tsv", na = "", show_col_types = FALSE) |> transmute(country_code = iso2c, income = trimws(income_group_els)), by = "country_code") |>
-  mutate(name = case_when(country_code == "CN" ~ "China", is.na(income) | income == "" ~ "Not classified", TRUE ~ income), key = name) |>
-  summarise(.by = c(pub_year, key, name), across(c(total, closed, open, full_oa, oa, agr, full_agr, covered), sum))
+income_years <- by_income(country_years)
 n_pub <- nrow(p1)
 row_lab <- c(sprintf("%d publishers", n_pub), sprintf("%d countries", nrow(c1)))
 who <- bind_rows(mutate(p1, row = row_lab[1], id = paste0("p-", name)), mutate(c1, row = row_lab[2], id = paste0("c-", country_code))) |>
@@ -182,7 +176,7 @@ tagList(
       Countries = who_table(countries,
         country_all, "Country", country_href, "who-countries", "Search countries")),
     who_js,
-    use_data("open-access-by-country", "An article counts once for each country of its first author, so countries do not add up to the total. Agreements count for the country of their consortium. Income groups as used by Elsevier, based on the World Bank classification; China is shown on its own.", release, "question=chart-countries")),
+    use_data("open-access-by-country", paste("An article counts once for each country of its first author, so countries do not add up to the total. Agreements count for the country of their consortium.", income_text), release, "question=chart-countries")),
 
   chapter("metadata",
     sprintf("Open metadata in Crossref by publisher, %d", y1),

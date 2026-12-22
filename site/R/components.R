@@ -659,37 +659,6 @@ licence_block <- function(all, pubs = NULL, n_pub = 1, country = NULL, by = "pub
 # `query`: the matching question of the data viewer, e.g. "question=chart-open".
 # Two queries behind one chart: c(Publishers = "question=…", Countries = "question=…")
 # `limit`: what the data cannot show, right at the chart
-# Eligible open access articles per year, by whether OpenAPC has them. `d`: the table
-# openapc-by-year. A colour of its own, as this is neither journal type nor licence
-apc_col <- c(yes = "#7A5C80", no = "#DDD3DF")
-apc_lab <- c(yes = "In OpenAPC", no = "Not in OpenAPC")
-openapc_chart <- function(d) {
-  d <- mutate(d, yes = in_openapc_agreement + in_openapc_apc, no = not_in_openapc, share = yes / eligible_open)
-  d$tooltip <- with(d, tip(pub_year, tip_row("Not in OpenAPC", comma(no), pct(no / eligible_open), colour = apc_col[["no"]]),
-    tip_row("In OpenAPC", comma(yes), pct(share), colour = apc_col[["yes"]]), tip_row("Eligible (est.), open access", comma(eligible_open), class = "total")))
-  z <- max(d$pub_year); top <- max(d$eligible_open)
-  function(size = "wide") {
-    fs <- by_size(size, 3, 2.9); g <- top * 0.003
-    grid_y <- setdiff(scales::breaks_extended(4)(c(0, top)), 0); grid_y <- grid_y[grid_y < top]
-    p <- ggplot(d) +
-      geom_rect(aes(xmin = pub_year - 0.33, xmax = pub_year + 0.33, ymin = 0, ymax = yes - g), fill = apc_col[["yes"]]) +
-      geom_rect(aes(xmin = pub_year - 0.33, xmax = pub_year + 0.33, ymin = yes + g, ymax = eligible_open), fill = apc_col[["no"]]) +
-      annotate("segment", x = min(d$pub_year) - 0.5, xend = z + 0.33, y = grid_y, yend = grid_y, colour = ink, alpha = 0.12, linewidth = 0.35) +
-      annotate("segment", x = min(d$pub_year) - 0.5, xend = z + 0.33, y = 0, yend = 0, colour = ink, linewidth = 0.5) +
-      geom_text(aes(pub_year, eligible_open, label = pct(share)), vjust = -0.5, fontface = "bold", size = fs, colour = ink, family = plot_font) +
-      geom_rect_interactive(aes(xmin = pub_year - 0.45, xmax = pub_year + 0.45, ymin = 0, ymax = eligible_open, tooltip = tooltip, data_id = pub_year), fill = "transparent") +
-      scale_y_continuous(breaks = c(0, grid_y), labels = fmt_axis, expand = expansion(mult = c(0.02, 0.1))) +
-      theme_chapter(by_size(size, 10, 9)) + theme(panel.grid.major = element_blank(), axis.line.x = element_blank(), axis.ticks.x = element_blank())
-    if (size == "narrow") return(p + scale_x_continuous(breaks = d$pub_year))
-    last <- d[d$pub_year == z, ]
-    lab <- tibble(part = c("yes", "no"), y = c(max(last$yes / 2, top * 0.03), last$yes + last$no / 2))
-    p + geom_segment(data = lab, aes(x = z + 0.47, xend = z + 0.47, y = y - top * 0.03, yend = y + top * 0.03, colour = part), linewidth = 1.1) +
-      scale_colour_manual(values = apc_col, guide = "none") +
-      geom_text(data = lab, aes(z + 0.56, y, label = apc_lab[part]), hjust = 0, size = fs, colour = ink, family = plot_font) +
-      scale_x_continuous(breaks = d$pub_year, expand = expansion(add = c(0.1, 2.9)))
-  }
-}
-
 source_text <- function(release, more = NULL) sprintf("Source: OA Forward Registry, Journal Checker Tool, Crossref, OpenAlex%s. Release %s. First authors.", if (is.null(more)) "" else paste0(", ", more), release)
 use_data <- function(file, text, release, query = NULL, dir = paste0(site_root, "figures"), limit = NULL, more = NULL) div(class = "oa-use",
   if (!is.null(limit)) p(class = "oa-limit", limit),
@@ -812,10 +781,21 @@ who_table <- function(d, all_totals, what, link, id, search, order = NULL) {
       trend = reactable::colDef(name = paste(y0, "to", y1), html = TRUE, align = "left", cell = reactable::JS("(c) => oaTables.whoTrend(c.row.key)"), sortable = FALSE, searchable = FALSE, minWidth = 220)))
 }
 
-# The way to the data viewer and back keeps the tab and the search
+# Income groups as used by Elsevier (based on the World Bank), as in V1; China
+# has no Elsevier group and is shown on its own. `d`: one row per country and
+# year (as_parts), all countries, not only those listed
+income_levels <- c("High-income", "China", "Upper-middle income 1", "Upper-middle income 2", "Upper-middle income 3", "Lower-middle income", "Low-income", "Not classified")
+by_income <- function(d) d |>
+  left_join(read_tsv("wb_data.tsv", na = "", show_col_types = FALSE) |> transmute(country_code = iso2c, income = trimws(income_group_els)), by = "country_code") |>
+  mutate(name = case_when(country_code == "CN" ~ "China", is.na(income) | income == "" ~ "Not classified", TRUE ~ income), key = name) |>
+  summarise(.by = c(pub_year, key, name), across(c(total, closed, open, full_oa, oa, agr, full_agr, covered), sum))
+income_text <- "Income groups as used by Elsevier, based on the World Bank classification; China is shown on its own."
+
+# The way to the data viewer and back keeps the tab and the search. On a publisher
+# page, the chapter is "countries" and the links name it already
 who_js <- tags$script(HTML("
 (function () {
-  var root = document.getElementById('who'); if (!root) return;
+  var who = document.getElementById('who'), root = who || document.getElementById('countries'); if (!root) return;
   var q = new URLSearchParams(location.search), where = /\\/(countries|publishers)\\//.exec(location.pathname);
   var state = function (id) { try { return Reactable.getState(id).searchValue || ''; } catch (e) { return ''; } };
   // capture: the click on a name only leads to the data viewer, it does not open the row
@@ -826,12 +806,12 @@ who_js <- tags$script(HTML("
     var panel = a.closest('[role=tabpanel]') || root, t = panel.querySelector('.reactable');
     var tab = Math.max(0, [].indexOf.call(root.querySelectorAll('[role=tabpanel]'), panel));
     var find = state(t && t.id);
-    a.href = a.getAttribute('href').replace(/&back=.*/, '') + '&back=who' + (where ? '&at=' + where[1] + '/' : '') + (tab ? '&tab=' + ['income', 'countries'][tab] : '') + (find ? '&wfind=' + encodeURIComponent(find) : '');
+    a.href = (who ? a.getAttribute('href').replace(/&back=.*/, '') + '&back=who' + (where ? '&at=' + where[1] + '/' : '') : a.getAttribute('href').replace(/&(tab|wfind)=[^&]*/g, '')) + (tab ? '&tab=' + ['income', 'countries'][tab] : '') + (find ? '&wfind=' + encodeURIComponent(find) : '');
   }, true);
   var at = ['income', 'countries'].indexOf(q.get('tab'));
   if (at > 0) { var b = root.querySelectorAll('[role=tab]')[at]; if (b) b.click(); }
   var find = q.get('wfind'); if (!find) return;
-  var id = document.getElementById('who-countries') ? 'who-countries' : 'who-publishers', n = 0;
+  var id = ['who-countries', 'who-publishers', 'country-table'].find(function (x) { return document.getElementById(x); }), n = 0;
   (function set() { try { Reactable.setSearch(id, find); } catch (e) { if (n++ < 40) setTimeout(set, 100); } })();
 })();"))
 
@@ -869,6 +849,55 @@ gap_block <- function(mdp, n_pub) {
           tags$tbody(id = "gap-rows"))))),
     tags$script(type = "application/json", id = "gap-data", HTML(gsub("</", "<\\/", jsonlite::toJSON(data, auto_unbox = TRUE), fixed = TRUE))),
     tags$script(src = "../assets/gap.js", defer = NA))
+}
+
+# Country pages: the estimate next to OpenAPC, laid out like gap_block(). Left: all
+# publishers per year. Above the line the estimate, below it the articles only
+# OpenAPC has, in grey as OpenAlex there. Right: each publisher in a year you
+# choose, drawn by openapc.js. `d`: the table openapc-by-publisher, `first`: that year
+apc_col <- c(both = md_col, est = "#CBE0DF", only = "#A6A6A6")
+apc_lab <- c(both = "In both", est = "Only in the estimate", only = "Only in OpenAPC")
+apc_counts <- function(d) d |> transmute(publisher, pub_year, both = in_openapc_agreement + in_openapc_apc, est = not_in_openapc, only = only_in_openapc)
+openapc_chart <- function(d) {
+  d <- apc_counts(d) |> summarise(.by = pub_year, across(c(both, est, only), sum)) |> arrange(pub_year)
+  d$tooltip <- with(d, tip(pub_year, tip_row(apc_lab[["est"]], comma(est), colour = apc_col[["est"]]), tip_row(apc_lab[["both"]], comma(both), colour = apc_col[["both"]]),
+    tip_row(apc_lab[["only"]], comma(only), colour = apc_col[["only"]]), tip_row("Share of the estimate in OpenAPC", pct(both / (both + est)), class = "total")))
+  a <- min(d$pub_year); z <- max(d$pub_year); top <- max(d$both + d$est); low <- max(d$only); g <- (top + low) * 0.004
+  grid_y <- setdiff(scales::breaks_extended(4)(c(-low, top)), 0); grid_y <- grid_y[grid_y < top & grid_y > -low]
+  part <- \(k, lo, hi) geom_rect(aes(xmin = pub_year - 0.35, xmax = pub_year + 0.35, ymin = {{ lo }}, ymax = {{ hi }}), fill = apc_col[[k]])
+  ggplot(d) + part("both", 0, both - g) + part("est", both + g, both + est) + part("only", -only, -g) +
+    annotate("segment", x = a - 0.5, xend = z + 0.35, y = grid_y, yend = grid_y, colour = ink, alpha = 0.12, linewidth = 0.35) +
+    annotate("segment", x = a - 0.5, xend = z + 0.35, y = 0, yend = 0, colour = ink, linewidth = 0.5) +
+    geom_text(aes(pub_year, both + est, label = pct(both / (both + est))), vjust = -0.5, fontface = "bold", size = 3.1, colour = ink, family = plot_font) +
+    geom_rect_interactive(aes(xmin = pub_year - 0.45, xmax = pub_year + 0.45, ymin = -only, ymax = both + est, tooltip = tooltip, data_id = pub_year), fill = "transparent") +
+    scale_x_continuous(breaks = d$pub_year) + scale_y_continuous(breaks = c(0, grid_y), labels = \(x) fmt_axis(abs(x)), expand = expansion(mult = c(0.02, 0.09))) +
+    theme_chapter(9.5) + theme(panel.grid.major = element_blank(), axis.line.x = element_blank(), axis.ticks.x = element_blank())
+}
+openapc_block <- function(d, first) {
+  n <- apc_counts(d); yy <- sort(unique(n$pub_year)); all <- n |> summarise(.by = pub_year, across(c(both, est, only), sum)) |> arrange(pub_year)
+  trio <- \(x) setNames(pmap(x[c("both", "est", "only")], \(both, est, only) c(both, est, only)), x$pub_year)
+  tagList(
+    div(class = "oa-fig-grid oa-change oa-lcmp",
+      tags$figure(class = "oa-fig",
+        tags$figcaption(sprintf("All publishers, %d to %d", min(yy), max(yy))),
+        div(role = "img", `aria-label` = paste0("Open access articles per year. Share of the estimate that is in OpenAPC, and articles only in OpenAPC: ",
+          paste(sprintf("%d %s and %s", all$pub_year, pct(all$both / (all$both + all$est)), comma(all$only)), collapse = ", "), "."),
+          chapter_girafe(openapc_chart(d), w = 3.5, h = 3.6, hover = hover_bar)),
+        div(style = "padding-top:12px", do.call(key_row, setNames(as.list(apc_col[c("est", "both", "only")]), apc_lab[c("est", "both", "only")])))),
+      tags$figure(class = "oa-fig",
+        div(class = "oa-from", tags$label(`for` = "apc-year", "Year"),
+          tags$select(id = "apc-year", lapply(rev(yy), \(y) tags$option(value = y, selected = if (y == first) NA, y)))),
+        tags$figcaption(class = "oa-chg-head", span(id = "apc-cap"),
+          tags$input(id = "apc-search", class = "oa-chg-search", type = "search", placeholder = "Search publishers", `aria-label` = "Search publishers")),
+        div(class = "oa-chg-scroll", tags$table(class = "oa-chg-table",
+          tags$thead(tags$tr(tags$th("Publisher"),
+            tags$th(class = "num", style = "width:84px", tags$button(type = "button", `data-sort` = "n", "Estimate")),
+            tags$th(class = "num", style = "width:84px", "In OpenAPC"),
+            tags$th(class = "num", style = "width:70px", tags$button(type = "button", `data-sort` = "s", "Share")),
+            tags$th(class = "num", style = "width:128px", tags$button(type = "button", `data-sort` = "o", "Only in OpenAPC")))),
+          tags$tbody(id = "apc-rows"))))),
+    json_data("apc-data", list(pages = own_pages("publisher"), col = as.list(apc_col), lab = as.list(apc_lab), pubs = lapply(split(n, n$publisher), trio))),
+    tags$script(src = paste0(site_root, "assets/openapc.js"), defer = NA))
 }
 
 # Chapter 4, part 2: the V1 metadata table. One row per publisher with

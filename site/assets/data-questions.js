@@ -72,10 +72,17 @@ FROM '${u.figures}${p.page_country}/open-access-by-publisher.csv'${p.all_publish
 ORDER BY publisher, pub_year;`,
   },
   {
-    id: 'country-openapc', fields: ['page_country'],
-    sql: (p, u) => `-- Eligible open access articles that institutions in ${p.country_of(p.page_country)} have reported to OpenAPC
-SELECT *
-FROM '${u.figures}${p.page_country}/openapc-by-year.csv'
+    id: 'country-openapc', fields: ['page_country', 'all_publisher'],
+    sql: (p, u) => `-- Eligible open access articles and those that institutions in ${p.country_of(p.page_country)}
+-- have reported to OpenAPC, ${p.all_publisher || 'all publishers'}
+SELECT ${p.all_publisher ? '*' : `pub_year,
+  sum(eligible_open) AS eligible_open,
+  sum(in_openapc_agreement) AS in_openapc_agreement,
+  sum(in_openapc_apc) AS in_openapc_apc,
+  sum(not_in_openapc) AS not_in_openapc,
+  sum(only_in_openapc) AS only_in_openapc`}
+FROM '${u.figures}${p.page_country}/openapc-by-publisher.csv'
+${p.all_publisher ? `WHERE publisher = ${q(p.all_publisher)}` : 'GROUP BY pub_year'}
 ORDER BY pub_year;`,
   },
   {

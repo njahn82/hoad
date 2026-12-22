@@ -420,7 +420,7 @@ function present(result) {
 
 // Where the charts are on the overview
 const CHAPTER = { 'chart-open': 'open', 'chart-licences': 'licences', 'chart-publishers': 'open', 'chart-countries': 'who', 'chart-metadata': 'metadata' };
-const BACK = [...new Set([...Object.values(CHAPTER), 'publishers', 'countries', 'agreements', 'map', 'journals', 'institutions', 'articles'])];
+const BACK = [...new Set([...Object.values(CHAPTER), 'publishers', 'countries', 'agreements', 'map', 'journals', 'institutions', 'articles', 'openapc'])];
 
 // The line above a result: how to get to the articles, and back
 function guide() {

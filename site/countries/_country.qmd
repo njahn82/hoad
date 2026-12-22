@@ -45,9 +45,9 @@ top3 <- p1[1:3, ]
 agr <- own("agreements")
 until <- as.Date(paste0(substr(release, 1, 4), "-12-31"))  # end of the year of the data release
 agr_rows <- agreement_rows(agr, until)
-apc <- own("openapc-by-year"); apc_last <- apc[nrow(apc) - 1, ]  # the last year most institutions have reported
-stopifnot(identical(as.integer(apc$pub_year), years))
-c_apc <- openapc_chart(apc)
+apc <- own("openapc-by-publisher")
+apc_year <- y1 - 1  # the last year most institutions have reported to OpenAPC
+stopifnot(identical(sort(unique(as.integer(apc$pub_year))), years))
 
 # 5. Journals and institutions, the numbers of the tables
 own_journals <- arrow::read_parquet(file.path("site/figures", home, "open-access-by-journal.parquet")) |> filter(pub_year == y1)
@@ -116,7 +116,7 @@ tagList(
 limit <- "Not every eligible article is published open access under an agreement, for example because of article caps. Agreements without an open record are missing."
 by_year_text <- "Research articles and reviews. An article counts as open access if its journal is fully open access, or if it is in a hybrid journal and has a Creative Commons licence in Crossref. Subscription: articles in hybrid journals without such a licence. Eligible (est.): the first author's institution and the journal were listed in an agreement that year."
 tagList(
-  page_nav(list(open = "Publication model", licences = "Licences", publishers = "Publishers", journals = "Journals", institutions = "Institutions", agreements = "Agreements", openapc = "OpenAPC", metadata = "Open metadata", how = "How it works")),
+  page_nav(list(open = "Publication model", licences = "Licences", publishers = "Publishers", journals = "Journals", institutions = "Institutions", agreements = "Agreements", metadata = "Open metadata", how = "How it works")),
   div(class = "oa-chapters",
   chapter("open",
     sprintf("Articles by publication model and agreement, %d to %d", y0, y1),
@@ -166,21 +166,19 @@ tagList(
     use_data(file.path(home, "agreements"), sprintf("Dates from the OA Forward Registry. No later record: the latest agreement has ended or ends in %s, and the registry lists none after it. Eligible (est.): articles by first authors at participating institutions, in journals listed in the agreement, %d to %d. Open access: the share of these articles that is open access. Not every eligible article is published open access under the agreement, for example because of article caps.", substr(release, 1, 4), y0, y1), release,
       limit = "No later record does not mean that an agreement was not renewed. Renewals can be missing in the registry.")),
 
-  chapter("openapc",
-    sprintf("Eligible articles reported to OpenAPC, %d to %d", y0, y1),
-    HTML(sprintf('Open access articles eligible under an agreement (est.), matched by DOI with the articles that institutions %s have reported to <a href="https://openapc.net/">OpenAPC</a>. Bold: share in OpenAPC. The other way round: of the %s articles published in %d and reported there under an agreement, %s are in our estimate.',
-      in_home, comma(apc_last$openapc_agreement), apc_last$pub_year, pct(apc_last$in_openapc_agreement / apc_last$openapc_agreement))),
-    both(c_apc, h = 2.6, h_narrow = 2.8, h_medium = 3, alt = sprintf("Eligible open access articles per year and the share in OpenAPC: %s.", paste(sprintf("%s in %d", pct(1 - apc$not_in_openapc / apc$eligible_open), apc$pub_year), collapse = ", "))),
-    div(class = "oa-narrow oa-medium", key_row(`In OpenAPC` = apc_col[["yes"]], `Not in OpenAPC` = apc_col[["no"]])),
-    use_data(file.path(home, "openapc-by-year"), "An article is in OpenAPC if an institution in the country has reported its DOI, under an agreement or with an article processing charge. OpenAPC goes by the corresponding author, the estimate by the first author. OpenAPC data of 18 December 2026, Open Database License 1.0.", release,
+  chapter("metadata",
+    "Open metadata in Crossref and OpenAPC",
+    "What publishers deposit in Crossref for their articles, and what institutions report to OpenAPC.",
+    h3(class = "oa-sub", sprintf("Metadata of open access articles, %d", y1)),
+    p(class = "oa-intro", sprintf("Share of CC-licensed articles with a first author %s in %d whose Crossref record has this information. Mini columns: %d to %d, on a scale from 0 to 100%%; hover for the year.", in_home, y1, y0, y1)),
+    md_table(md, link = FALSE),
+    use_data(c("metadata-by-country", file.path(home, "metadata-by-publisher")), "An article counts if the information is there for at least one author or funder. Publishers deposit these records in Crossref.", release, query("country-metadata", "metadata")),
+    h3(class = "oa-sub", id = "openapc", "Our estimate and OpenAPC"),
+    p(class = "oa-intro", HTML(sprintf('Open access articles eligible under an agreement (est.), matched by DOI with the articles that institutions %s have reported to <a href="https://openapc.net/">OpenAPC</a>. Below the line: reported there under an agreement, but not in our estimate. Bold: share of the estimate that is in OpenAPC.', in_home))),
+    openapc_block(apc, apc_year),
+    use_data(file.path(home, "openapc-by-publisher"), "In OpenAPC: an institution in the country has reported the DOI, under an agreement or with an article processing charge. Only in OpenAPC: reported under an agreement, in the journals of this page. Often the first author of these is in another country, as OpenAPC goes by the corresponding author and the estimate by the first author, or the institution or the journal is not on the lists of the agreement. OpenAPC data of 18 December 2026, Open Database License 1.0.", release,
       sprintf("question=country-openapc&page_country=%s&back=openapc&%s", home, at), more = "OpenAPC",
       limit = sprintf("Reporting to OpenAPC is voluntary and comes with a delay. Few institutions have reported %d so far. An article missing there may have been funded, or our estimate may be wrong.", y1))),
-
-  chapter("metadata",
-    sprintf("Open metadata in Crossref by publisher, %d", y1),
-    sprintf("Share of CC-licensed articles with a first author %s in %d whose Crossref record has this information. Mini columns: %d to %d, on a scale from 0 to 100%%; hover for the year.", in_home, y1, y0, y1),
-    md_table(md, link = FALSE),
-    use_data(c("metadata-by-country", file.path(home, "metadata-by-publisher")), "An article counts if the information is there for at least one author or funder. Publishers deposit these records in Crossref.", release, query("country-metadata", "metadata"))),
   how_block(release, n_pub, y0, y1, figure_data("publishers-left-out")$publisher, leave_out = c("Income groups", "OpenAlex")),
   tip_js))
 ```
