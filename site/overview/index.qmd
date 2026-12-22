@@ -34,7 +34,7 @@ source("site/R/map.R")
 release <- jsonlite::fromJSON("my_data/jn_release.json")$release
 
 # The page reads published tables only. chart-*.csv are the results of the SQL in
-# site/sql/, which the Data page shows too; the others come from R/figures.R
+# site/sql/, which the data viewer shows too; the others come from R/figures.R
 # NA is Namibia in the country codes, so only empty cells are missing
 figure_data <- function(name) read_csv(sprintf("site/figures/%s.csv", name), na = "", show_col_types = FALSE)
 as_parts <- function(d) d |> mutate(
@@ -174,21 +174,19 @@ tagList(
     div(class = "oa-narrow", part_keys()),
     use_data("open-access-by-year", by_year_text, release, "question=chart-open", limit = limit),
     h3(class = "oa-sub", sprintf("Change in articles by publisher, up to %d", y1)),
-    p(class = "oa-intro", sprintf("Change in articles by journal type between a year you choose and %d, for all publishers and for each publisher, with its open access share in %d.", y1, y1)),
+    p(class = "oa-intro", sprintf("Change in articles by journal type between a year you choose and %d, for all publishers and for each publisher, with its open access share in %d. Click a publisher for its numbers and articles.", y1, y1)),
     change_block(all, pub_years, n_pub),
-    use_data(c("open-access-by-year", "open-access-by-publisher"), by_year_text, release, "question=chart-publishers"),
-    next_link("#licences", "Under which licences?")),
+    use_data(c("open-access-by-year", "open-access-by-publisher"), by_year_text, release, "question=chart-publishers")),
 
   chapter("licences",
     sprintf("Creative Commons licences by journal type, %d to %d", y0, y1),
     "Open access articles with a Creative Commons licence in Crossref. In the columns: CC BY share. Above them: CC-licensed articles, linked to the numbers.",
     licence_block(figure_data("chart-licences"), figure_data("licences-by-publisher"), n_pub),
-    use_data(c("licences-by-year", "licences-by-publisher"), "Only articles with a Creative Commons licence in Crossref. Articles in fully open access journals without a recorded licence are left out here, but count as open access elsewhere on this page.", release, "question=chart-licences"),
-    next_link("#who", "How does open access differ by country?")),
+    use_data(c("licences-by-year", "licences-by-publisher"), "Only articles with a Creative Commons licence in Crossref. Articles in fully open access journals without a recorded licence are left out here, but count as open access elsewhere on this page.", release, "question=chart-licences")),
 
   chapter("who",
     sprintf("Open access by income group and by country, %d", y1),
-    sprintf("By first author. Open access in hybrid and in fully open access journals as shares of all articles; in grey, listed in an agreement. Countries with %d or more articles, listed by number of articles. Click a row for every year, a country for its numbers on the Data page.", min_country),
+    sprintf("By first author. Open access in hybrid and in fully open access journals as shares of all articles; in grey, listed in an agreement. Countries with %d or more articles, listed by number of articles. Click a row for every year, a country for its numbers in the data viewer.", min_country),
     div(class = "oa-who-key", key_row(Subscription = pal[["closed"]], `Hybrid, open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]]), span("Mini columns: articles per year, scaled per row. Hover for the numbers.")),
     who_data(income_years, countries, all_totals = country_all),
     oa_tabs(
@@ -196,8 +194,7 @@ tagList(
       Countries = who_table(countries,
         country_all, "Country", \(k) paste0("../data/#question=country&country=", k), "who-countries", "Search countries")),
     who_js,
-    use_data("open-access-by-country", "An article counts once for each country of its first author, so countries do not add up to the total. Agreements count for the country of their consortium. Income groups as used by Elsevier, based on the World Bank classification; China is shown on its own.", release, "question=chart-countries"),
-    next_link("#metadata", "Which metadata are in Crossref?")),
+    use_data("open-access-by-country", "An article counts once for each country of its first author, so countries do not add up to the total. Agreements count for the country of their consortium. Income groups as used by Elsevier, based on the World Bank classification; China is shown on its own.", release, "question=chart-countries")),
 
   chapter("metadata",
     sprintf("Open metadata in Crossref by publisher, %d", y1),

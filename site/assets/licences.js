@@ -22,7 +22,7 @@
       const v = (d && d[y]) || [0, 0, 0], t = v[0] + v[1] + v[2];
       const title = `${label}, ${y}`;
       if (!t) return `<div class='oa-lic-col' data-tip="${esc(`<div class='oa-tip'><b>${esc(title)}</b><table>${row('No CC-licensed articles', '', '')}</table></div>`)}"><span class='oa-lic-stack'><span class='oa-lic-n'>0</span></span><span class='oa-lic-year'>${y}</span></div>`;
-      // the number of CC-licensed articles, linked to the row on the Data page
+      // the number of CC-licensed articles, linked to the row in the data viewer
       const go = pub
         ? `../data/#question=licences&back=licences&pub=${enc(pub)}&all_publisher=${enc(pub)}&mark=cc_licensed&row.pub_year=${y}&row.journal_type=${type === 'full' ? 'fully%20open' : 'hybrid'}`
         : `../data/#question=chart-licences&mark=cc_licensed&row.pub_year=${y}&row.journal_type=${type === 'full' ? 'full_oa' : 'hybrid'}`;

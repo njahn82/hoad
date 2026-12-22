@@ -12,7 +12,7 @@ Started 21 December 2026 from the drafts in `../draft-v2/` and the style guide i
 | `agreements/` | `agreements/index.qmd` | placeholder; one folder per agreement planned, e.g. `agreements/els2023deal/` |
 | `journals/` | `journals/index.qmd` | placeholder |
 
-`index.qmd` at the top sends visitors to `overview/`. Shared files: `assets/` (CSS, the Public Sans font, Data page scripts, DuckDB), `figures/` (chart tables, CC0), `sql/` (the SQL behind each chart), `R/` (build scripts and page parts, not published).
+`index.qmd` at the top sends visitors to `overview/`. Shared files: `assets/` (CSS, the Public Sans font, data viewer scripts, DuckDB), `figures/` (chart tables, CC0), `sql/` (the SQL behind each chart), `R/` (build scripts and page parts, not published).
 
 ## Look at it
 
@@ -46,7 +46,7 @@ The tables in `figures/` were copied from `draft-v2/figures/`, plus `publishers-
 - "Subscription" and "listed in an agreement" everywhere; both blues stand together in the bars.
 - One colour rule: blue is hybrid, ochre is fully open access, grey is subscription, the darker shade is listed in an agreement. Licences are terracotta, metadata in Crossref is teal.
 - Black lines are labelled: "median" for publishers and countries, "all articles" for metadata.
-- One source line below each chart: source, release, first authors, then Data, Query, How it is counted.
+- One source line below each chart: source, release, first authors, then Data viewer, CSV, How it is counted.
 - The limit at the chart: some agreements have no open record, so listed articles are a minimum.
 - Small grey text in #6A6A6A.
 - The same menu on every page.
@@ -56,4 +56,4 @@ The tables in `figures/` were copied from `draft-v2/figures/`, plus `publishers-
 - Name of the maker in the byline, if wanted (now: "Independent analysis of open data. Not prepared by publishers or consortia.").
 - Move the country, agreement and journal pages into their folders.
 - Publisher table with 2019 and 2025 (style guide p. 15), licence chart by publisher (p. 14).
-- Column names on the Data page in the words of the charts.
+- Column names in the data viewer in the words of the charts.

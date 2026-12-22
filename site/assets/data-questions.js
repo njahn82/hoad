@@ -1,4 +1,4 @@
-// Starter questions of the Data page. Each one writes a query that also runs
+// Starter questions of the data viewer. Each one writes a query that also runs
 // in DuckDB on a computer, so it uses full https addresses.
 //   id      used in links: data.html#question=id&publisher=Wiley
 //   fields  what the reader picks: publisher, all_publisher, country, agreement, year, compare

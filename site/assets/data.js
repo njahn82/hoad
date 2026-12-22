@@ -1,4 +1,4 @@
-// Query form of the Data page. DuckDB runs in the reader's browser; it is
+// Query form of the data viewer. DuckDB runs in the reader's browser; it is
 // loaded on the first run only.
 import { addCharts, behindName, isBehind, questions, snippets } from './data-questions.js';
 import { colour } from './sql-colours.js';

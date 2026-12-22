@@ -1,5 +1,5 @@
 ---
-pagetitle: "Data · HOAD"
+pagetitle: "Data viewer · HOAD"
 format:
   html:
     css: [../assets/styles.css, ../assets/components.css]
@@ -123,7 +123,7 @@ page_head("data")
 
 ::: {.oa-page .oa-data}
 
-# Query the data behind the dashboard {.unnumbered}
+# Data viewer {.unnumbered}
 
 [The numbers, SQL and articles behind each chart. Queries run in your browser.]{.oa-lede}
 

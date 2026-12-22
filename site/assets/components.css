@@ -4,8 +4,9 @@ a.oa-wordmark { color: inherit; text-decoration: none; }
 .oa-q-note { display: block; margin-top: 2px; font-size: 13px; color: var(--oa-muted); }
 .oa-stub { max-width: 40em; }
 .oa-draft { font-size: 13px; color: var(--oa-muted); border-left: 2px solid var(--oa-ink); padding-left: 10px; margin: 0 0 16px; max-width: 60em; }
-.oa-page .oa-chapter { scroll-margin-top: 8px; }
-.oa-page .oa-chapter h3[id] { scroll-margin-top: 64px; }
+/* A link to a heading leaves the same space above it as a link to its chapter */
+.oa-page .oa-chapter h2[id] { scroll-margin-top: 40px; }
+.oa-page .oa-chapter h3[id] { scroll-margin-top: 20px; }
 .oa-toc { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 14px; margin: 0 0 8px; padding: 0; list-style: none; }
 .oa-toc a { color: var(--oa-muted); text-decoration: none; border-bottom: 1px solid var(--oa-hair); }
 .oa-toc a:hover { color: var(--oa-ink); border-color: var(--oa-ink); }
@@ -83,10 +84,10 @@ a.oa-wordmark { color: inherit; text-decoration: none; }
 .oa-pagenav a { white-space: nowrap; padding: 10px 0; color: var(--oa-muted); text-decoration: none; border-bottom: 2px solid transparent; }
 .oa-pagenav a:hover { color: var(--oa-ink); }
 .oa-pagenav a[aria-current] { color: var(--oa-ink); border-bottom-color: var(--oa-ink); }
-.oa-pagenav ~ * .oa-chapter, .oa-page .oa-chapter { scroll-margin-top: 44px; }
+/* Its height, kept free above whatever a link or the keyboard jumps to */
+html:has(.oa-pagenav) { scroll-padding-top: 44px; }
 .oa-pagenav + .oa-chapter, .oa-chapters > .oa-chapter:first-of-type { border-top: 0; }
 
-.oa-next { margin: 8px 0 0; font-size: 14px; color: var(--oa-muted); }
 .oa-split tr.mark td { font-weight: 600; background: #F3F6F8; }
 .oa-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 20px 28px; }
 .oa-links a { display: block; border-top: 1px solid var(--oa-rule); padding-top: 10px; text-decoration: none; }
@@ -118,7 +119,7 @@ a.oa-wordmark { color: inherit; text-decoration: none; }
 .oa-use details p { margin: 4px 0 0; max-width: 62em; }
 .oa-split a { color: inherit; text-underline-offset: 3px; }
 
-/* ---- Data page ------------------------------------------------------------- */
+/* ---- Data viewer ------------------------------------------------------------- */
 /* Workbench: wider than the text, and as high as the window allows. 290px is
    the header, heading, choices and note above and below the two panes. */
 /* This page is wider; its header and text line up with the workbench */
@@ -221,7 +222,7 @@ body:has(.oa-bench) .page-columns > main.content { grid-column: 1 / -1; }
 /* A little less space above the title, so the answers fit on a 1280 x 665 window */
 .oa-page .oa-overview { padding-top: 24px; }
 
-/* Enlarge a small chart, as in V1: a quiet icon beside "Look closer", and the
+/* Enlarge a small chart, as in V1: a quiet icon beside "More", and the
    large chart in an overlay */
 .oa-q-foot { display: flex; justify-content: space-between; align-items: center; }
 .oa-expand { display: inline-flex; padding: 4px; border: 0; border-radius: 4px; background: none; color: var(--oa-muted); opacity: 0.55; cursor: pointer; }
@@ -258,8 +259,6 @@ html.oa-zoomed body { overflow: hidden; }
 .oa-chg-track::before { content: ""; position: absolute; left: var(--z); top: -12px; bottom: -12px; border-left: 1px solid var(--oa-ink); }
 .oa-chg-track i { position: absolute; top: 10px; bottom: 10px; }
 .oa-chg-track b { position: absolute; top: 50%; transform: translateY(-50%); font-size: 14px; white-space: nowrap; }
-.oa-chg-search { font: inherit; font-size: 14px; padding: 4px 8px; border: 1px solid #DADADA; border-radius: 3px; width: min(260px, 100%); }
-.oa-chg-search:focus { outline: none; border-color: var(--oa-muted); }
 .oa-chg-scroll { overflow-x: auto; }
 /* fixed widths, so the columns stay in place from page to page */
 .oa-chg-scroll .oa-chg-table { table-layout: fixed; min-width: 600px; }
@@ -281,8 +280,6 @@ html.oa-zoomed body { overflow: hidden; }
 .oa-chg-table .bar { width: 168px; }
 .oa-chg-table td.bar svg { display: block; }
 .oa-sub { margin-top: 40px; }
-.oa-chg-tools { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.oa-chg-hint { font-size: 13px; color: var(--oa-muted); }
 .oa-chg-table a.oa-chg-link { color: var(--oa-ink); text-decoration: underline; text-decoration-color: #BDBDBD; text-underline-offset: 3px; }
 .oa-chg-table a.oa-chg-link:hover { text-decoration-color: var(--oa-ink); }
 
@@ -328,7 +325,7 @@ a.oa-lic-n:hover { color: var(--oa-ink); text-decoration: underline; text-underl
 #who .oa-who-key .oa-keys { margin: 0; }
 #who .oa-who-key > span { font-size: 13px; color: #8A8A8A; }
 
-/* names on one line, cut with … if needed (the full name is in the tooltip and on the Data page) */
+/* names on one line, cut with … if needed (the full name is in the tooltip and in the data viewer) */
 .oa-chg-table td:first-child { max-width: 210px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .oa-chg-table th { white-space: nowrap; }
 
@@ -353,3 +350,15 @@ a.oa-lic-n:hover { color: var(--oa-ink); text-decoration: underline; text-underl
 .oa-how .oa-how-list b { margin: 0; }
 @media (max-width: 700px) { .oa-how .oa-how-list > div { grid-template-columns: 1fr; } }
 .oa-how-links { margin: 28px 0 0; font-size: 14px; color: var(--oa-muted); }
+
+/* Search: one look and one place, at the right on the line above its table. In
+   the tabs it stands on the line of the tabs, so both tables start level */
+.oa-chg-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; }
+.oa-chg-search, .oa-chapter .rt-search { box-sizing: border-box; width: min(240px, 100%) !important; height: 30px; padding: 4px 8px !important; font: 400 14px/20px var(--oa-font) !important; color: var(--oa-ink); border: 1px solid #DADADA !important; border-radius: 3px !important; }
+.oa-chg-search::placeholder, .oa-chapter .rt-search::placeholder { color: var(--oa-muted); }
+.oa-chg-search:focus, .oa-chapter .rt-search:focus { outline: none; border-color: var(--oa-muted) !important; }
+@media (min-width: 1000px) {
+  .oa-chapter .reactable { position: relative; }
+  .oa-chapter .rt-search { position: absolute; right: 0; top: -51px; margin: 0 !important; }
+  .oa-tabs .rt-search { top: -40px; }
+}

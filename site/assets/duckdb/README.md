@@ -1,6 +1,6 @@
 # DuckDB-WASM 1.29.0 (DuckDB 1.1.1)
 
-Downloaded from jsDelivr on 2026-12-15, so that the Data page does not need a CDN.
+Downloaded from jsDelivr on 2026-12-15, so that the data viewer does not need a CDN.
 
 | File | Source | Licence |
 |---|---|---|

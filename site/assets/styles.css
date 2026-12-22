@@ -403,8 +403,6 @@ svg.ggiraph-svg circle[data-id][fill="none"] { pointer-events: none; }
   border-radius: 3px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
-.oa-chapter .rt-search::placeholder { color: #A0A0A0; }
-.oa-chapter .rt-search:focus { outline: none; border-color: #6A6A6A !important; }
 /* Chart next to a searchable table: start level with the table header */
 .oa-beside-table { padding-top: 34px; }
 .oa-key-note { margin-left: 12px; }

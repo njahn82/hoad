@@ -1,5 +1,5 @@
 # Runs the SQL behind each chart of the overview . The overview draws
-# these results, and the Data page shows the same SQL, so they cannot differ.
+# these results, and the data viewer shows the same SQL, so they cannot differ.
 #   site/sql/<chart>.sql  ->  site/figures/chart-<chart>.csv
 # Run from the project root, after figures.R: Rscript site/R/charts.R
 # Needs the DuckDB command line tool (duckdb.org).

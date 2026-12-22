@@ -13,7 +13,6 @@
 #   licence_chart()   licence mix per year
 #   use_data()        download and counting rule under a chart
 #   deeper()          collapsed details at the end of a chapter
-#   next_link()       link to the next question
 #   link_cards()      where to go from here
 
 # ---- The colour rule: hue = journal type, dark = listed in an agreement -------
@@ -43,7 +42,7 @@ closed_parts <- c("covered", "uncovered")
 part_column <- c(agr = "hybrid_open_agreement", full_agr = "fully_open_agreement", full_other = "fully_open_other", other = "hybrid_open_other",
                  covered = "hybrid_closed_agreement", uncovered = "hybrid_closed_other")
 
-# From a bar or dot to its number on the Data page: `question`, the column, and
+# From a bar or dot to its number in the data viewer: `question`, the column, and
 # what identifies the row. Only in the wide charts, as phones have no query form.
 to_number <- function(question, column, ...) {
   enc <- function(x) gsub("'", "%27", vapply(as.character(x), URLencode, "", reserved = TRUE), fixed = TRUE)
@@ -103,7 +102,7 @@ tip_row <- function(label, value, note = "", class = "", colour = NA) {
 
 # The same menu on every page. Each page is a folder: overview/, countries/, ...
 # `crumbs`: the path above the title, e.g. c(Agreements = "../", "Elsevier")
-site_menu <- c(overview = "Overview", countries = "Countries", agreements = "Agreements", journals = "Journals", data = "Data")
+site_menu <- c(overview = "Overview", countries = "Countries", agreements = "Agreements", journals = "Journals", data = "Data viewer")
 page_head <- function(active, root = "../") {
   item <- function(id) sprintf('<a href="%s%s/"%s>%s</a>', root, id, if (id == active) ' aria-current="page"' else "", site_menu[[id]])
   tagList(HTML(paste0('<header class="oa-site-header"><div class="oa-site-header-inner">
@@ -145,7 +144,7 @@ question_card <- function(question, answer, href, chart, hover = hover_bar, big 
       if (inherits(chart, c("shiny.tag", "shiny.tag.list"))) chart else chapter_girafe(chart, w = 2.6, h = 1.95, hover = hover)),
     p(class = "oa-q-answer", answer),
     div(class = "oa-q-foot",
-      a(class = "oa-q-more", href = href, `aria-hidden` = "true", tabindex = "-1", "Look closer ↓"),
+      a(class = "oa-q-more", href = href, `aria-hidden` = "true", tabindex = "-1", "More ↓"),
       if (!is.null(big)) tags$button(type = "button", class = "oa-expand", title = "Enlarge", `aria-label` = paste("Enlarge chart:", question),
         `aria-haspopup` = "dialog", onclick = sprintf("oaZoom('%s', this)", id), expand_icon)),
     if (!is.null(big)) div(id = id, class = "oa-zoom", hidden = NA, onclick = "if (event.target === this) oaZoom()",
@@ -154,7 +153,7 @@ question_card <- function(question, answer, href, chart, hover = hover_bar, big 
           tags$button(type = "button", class = "oa-zoom-close", `aria-label` = "Close", title = "Close (Esc)", onclick = "oaZoom()", HTML("&times;"))),
         div(class = "oa-zoom-chart", role = "img", `aria-label` = paste("Chart:", question), big),
         p(class = "oa-q-answer", answer),
-        a(class = "oa-q-more", href = href, onclick = "oaZoom(null, null, true)", "Look closer ↓"))))
+        a(class = "oa-q-more", href = href, onclick = "oaZoom(null, null, true)", "More ↓"))))
 }
 # The large chart for the overlay
 zoom_chart <- function(f, h, hover = hover_bar, w = 9) chapter_girafe(f("wide"), w = w, h = h, hover = hover)
@@ -173,7 +172,6 @@ addEventListener('keydown', function(e){ if (e.key === 'Escape' && document.quer
 # `cols = 3`: for six cards in two rows
 question_grid <- function(..., cols = 4) div(class = paste("oa-qgrid", if (cols == 3) "three"), ...)
 deeper <- function(label, ...) tags$details(class = "oa-more", tags$summary(label), ...)
-next_link <- function(href, text) p(class = "oa-next", "Next: ", a(href = href, text, " ↓"))
 link_cards <- function(...) {
   x <- Filter(Negate(is.null), list(...))
   div(class = "oa-links", lapply(x, \(i) a(href = i[[1]], tags$b(i[[2]], " →"), span(i[[3]]))))
@@ -428,10 +426,8 @@ change_block <- function(totals, pubs, n_pub) {
         div(id = "chg-all", class = "oa-chg"),
         p(id = "chg-all-note", class = "oa-fig-note")),
       tags$figure(class = "oa-fig",
-        tags$figcaption(id = "chg-pub-cap"),
-        div(class = "oa-chg-tools",
-          tags$input(id = "chg-search", class = "oa-chg-search", type = "search", placeholder = "Search publishers", `aria-label` = "Search publishers"),
-          span(class = "oa-chg-hint", "Click a publisher for its numbers and articles.")),
+        tags$figcaption(class = "oa-chg-head", span(id = "chg-pub-cap"),
+          tags$input(id = "chg-search", class = "oa-chg-search", type = "search", placeholder = "Search publishers", `aria-label` = "Search publishers")),
         div(class = "oa-chg-scroll", tags$table(class = "oa-chg-table",
           tags$thead(tags$tr(tags$th("Publisher"),
             tags$th(class = "num", style = "width:106px", tags$button(type = "button", `data-sort` = "to", id = "chg-th-to")),
@@ -501,7 +497,7 @@ document.addEventListener('DOMContentLoaded', function(){
     }).join('') || \"<tr><td colspan='5' class='oa-fig-note'>No publisher found.</td></tr>\";
     document.querySelectorAll('.oa-chg-table [data-sort]').forEach(function(btn){ btn.setAttribute('aria-pressed', btn.dataset.sort === sort); });
   }
-  // the way back from the Data page brings the start year, search and order along
+  // the way back from the data viewer brings the start year, search and order along
   function enc(s){ return encodeURIComponent(s).replace(/'/g, '%27'); }
   function keep(){ var f = search.value.trim();
     return 'back=open&since=' + from.value + (f ? '&find=' + enc(f) : '') + (sort === 'to' ? '' : '&sort=' + sort) + (pages.page ? '&page=' + (pages.page + 1) : ''); }
@@ -614,7 +610,7 @@ licence_block <- function(all, pubs, n_pub) {
 
 # One line below each chart, the same everywhere: source, release, counting,
 # then the data, the query and how it is counted (style guide p. 9 and 10).
-# `query`: the matching question of the Data page, e.g. "question=chart-open".
+# `query`: the matching question of the data viewer, e.g. "question=chart-open".
 # Two queries behind one chart: c(Publishers = "question=…", Countries = "question=…")
 # `limit`: what the data cannot show, right at the chart
 source_text <- function(release) sprintf("Source: OA Forward Registry, Journal Checker Tool, Crossref, OpenAlex. Release %s. First authors.", release)
@@ -622,8 +618,8 @@ use_data <- function(file, text, release, query = NULL, dir = "../figures", limi
   if (!is.null(limit)) p(class = "oa-limit", limit),
   div(class = "oa-source-line", span(class = "oa-use-rel", source_text(release)), " ",
     span(class = "oa-use-links",
-      # "Data" opens the numbers on the Data page, as in the top menu; "CSV" downloads the file
-      if (!is.null(query)) Map(\(q, l) a(class = "oa-open-query", href = paste0("../data/#", q), l), query, if (length(query) > 1) paste("Data:", tolower(names(query))) else "Data") |> unname(),
+      # "Data viewer" opens the numbers there, as in the top menu; "CSV" downloads the file
+      if (!is.null(query)) Map(\(q, l) a(class = "oa-open-query", href = paste0("../data/#", q), l), query, if (length(query) > 1) paste("Data viewer:", tolower(names(query))) else "Data viewer") |> unname(),
       lapply(file, \(f) a(href = sprintf("%s/%s.csv", dir, f), download = NA, title = paste0("Download ", f, ".csv"), if (length(file) > 1) paste("CSV", sub("^.*-by-", "by ", f)) else "CSV")),
       tags$details(tags$summary("How it is counted"), p(text, " ", if (!is.null(file)) a(href = sprintf("%s/README.md", dir), "All columns"))))))
 
@@ -646,11 +642,11 @@ how_block <- function(release, n_pub, y0, y1, left_out) tags$section(id = "how",
     div(tags$b("Licences and metadata"), p("From Crossref, where publishers deposit them for their articles. OpenAlex, which also checks publisher websites, is shown for comparison.")),
     div(tags$b("Countries"), p("By the first author's institution. An article with first-author affiliations in several countries counts once for each.")),
     div(tags$b("Income groups"), p("As used by Elsevier, based on the World Bank classification. Elsevier splits upper-middle-income countries into three groups, 1 to 3. China has no group and is shown on its own.")),
-    div(tags$b("Behind each figure"), p("Data opens its numbers on the Data page, where a number leads to the articles behind it, with the query that produced them. CSV downloads the numbers. How it is counted explains the figure and links to all columns.")),
+    div(tags$b("Behind each figure"), p("The data viewer shows its numbers and the query that produced them. A number there leads to the articles behind it. CSV downloads the numbers. How it is counted explains the figure and links to all columns.")),
     about_block(release)$children[[4]]),
   p(class = "oa-how-links", "More detail: ",
     a(href = "../countries/", "Countries"), " · ", a(href = "../agreements/", "Agreements"), " · ",
-    a(href = "../journals/", "Journals"), " · ", a(href = "../data/", "Data")))
+    a(href = "../journals/", "Journals"), " · ", a(href = "../data/", "Data viewer")))
 
 # ---- Names --------------------------------------------------------------------
 
@@ -671,7 +667,7 @@ short_country <- function(cc) recode(country_name(cc), `United Kingdom` = "UK", 
 # articles, share of all, open access split into hybrid and fully open, and the
 # agreement estimate in grey (all shares of all articles). Mini columns per
 # year; a click on a row opens the numbers per year. The name links to the
-# Data page. `d` has one row per key and year (as_parts), `all_totals` the
+# data viewer. `d` has one row per key and year (as_parts), `all_totals` the
 # articles of all publishers or all countries per year.
 # Mini columns and the numbers per year are drawn by tables.js from who_data().
 # `order`: a fixed row order (income groups) instead of by size; `link` NULL: no link
@@ -713,13 +709,13 @@ who_table <- function(d, all_totals, what, link, id, search, order = NULL) {
       trend = reactable::colDef(name = paste(y0, "to", y1), html = TRUE, align = "left", cell = reactable::JS("(c) => oaTables.whoTrend(c.row.key)"), sortable = FALSE, searchable = FALSE, minWidth = 220)))
 }
 
-# The way to the Data page and back keeps the tab and the search
+# The way to the data viewer and back keeps the tab and the search
 who_js <- tags$script(HTML("
 (function () {
   var root = document.getElementById('who'); if (!root) return;
   var q = new URLSearchParams(location.search);
   var state = function (id) { try { return Reactable.getState(id).searchValue || ''; } catch (e) { return ''; } };
-  // capture: the click on a name only leads to the Data page, it does not open the row
+  // capture: the click on a name only leads to the data viewer, it does not open the row
   root.addEventListener('click', function (e) {
     var a = e.target.closest('a.oa-who-link'); if (!a) return;
     e.stopPropagation();
@@ -758,10 +754,8 @@ gap_block <- function(mdp, n_pub) {
         div(id = "gap-all", class = "oa-gap-bars"),
         p(id = "gap-all-note", class = "oa-fig-note")),
       tags$figure(class = "oa-fig",
-        tags$figcaption(id = "gap-pub-cap"),
-        div(class = "oa-chg-tools",
-          tags$input(id = "gap-search", class = "oa-chg-search", type = "search", placeholder = "Search publishers", `aria-label` = "Search publishers"),
-          span(class = "oa-chg-hint", "Share of articles in each source.")),
+        tags$figcaption(class = "oa-chg-head", span(id = "gap-pub-cap"),
+          tags$input(id = "gap-search", class = "oa-chg-search", type = "search", placeholder = "Search publishers", `aria-label` = "Search publishers")),
         div(class = "oa-chg-scroll", tags$table(class = "oa-chg-table",
           tags$thead(tags$tr(tags$th("Publisher"),
             tags$th(class = "num", style = "width:90px", tags$button(type = "button", `data-sort` = "n", id = "gap-th-n")),
@@ -791,7 +785,7 @@ md_table <- function(mdp) {
     columns = c(list(
       publisher = reactable::colDef(name = "Publisher", minWidth = 210,
         cell = \(value) a(class = "oa-who-link", href = paste0("../data/#question=metadata&year=", y1, "&back=metadata&mark=cc_licensed&row.publisher=", URLencode(value, reserved = TRUE)), value)),
-      cc_licensed = reactable::colDef(name = paste("CC-licensed,", y1), align = "right", width = 130, searchable = FALSE,
+      cc_licensed = reactable::colDef(name = paste("CC-licensed,", y1), align = "right", width = 150, searchable = FALSE,
         format = reactable::colFormat(separators = TRUE, locales = "en-US"))),
       setNames(lapply(names(vars), share_col), names(vars)))))
 }
