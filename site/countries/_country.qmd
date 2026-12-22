@@ -24,14 +24,9 @@ query <- function(question, back) sprintf("question=%s&country=%s&back=%s&%s", q
 n_pub <- nrow(figure_data("chart-publishers"))
 
 # 1. Publication model, from the same table as the overview
-country_years <- figure_data("open-access-by-country") |> as_parts() |> mutate(key = country_code, name = country_name(country_code))
-all <- filter(country_years, country_code == home) |> arrange(pub_year)
+all <- figure_data("open-access-by-country") |> as_parts() |> filter(country_code == home) |> arrange(pub_year)
 a0 <- all[1, ]; a1 <- all[nrow(all), ]
 stopifnot(a0$pub_year == y0, a1$pub_year == y1)
-n_big <- 30  # countries drawn in grey
-big <- country_years |> filter(pub_year == y1) |> slice_max(total, n = n_big) |> pull(country_code)
-min_country <- 100  # articles a country needs to be compared
-compared <- country_years |> filter(country_code %in% country_code[pub_year == y1 & total >= min_country])
 
 # 2. Licences
 lic_home <- figure_data("licences-by-country") |> filter(country_code == home) |> mutate(other_cc = cc_licensed - cc_by - cc_by_nc_nd)
@@ -115,21 +110,21 @@ tagList(
 
 ```{r}
 #| label: chapters
-limit <- "Some agreements have no open record, so the listed articles are a minimum."
-by_year_text <- "Research articles and reviews. An article counts as open access if its journal is fully open access, or if it is in a hybrid journal and has a Creative Commons licence in Crossref. Subscription: articles in hybrid journals without such a licence. Listed in an agreement: the first author's institution and the journal were listed in an agreement that year."
+limit <- "Not every eligible article is published open access under an agreement, for example because of article caps. Agreements without an open record are missing."
+by_year_text <- "Research articles and reviews. An article counts as open access if its journal is fully open access, or if it is in a hybrid journal and has a Creative Commons licence in Crossref. Subscription: articles in hybrid journals without such a licence. Eligible (est.): the first author's institution and the journal were listed in an agreement that year."
 tagList(
   page_nav(list(open = "Publication model", licences = "Licences", publishers = "Publishers", journals = "Journals", institutions = "Institutions", agreements = "Agreements", metadata = "Open metadata", how = "How it works")),
   div(class = "oa-chapters",
   chapter("open",
     sprintf("Articles by publication model and agreement, %d to %d", y0, y1),
-    sprintf("Research articles and reviews with a first author %s. Bold: open access share. Listed in an agreement: the first author's institution and the journal were listed that year.", in_home),
+    sprintf("Research articles and reviews with a first author %s. Bold: open access share. Eligible (est.): the first author's institution and the journal were listed that year.", in_home),
     both(c_all, h = 2.6, h_narrow = 2.6, w_narrow = 3, h_medium = 3.2, alt = sprintf("Articles from %s per year by publication model and agreement. Open access share: %s in %d, %s in %d.", the_country(home), pct(a0$oa / a0$total), y0, pct(a1$oa / a1$total), y1)),
     div(class = "oa-narrow oa-medium", part_keys()),
     use_data("open-access-by-country", by_year_text, release, query("country", "open"), limit = limit),
-    h3(class = "oa-sub", id = "compare", sprintf("Open access share by country, %d to %d", y0, y1)),
-    p(class = "oa-intro", sprintf("One line per country. Black: %s. Grey: the other countries among the %d with most articles. Type a country or click a line to name it.", home_name, n_big)),
-    compare_block(compared, home, big),
-    use_data("open-access-by-country", "Open access articles as a share of all articles with a first author in the country. An article counts once for each country of its first author.", release, sprintf("question=compare&compare=countries&year=%d&back=compare&%s", y1, at))),
+    h3(class = "oa-sub", sprintf("Change in articles by publisher, up to %d", y1)),
+    p(class = "oa-intro", sprintf("Change in articles from %s by journal type between a year you choose and %d, for all publishers and for each publisher, with its open access share in %d. Click a publisher for its numbers in the data viewer.", the_country(home), y1, y1), own_note("Publishers")),
+    change_block(all, pub_years, country = home, back = "open"),
+    use_data(file.path(home, "open-access-by-publisher"), by_year_text, release, sprintf("question=country-publisher&page_country=%s&back=open&%s", home, at))),
 
   chapter("licences",
     sprintf("Creative Commons licences by journal type, %d to %d", y0, y1),
@@ -139,15 +134,11 @@ tagList(
 
   chapter("publishers",
     sprintf("Open access by publisher, %d", y1),
-    sprintf("Articles with a first author %s. Open access in hybrid and in fully open access journals as shares of all articles; in grey, listed in an agreement. %d publishers, listed by number of articles. Click a row for every year.", in_home, nrow(p1)),
+    tagList(sprintf("Articles with a first author %s. Open access in hybrid and in fully open access journals as shares of all articles; in grey, eligible under an agreement (est.). %d publishers, listed by number of articles. Click a row for every year, a publisher for its numbers in the data viewer.", in_home, nrow(p1)), own_note("Publishers")),
     div(class = "oa-who-key", key_row(Subscription = pal[["closed"]], `Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]]), span("Mini columns: articles per year, scaled per row.")),
     who_data(pub_years, all_totals = transmute(all, pub_year, all_total = total)),
-    who_table(pub_years, transmute(all, pub_year, all_total = total), "Publisher", NULL, "pub-table", "Search publishers"),
-    use_data(file.path(home, "open-access-by-publisher"), by_year_text, release, paste0(query("country-publishers", "publishers"), "&year=", y1), limit = limit),
-    h3(class = "oa-sub", sprintf("Change in articles by publisher, up to %d", y1)),
-    p(class = "oa-intro", sprintf("Change in articles from %s by journal type between a year you choose and %d, for all publishers and for each publisher, with its open access share in %d. Click a publisher for its numbers and articles.", the_country(home), y1, y1)),
-    change_block(all, pub_years, country = home, back = "publishers"),
-    use_data(file.path(home, "open-access-by-publisher"), by_year_text, release, sprintf("question=country-publisher&page_country=%s&back=publishers&%s", home, at))),
+    who_table(pub_years, transmute(all, pub_year, all_total = total), "Publisher", or_viewer(publisher_href, sprintf("question=country-publisher&page_country=%s&back=publishers&%s&all_publisher=", home, at)), "pub-table", "Search publishers"),
+    use_data(file.path(home, "open-access-by-publisher"), by_year_text, release, paste0(query("country-publishers", "publishers"), "&year=", y1), limit = limit)),
 
   chapter("journals",
     sprintf("Open access by journal, %d", y1),
@@ -160,15 +151,15 @@ tagList(
     sprintf("Open access by institution, %d", y1),
     sprintf("One dot per institution with %d or more articles, sized by articles. Table: all %s institutions in %s that take part in an agreement, listed by number of articles.", min_dot, comma(nrow(own_inst)), the_country(home)),
     country_list("Search institutions", dots = TRUE),
-    use_data(file.path(home, "open-access-by-institution"), "Research articles and reviews by the first author's institutions, as assigned by OpenAlex. An article with several of them counts once for each, so the rows do not add up to the country. University hospitals and institutes with an ID of their own are listed on their own. Listed in an agreement: one of the first author's institutions and the journal were listed that year.", release,
+    use_data(file.path(home, "open-access-by-institution"), "Research articles and reviews by the first author's institutions, as assigned by OpenAlex. An article with several of them counts once for each, so the rows do not add up to the country. University hospitals and institutes with an ID of their own are listed on their own. Eligible (est.): one of the first author's institutions and the journal were listed that year.", release,
       sprintf("question=country-institutions&page_country=%s&year=%d&back=institutions&%s", home, y1, at),
       limit = "Articles without a record in Crossref are left out here. Most of them are repository copies counted as articles. Institution names come from the agreement lists and can be wrong.")),
 
   chapter("agreements",
     "Agreements by end date",
-    sprintf("Agreements of consortia and institutions %s with these publishers, running in %d or later. One row per publisher and consortium, with the latest agreement on record. Click a row for all its agreements and their articles.", in_home, y0),
+    tagList(sprintf("Agreements of consortia and institutions %s with these publishers, running in %d or later. One row per publisher and consortium, with the latest agreement on record. Eligible (est.): articles with the first author's institution and the journal listed in the agreement. Click a row for all its agreements and their articles.", in_home, y0), if (any(paste(agr$publisher, agr$consortium) %in% paste(agreement_pages$publisher, agreement_pages$consortium))) own_note("Consortia")),
     agreement_table(agr, until),
-    use_data(file.path(home, "agreements"), sprintf("Dates from the OA Forward Registry. No later record: the latest agreement has ended or ends in %s, and the registry lists none after it. Articles: by first authors at participating institutions, in journals listed in the agreement, %d to %d. Open access: the share of these articles that is open access.", substr(release, 1, 4), y0, y1), release,
+    use_data(file.path(home, "agreements"), sprintf("Dates from the OA Forward Registry. No later record: the latest agreement has ended or ends in %s, and the registry lists none after it. Eligible (est.): articles by first authors at participating institutions, in journals listed in the agreement, %d to %d. Open access: the share of these articles that is open access. Not every eligible article is published open access under the agreement, for example because of article caps.", substr(release, 1, 4), y0, y1), release,
       limit = "No later record does not mean that an agreement was not renewed. Renewals can be missing in the registry.")),
 
   chapter("metadata",

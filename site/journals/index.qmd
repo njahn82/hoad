@@ -57,8 +57,8 @@ tables_js
 tagList(
   div(class = "oa-draft", "Draft. The figures are provisional."),
   journal_block(packed$pubs),
-  use_data("open-access-by-journal.parquet", "Research articles and reviews. All shares are shares of the journal's articles in the chosen year. An article counts as open access if its journal is fully open access, or if it is in a hybrid journal and has a Creative Commons licence in Crossref. Repository only: subscription articles whose only free copy is in a repository, according to OpenAlex. They are not part of open access. Articles in this agreement: by first authors at participating institutions; an article can be in several agreements.",
-    release, "question=journal-table&back=journals&at=journals/", limit = "Some agreements have no open record, so the listed articles are a minimum."))
+  use_data("open-access-by-journal.parquet", "Research articles and reviews. All shares are shares of the journal's articles in the chosen year. An article counts as open access if its journal is fully open access, or if it is in a hybrid journal and has a Creative Commons licence in Crossref. Repository only: subscription articles whose only free copy is in a repository, according to OpenAlex. They are not part of open access. Eligible under this agreement (est.): by first authors at participating institutions; an article can be in several agreements.",
+    release, "question=journal-table&back=journals&at=journals/", limit = "Not every eligible article is published open access under an agreement, for example because of article caps. Agreements without an open record are missing."))
 ```
 
 :::

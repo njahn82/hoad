@@ -69,7 +69,7 @@ income_levels <- c("High-income", "China", "Upper-middle income 1", "Upper-middl
 income_years <- country_years |>
   left_join(read_tsv("wb_data.tsv", na = "", show_col_types = FALSE) |> transmute(country_code = iso2c, income = trimws(income_group_els)), by = "country_code") |>
   mutate(name = case_when(country_code == "CN" ~ "China", is.na(income) | income == "" ~ "Not classified", TRUE ~ income), key = name) |>
-  summarise(.by = c(pub_year, key, name), across(c(total, closed, open, full_oa, oa, agr, full_agr), sum))
+  summarise(.by = c(pub_year, key, name), across(c(total, closed, open, full_oa, oa, agr, full_agr, covered), sum))
 n_pub <- nrow(p1)
 row_lab <- c(sprintf("%d publishers", n_pub), sprintf("%d countries", nrow(c1)))
 who <- bind_rows(mutate(p1, row = row_lab[1], id = paste0("p-", name)), mutate(c1, row = row_lab[2], id = paste0("c-", country_code))) |>
@@ -107,8 +107,8 @@ rcol <- function(name, width, format = num, ...) reactable::colDef(name = name, 
 lang <- \(x) reactable::reactableLang(searchPlaceholder = x)
 bold <- list(fontWeight = 600)
 all_table <- function(d, what, search) oa_reactable(d |> transmute(name, total, share = oa / total, closed, via = (agr + full_agr) / oa), sort = "total", searchable = TRUE, language = lang(search),
-  columns = list(name = reactable::colDef(name = what, minWidth = 220), total = rcol("Articles", 110), share = rcol("Open access", 110, p0, style = bold), closed = rcol("Subscription", 110), via = rcol("Open access, listed", 150, p0)))
-by_year_text <- "Research articles and reviews. An article counts as open access if its journal is fully open access, or if it is in a hybrid journal and has a Creative Commons licence in Crossref. Subscription: articles in hybrid journals without such a licence. Listed in an agreement: the first author's institution and the journal were listed in an agreement that year."
+  columns = list(name = reactable::colDef(name = what, minWidth = 220), total = rcol("Articles", 110), share = rcol("Open access", 110, p0, style = bold), closed = rcol("Subscription", 110), via = rcol("Open access, eligible (est.)", 170, p0)))
+by_year_text <- "Research articles and reviews. An article counts as open access if its journal is fully open access, or if it is in a hybrid journal and has a Creative Commons licence in Crossref. Subscription: articles in hybrid journals without such a licence. Eligible (est.): the first author's institution and the journal were listed in an agreement that year."
 ```
 
 ```{r}
@@ -151,18 +151,18 @@ tagList(
 
 ```{r}
 #| label: chapters
-limit <- "Some agreements have no open record, so the listed articles are a minimum."
+limit <- "Not every eligible article is published open access under an agreement, for example because of article caps. Agreements without an open record are missing."
 tagList(
   page_nav(list(open = "Publication model", licences = "Licences", who = "Countries and income groups", metadata = "Open metadata", how = "How it works")),
   div(class = "oa-chapters",
   chapter("open",
     sprintf("Articles by publication model and agreement, %d to %d", y0, y1),
-    HTML(sprintf('Research articles and reviews in journals of %d publishers. Bold: open access share. Listed in an agreement: the first author\'s institution and the journal were listed that year.', n_pub)),
+    HTML(sprintf('Research articles and reviews in journals of %d publishers. Bold: open access share. Eligible (est.): the first author\'s institution and the journal were listed that year.', n_pub)),
     both(c_all, h = 2.6, h_narrow = 2.6, w_narrow = 3, h_medium = 3.2, alt = sprintf("Articles per year by publication model and agreement. Open access share: %s in %d, %s in %d.", pct(a0$oa / a0$total), y0, pct(a1$oa / a1$total), y1)),
     div(class = "oa-narrow oa-medium", part_keys()),
     use_data("open-access-by-year", by_year_text, release, "question=chart-open", limit = limit),
     h3(class = "oa-sub", sprintf("Change in articles by publisher, up to %d", y1)),
-    p(class = "oa-intro", sprintf("Change in articles by journal type between a year you choose and %d, for all publishers and for each publisher, with its open access share in %d. Click a publisher for its numbers and articles.", y1, y1)),
+    p(class = "oa-intro", sprintf("Change in articles by journal type between a year you choose and %d, for all publishers and for each publisher, with its open access share in %d. Click a publisher for its numbers in the data viewer.", y1, y1), own_note("Publishers")),
     change_block(all, pub_years, n_pub),
     use_data(c("open-access-by-year", "open-access-by-publisher"), by_year_text, release, "question=chart-publishers")),
 
@@ -174,7 +174,7 @@ tagList(
 
   chapter("who",
     sprintf("Open access by income group and by country, %d", y1),
-    sprintf("By first author. Open access in hybrid and in fully open access journals as shares of all articles; in grey, listed in an agreement. Countries with %d or more articles, listed by number of articles. Click a row for every year, a country for its page or its numbers in the data viewer.", min_country),
+    tagList(sprintf("By first author. Open access in hybrid and in fully open access journals as shares of all articles; in grey, eligible under an agreement (est.). Countries with %d or more articles, listed by number of articles. Click a row for every year, a country for its numbers in the data viewer.", min_country), own_note("Countries")),
     div(class = "oa-who-key", key_row(Subscription = pal[["closed"]], `Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]]), span("Mini columns: articles per year, scaled per row. Hover for the numbers.")),
     who_data(income_years, countries, all_totals = country_all),
     oa_tabs(

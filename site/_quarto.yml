@@ -8,6 +8,10 @@ project:
     - overview/index.qmd
     - countries/index.qmd
     - countries/DE/index.qmd
+    - publishers/index.qmd
+    - publishers/elsevier/index.qmd
+    - publishers/springer-nature/index.qmd
+    - publishers/wiley/index.qmd
     - agreements/index.qmd
     - agreements/deal-elsevier/index.qmd
     - agreements/deal-springer-nature/index.qmd

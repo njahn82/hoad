@@ -104,11 +104,54 @@ FROM '${u.figures}${p.page_country}/open-access-by-institution.csv'
 WHERE ror = ${q(`https://ror.org/${p.ror}`)}
 ORDER BY pub_year;`,
   },
+  // Publishers with a page of their own: their tables by country and institution
+  {
+    id: 'publisher-countries', fields: ['page_publisher', 'year'],
+    sql: (p, u) => `-- Open access at ${p.page_publisher_name} by country of the first author, ${p.year}
+SELECT *
+FROM '${u.figures}publishers/${p.page_publisher}/open-access-by-country.csv'
+WHERE pub_year = ${p.year}
+ORDER BY articles DESC, country;`,
+  },
+  {
+    id: 'publisher-country', fields: ['page_publisher', 'country'],
+    sql: (p, u) => `-- Open access per year at ${p.page_publisher_name}, articles with a first author in ${p.country_name}
+SELECT *
+FROM '${u.figures}publishers/${p.page_publisher}/open-access-by-country.csv'
+WHERE country_code = ${q(p.country)}
+ORDER BY pub_year;`,
+  },
+  {
+    id: 'publisher-institutions', fields: ['page_publisher', 'year'],
+    sql: (p, u) => `-- Open access at ${p.page_publisher_name} by institution of the first author, ${p.year}
+SELECT *
+FROM '${u.figures}publishers/${p.page_publisher}/open-access-by-institution.csv'
+WHERE pub_year = ${p.year}
+ORDER BY articles DESC, institution;`,
+  },
+  {
+    id: 'publisher-institution', fields: ['page_publisher', 'ror'],
+    sql: (p, u) => `-- Open access per year at ${p.page_publisher_name},
+-- first authors at the institution with the ROR ID ${p.ror}
+SELECT *
+FROM '${u.figures}publishers/${p.page_publisher}/open-access-by-institution.csv'
+WHERE ror = ${q(`https://ror.org/${p.ror}`)}
+ORDER BY pub_year;`,
+  },
+  {
+    id: 'publisher-metadata', fields: ['page_publisher', 'year'],
+    sql: (p, u) => `-- CC-licensed articles at ${p.page_publisher_name} by country of the first author, ${p.year},
+-- and how many have this information in Crossref
+SELECT *
+FROM '${u.figures}publishers/${p.page_publisher}/metadata-by-country.csv'
+WHERE pub_year = ${p.year}
+ORDER BY cc_licensed DESC, country;`,
+  },
   {
     id: 'compare', fields: ['compare', 'year'],
     sql: (p, u) => {
       const col = p.compare === 'countries' ? 'country' : 'publisher';
-      return `-- Open access share and the part covered by agreements, ${p.year}
+      return `-- Open access share and the part eligible under agreements (est.), ${p.year}
 SELECT
   ${col},
   articles,
@@ -142,10 +185,10 @@ WHERE pub_year = ${p.year} AND cc_licensed > 0
 ORDER BY cc_licensed DESC;`,
   },
   // Agreements with a page of their own: the tables behind it
-  ...[['agreement-years', 'articles-by-year.csv', 'Articles in the agreements per year', []],
-    ['agreement-institutions', 'open-access-by-institution.csv', 'Articles in the agreement by institution', ['year']],
-    ['agreement-journals', 'open-access-by-journal.csv', 'Articles in the agreement by journal', ['year']],
-    ['agreement-articles', 'articles.parquet', 'Articles in the agreement', ['year']]].map(([id, file, title, fields]) => ({
+  ...[['agreement-years', 'articles-by-year.csv', 'Articles eligible under the agreements per year (est.)', []],
+    ['agreement-institutions', 'open-access-by-institution.csv', 'Articles eligible under the agreement by institution (est.)', ['year']],
+    ['agreement-journals', 'open-access-by-journal.csv', 'Articles eligible under the agreement by journal (est.)', ['year']],
+    ['agreement-articles', 'articles.parquet', 'Articles eligible under the agreement (est.)', ['year']]].map(([id, file, title, fields]) => ({
     id, fields: ['page_agreement', ...fields],
     sql: (p, u) => `-- ${title}, ${p.page_agreement_name}${fields.length ? `, ${p.year}` : ''}
 SELECT *
@@ -154,7 +197,8 @@ ORDER BY ${id === 'agreement-articles' ? 'journal, doi' : fields.length ? 'artic
   })),
   {
     id: 'articles', fields: ['agreement', 'year'],
-    sql: (p, u) => `-- Articles covered by ${p.agreement} in ${p.year}, by first author
+    sql: (p, u) => `-- Articles eligible under ${p.agreement} in ${p.year} (est.): first author at a
+-- participating institution, journal listed in the agreement
 SELECT DISTINCT
   a.doi,
   j.title AS journal,
@@ -229,12 +273,12 @@ const licence = { cc_by: 'CC BY', cc_by_sa: 'CC BY-SA', cc_by_nd: 'CC BY-ND', cc
 const hybrid = "y.oa_model = 'hybrid'";
 // Each number: its name, and either the filter on agreement matches or on all articles
 const parts = {
-  hybrid_open_agreement: { name: 'open access in hybrid journals, listed in an agreement', matched: "a.oa_model = 'hybrid' AND a.is_oa", where: `${hybrid} AND a.cc_license IS NOT NULL` },
-  fully_open_agreement: { name: 'in fully open access journals, listed in an agreement', matched: "a.oa_model = 'full_oa'", where: "y.oa_model = 'full_oa'" },
-  hybrid_closed_agreement: { name: 'subscription articles in hybrid journals, listed in an agreement', matched: "a.oa_model = 'hybrid' AND NOT a.is_oa", where: `${hybrid} AND a.cc_license IS NULL` },
-  hybrid_open_other: { name: 'open access in hybrid journals, not listed', where: `${hybrid} AND a.cc_license IS NOT NULL`, unmatched: true },
-  fully_open_other: { name: 'in fully open access journals, not listed', where: "y.oa_model = 'full_oa'", unmatched: true },
-  hybrid_closed_other: { name: 'subscription articles in hybrid journals, not listed', where: `${hybrid} AND a.cc_license IS NULL`, unmatched: true },
+  hybrid_open_agreement: { name: 'open access in hybrid journals, eligible under an agreement (est.)', matched: "a.oa_model = 'hybrid' AND a.is_oa", where: `${hybrid} AND a.cc_license IS NOT NULL` },
+  fully_open_agreement: { name: 'in fully open access journals, eligible under an agreement (est.)', matched: "a.oa_model = 'full_oa'", where: "y.oa_model = 'full_oa'" },
+  hybrid_closed_agreement: { name: 'subscription articles in hybrid journals, eligible under an agreement (est.)', matched: "a.oa_model = 'hybrid' AND NOT a.is_oa", where: `${hybrid} AND a.cc_license IS NULL` },
+  hybrid_open_other: { name: 'open access in hybrid journals, no agreement found', where: `${hybrid} AND a.cc_license IS NOT NULL`, unmatched: true },
+  fully_open_other: { name: 'in fully open access journals, no agreement found', where: "y.oa_model = 'full_oa'", unmatched: true },
+  hybrid_closed_other: { name: 'subscription articles in hybrid journals, no agreement found', where: `${hybrid} AND a.cc_license IS NULL`, unmatched: true },
   repository_only: { name: 'subscription articles, open access only in a repository', where: `${hybrid} AND a.cc_license IS NULL AND a.oa_status = 'green'` },
   articles: { name: 'all articles' },
   cc_licensed: { name: 'with a Creative Commons licence', where: 'a.cc_license IS NOT NULL' },
@@ -250,7 +294,8 @@ export const rorId = (x) => /^(?:https:\/\/ror\.org\/)?(0[a-z0-9]{8})$/.exec(x.t
 const target = (row, column, year) => (parts[column] && Number(row[column]) > 0
   ? { part: column, year: row.pub_year ?? String(year), publisher: row.publisher ?? '', country: row.country_code ?? '', issn: row.issn_l ?? '', ror: rorId(row.ror ?? ''), type: row.issn_l ? '' : row.journal_type?.replace('fully open', 'full_oa') ?? '' }
   : null);
-for (const id of ['publisher', 'country', 'country-licences', 'country-metadata', 'licences', 'journal-table', 'journal', 'country-publisher', 'country-journals', 'country-journal', 'country-institutions', 'institution']) questions.find((x) => x.id === id).behind = target;
+for (const id of ['publisher', 'country', 'country-licences', 'country-metadata', 'licences', 'journal-table', 'journal', 'country-publisher', 'country-journals', 'country-journal', 'country-institutions', 'institution',
+  'publisher-countries', 'publisher-country', 'publisher-institutions', 'publisher-institution', 'publisher-metadata']) questions.find((x) => x.id === id).behind = target;
 
 const scope = (u) => `scope AS (
   -- publishers with at least 5% of their articles in hybrid journals
@@ -264,9 +309,9 @@ const scope = (u) => `scope AS (
     >= 0.05 * sum(articles)
 )`;
 
-export const behindName = (b, country) => [b.issn ? `ISSN ${b.issn}` : b.ror ? `ROR ${b.ror}` : b.publisher || country(b.country), (b.issn || b.publisher) && b.country ? country(b.country) : '', b.year, { hybrid: 'hybrid journals', full_oa: 'fully open journals' }[b.type], parts[b.part].name].filter(Boolean).join(', ');
+export const behindName = (b, country) => [b.issn ? `ISSN ${b.issn}` : b.ror ? `ROR ${b.ror}` : b.publisher || country(b.country), b.ror ? b.publisher : '', (b.issn || b.publisher) && b.country ? country(b.country) : '', b.year, { hybrid: 'hybrid journals', full_oa: 'fully open journals' }[b.type], parts[b.part].name].filter(Boolean).join(', ');
 export const isIssn = (x) => /^\d{4}-\d{3}[\dX]$/.test(x);
-export const isBehind = (b) => Object.hasOwn(parts, b.part ?? '') && /^\d{4}$/.test(b.year) && (!b.issn || isIssn(b.issn)) && (!b.ror || (rorId(b.ror) && b.country));
+export const isBehind = (b) => Object.hasOwn(parts, b.part ?? '') && /^\d{4}$/.test(b.year) && (!b.issn || isIssn(b.issn)) && (!b.ror || (rorId(b.ror) && (b.country || b.publisher)));
 
 function behindSql(b, u, country) {
   const part = parts[b.part];
@@ -274,7 +319,7 @@ function behindSql(b, u, country) {
   const inScope = b.publisher || b.issn ? '' : 'SEMI JOIN scope USING (publisher)\n';
   const withScope = b.publisher || b.issn ? '' : `WITH ${scope(u)}\n`;
   const publisher = b.issn ? `\n  AND a.issn_l = ${q(b.issn)}` : b.publisher ? `\n  AND j.publisher = ${q(b.publisher)}` : '';
-  // journals and institutions of a country are counted article by article, so these
+  // journals of a country and institutions are counted article by article, so these
   // lists are exactly as long as the number
   const exact = b.ror || (b.issn && b.country);
   const agreements = part.matched ? 'SEMI' : part.unmatched ? 'ANTI' : '';
@@ -305,13 +350,13 @@ JOIN (
   FROM '${u.release}journal_year.parquet'
   WHERE pub_year = ${b.year}
 ) y USING (issn_l)
-${inScope}${b.country ? `SEMI JOIN (
+${inScope}${b.country || b.ror ? `SEMI JOIN (
   -- first authors ${b.ror ? 'at this institution' : `in ${country(b.country)}`}
   SELECT doi
   FROM '${u.release}article_first_authors/article_first_authors_${b.year}.parquet'
-  WHERE country_code = ${q(b.country)}${b.ror ? `\n    AND ror = ${q(`https://ror.org/${b.ror}`)}` : ''}
+  WHERE ${[b.country && `country_code = ${q(b.country)}`, b.ror && `ror = ${q(`https://ror.org/${b.ror}`)}`].filter(Boolean).join('\n    AND ')}
 ) f USING (doi)\n` : ''}${agreements ? `${agreements} JOIN (
-  -- articles covered by an agreement${b.country ? ' of this country' : ''}
+  -- articles eligible under an agreement${b.country ? ' of this country' : ''}
   SELECT doi
   FROM '${u.release}agreement_articles/agreement_articles_${b.year}.parquet'${b.country ? `\n  JOIN '${u.figures}agreement-countries.csv' USING (agreement_id)` : ''}
   WHERE author_role = 'first'${b.country ? `\n    AND country_code = ${q(b.country)}` : ''}

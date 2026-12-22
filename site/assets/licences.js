@@ -4,8 +4,10 @@
 (function () {
   const D = JSON.parse(document.getElementById('lic-data').textContent);
   const pick = document.getElementById('lic-pub');
-  // on a country page: the country's licences; its publishers have no query yet
-  const country = `${D.root}data/#question=country-licences&country=${D.country}&back=licences&at=countries/${D.country}/`;
+  // on a country page: the country's licences; its publishers have no query yet.
+  // On a publisher page the same with countries
+  const own = D.country || D.query;
+  const country = D.query ? D.root + D.query : `${D.root}data/#question=country-licences&country=${D.country}&back=licences&at=countries/${D.country}/`;
   const names = ['CC BY', 'Other CC licence', 'CC BY-NC-ND'];
   const C = (x) => Math.round(x).toLocaleString('en-US');
   const P = (x) => Math.round(100 * x) + '%';
@@ -28,8 +30,8 @@
       if (!t) return `<div class='oa-lic-col' data-tip="${esc(`<div class='oa-tip'><b>${esc(title)}</b><table>${row('No CC-licensed articles', '', '')}</table></div>`)}"><span class='oa-lic-stack'><span class='oa-lic-n'>0</span></span><span class='oa-lic-year'>${y}</span></div>`;
       // the number of CC-licensed articles, linked to the row in the data viewer
       const go = !pick ? '' : pub
-        ? D.country ? '' : `${D.root}data/#question=licences&back=licences&pub=${enc(pub)}&all_publisher=${enc(pub)}&mark=cc_licensed&row.pub_year=${y}&row.journal_type=${type === 'full' ? 'fully%20open' : 'hybrid'}`
-        : D.country ? `${country}&mark=cc_licensed&row.pub_year=${y}&row.journal_type=${type === 'full' ? 'fully%20open' : 'hybrid'}`
+        ? own ? '' : `${D.root}data/#question=licences&back=licences&pub=${enc(pub)}&all_publisher=${enc(pub)}&mark=cc_licensed&row.pub_year=${y}&row.journal_type=${type === 'full' ? 'fully%20open' : 'hybrid'}`
+        : own ? `${country}&mark=cc_licensed&row.pub_year=${y}&row.journal_type=${type === 'full' ? 'fully%20open' : 'hybrid'}`
         : `${D.root}data/#question=chart-licences&mark=cc_licensed&row.pub_year=${y}&row.journal_type=${type === 'full' ? 'full_oa' : 'hybrid'}`;
       const n = !go ? `<span class='oa-lic-n'>${K(t)}</span>` : `<a class='oa-lic-n' href='${go}' title='${C(t)} CC-licensed articles: open the numbers'>${K(t)}</a>`;
       const rows = [2, 1, 0].map((i) => row(names[i], C(v[i]), P(v[i] / t), cols[i])).join('') + row('CC-licensed', C(t), '', '', 'total');
@@ -67,7 +69,7 @@
     panel(document.getElementById('lic-full'), d && d.full, 'full', 'Fully open journals', pub, max);
     // the query under the chart follows the menu; the way back keeps the pick
     const q = document.querySelector('#licences .oa-open-query');
-    if (q && pick && !D.country) q.href = pub ? `${D.root}data/#question=licences&back=licences&pub=${enc(pub)}&all_publisher=${enc(pub)}` : `${D.root}data/#question=chart-licences`;
+    if (q && pick && !own) q.href = pub ? `${D.root}data/#question=licences&back=licences&pub=${enc(pub)}&all_publisher=${enc(pub)}` : `${D.root}data/#question=chart-licences`;
   }
 
   if (!pick) return draw();

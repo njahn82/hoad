@@ -1,0 +1,24 @@
+---
+pagetitle: "Elsevier | HOAD"
+format:
+  html:
+    css: [../../assets/styles.css, ../../assets/components.css]
+    page-layout: full
+    title-block-style: none
+    html-table-processing: none
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: publisher
+# The page itself is in ../_publisher.qmd. For another publisher: copy this folder,
+# change the page here and the title above, and add a row to `publisher_pages`
+# in site/R/components.R and site/R/figures.R
+knitr::opts_knit$set(root.dir = normalizePath("../../.."))
+page <- "elsevier"
+```
+
+{{< include ../_publisher.qmd >}}

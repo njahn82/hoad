@@ -33,6 +33,8 @@ function picks() {
     ror: rorId($('f-ror').value) || undefined,
     agreement: optionOf(config.agreements, $('f-agreement').value)?.id,
     issn: isIssn($('f-issn').value.trim().toUpperCase()) ? $('f-issn').value.trim().toUpperCase() : undefined,
+    page_publisher: $('f-page_publisher').value,
+    page_publisher_name: $('f-page_publisher').selectedOptions[0]?.textContent ?? '',
     page_agreement: $('f-page_agreement').value,
     page_agreement_name: $('f-page_agreement').selectedOptions[0]?.textContent ?? '',
     year: Number($('f-year').value),
@@ -150,7 +152,7 @@ function fromLink() {
     if (['income', 'countries'].includes(query.get('tab'))) keep.set('tab', query.get('tab'));
     if (query.get('wfind')) keep.set('wfind', query.get('wfind').slice(0, 80));
     // &at=countries/DE/ for a page other than the overview
-    const at = /^(?:countries\/(?:[A-Z]{2}\/)?|journals\/|agreements\/(?:[a-z-]+\/)?)$/.test(query.get('at') ?? '') ? query.get('at') : 'overview/';
+    const at = /^(?:countries\/(?:[A-Z]{2}\/)?|publishers\/(?:[a-z-]+\/)?|journals\/|agreements\/(?:[a-z-]+\/)?)$/.test(query.get('at') ?? '') ? query.get('at') : 'overview/';
     // the Journals page gets its choices back as they were: j.pub, j.year, …
     if (at === 'journals/') for (const [k, v] of query) if (/^j\.\w+$/.test(k)) keep.set(k.slice(2), v.slice(0, 120));
     backTo = `../${at}${keep.size ? '?' + keep : ''}#${query.get('back')}`;
@@ -161,7 +163,7 @@ function fromLink() {
   if (questions.some((x) => x.id === query.get('question'))) $('question').value = query.get('question');
   if (isIssn(query.get('issn') ?? '')) $('f-issn').value = query.get('issn');
   if (rorId(query.get('ror') ?? '')) $('f-ror').value = query.get('ror');
-  for (const f of ['publisher', 'all_publisher', 'country', 'page_country', 'page_agreement', 'year', 'compare']) {
+  for (const f of ['publisher', 'all_publisher', 'country', 'page_country', 'page_publisher', 'page_agreement', 'year', 'compare']) {
     const v = query.get(f);
     if (v && [...$('f-' + f).options].some((o) => o.value === v)) $('f-' + f).value = v;
   }
@@ -418,7 +420,7 @@ function present(result) {
 
 // Where the charts are on the overview
 const CHAPTER = { 'chart-open': 'open', 'chart-licences': 'licences', 'chart-publishers': 'open', 'chart-countries': 'who', 'chart-metadata': 'metadata' };
-const BACK = [...new Set([...Object.values(CHAPTER), 'compare', 'publishers', 'agreements', 'map', 'journals', 'institutions', 'articles'])];
+const BACK = [...new Set([...Object.values(CHAPTER), 'publishers', 'countries', 'agreements', 'map', 'journals', 'institutions', 'articles'])];
 
 // The line above a result: how to get to the articles, and back
 function guide() {
@@ -443,6 +445,7 @@ function guide() {
       back.textContent = backTo.startsWith('../overview/') ? '← Back to the overview' : '← Back to the country page';
       if (backTo.startsWith('../journals/')) back.textContent = '← Back to the journals';
       if (backTo.startsWith('../countries/#') || backTo.startsWith('../countries/?')) back.textContent = '← Back to all countries';
+      if (backTo.startsWith('../publishers/')) back.textContent = /^\.\.\/publishers\/[a-z]/.test(backTo) ? '← Back to the publisher page' : '← Back to all publishers';
       if (backTo.startsWith('../agreements/')) back.textContent = /^\.\.\/agreements\/[a-z]/.test(backTo) ? '← Back to the agreement page' : '← Back to the agreements';
       line.append(back);
     }

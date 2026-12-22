@@ -63,7 +63,7 @@ tagList(
     p(class = "oa-intro", "An agreement and the one that continues it share a page. Click a publisher for its page."),
     list_key(),
     pages_table(d),
-    use_data(NULL, sprintf("Articles in the agreement: %s. An article on the lists of two agreements counts in both, so the rows do not add up. Institutions and journals listed: latest agreement. Lists differ in how they name institutes and hospitals, so a shorter list does not mean that fewer institutions take part.", listed), release,
+    use_data(NULL, sprintf("Eligible (est.): %s. An article on the lists of two agreements counts in both, so the rows do not add up. Institutions and journals listed: latest agreement. Lists differ in how they name institutes and hospitals, so a shorter list does not mean that fewer institutions take part.", listed), release,
       limit = HTML(sprintf('Other agreements in Germany are listed on the <a href="%scountries/DE/#agreements">Germany</a> page.', site_root)))))
 ```
 
@@ -76,9 +76,9 @@ tagList(
   div(class = "oa-chapters",
   chapter("institutions",
     sprintf("Open access by institution, %d", y1),
-    sprintf("All %s institutions with articles in these agreements, listed by number of articles. On the right: open access by publisher. Click a row for the publishers side by side.", comma(n_inst)),
+    sprintf("All %s institutions with articles eligible under these agreements, listed by number of articles. On the right: open access by publisher. Click a row for the publishers side by side.", comma(n_inst)),
     country_list("Search institutions"),
-    use_data(setNames(file.path("agreements", d$page, "open-access-by-institution"), d$publisher), sprintf("Articles in the agreements: %s. An article on the lists of two agreements counts twice. An article with several listed institutions counts once for each. University hospitals with an entry of their own are listed on their own. Mini columns: the years of all agreements together.", listed), release,
+    use_data(setNames(file.path("agreements", d$page, "open-access-by-institution"), d$publisher), sprintf("Eligible (est.): %s. An article on the lists of two agreements counts twice. An article with several listed institutions counts once for each. University hospitals with an entry of their own are listed on their own. Mini columns: the years of all agreements together.", listed), release,
       limit = "Institution names come from the agreement lists and can be wrong.")),
   how_block(release, n_pub, y0, y1, character(), leave_out = c("Publishers", "Income groups", "OpenAlex", "Countries", "Licences and metadata"),
     intro = sprintf("Research articles and reviews, %d to %d.", y0, y1),

@@ -340,14 +340,16 @@ a.oa-lic-n:hover { color: var(--oa-ink); text-decoration: underline; text-underl
 }
 
 /* Chapter 3: the publisher and country table. The agreement estimate in grey */
-:is(#who, #publishers) .oa-est, :is(#who, #publishers) .rt-th.oa-est { color: #8A8A8A; }
-:is(#who, #publishers) .rt-th.oa-est { font-style: italic; }
-:is(#who, #publishers) a.oa-who-link { color: inherit; text-decoration: underline; text-decoration-color: #BDBDBD; text-underline-offset: 3px; }
-:is(#who, #publishers) a.oa-who-link:hover { text-decoration-color: var(--oa-ink); }
-:is(#who, #publishers) .oa-drill th.oa-est { font-style: italic; }
-:is(#who, #publishers) .oa-who-key { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; margin: 0 0 6px; }
-:is(#who, #publishers) .oa-who-key .oa-keys { margin: 0; }
-:is(#who, #publishers) .oa-who-key > span { font-size: 13px; color: #8A8A8A; }
+:is(#who, #publishers, #countries) .oa-est, :is(#who, #publishers, #countries) .rt-th.oa-est { color: #8A8A8A; }
+:is(#who, #publishers, #countries) .rt-th.oa-est { font-style: italic; }
+a.oa-who-link { color: inherit; text-decoration: underline; text-decoration-color: #BDBDBD; text-underline-offset: 3px; }
+a.oa-who-link:hover { text-decoration-color: var(--oa-ink); }
+/* In bold: this name has a page of its own. Other links lead to the data viewer */
+a.oa-own { font-weight: 600; }
+:is(#who, #publishers, #countries) .oa-drill th.oa-est { font-style: italic; }
+:is(#who, #publishers, #countries) .oa-who-key { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; margin: 0 0 6px; }
+:is(#who, #publishers, #countries) .oa-who-key .oa-keys { margin: 0; }
+:is(#who, #publishers, #countries) .oa-who-key > span { font-size: 13px; color: #8A8A8A; }
 
 /* names on one line, cut with … if needed (the full name is in the tooltip and in the data viewer) */
 .oa-chg-table td:first-child { max-width: 210px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -393,19 +395,6 @@ a.oa-lic-n:hover { color: var(--oa-ink); text-decoration: underline; text-underl
 #agreements .oa-drill a { color: inherit; text-decoration: underline; text-decoration-color: #BDBDBD; text-underline-offset: 3px; }
 #agreements .oa-drill a:hover { text-decoration-color: var(--oa-ink); }
 .oa-country-map { max-width: 940px; }
-/* Countries compared: the lines are drawn by compare.js */
-.oa-cmp { position: relative; height: 300px; }
-.oa-cmp svg { display: block; overflow: visible; font-family: var(--oa-font); font-size: 12px; }
-.oa-cmp path { fill: none; stroke: #E0E0E0; stroke-width: 1.2; }
-.oa-cmp g.pick path { stroke: #8A8A8A; stroke-width: 2; }
-.oa-cmp g.home path { stroke: #111; stroke-width: 2.6; }
-.oa-cmp g:not(.home):hover path { stroke: #555; stroke-width: 2; }
-.oa-cmp circle { fill: transparent; cursor: pointer; }
-.oa-cmp g.home circle { cursor: default; }
-.oa-cmp g:hover circle:hover { fill: #333; r: 3.5px; }
-.oa-cmp-picked { display: flex; flex-wrap: wrap; gap: 6px 8px; font-size: 14px; color: var(--oa-muted); }
-.oa-cmp-picked button { font: inherit; color: var(--oa-ink); padding: 2px 8px; border: 1px solid #DADADA; border-radius: 3px; background: #fff; cursor: pointer; }
-.oa-cmp-picked button:hover { border-color: var(--oa-muted); }
 .oa-lic-head .oa-from label { white-space: nowrap; }
 .oa-country-map + .oa-keys { margin: 10px 0 0; }
 .oa-country-map + .oa-keys + .oa-fig-note { margin-top: 6px; }
@@ -476,7 +465,7 @@ a.oa-lic-n:hover { color: var(--oa-ink); text-decoration: underline; text-underl
 .oa-swarm.has-pick circle.pick { fill: #111; fill-opacity: 1; }
 
 /* Agreement pages: agreements that belong together, and the table of the articles */
-#publishers { margin-top: 20px; } #publishers .oa-intro { margin-bottom: 14px; }
+:is(#publishers, #countries) { margin-top: 20px; } :is(#publishers, #countries) .oa-intro { margin-bottom: 14px; }
 .oa-related { min-width: 860px; }
 .oa-related > thead .num, .oa-related > thead .num:nth-child(n) { width: auto; }
 .oa-related > tbody > tr > td { padding: 7px 8px; vertical-align: top; }

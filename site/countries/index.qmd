@@ -80,13 +80,13 @@ tagList(
   div(class = "oa-chapters",
   chapter("who",
     sprintf("Open access by country, %d", y1),
-    sprintf("Open access in hybrid and in fully open access journals as shares of all articles; in grey, listed in an agreement. Countries with %d or more articles, listed by number of articles. Click a row for every year, a country for its page or its numbers in the data viewer.", min_country),
+    tagList(sprintf("Open access in hybrid and in fully open access journals as shares of all articles; in grey, eligible under an agreement (est.). Countries with %d or more articles, listed by number of articles. Click a row for every year, a country for its numbers in the data viewer.", min_country), own_note("Countries")),
     div(class = "oa-who-key", key_row(Subscription = pal[["closed"]], `Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]]), span("Mini columns: articles per year, scaled per row.")),
     who_data(countries, all_totals = country_all),
     who_table(countries, country_all, "Country", country_href, "who-countries", "Search countries"),
     who_js,
     use_data("open-access-by-country", "An article counts once for each country of its first author, so countries do not add up to the total. Agreements count for the country of their consortium.", release, "question=chart-countries&back=who&at=countries/",
-      limit = "Some agreements have no open record, so the listed articles are a minimum.")),
+      limit = "Not every eligible article is published open access under an agreement, for example because of article caps. Agreements without an open record are missing.")),
   how_block(release, n_pub, y0, y1, figure_data("publishers-left-out")$publisher, leave_out = c("Income groups", "OpenAlex")),
   tip_js))
 ```

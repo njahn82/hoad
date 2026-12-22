@@ -26,7 +26,7 @@ WITH scope AS (
     AND pub_year = 2025
   GROUP BY ALL
 ), matched AS (
-  -- articles under agreements, for the country of the consortium
+  -- articles eligible under agreements, for the country of the consortium
   SELECT DISTINCT doi, c.country_code, a.oa_model, a.is_oa
   FROM '{release}agreement_articles/agreement_articles_2025.parquet' a
   JOIN '{figures}agreement-countries.csv' c USING (agreement_id)

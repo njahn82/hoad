@@ -1,0 +1,70 @@
+agreement_id,publisher,country_code,country,consortium,start_date,end_date,dates,lists,institutions,articles,open_access
+wiley2022caul,Wiley,AU,Australia,CAUL,2022-01-01,2024-12-31,TRUE,TRUE,54,26557,20277
+wiley2025caul,Wiley,AU,Australia,CAUL,2025-01-01,2025-12-31,TRUE,TRUE,53,9696,7211
+wiley2026caul,Wiley,AU,Australia,CAUL,2026-01-01,2026-12-31,FALSE,TRUE,,,
+wiley2022csiro,Wiley,AU,Australia,CSIRO,2022-01-01,2024-12-31,TRUE,TRUE,1,437,364
+wiley2021kemoe,Wiley,AT,Austria,KEMOE,2021-01-01,2023-12-31,TRUE,TRUE,27,2971,2457
+wiley2024kemoe,Wiley,AT,Austria,KEMOE,2024-01-01,2026-12-31,TRUE,TRUE,29,2491,2129
+wiley2023crkn,Wiley,CA,Canada,Canadian Research Knowledge Network,2023-01-01,2024-12-31,TRUE,TRUE,73,8880,6715
+wiley2024fsln,Wiley,CA,Canada,Federal Science Libraries Network (FSLN),2024-01-01,2026-12-31,TRUE,TRUE,8,262,239
+wiley2023puj,Wiley,CO,Colombia,Pontifica Universidad Javeriana,2023-01-01,2026-12-31,TRUE,TRUE,1,84,56
+wiley2023czelib,Wiley,CZ,Czechia,CzechELib,2023-01-01,2026-12-31,TRUE,TRUE,46,2243,1683
+wiley2022kb,Wiley,DK,Denmark,Royal Danish Library,2022-01-01,2025-12-31,TRUE,TRUE,22,5498,4091
+wiley2026kb,Wiley,DK,Denmark,Royal Danish Library,2026-01-01,2026-12-31,FALSE,TRUE,,,
+wiley2020finelib,Wiley,FI,Finland,FinELib consortium,2020-01-01,2022-12-31,TRUE,TRUE,29,3646,2541
+wiley2023finelib,Wiley,FI,Finland,FinELib consortium,2023-01-01,2024-12-31,TRUE,TRUE,22,2489,2264
+wiley2025finelib,Wiley,FI,Finland,FinELib consortium,2025-01-01,2026-12-31,TRUE,TRUE,24,1456,1266
+wiley2022coup,Wiley,FR,France,Couperin,2022-01-01,2025-12-31,TRUE,TRUE,148,18553,12117
+wiley2026coup,Wiley,FR,France,Couperin,2026-01-01,2026-12-31,FALSE,TRUE,,,
+wiley2019deal,Wiley,DE,Germany,DEAL,2019-01-01,2023-12-31,TRUE,TRUE,499,59887,45328
+wiley2024deal,Wiley,DE,Germany,DEAL,2024-01-01,2028-12-31,TRUE,TRUE,377,23004,20303
+wiley2022heal,Wiley,GR,Greece,HEAL-Link (Hellenic Academic Libraries Link),2022-01-01,2024-12-31,TRUE,TRUE,33,1494,762
+wiley2023julac,Wiley,HK,Hong Kong SAR China,JULAC,2023-01-01,2025-12-31,TRUE,TRUE,72,15391,9254
+wiley2019eisz,Wiley,HU,Hungary,EISZ,2019-01-01,2021-12-31,TRUE,TRUE,13,766,456
+wiley2023eisz,Wiley,HU,Hungary,EISZ,2023-01-01,2023-12-31,TRUE,TRUE,15,364,325
+wiley2024eisz,Wiley,HU,Hungary,EISZ,2024-01-01,2024-12-31,TRUE,TRUE,17,424,338
+wiley2025eisz,Wiley,HU,Hungary,EISZ,2025-01-01,2025-12-31,TRUE,TRUE,16,468,390
+wiley2026eisz,Wiley,HU,Hungary,EISZ,2026-01-01,2026-12-31,FALSE,TRUE,,,
+wiley2024dae,Wiley,IN,India,Department of Atomic Energy,2024-04-01,2026-12-31,TRUE,TRUE,22,436,217
+wiley2023mahe,Wiley,IN,India,MAHE,2023-01-01,2026-12-31,FALSE,TRUE,1,391,266
+wiley2021ie,Wiley,IE,Ireland,IReL,2021-01-01,2024-12-31,TRUE,TRUE,16,3256,2525
+wiley2025ie,Wiley,IE,Ireland,IReL,2025-01-01,2028-12-31,TRUE,TRUE,17,947,812
+wiley2022malmad,Wiley,IL,Israel,MALMAD,2022-01-01,2024-12-31,TRUE,TRUE,23,3207,2226
+wiley2025malmad,Wiley,IL,Israel,MALMAD,2025-01-01,2027-12-31,TRUE,TRUE,24,1059,836
+wiley2020crui,Wiley,IT,Italy,CRUI-CARE,2020-01-01,2023-12-31,TRUE,TRUE,73,17674,7542
+wiley2024crui,Wiley,IT,Italy,CRUI-CARE,2024-01-01,2027-12-31,TRUE,TRUE,71,10676,7899
+wiley2023justice,Wiley,JP,Japan,Japan Alliance of University Library Consortia for E-Resources (JUSTICE),2023-01-01,2023-12-31,TRUE,TRUE,45,3750,1894
+wiley2025justice,Wiley,JP,Japan,Japan Alliance of University Library Consortia for E-Resources (JUSTICE),2025-01-01,2025-12-31,TRUE,TRUE,72,5487,3850
+wiley2026oase,Wiley,JP,Japan,OASE,2026-01-01,2026-12-31,FALSE,TRUE,,,
+wiley2022jp,Wiley,JP,Japan,"Tohoku University, Tokyo Institute of Technology, The Graduate University for Advanced Studies, Tokyo University of Science",2022-04-01,2024-12-31,TRUE,TRUE,4,1403,908
+wiley2024ukb,Wiley,NL,Netherlands,UNL/UKB/SURF,2024-01-01,2026-12-31,TRUE,TRUE,24,5447,4882
+wiley2021vsnu,Wiley,NL,Netherlands,VSNU-UKB,2021-01-01,2023-12-31,TRUE,TRUE,24,8382,7244
+wiley2022sikt,Wiley,NO,Norway,Sikt (previously Unit),2022-01-01,2022-12-31,TRUE,TRUE,45,1214,1064
+wiley2023sikt,Wiley,NO,Norway,Sikt (previously Unit),2023-01-01,2024-12-31,TRUE,TRUE,53,2377,2183
+wiley2019unit,Wiley,NO,Norway,Unit,2019-01-01,2021-12-31,TRUE,TRUE,43,2716,1865
+wiley2022fct,Wiley,PT,Portugal,b-on/FCT,2022-08-04,2024-12-31,TRUE,TRUE,51,1981,676
+wiley2025fct,Wiley,PT,Portugal,b-on/FCT,2025-08-01,2027-12-31,TRUE,TRUE,36,356,256
+wiley2024kaust,Wiley,SA,Saudi Arabia,KAUST,2024-01-01,2026-12-31,TRUE,TRUE,1,298,94
+wiley2022slov,Wiley,SI,Slovenia,Slovenian Consortium CTK,2022-01-01,2024-12-31,TRUE,TRUE,11,334,256
+wiley2025slov,Wiley,SI,Slovenia,Slovenian Consortium CTK,2025-01-01,2027-12-31,TRUE,TRUE,8,130,110
+wiley2022sanlic,Wiley,ZA,South Africa,SANLiC,2022-01-01,2025-12-31,TRUE,TRUE,27,4526,3696
+wiley2022nst,Wiley,KR,South Korea,National Research Council of Science & Technology,2022-01-01,2024-12-31,TRUE,TRUE,25,1026,666
+wiley2022crue,Wiley,ES,Spain,CRUE-CSIC Alliance,2022-01-01,2024-12-31,TRUE,TRUE,63,10864,8485
+wiley2020bibsam,Wiley,SE,Sweden,Bibsam Consortium,2020-01-01,2021-12-31,TRUE,TRUE,34,3546,2826
+wiley2022bibsam,Wiley,SE,Sweden,Bibsam Consortium,2022-01-01,2025-12-31,TRUE,TRUE,42,9983,8935
+wiley2021csal,Wiley,CH,Switzerland,Consortium of Swiss Academic Libraries,2021-01-01,2024-12-31,TRUE,TRUE,45,7131,5100
+wiley2025csal,Wiley,CH,Switzerland,Consortium of Swiss Academic Libraries,2025-01-01,2027-12-31,TRUE,TRUE,46,2357,1978
+wiley2023tubitak,Wiley,TR,Turkey,EKUAL/TUBITAK,2023-01-01,2025-12-31,TRUE,TRUE,208,12659,5171
+wiley2026tubitak,Wiley,TR,Turkey,EKUAL/TUBITAK,2026-01-01,2026-12-31,FALSE,TRUE,,,
+wiley2020jisc,Wiley,GB,United Kingdom,Jisc,2020-01-01,2023-12-31,TRUE,TRUE,159,45634,31511
+wiley2024jisc,Wiley,GB,United Kingdom,Jisc,2024-01-01,2025-12-31,TRUE,TRUE,166,21805,18958
+wiley2026jisc,Wiley,GB,United Kingdom,Jisc,2026-01-01,2028-12-31,TRUE,TRUE,,,
+wiley2022btaa,Wiley,US,United States,Big Ten Academic Alliance,2022-02-01,2022-12-31,TRUE,TRUE,13,3737,1947
+wiley2023btaa,Wiley,US,United States,Big Ten Academic Alliance,2023-01-01,2025-12-31,TRUE,TRUE,40,16077,13159
+wiley2024carli,Wiley,US,United States,CARLI (Consortium of Academic and Research Libraries in Illinois),2024-01-01,2029-12-31,TRUE,TRUE,6,184,119
+wiley2023cdl,Wiley,US,United States,California Digital Library (University of California),2023-01-01,2023-12-31,TRUE,TRUE,11,3123,1556
+wiley2025ilstu,Wiley,US,United States,Illinois State University,2025-01-01,2027-12-31,TRUE,TRUE,1,27,19
+wiley2021iowa,Wiley,US,United States,Iowa State University,2021-01-01,2023-12-31,TRUE,TRUE,1,558,431
+wiley2025iowa,Wiley,US,United States,Iowa State University,2025-01-01,2027-12-31,TRUE,TRUE,1,174,155
+wiley2023msu,Wiley,US,United States,Montana State University,2023-01-01,2023-12-31,TRUE,TRUE,1,45,34
+wiley2024vanderbilt,Wiley,US,United States,Vanderbilt University,2024-01-01,2028-12-31,TRUE,TRUE,1,498,408

@@ -1,5 +1,5 @@
 -- Chart: How many articles are open access?
--- Open access and subscription articles per year, listed in an agreement or not
+-- Open access and subscription articles per year, eligible under an agreement (est.) or not
 WITH scope AS (
   -- publishers with at least 5% of their articles in hybrid journals
   SELECT publisher

@@ -48,7 +48,8 @@ lic <- figure_data(file.path(home, "licences-by-publisher")) |> filter(publisher
             cc_by, nc_nd = cc_by_nc_nd, other_cc = cc_licensed - cc_by - cc_by_nc_nd, cc_licensed)
 by_share <- \(y) with(filter(lic, pub_year == y), sum(cc_by) / sum(cc_licensed))
 md_vars <- c(with_orcid = "ORCID iDs", with_funder = "Funders", with_abstract = "Abstracts", with_affiliation = "Affiliations")
-md_long <- figure_data(file.path(home, "metadata-by-publisher")) |> filter(pub_year == y1, cc_licensed > 0) |> pivot_longer(all_of(names(md_vars)), names_to = "var", values_to = "k") |>
+md <- figure_data(file.path(home, "metadata-by-publisher"))
+md_long <- md |> filter(pub_year == y1, cc_licensed > 0) |> pivot_longer(all_of(names(md_vars)), names_to = "var", values_to = "k") |>
   transmute(row = factor(md_vars[var], md_vars), id = paste0("m-", publisher), name = publisher, n = cc_licensed, share = k / n,
             tooltip = tip(name, tip_row(as.character(row), pct(share)), tip_row("CC-licensed articles", comma(n), class = "total")))
 md_s <- \(k) pct(md_long$share[md_long$name == pub & md_long$row == k])
@@ -79,7 +80,7 @@ crumbs(Agreements = "../", paste(who, "and", pub))
 
 # `r who` and `r pub`: open access, `r y0` to `r y1` {.unnumbered}
 
-[Articles by first authors at listed institutions in `r if (several) paste("the agreements", knitr::combine_words(run$agreement_id, oxford_comma = FALSE)) else paste("the agreement", now$agreement_id)`. Independent analysis of publisher-provided open access, based on open research information.]{.oa-lede}
+[Articles eligible under `r if (several) paste("the agreements", knitr::combine_words(run$agreement_id, oxford_comma = FALSE)) else paste("the agreement", now$agreement_id)` (est.), by first author. Independent analysis of publisher-provided open access, based on open research information.]{.oa-lede}
 
 ```{r}
 #| label: top
@@ -114,7 +115,7 @@ tagList(
   div(class = "oa-chapters",
   chapter("open",
     sprintf("Articles by publication model and agreement, %d to %d", y0, y1),
-    sprintf("Research articles and reviews with a first author in Germany in %s journals. Bold: open access share. Grey areas: term of each agreement. Listed in an agreement: the first author's institution and the journal were listed that year.", pub),
+    sprintf("Research articles and reviews with a first author in Germany in %s journals. Bold: open access share. Grey areas: term of each agreement. Eligible (est.): the first author's institution and the journal were listed that year.", pub),
     both(c_all, h = 3.4, h_narrow = 3.2, h_medium = 3.4, alt = sprintf("Articles from Germany in %s journals per year by publication model and agreement. Open access share: %s in %d, %s in %d. Agreements: %s.", pub, pct(a0$oa / a0$total), y0, pct(a1$oa / a1$total), y1,
       paste(sprintf("%s from %s to %s", run$agreement_id, format(run$start_date, "%Y"), format(run$end_date, "%Y")), collapse = ", "))),
     div(class = "oa-narrow oa-medium", part_keys()),
@@ -129,23 +130,23 @@ tagList(
 
   chapter("journals",
     sprintf("Open access by journal, %d", y1),
-    sprintf("%s journals with articles in %s, listed by number of articles. All shares are shares of these articles. Click a row for every year, a title for its articles.", comma(nrow(own_journals)), now$agreement_id),
+    sprintf("%s journals with articles eligible under %s (est.), listed by number of articles. All shares are shares of these articles. Click a row for every year, a title for its articles.", comma(nrow(own_journals)), now$agreement_id),
     country_list("Search journals"),
-    use_data(file.path("agreements", page, "open-access-by-journal"), sprintf("Articles in the agreement: %s. Repository only: subscription articles whose only free copy is in a repository, according to OpenAlex. They are not part of open access.", listed), release,
+    use_data(file.path("agreements", page, "open-access-by-journal"), sprintf("Eligible (est.): %s. Repository only: subscription articles whose only free copy is in a repository, according to OpenAlex. They are not part of open access.", listed), release,
       sprintf("question=agreement-journals&page_agreement=%s&year=%d&back=journals&%s", page, y1, at))),
 
   chapter("institutions",
     sprintf("Open access by institution, %d", y1),
-    sprintf("Articles in %s. One dot per institution with %d or more articles, sized by articles. Table: all %s institutions with articles, listed by number of articles. Click a row for every year, a name for its articles.", now$agreement_id, min_dot, comma(nrow(own_inst))),
+    sprintf("Articles eligible under %s (est.). One dot per institution with %d or more articles, sized by articles. Table: all %s institutions with articles, listed by number of articles. Click a row for every year, a name for its articles.", now$agreement_id, min_dot, comma(nrow(own_inst))),
     country_list("Search institutions", dots = TRUE),
-    use_data(file.path("agreements", page, "open-access-by-institution"), sprintf("Articles in the agreement: %s. An article with several listed institutions counts once for each, so the rows do not add up. University hospitals with an entry of their own are listed on their own. Repository only: subscription articles whose only free copy is in a repository, according to OpenAlex. They are not part of open access.", listed), release,
+    use_data(file.path("agreements", page, "open-access-by-institution"), sprintf("Eligible (est.): %s. An article with several listed institutions counts once for each, so the rows do not add up. University hospitals with an entry of their own are listed on their own. Repository only: subscription articles whose only free copy is in a repository, according to OpenAlex. They are not part of open access.", listed), release,
       sprintf("question=agreement-institutions&page_agreement=%s&year=%d&back=institutions&%s", page, y1, at), limit = "Institution names come from the agreement lists and can be wrong.")),
 
   chapter("articles",
     sprintf("Articles by access type and institution, %d to %d", min(by_year$pub_year), y1),
-    sprintf("Articles in %s. Choose a year, an access type, an institution or a journal.", knitr::combine_words(run$agreement_id, oxford_comma = FALSE)),
+    sprintf("Articles eligible under %s (est.). Choose a year, an access type, an institution or a journal.", knitr::combine_words(run$agreement_id, oxford_comma = FALSE)),
     articles_block(page, by_year$pub_year, nrow(own_inst)),
-    use_data(file.path("agreements", page, "articles.parquet"), sprintf("Articles in the agreement: %s. Institutions: those of the first author that take part in the agreement. Subscription: articles in hybrid journals without a Creative Commons licence in Crossref.", listed), release,
+    use_data(file.path("agreements", page, "articles.parquet"), sprintf("Eligible (est.): %s. Institutions: those of the first author that take part in the agreement. Subscription: articles in hybrid journals without a Creative Commons licence in Crossref.", listed), release,
       sprintf("question=agreement-articles&page_agreement=%s&year=%d&back=articles&%s", page, y1, at))),
 
   chapter("agreements",
@@ -153,17 +154,17 @@ tagList(
     paste0(if (several) sprintf("This page joins the consecutive agreements of %s. Each year belongs to one of them. ", who) else sprintf("This page is about %s. ", now$agreement_id),
       if (nrow(others)) sprintf("In grey: other agreements in Germany with %s, which are not part of this page.", pub)),
     related_table(agr, what),
-    use_data(file.path("agreements", page, "agreements"), sprintf("Dates from the OA Forward Registry, lists from the Journal Checker Tool. Articles: %s, %d to %d. Lists of ended agreements date from March 2024, lists of current ones from November 2026.", listed, y0, y1), release,
+    use_data(file.path("agreements", page, "agreements"), sprintf("Dates from the OA Forward Registry, lists from the Journal Checker Tool. Eligible (est.): %s, %d to %d. Lists of ended agreements date from March 2024, lists of current ones from November 2026.", listed, y0, y1), release,
       limit = "A shorter list does not mean that fewer institutions take part. Lists differ in how they name institutes and hospitals.")),
 
   chapter("metadata",
-    sprintf("Open metadata in Crossref, %d", y1),
-    sprintf("Share of CC-licensed articles with a first author in Germany whose Crossref record has this information. One dot per publisher, sized by articles. Black: %s. Line: all publishers together.", pub),
-    both(c_md, h = 4.6, h_narrow = 5.2, h_medium = 5, hover = hover_dot, alt = paste0("Metadata in Crossref, ", pub, ": ", paste(with(filter(md_long, name == pub), paste(row, pct(share))), collapse = ", "), ". All publishers: ", paste(md_all$row, pct(md_all$share), collapse = ", "), ".")),
+    sprintf("Open metadata in Crossref by publisher, %d", y1),
+    tagList(sprintf("Share of CC-licensed articles with a first author in Germany in %d whose Crossref record has this information. Mini columns: %d to %d, on a scale from 0 to 100%%; hover for the year.", y1, y0, y1), own_note("Publishers")),
+    md_table(md, link = FALSE),
     use_data(file.path(home, "metadata-by-publisher"), "An article counts if the information is there for at least one author or funder. Publishers deposit these records in Crossref.", release)),
 
   how_block(release, n_pub, y0, y1, character(), leave_out = c("Publishers", "Income groups", "OpenAlex", "Countries"),
-    intro = sprintf("Research articles and reviews, %d to %d. Publication model, licences and metadata: all articles from Germany with %s. Journals, institutions and articles: articles in the agreements.", y0, y1, pub),
+    intro = sprintf("Research articles and reviews, %d to %d. Publication model, licences and metadata: all articles from Germany with %s. Journals, institutions and articles: articles eligible under the agreements (est.).", y0, y1, pub),
     extra = tagList(
       div(tags$b("Related agreements"), p("Consecutive agreements of the same consortium and publisher share a page, so the years run through. Agreements for other journals or by single institutions are named, but not added. The ", a(href = "../", "Agreements"), " page puts the publishers of a consortium side by side, also for one institution.")))),
   tip_js))

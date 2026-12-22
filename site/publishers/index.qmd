@@ -1,0 +1,89 @@
+---
+pagetitle: "Publishers | HOAD"
+format:
+  html:
+    css: [../assets/styles.css, ../assets/components.css]
+    page-layout: full
+    title-block-style: none
+    html-table-processing: none
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: root
+knitr::opts_knit$set(root.dir = normalizePath("../.."))
+```
+
+```{r}
+#| label: setup
+library(tidyverse)
+library(ggiraph)
+library(bslib)
+library(htmltools)
+systemfonts::scan_local_fonts()
+source("R/theme_goe.R")
+years <- 2019:2025
+y0 <- min(years); y1 <- max(years)
+source("R/helpers.R")
+source("R/portfolio.R")
+source("site/R/components.R")
+release <- jsonlite::fromJSON("my_data/jn_release.json")$release
+```
+
+```{r}
+#| label: data
+p1 <- figure_data("chart-publishers") |> as_parts() |> mutate(name = publisher)
+p1$tooltip <- vapply(seq_len(nrow(p1)), \(i) split_tip(p1$name[i], p1[i, ]), "")
+n_pub <- nrow(p1)
+publisher_years <- figure_data("open-access-by-publisher") |> as_parts() |> mutate(key = publisher, name = publisher)
+publisher_all <- publisher_years |> summarise(.by = pub_year, all_total = sum(total))
+stopifnot(setequal(p1$publisher, publisher_years$publisher[publisher_years$pub_year == y1 & publisher_years$total > 0]))
+c_pub <- publisher_chart(p1)
+```
+
+```{r}
+#| label: page
+page_head("publishers")
+tables_js
+```
+
+::: {.oa-page}
+
+::: {.oa-overview}
+
+# Open access in hybrid and fully open access journals by publisher, `r y1` {.unnumbered}
+
+[`r n_pub` publishers with a portfolio of hybrid journals. Publisher pages so far: `r knitr::combine_words(sprintf('<a href="%s">%s</a>', publisher_href(publisher_pages$publisher), publisher_pages$publisher), oxford_comma = FALSE)`.]{.oa-lede}
+
+```{r}
+#| label: chart
+tagList(
+  div(class = "oa-draft", "Draft. The figures are provisional."),
+  both(c_pub, h = 3.5, h_narrow = 4.4, w_narrow = 3.6, h_medium = 4.6, alt = sprintf("Articles of the 15 largest publishers by hybrid open access, fully open access and subscription, %d. The numbers are in the table below.", y1)),
+  key_row(`Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]], Subscription = pal[["closed"]]),
+  p(class = "oa-fig-note", sprintf("The 15 publishers with most articles in %d. Bold: open access share.", y1)))
+```
+
+:::
+
+```{r}
+#| label: chapters
+tagList(
+  div(class = "oa-chapters",
+  chapter("who",
+    sprintf("Open access by publisher, %d", y1),
+    tagList(sprintf("Open access in hybrid and in fully open access journals as shares of all articles; in grey, eligible under an agreement (est.). %d publishers, listed by number of articles. Click a row for every year, a publisher for its numbers in the data viewer.", n_pub), own_note("Publishers")),
+    div(class = "oa-who-key", key_row(Subscription = pal[["closed"]], `Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]]), span("Mini columns: articles per year, scaled per row.")),
+    who_data(publisher_years, all_totals = publisher_all),
+    who_table(publisher_years, publisher_all, "Publisher", publisher_href, "who-publishers", "Search publishers"),
+    who_js,
+    use_data("open-access-by-publisher", "Research articles and reviews in journals of the publisher. Eligible (est.): the first author's institution and the journal were listed in an agreement that year.", release, "question=chart-publishers&back=who&at=publishers/",
+      limit = "Not every eligible article is published open access under an agreement, for example because of article caps. Agreements without an open record are missing.")),
+  how_block(release, n_pub, y0, y1, figure_data("publishers-left-out")$publisher, leave_out = c("Income groups", "OpenAlex", "Countries")),
+  tip_js))
+```
+
+:::

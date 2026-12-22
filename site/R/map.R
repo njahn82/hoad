@@ -64,11 +64,15 @@ map_labels <- tribble(~country_code, ~side, ~dx,
   "GB", "left", 0, "FR", "left", 0, "ES", "below", 0, "IT", "below", 0.2, "DE", "far", 0, "TR", "above", 0, "IR", "below", 0,
   "BR", "below", 0, "ZA", "below", 0)
 
+# On a publisher page: UK further left, clear of Ireland, and Russia if it is large there
+publisher_labels <- function(large) map_labels |> mutate(dx = if_else(country_code == "GB", -0.4, dx)) |>
+  bind_rows(filter(tibble(country_code = "RU", side = "below", dx = 0), country_code %in% large))
+
 # `d`: chart-countries as_parts() with name, go (where a click leads), tooltip
 # (large map) and tooltip_small. The tooltip hangs on one clear circle per
 # country and not on its wedges, which keeps the page small. `r_max`: radius of the
 # largest pie, `r_min`: of the smallest, both in 1000 km
-map_chart <- function(d, r_max = c(wide = 1.45, small = 2.1), r_min = c(wide = 0.06, small = 0.09)) {
+map_chart <- function(d, labels = map_labels, r_max = c(wide = 1.45, small = 2.1), r_min = c(wide = 0.06, small = 0.09)) {
   land <- land_1000km(); home <- country_places(d$country_code)
   laid <- lapply(names(r_max) |> setNames(names(r_max)), \(s) d |> left_join(home, by = "country_code") |>
     mutate(r = pmax(r_max[[s]] * sqrt(total / max(total)), r_min[[s]])) |> spread_out(gap = if (s == "small") 0.02 else 0.04))
@@ -97,24 +101,27 @@ map_chart <- function(d, r_max = c(wide = 1.45, small = 2.1), r_min = c(wide = 0
       coord_equal(xlim = if (small) c(-12.6, 15) else c(-13.4, 16), ylim = if (small) c(-6, 8.2) else c(-5.9, 8.2), expand = FALSE, clip = "off") +
       theme_void(base_family = plot_font)
     if (small) return(p)
-    lab <- e |> inner_join(map_labels, by = "country_code") |>
-      mutate(lx = case_when(side == "left" ~ x - r - 0.08, side == "right" ~ x + r + 0.08, side == "far" ~ x + 2.18, TRUE ~ x + dx),
+    lab <- e |> inner_join(labels, by = "country_code") |>
+      mutate(lx = case_when(side == "left" ~ x - r - 0.08 + dx, side == "right" ~ x + r + 0.08, side == "far" ~ x + 2.18, TRUE ~ x + dx),
              ly = case_when(side %in% c("left", "right") ~ y, side == "far" ~ y - 0.04, side == "above" ~ y + r + 0.24, TRUE ~ y - r - 0.24),
              hj = case_when(side == "left" ~ 1, side %in% c("right", "far") ~ 0, TRUE ~ 0.5))
     p + geom_text(data = lab, aes(lx, ly, label = name, hjust = hj), size = 3, colour = ink, family = plot_font)
   }
 }
 
-# The map of the overview and of the countries page. `d`: chart-countries as_parts().
+# The map of the overview, the countries page and the publisher pages. `d`: chart-countries
+# or open-access-by-country of a publisher, as_parts().
 # A country leads to its page, or to its numbers in the data viewer.
 hover_map <- "stroke:#1E1E1E;stroke-width:0.8px;"
 # `back`: the way back from the data viewer, if not to the overview
-country_map <- function(d, back = "") {
+# `question`: where the numbers are in the data viewer
+country_map <- function(d, back = "", question = "chart-countries", labels = map_labels) {
   d$tooltip <- vapply(seq_len(nrow(d)), \(i) split_tip(recode(country_name(d$country_code[i]), `United States` = "USA", `United Kingdom` = "UK"), d[i, ]), "")
   d |> mutate(name = short_country(country_code),
-    go = if_else(country_code %in% country_pages, sprintf("location.href=`%s`", country_href(country_code)), to_number(paste0("chart-countries", back), "share_open", country_code = country_code)),
+    go = if_else(country_code %in% country_pages, sprintf("location.href=`%s`", country_href(country_code)), to_number(paste0(question, back), "share_open", country_code = country_code)),
     tooltip_small = tip(name, tip_row(type_lab[["full_oa"]], pct(full_oa / total), colour = type_col[["full_oa"]]),
       tip_row(type_lab[["open"]], pct(open / total), colour = type_col[["open"]]), tip_row(type_lab[["closed"]], pct(closed / total), colour = type_col[["closed"]]),
-      tip_row("All articles", comma(total), class = "total"))) |> map_chart()
+      tip_row("All articles", comma(total), class = "total"))) |> map_chart(labels)
 }
-map_note <- function(n, min_country) sprintf("Area: number of articles in %d, by first author. %d countries with %d or more articles. Neighbouring pies are moved apart, so positions are approximate.", y1, n, min_country)
+# `what`: "articles in journals of Wiley" on a publisher page
+map_note <- function(n, min_country, what = "articles") sprintf("Area: number of %s in %d, by first author. %d countries with %d or more articles. Neighbouring pies are moved apart, so positions are approximate.", what, y1, n, min_country)

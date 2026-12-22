@@ -11,7 +11,7 @@
 
   const read = (file) => oaTables.load(`${D.root}figures/${file}`);
 
-  // One journal-year: n articles, o open access, lo and lc listed in an agreement
+  // One journal-year: n articles, o open access, lo and lc eligible under an agreement (est.)
   // (open access and subscription), r repository only, full: fully open access
   const nothing = { n: 0, o: 0, lo: 0, lc: 0, r: 0, full: null };
   function unpack(text) {
@@ -83,9 +83,9 @@
     ...(pub < 0 && agr < 0 ? [['pub', 'Publisher']] : []),
     ['type', 'Journal type'],
     ['n', `Articles, ${$('jn-year').value}`, 'num'], ['oa', 'Open access', 'num'],
-    ...(agr < 0 ? [['listed', 'Listed in an agreement', 'num oa-est']] : []),
+    ...(agr < 0 ? [['listed', 'Eligible (est.)', 'num oa-est']] : []),
     ['repo', 'Repository only', 'num oa-est'],
-    ...(agr >= 0 ? [['an', 'Articles in this agreement', 'num oa-cut'], ['aoa', 'Of these, open access', 'num']] : []),
+    ...(agr >= 0 ? [['an', 'Eligible under this agreement (est.)', 'num oa-cut'], ['aoa', 'Of these, open access', 'num']] : []),
   ];
   const typeName = (full) => (full ? 'Fully open access' : 'Hybrid');
   const typeCell = (full) => `<td class="oa-jkind"><i style="background:${full ? D.col.full_oa : D.col.open}"></i>${typeName(full)}</td>`;
@@ -101,8 +101,8 @@
   function perYear(j) {
     const td = (x, cls = 'num') => `<td class="${cls}">${x}</td>`;
     const own = agr >= 0 ? years.map((_, i) => inAgreement(agr, i).get(j) ?? [0, 0]) : null;
-    const head = ['Year', 'Journal type', 'Articles', 'Subscription', 'Open access'].map((x) => `<th>${x}</th>`).join('') + '<th class="oa-est">Listed in an agreement</th><th class="oa-est">Repository only</th>' +
-      (own ? '<th>Articles in this agreement</th><th>Of these, open access</th>' : '');
+    const head = ['Year', 'Journal type', 'Articles', 'Subscription', 'Open access'].map((x) => `<th>${x}</th>`).join('') + '<th class="oa-est">Eligible (est.)</th><th class="oa-est">Repository only</th>' +
+      (own ? '<th>Eligible under this agreement (est.)</th><th>Of these, open access</th>' : '');
     const body = yearsOf(j).map((y, i) => (y.n ? `<tr><td>${years[i]}</td>${td(typeName(y.full), '')}${td(C(y.n))}${td(P(y.n - y.o, y.n))}${td(`<b>${P(y.o, y.n)}</b>`)}${td(P(y.lo + y.lc, y.n), 'num oa-est')}${td(P(y.r, y.n), 'num oa-est')}${own ? td(own[i][0] ? C(own[i][0]) : '–') + td(P(own[i][1], own[i][0])) : ''}</tr>` : ''));
     const issns = [J.i[j], ...(J.o[j] ? J.o[j].split(' ') : [])].join(', ');
     return `<p class="oa-jissn">${esc(J.pubs[J.p[j]])} | ISSN ${issns} | <a href="${esc(link(j))}">Numbers and articles in the data viewer</a></p><table class="oa-drill"><thead><tr>${head}</tr></thead><tbody>${body.reverse().join('')}</tbody></table>`;
@@ -152,9 +152,9 @@
       const has = agr >= 0 ? years.filter((_, i) => A.v[agr][i]) : [];
       $('jn-sum').textContent = has.length && !has.includes(+y) ? `No articles in ${y}. ${A.id[agr]} has articles in ${has.join(', ')}.` : 'No journals for this choice.';
     } else if (agr >= 0) {
-      $('jn-sum').innerHTML = `${journals} with <b>${C(sum('an'))}</b> articles in this agreement in ${y}, <b>${P(sum('ao'), sum('an'))}</b> open access.`;
+      $('jn-sum').innerHTML = `${journals} with <b>${C(sum('an'))}</b> articles eligible under this agreement (est.) in ${y}, <b>${P(sum('ao'), sum('an'))}</b> open access.`;
     } else {
-      $('jn-sum').innerHTML = `${journals} with <b>${C(n)}</b> articles in ${y}: <b>${P(sum('o'), n)}</b> open access, ${P(sum('lo') + sum('lc'), n)} listed in an agreement, ${P(sum('r'), n)} repository only.`;
+      $('jn-sum').innerHTML = `${journals} with <b>${C(n)}</b> articles in ${y}: <b>${P(sum('o'), n)}</b> open access, ${P(sum('lo') + sum('lc'), n)} eligible under an agreement (est.), ${P(sum('r'), n)} repository only.`;
     }
   }
 

@@ -34,7 +34,7 @@
     const share = (x) => (100 * x).toFixed(1) + '%';
     const one = (x) => { const r = Math.round(10 * x) / 10; return r === 0 ? "<span class='oa-lcmp-zero'>0.0</span>" : (r > 0 ? '+' : '\u2212') + Math.abs(r).toFixed(1); };
     document.getElementById('gap-rows').innerHTML = pages.show(rows).map((r) =>
-      `<tr data-tip="${esc(tip(r.n, tipRows(r.v)))}"><td title='${esc(r.n)}'>${esc(r.n)}</td><td class='num'>${C(r.v[0])}</td>` +
+      `<tr data-tip="${esc(tip(r.n, tipRows(r.v)))}"><td title='${esc(r.n)}'>${D.pages[r.n] ? `<a class='oa-who-link oa-own' title='${esc(r.n)} has its own page' href='${esc(D.pages[r.n])}'>${esc(r.n)}</a>` : esc(r.n)}</td><td class='num'>${C(r.v[0])}</td>` +
       `<td class='num'>${share(r.v[1] / r.v[0])}</td><td class='num'>${share(r.v[2] / r.v[0])}</td><td class='num'><b>${one(r.d)}</b></td></tr>`
     ).join('') || "<tr><td colspan='5' class='oa-fig-note'>No publisher found.</td></tr>";
     document.querySelectorAll('.oa-lcmp [data-sort]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.sort === sort));

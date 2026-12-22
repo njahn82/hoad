@@ -1,4 +1,4 @@
-// Journals and institutions of a country page or an agreement page. Each section reads
+// Journals and institutions of a country page, a publisher page or an agreement page. Each section reads
 // one packed file, journals.json.gz or institutions.json.gz in figures/<CC>/ or
 // figures/agreements/<page>/ (written by R/figures.R). The page Agreements reads the
 // institutions of several agreement pages and puts them side by side. They load when the reader comes near it. The search filters the table; for institutions it
@@ -19,7 +19,7 @@
   ];
   const last = [
     // on an agreement page every article is listed
-    ...(D.agreement ? [] : [['listed', 'Listed in an agreement', grey, (r) => P(r.l, r.n), (r) => r.l / r.n]]),
+    ...(D.agreement ? [] : [['listed', 'Eligible (est.)', grey, (r) => P(r.l, r.n), (r) => r.l / r.n]]),
     ['repo', 'Repository only', grey, (r) => P(r.r, r.n), (r) => r.r / r.n],
   ];
   const type = (y) => (full(y) ? 'Fully open access' : 'Hybrid');
@@ -27,7 +27,7 @@
     journals: {
       file: 'journals', question: 'country-journal', field: 'issn', param: 'issn',
       columns: (J, name) => [name('Journal'),
-        ...(D.agreement ? [] : [['pub', 'Publisher', 'oa-jpub', (r) => esc(J.pubs[J.p[r.j]]), (r) => J.pubs[J.p[r.j]]]]),
+        ...(D.agreement || D.publisher ? [] : [['pub', 'Publisher', 'oa-jpub', (r) => esc(J.pubs[J.p[r.j]]), (r) => J.pubs[J.p[r.j]]]]),
         ['type', 'Journal type', 'oa-jkind', (r) => `<i style="background:${full(r) ? D.col.full_oa : D.col.open}"></i>${type(r)}`, (r) => type(r)],
         articles, ...shares, ...last],
       years: [['Journal type', '', type]],
@@ -36,11 +36,14 @@
     },
     institutions: {
       file: 'institutions', question: 'institution', field: 'ror', param: 'inst',
-      columns: (J, name) => [name('Institution'), articles, ...shares,
+      columns: (J, name) => [name('Institution'),
+        // worldwide on a publisher page
+        ...(D.publisher ? [['country', 'Country', 'oa-jpub', (r) => esc(J.countries[J.c[r.j]]), (r) => J.countries[J.c[r.j]]]] : []),
+        articles, ...shares,
         ['hyb', 'Hybrid', 'num', (r) => P(r.h, r.n), (r) => r.h / r.n], ['full', 'Fully open access', 'num', (r) => P(r.f, r.n), (r) => r.f / r.n], ...last],
       years: [['Hybrid', 'num', (y) => P(y.h, y.n)], ['Fully open access', 'num', (y) => P(y.f, y.n)]],
       about: (J, j) => `ROR <a href="https://ror.org/${J.i[j]}">${J.i[j]}</a> | `,
-      hay: (J, j) => `${J.t[j]} ${J.o[j]} ${J.i[j]}`,
+      hay: (J, j) => `${J.t[j]} ${J.o[j]} ${J.i[j]} ${D.publisher ? J.countries[J.c[j]] : ''}`,
     },
   };
   if (D.across) {
@@ -81,7 +84,9 @@
 
       // on an agreement page a name leads to its articles further down, see articles.js
       const here = (j) => `<a href="?${K.param}=${J.i[j]}#articles" data-${K.param}="${J.i[j]}"`;
-      const link = (j) => `${D.root}data/#question=${K.question}&page_country=${D.country}&${K.field}=${J.i[j]}&back=${kind}&at=countries/${D.country}/` +
+      const ask = D.publisher ? (kind === 'journals' ? 'journal' : `publisher-institution&page_publisher=${D.publisher}`) : `${K.question}&page_country=${D.country}`;
+      const at = D.publisher ? `publishers/${D.publisher}/` : `countries/${D.country}/`;
+      const link = (j) => `${D.root}data/#question=${ask}&${K.field}=${J.i[j]}&back=${kind}&at=${at}` +
         (find.value.trim() ? `&find=${encodeURIComponent(find.value.trim())}` : '') + (pages.page ? `&page=${pages.page + 1}` : '');
       const name = (title) => ['name', title, 'oa-jname', (r) => `<button type="button" class="oa-jopen" aria-expanded="${open.has(r.j)}" aria-label="${D.across ? 'By publisher' : 'Every year'}"></button>${D.across ? '<span' : D.agreement ? here(r.j) : `<a href="${esc(link(r.j))}"`} title="${esc(r.name)}">${esc(r.name)}</${D.across ? 'span' : 'a'}>`, (r) => r.name];
       const columns = K.columns(J, name);
@@ -90,7 +95,7 @@
 
       function perYear(j) {
         const cols = [...K.years, ['Articles', 'num', (y) => C(y.n)], ['Subscription', 'num', (y) => P(y.n - y.h - y.f, y.n)], ['Open access', 'num', (y) => `<b>${P(y.h + y.f, y.n)}</b>`],
-          ...(D.agreement ? [] : [['Listed in an agreement', grey, (y) => P(y.l, y.n)]]), ['Repository only', grey, (y) => P(y.r, y.n)]];
+          ...(D.agreement ? [] : [['Eligible (est.)', grey, (y) => P(y.l, y.n)]]), ['Repository only', grey, (y) => P(y.r, y.n)]];
         // articles first, then the parts of open access
         if (kind === 'institutions') cols.unshift(...cols.splice(2, 3));
         // the newest year first, or one row per publisher

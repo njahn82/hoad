@@ -13,7 +13,7 @@ const oaTables = (() => {
   const data = (id) => (cache[id] ??= JSON.parse(document.getElementById(id).textContent));
 
   // Chapter 3. Per key and year: articles, subscription, hybrid open access,
-  // fully open access, listed in an agreement
+  // fully open access, eligible under an agreement (est.)
   const whoTrend = (key) => { const D = data('who-data'); return trend(D.keys[key].name, D.keys[key].v, D); };
   // `rows` per year as above; D: years, lab and col
   function trend(name, rows, D) {
@@ -33,7 +33,7 @@ const oaTables = (() => {
     const D = data('who-data'), { v, all } = D.keys[key], td = (x, cls = 'num') => `<td class="${cls}">${x}</td>`;
     const head = ['Year', 'Articles', 'Share of all', D.lab.closed, D.lab.open, D.lab.full_oa, 'Open access'].map((x) => `<th>${x}</th>`).join('');
     const body = v.map(([n, sub, hyb, full, agr], i) => `<tr><td>${D.years[i]}</td>${td(C(n))}${td(P(n, D.all[i]))}${td(P(sub, n))}${td(P(hyb, n))}${td(P(full, n))}${td(`<b>${P(hyb + full, n)}</b>`)}${td(P(agr, n), 'num oa-est')}</tr>`);
-    return `<table class="oa-drill"><thead><tr>${head}<th class="oa-est">Listed in an agreement</th></tr></thead><tbody>${body.reverse().join('')}</tbody></table>`;
+    return `<table class="oa-drill"><thead><tr>${head}<th class="oa-est">Eligible (est.)</th></tr></thead><tbody>${body.reverse().join('')}</tbody></table>`;
   }
 
   // Chapter 4. Per publisher and year: CC-licensed articles, then those with
@@ -52,16 +52,16 @@ const oaTables = (() => {
   // Agreements of a country page: dates as "Dec 2028", and all records of one
   // publisher and consortium. Articles lead to their list in the data viewer.
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const month = (iso) => `${MONTHS[iso.slice(5, 7) - 1]} ${iso.slice(0, 4)}`;
+  const month = (iso) => !iso ? 'not known' : iso.length === 4 ? iso : `${MONTHS[iso.slice(5, 7) - 1]} ${iso.slice(0, 4)}`;
   function agreements(key) {
     const D = data('agr-data'), td = (x) => `<td class="num">${x}</td>`;
-    const head = ['Agreement', 'Starts', 'Ends', 'Institutions', `Articles, ${D.years.join(' to ')}`, 'Open access'].map((x) => `<th>${x}</th>`).join('');
+    const head = ['Agreement', 'Starts', 'Ends', 'Institutions', `Eligible (est.), ${D.years.join(' to ')}`, 'Open access'].map((x) => `<th>${x}</th>`).join('');
     const body = D.keys[key].map((r) => {
       const start = `<tr><td>${esc(r.id)}</td>${td(r.s)}${td(r.e)}`;
       if (!r.lists) return `${start}<td class="num oa-later" colspan="3">no journal and institution lists on record</td></tr>`;
       if (!r.a) return `${start}${td('–')}${td('–')}${td('–')}</tr>`;
-      const go = `${D.root}data/#question=articles&agreement=${encodeURIComponent(r.id)}&year=${r.y}&back=agreements&at=${/countries\/[A-Z]{2}\//.exec(location.pathname)?.[0] ?? ''}`;
-      return `${start}${td(C(r.i))}${td(`<a href="${esc(go)}" title="List the articles of ${r.y} in the data viewer">${C(r.a)}</a>`)}${td(P(r.o, r.a))}</tr>`;
+      const go = `${D.root}data/#question=articles&agreement=${encodeURIComponent(r.id)}&year=${r.y}&back=agreements&at=${/(?:countries\/[A-Z]{2}|publishers\/[a-z-]+)\//.exec(location.pathname)?.[0] ?? ''}`;
+      return `${start}${td(C(r.i))}${td(`<a href="${esc(go)}" title="List the eligible articles of ${r.y} in the data viewer">${C(r.a)}</a>`)}${td(P(r.o, r.a))}</tr>`;
     });
     return `<table class="oa-drill"><thead><tr>${head}</tr></thead><tbody>${body.join('')}</tbody></table>`;
   }
