@@ -192,6 +192,50 @@ institution_names <- function(ids) {
     arrange(ror, library, desc(english), desc(lists), name) |>
     summarise(.by = ror, institution = first(name), other_words = paste(setdiff(words(name), c("", words(first(name)))), collapse = " "))
 }
+# Institutions in Germany as coded by the Kompetenznetzwerk Bibliometrie (KB), table
+# kb_institutions of jnanalytics. Top level: a university with its hospital, Max
+# Planck and Fraunhofer with their institutes. `part`: the hospital or institute
+kb <- arrow::read_parquet("my_data/kb_institutions.parquet")
+save(select(kb, ror, kb_group_id, kb_group, kb_unit, kb_sectors), "kb-institutions")
+sector_names <- c(uni = "University", mpg = "Max Planck", fhg = "Fraunhofer", hgf = "Helmholtz", wgl = "Leibniz", fh = "University of applied sciences", khmh = "Art or music college",
+  hosp = "Hospital", `res-b` = "Federal research", `res-l` = "State research", akad = "Academy of sciences", com = "Company", pub = "Public authority", ev = "Association",
+  int = "International organisation", foreign = "Foreign organisation", virt = "Research network", prax = "Practice or laboratory", sfdfg = "Other research", aif = "Industrial research", priv = "Private", sonst = "Other")
+stopifnot(all(na.omit(unlist(str_split(kb$kb_sectors, fixed("|")))) %in% names(sector_names)))
+sector_label <- function(x) map_chr(str_split(x, fixed("|")), \(s) if (anyNA(s)) "NA" else {
+  s <- if (all(s %in% c("sfdfg", "aif"))) s else setdiff(s, c("sfdfg", "aif"))  # marks next to a sector
+  paste(sector_names[names(sector_names) %in% s], collapse = " | ")
+})
+no_hospital <- "Without university hospital"
+no_institute <- "NA (no institute given)"
+not_coded <- "NA (not coded in the KB)"
+# One row per ROR ID. `id`: ROR ID of the top level. Institutions the KB does not have
+# keep the name from the agreement lists, with the sector NA. `named`: institution_names()
+kb_places <- function(named, size) {
+  top <- kb |> filter(is.na(kb_unit)) |> left_join(size, by = "ror") |> arrange(kb_group_id, desc(coalesce(n, 0L)), ror) |> distinct(kb_group_id, .keep_all = TRUE)
+  coded <- kb |> left_join(select(top, kb_group_id, id = ror, top_sectors = kb_sectors), by = "kb_group_id") |>
+    mutate(id = coalesce(id, ror)) |> left_join(named, by = "ror") |>
+    transmute(ror, id, kb_id = kb_group_id, words = str_squish(paste(coalesce(institution, ""), coalesce(other_words, ""))),
+      institution = kb_group, sector = sector_label(coalesce(top_sectors, kb_sectors)), part = kb_unit)
+  bind_rows(coded, named |> filter(!ror %in% kb$ror) |> transmute(ror, id = ror, kb_id = NA_character_, institution, sector = "NA", part = NA_character_, words = other_words))
+}
+# One row per top level, for the search: the names in the agreement lists
+top_levels <- function(places) places |> summarise(.by = c(id, kb_id, institution, sector), words = paste(unique(words[is.na(part)]), collapse = " "))
+# One row per article, top level and part. An article with the hospital is not counted
+# as "without", also if its author names the university as well
+article_places <- function(first, places) {
+  d <- first |> inner_join(places, by = "ror") |> distinct(doi, id, part)
+  split <- unique(places$id[!is.na(places$part)])
+  society <- unique(places$id[places$sector %in% c("Max Planck", "Fraunhofer")])
+  d |> mutate(.by = c(doi, id), keep = !is.na(part) | all(is.na(part))) |> filter(keep) |> select(-keep) |>
+    mutate(part = case_when(!is.na(part) ~ part, id %in% intersect(split, society) ~ no_institute, id %in% split ~ no_hospital))
+}
+# Parts for the page: per top level a list of name, years and words for the search
+pack_parts <- function(rows, ids, places) {
+  words <- places |> filter(!is.na(part)) |> summarise(.by = c(id, part), words = paste(unique(words), collapse = " "))
+  rows |> separate_wider_delim(id, "\t", names = c("id", "part")) |> left_join(words, by = c("id", "part")) |> mutate(words = coalesce(words, "")) |>
+    arrange(id, part) |> summarise(.by = id, u = list(pmap(list(part, v, words), \(p, v, w) c(p, v, w)))) |>
+    (\(d) lapply(ids, \(x) { k <- match(x, d$id); if (is.na(k)) list() else d$u[[k]] }))()
+}
 # Articles one by one, with what is needed to count them; `d`: the matches to agreements
 one_by_one <- function(d) jn_tbl(src, "articles") |>
   filter(pub_year %in% !!years, work_type %in% c("article", "review")) |>
@@ -206,7 +250,7 @@ six <- function(d, by) d |> group_by(across(all_of(by))) |>
             fully_open_agreement = sum((1L - hybrid) * listed), fully_open_other = sum((1L - hybrid) * (1L - listed)),
             hybrid_closed_agreement = sum(hybrid * (1L - cc) * listed), hybrid_closed_other = sum(hybrid * (1L - cc) * (1L - listed)),
             articles = n(), repository_only = sum(hybrid * (1L - cc) * green), .groups = "drop") |>
-  collect() |> mutate(across(!any_of(c("issn_l", "ror")), as.integer),
+  collect() |> mutate(across(!any_of(c("issn_l", "ror", "id", "part")), as.integer),
     share_open = round((articles - hybrid_closed_agreement - hybrid_closed_other) / articles, 4))
 # One string per row of the page's table, years separated by ";":
 # articles, hybrid open access, fully open access, listed, repository only
@@ -255,16 +299,28 @@ for (cc in country_pages) {
   own_pubs <- sort(unique(p$publisher))
   pack(list(years = years, pubs = own_pubs, t = p$title, i = p$id, o = coalesce(p$issns, ""), p = match(p$publisher, own_pubs) - 1L, v = p$v), file.path(cc, "journals.json.gz"))
 
-  # Institutions that take part in one of the country's agreements. Articles without
-  # a record in Crossref are left out: most of them are repository copies counted as
+  # Institutions as coded by the KB, so far for Germany only. Articles without a
+  # record in Crossref are left out: most of them are repository copies counted as
   # articles, which would lower the share of some institutions by up to 40 points
-  inst <- institution_names(ids)
-  own_inst <- own_articles |> filter(is_in_crossref) |> inner_join(filter(first_here, !is.na(ror)), by = "doi") |> six(c("ror", "pub_year")) |> mutate(country_code = cc) |>
-    inner_join(inst, by = "ror") |>
-    select(country_code, institution, ror, pub_year, hybrid_open_agreement:articles, share_open, repository_only) |> arrange(institution, ror, pub_year)
+  stopifnot(cc == "DE")
+  one <- own_articles |> filter(is_in_crossref) |> semi_join(first_here, by = "doi") |> select(doi, pub_year, hybrid, cc, listed, green) |> collect()
+  first <- first_here |> collect() |> filter(doi %in% one$doi)
+  places <- kb_places(institution_names(ids), count(first, ror))
+  at_place <- article_places(first, places)
+  tops <- top_levels(places)
+  stopifnot(!anyDuplicated(tops$id))
+  counted <- bind_rows(distinct(at_place, doi, id), tibble(doi = setdiff(one$doi, at_place$doi), id = ""))
+  own_inst <- inner_join(one, counted, by = "doi", relationship = "one-to-many") |> six(c("id", "pub_year")) |>
+    left_join(tops, by = "id") |> mutate(country_code = cc, institution = coalesce(institution, not_coded), sector = coalesce(sector, "NA")) |>
+    select(country_code, institution, sector, kb_id, ror = id, pub_year, hybrid_open_agreement:articles, share_open, repository_only) |> arrange(institution, ror, pub_year)
   save(own_inst, file.path(cc, "open-access-by-institution"))
-  p <- by_row(own_inst, "ror") |> inner_join(inst, by = c(id = "ror")) |> arrange(institution)
-  pack(list(years = years, t = p$institution, i = str_remove(p$id, "https://ror.org/"), o = p$other_words, v = p$v), file.path(cc, "institutions.json.gz"))
+  own_parts <- inner_join(one, filter(at_place, !is.na(part)), by = "doi", relationship = "one-to-many") |> six(c("id", "part", "pub_year"))
+  save(own_parts |> left_join(tops, by = "id") |> mutate(country_code = cc) |>
+    select(country_code, institution, part, sector, kb_id, ror = id, pub_year, hybrid_open_agreement:articles, share_open, repository_only) |> arrange(institution, part, pub_year), file.path(cc, "open-access-by-institution-part"))
+  p <- by_row(own_inst, "ror") |> left_join(tops, by = "id") |> mutate(institution = coalesce(institution, not_coded), sector = coalesce(sector, "NA"), words = coalesce(words, "")) |> arrange(institution)
+  sectors <- sort(unique(p$sector))
+  pack(list(years = years, sectors = sectors, t = p$institution, i = str_remove(p$id, "https://ror.org/"), o = p$words, s = match(p$sector, sectors) - 1L, v = p$v,
+    u = pack_parts(by_row(mutate(own_parts, key = paste(id, part, sep = "\t")), "key"), p$id, places)), file.path(cc, "institutions.json.gz"))
 }
 
 # ---- Publisher pages: the same tables by country ------------------------------------
@@ -385,18 +441,38 @@ for (k in seq_len(nrow(agreement_pages))) {
   own_pubs <- sort(unique(p$publisher))
   pack(list(years = years, pubs = own_pubs, t = p$title, i = p$id, o = coalesce(p$issns, ""), p = match(p$publisher, own_pubs) - 1L, v = p$v), file.path(dir, "journals.json.gz"))
 
+  # Institutions as on the page of the country. The part comes from all institutions
+  # of the first author, also if only the university is on the agreement's list
+  stopifnot(home == "DE")
+  named <- institution_names(run$agreement_id)
+  all_first <- jn_tbl(src, "article_first_authors") |> filter(country_code == home, pub_year %in% !!years) |> distinct(doi, ror) |> collect() |> filter(doi %in% at$doi)
+  places <- kb_places(named, count(distinct(at, doi, ror), ror))
   # a few have no name on any list; they appear with their ROR ID
-  inst <- distinct(at, ror) |> left_join(institution_names(run$agreement_id), by = "ror") |>
-    mutate(institution = coalesce(institution, paste("ROR", str_remove(ror, "https://ror.org/"))), other_words = coalesce(other_words, ""))
-  i <- art |> inner_join(distinct(at, doi, pub_year, ror), by = c("doi", "pub_year"), relationship = "one-to-many") |> group_by(ror, pub_year) |> three_parts() |>
-    inner_join(inst, by = "ror") |> left_join(when, by = "pub_year") |>
-    select(agreement_id, institution, ror, pub_year, articles:repository_only) |> arrange(institution, ror, pub_year)
+  places <- bind_rows(places, tibble(ror = setdiff(at$ror, places$ror)) |> mutate(id = ror, institution = paste("ROR", str_remove(ror, "https://ror.org/")), sector = "NA", words = ""))
+  tops <- top_levels(places)
+  listed_at <- distinct(at, doi, ror) |> inner_join(places, by = "ror") |> distinct(doi, id)
+  at_place <- article_places(distinct(bind_rows(all_first, distinct(at, doi, ror))), places) |> semi_join(listed_at, by = c("doi", "id"))
+  i <- art |> inner_join(distinct(at_place, doi, id), by = "doi", relationship = "many-to-many") |> group_by(id, pub_year) |> three_parts() |>
+    inner_join(tops, by = "id") |> left_join(when, by = "pub_year") |>
+    select(agreement_id, institution, sector, kb_id, ror = id, pub_year, articles:repository_only) |> arrange(institution, ror, pub_year)
   save(i, file.path(dir, "open-access-by-institution"))
-  p <- packed_row(i, "ror") |> inner_join(inst, by = c(id = "ror")) |> arrange(institution)
-  pack(list(years = years, t = p$institution, i = str_remove(p$id, "https://ror.org/"), o = p$other_words, v = p$v), file.path(dir, "institutions.json.gz"))
+  own_parts <- art |> inner_join(filter(at_place, !is.na(part)), by = "doi", relationship = "many-to-many") |> group_by(id, part, pub_year) |> three_parts()
+  save(own_parts |> inner_join(tops, by = "id") |> left_join(when, by = "pub_year") |>
+    select(agreement_id, institution, part, sector, kb_id, ror = id, pub_year, articles:repository_only) |> arrange(institution, part, pub_year), file.path(dir, "open-access-by-institution-part"))
+  p <- packed_row(i, "ror") |> inner_join(tops, by = "id") |> arrange(institution)
+  sectors <- sort(unique(p$sector))
+  pack(list(years = years, sectors = sectors, t = p$institution, i = str_remove(p$id, "https://ror.org/"), o = p$words, s = match(p$sector, sectors) - 1L, v = p$v,
+    u = pack_parts(packed_row(mutate(own_parts, key = paste(id, part, sep = "\t")), "key"), p$id, places)), file.path(dir, "institutions.json.gz"))
 
   # The articles themselves: all years as Parquet, one packed file per year for the page
-  names_at <- distinct(at, doi, pub_year, ror) |> inner_join(inst, by = "ror") |> arrange(institution, ror)
+  # an article names the institution and, if there is one, the hospital or institute
+  inst <- bind_rows(select(tops, ror = id, institution, other_words = words),
+    places |> filter(!is.na(part)) |> summarise(.by = part, ror = first(ror), other_words = paste(unique(words), collapse = " ")) |> rename(institution = part))
+  names_at <- at_place |> inner_join(tops, by = "id") |> arrange(doi, institution) |>
+    (\(d) bind_rows(transmute(d, doi, k = row_number(), level = 1L, institution, ror = id) |> distinct(doi, institution, ror, .keep_all = TRUE),
+      transmute(d, doi, k = row_number(), level = 2L, institution = part) |> filter(!is.na(institution), !institution %in% c(no_hospital, no_institute)) |> left_join(filter(inst, !ror %in% tops$id) |> select(institution, ror), by = "institution")))() |>
+    inner_join(distinct(at, doi, pub_year), by = "doi", relationship = "many-to-many") |> arrange(doi, k, level) |> select(doi, pub_year, institution, ror)
+  stopifnot(!anyNA(names_at$ror), !anyDuplicated(inst$ror))
   list <- art |> inner_join(select(titles, issn_l, title), by = "issn_l") |>
     left_join(summarise(names_at, .by = c(doi, pub_year), institutions = paste(institution, collapse = "; ")), by = c("doi", "pub_year")) |>
     arrange(pub_year, title, doi) |> select(agreement_id, pub_year, doi, journal = title, issn_l, institutions, access, cc_license)
@@ -431,7 +507,7 @@ writeLines(c(
   "| `hybrid_share` | In `publishers-left-out.csv`: share of the publisher's articles in hybrid journals, 2019 to 2025 |",
   "| `hybrid_open_crossref`, `hybrid_open_openalex` | Open articles in hybrid journals by CC licence in Crossref, and according to OpenAlex |",
   "| `repository_only`, `journal_type` | In `open-access-by-journal.parquet`: subscription articles whose only free copy is in a repository according to OpenAlex, also counted in `hybrid_closed_*` and not in `share_open`; type of the journal in that year |",
-  "| `repository_only`, `institution`, `ror` | In the tables by journal and by institution of a country: as above; institution of the first author with its ROR ID. An article with first-author affiliations at several institutions counts once for each. The institutions are those that take part in an agreement, named as in the agreement lists. Articles without a record in Crossref are left out by institution |",
+  "| `repository_only`, `institution`, `ror`, `kb_id`, `sector`, `part` | In the tables by journal and by institution of a country: as above; institution of the first author with its ROR ID, KB ID and sector as coded by the Kompetenznetzwerk Bibliometrie (KB). A university counts with its hospital, Max Planck and Fraunhofer with their institutes; `open-access-by-institution-part.csv` has these parts, `kb-institutions.csv` the ROR IDs behind them. An article with first-author affiliations at several institutions counts once for each. Institutions without a KB code have the sector NA. Articles without a record in Crossref are left out by institution |",
   "| `institutions`, `articles`, `open_access`, `lists` | In `agreements.csv` of a country: participating institutions with first-author articles, these articles in the years above, those of them that are open access, and whether the release has the agreement's journal and institution lists |",
   "| `cc_crossref`, `open_openalex` | In `licences-crossref-openalex.csv`: articles in all journals of the publisher with a CC licence in Crossref, and open access at the publisher according to OpenAlex |",
   "| `relation` | In `agreements/*/agreements.csv`: earlier or current agreement of the page, or another one in the country with the same publisher |",

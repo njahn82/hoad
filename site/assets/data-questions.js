@@ -90,7 +90,8 @@ ORDER BY pub_year;`,
   },
   {
     id: 'country-institutions', fields: ['page_country', 'year'],
-    sql: (p, u) => `-- Open access by institution of the first author in ${p.country_of(p.page_country)}, ${p.year}
+    sql: (p, u) => `-- Open access by institution of the first author in ${p.country_of(p.page_country)}, ${p.year},
+-- institutions and sectors as coded by the Kompetenznetzwerk Bibliometrie (KB)
 SELECT *
 FROM '${u.figures}${p.page_country}/open-access-by-institution.csv'
 WHERE pub_year = ${p.year}
@@ -102,7 +103,26 @@ ORDER BY articles DESC, institution;`,
 SELECT *
 FROM '${u.figures}${p.page_country}/open-access-by-institution.csv'
 WHERE ror = ${q(`https://ror.org/${p.ror}`)}
+  -- a university hospital or an institute: the institution it belongs to
+  OR kb_id = (
+    SELECT kb_group_id
+    FROM '${u.figures}kb-institutions.csv'
+    WHERE ror = ${q(`https://ror.org/${p.ror}`)}
+  )
 ORDER BY pub_year;`,
+  },
+  {
+    id: 'institution-parts', fields: ['page_country', 'ror', 'year'],
+    sql: (p, u) => `-- Open access with and without the university hospital, or by institute, ${p.year}
+SELECT *
+FROM '${u.figures}${p.page_country}/open-access-by-institution-part.csv'
+WHERE pub_year = ${p.year}
+  AND kb_id = (
+    SELECT kb_group_id
+    FROM '${u.figures}kb-institutions.csv'
+    WHERE ror = ${q(`https://ror.org/${p.ror}`)}
+  )
+ORDER BY articles DESC;`,
   },
   // Publishers with a page of their own: their tables by country and institution
   {
@@ -291,7 +311,8 @@ const parts = {
 // 01y9bpm73 from https://ror.org/01y9bpm73; empty if it is no ROR ID
 export const rorId = (x) => /^(?:https:\/\/ror\.org\/)?(0[a-z0-9]{8})$/.exec(x.trim().toLowerCase())?.[1] ?? '';
 
-const target = (row, column, year) => (parts[column] && Number(row[column]) > 0
+// an institution without a KB code and a name has no ROR ID, and no list behind it
+const target = (row, column, year) => (parts[column] && Number(row[column]) > 0 && !('sector' in row && !row.ror)
   ? { part: column, year: row.pub_year ?? String(year), publisher: row.publisher ?? '', country: row.country_code ?? '', issn: row.issn_l ?? '', ror: rorId(row.ror ?? ''), type: row.issn_l ? '' : row.journal_type?.replace('fully open', 'full_oa') ?? '' }
   : null);
 for (const id of ['publisher', 'country', 'country-licences', 'country-metadata', 'licences', 'journal-table', 'journal', 'country-publisher', 'country-journals', 'country-journal', 'country-institutions', 'institution',
@@ -313,6 +334,17 @@ export const behindName = (b, country) => [b.issn ? `ISSN ${b.issn}` : b.ror ? `
 export const isIssn = (x) => /^\d{4}-\d{3}[\dX]$/.test(x);
 export const isBehind = (b) => Object.hasOwn(parts, b.part ?? '') && /^\d{4}$/.test(b.year) && (!b.issn || isIssn(b.issn)) && (!b.ror || (rorId(b.ror) && (b.country || b.publisher)));
 
+// On a country page: all ROR IDs the KB counts with this institution
+const kbRors = (ror, u) => `(ror = ${q(`https://ror.org/${ror}`)} OR ror IN (
+      -- the university hospital or the institutes that count with it
+      SELECT ror
+      FROM '${u.figures}kb-institutions.csv'
+      WHERE kb_group_id = (
+        SELECT kb_group_id
+        FROM '${u.figures}kb-institutions.csv'
+        WHERE ror = ${q(`https://ror.org/${ror}`)}
+      )
+    ))`;
 function behindSql(b, u, country) {
   const part = parts[b.part];
   const head = `-- Articles behind the number: ${behindName(b, country)}`;
@@ -354,7 +386,7 @@ ${inScope}${b.country || b.ror ? `SEMI JOIN (
   -- first authors ${b.ror ? 'at this institution' : `in ${country(b.country)}`}
   SELECT doi
   FROM '${u.release}article_first_authors/article_first_authors_${b.year}.parquet'
-  WHERE ${[b.country && `country_code = ${q(b.country)}`, b.ror && `ror = ${q(`https://ror.org/${b.ror}`)}`].filter(Boolean).join('\n    AND ')}
+  WHERE ${[b.country && `country_code = ${q(b.country)}`, b.ror && (b.country ? kbRors(b.ror, u) : `ror = ${q(`https://ror.org/${b.ror}`)}`)].filter(Boolean).join('\n    AND ')}
 ) f USING (doi)\n` : ''}${agreements ? `${agreements} JOIN (
   -- articles eligible under an agreement${b.country ? ' of this country' : ''}
   SELECT doi

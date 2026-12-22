@@ -39,11 +39,13 @@
       columns: (J, name) => [name('Institution'),
         // worldwide on a publisher page
         ...(D.publisher ? [['country', 'Country', 'oa-jpub', (r) => esc(J.countries[J.c[r.j]]), (r) => J.countries[J.c[r.j]]]] : []),
+        // Germany, as coded by the KB
+        ...(J.s ? [['sector', 'Sector', 'oa-jpub', (r) => `<span title="${esc(J.sectors[J.s[r.j]])}">${esc(J.sectors[J.s[r.j]])}</span>`, (r) => J.sectors[J.s[r.j]]]] : []),
         articles, ...shares,
         ['hyb', 'Hybrid', 'num', (r) => P(r.h, r.n), (r) => r.h / r.n], ['full', 'Fully open access', 'num', (r) => P(r.f, r.n), (r) => r.f / r.n], ...last],
       years: [['Hybrid', 'num', (y) => P(y.h, y.n)], ['Fully open access', 'num', (y) => P(y.f, y.n)]],
-      about: (J, j) => `ROR <a href="https://ror.org/${J.i[j]}">${J.i[j]}</a> | `,
-      hay: (J, j) => `${J.t[j]} ${J.o[j]} ${J.i[j]} ${D.publisher ? J.countries[J.c[j]] : ''}`,
+      about: (J, j) => (J.i[j] ? `ROR <a href="https://ror.org/${J.i[j]}">${J.i[j]}</a> | ` : 'Articles whose first author has no institution with a KB code or a name in the agreement lists.'),
+      hay: (J, j) => `${J.t[j]} ${J.o[j]} ${J.i[j]} ${D.publisher ? J.countries[J.c[j]] : ''} ${J.s ? J.sectors[J.s[j]] : ''}`,
     },
   };
   if (D.across) {
@@ -75,8 +77,13 @@
     (D.across ? Promise.all(D.across.map((p) => load(`${D.root}figures/agreements/${p.page}/${K.file}.json.gz`))).then(joined) : load(`${D.root}figures/${D.folder}/${K.file}.json.gz`)).then((J) => {
       const now = J.years.indexOf(D.year), per = [];
       const yearsOf = (j) => (per[j] ??= J.v[j].split(';').map(unpack));
-      const all = J.t.flatMap((t, j) => { const y = yearsOf(j)[now]; return y.n ? [{ j, name: t, ...y }] : []; });
-      const hay = J.t.map((_, j) => fold(K.hay(J, j)));
+      const all = J.t.flatMap((t, j) => { const y = yearsOf(j)[now]; return y.n ? [{ j, i: J.i[j], name: t, ...y }] : []; });
+      const own = J.t.map((_, j) => fold(K.hay(J, j)));
+      // hospitals and institutes below an institution: name, numbers per year, words
+      const units = (j) => J.u?.[j] ?? [];
+      const unitHay = J.t.map((_, j) => units(j).map(([t, , o]) => fold(`${t} ${o}`)));
+      const hay = own.map((x, j) => [x, ...unitHay[j]].join(' '));
+      const unitPage = new Map();
       let sort = 'n', up = false, rows = all;
       const open = new Set();
       const pages = pager(scroll, () => draw());
@@ -88,11 +95,24 @@
       const at = D.publisher ? `publishers/${D.publisher}/` : `countries/${D.country}/`;
       const link = (j) => `${D.root}data/#question=${ask}&${K.field}=${J.i[j]}&back=${kind}&at=${at}` +
         (find.value.trim() ? `&find=${encodeURIComponent(find.value.trim())}` : '') + (pages.page ? `&page=${pages.page + 1}` : '');
-      const name = (title) => ['name', title, 'oa-jname', (r) => `<button type="button" class="oa-jopen" aria-expanded="${open.has(r.j)}" aria-label="${D.across ? 'By publisher' : 'Every year'}"></button>${D.across ? '<span' : D.agreement ? here(r.j) : `<a href="${esc(link(r.j))}"`} title="${esc(r.name)}">${esc(r.name)}</${D.across ? 'span' : 'a'}>`, (r) => r.name];
+      const name = (title) => ['name', title, 'oa-jname', (r) => r.i === '' ? `<button type="button" class="oa-jopen" aria-expanded="${wide(r)}" aria-label="Every year"></button><span>${esc(r.name)}</span>` : `<button type="button" class="oa-jopen" aria-expanded="${wide(r)}" aria-label="${D.across ? 'By publisher' : 'Every year'}"></button>${D.across ? '<span' : D.agreement ? here(r.j) : `<a href="${esc(link(r.j))}"`} title="${esc(r.name)}">${esc(r.name)}</${D.across ? 'span' : 'a'}>`, (r) => r.name];
       const columns = K.columns(J, name);
       const words = () => fold(find.value).split(/\s+/).filter(Boolean);
       const spark = (j) => trend(J.t[j], yearsOf(j).map((y) => [y.n, y.n - y.h - y.f, y.h, y.f]), { years: J.years, lab: D.lab, col: D.col });
 
+      // the parts that fit the search, if the institution itself does not
+      const found = (j) => { const w = words(); return w.length && !w.every((x) => own[j].includes(x)) ? units(j).filter((_, k) => w.every((x) => unitHay[j][k].includes(x))) : []; };
+      function parts(j, cols) {
+        const hits = found(j), list = (hits.length ? hits : units(j)).map(([t, v]) => [t, v.split(';').map(unpack)]).filter(([, y]) => y[now].n)
+          .sort((a, b) => a[0].startsWith('NA') - b[0].startsWith('NA') || b[1][now].n - a[1][now].n);
+        if (!list.length) return '';
+        const size = 10, last = Math.ceil(list.length / size) - 1, page = Math.min(unitPage.get(j) ?? 0, last), from = page * size, some = list.slice(from, from + size);
+        const nav = last ? `<div class="oa-pager"><span class="oa-pager-rows">${from + 1}–${from + some.length} of ${list.length} rows</span><span class="oa-pager-nav"><button type="button" data-unit="${page - 1}"${page ? '' : ' disabled'}>Previous</button><span>${page + 1} of ${last + 1}</span><button type="button" data-unit="${page + 1}"${page < last ? '' : ' disabled'}>Next</button></span></div>` : '';
+        const head = J.sectors[J.s[j]].startsWith('University') ? 'With and without hospital' : 'Institute';
+        return `<table class="oa-drill oa-units"><thead><tr><th>${head}, ${D.year}</th>${cols.map(([t, cls]) => `<th class="${cls.replace('num', '').trim()}">${t}</th>`).join('')}<th></th></tr></thead><tbody>` +
+          some.map(([t, y]) => `<tr><td title="${esc(t)}">${esc(t)}</td>${cols.map(([, cls, f]) => `<td class="${cls}">${f(y[now])}</td>`).join('')}<td class="oa-jmini">${trend(t, y.map((x) => [x.n, x.n - x.h - x.f, x.h, x.f]), { years: J.years, lab: D.lab, col: D.col })}</td></tr>`).join('') + `</tbody></table>${nav}`;
+      }
+      const wide = (r) => open.has(r.j) || found(r.j).length > 0; // a part that fits the search is shown at once
       function perYear(j) {
         const cols = [...K.years, ['Articles', 'num', (y) => C(y.n)], ['Subscription', 'num', (y) => P(y.n - y.h - y.f, y.n)], ['Open access', 'num', (y) => `<b>${P(y.h + y.f, y.n)}</b>`],
           ...(D.agreement ? [] : [['Eligible (est.)', grey, (y) => P(y.l, y.n)]]), ['Repository only', grey, (y) => P(y.r, y.n)]];
@@ -101,8 +121,8 @@
         // the newest year first, or one row per publisher
         const lines = D.across ? D.across.map((p, k) => [J.part(j, k), `<a href="${p.page}/?find=${encodeURIComponent(J.names[j][k] ?? '')}#institutions">${esc(p.name)}</a>`]).reverse() : yearsOf(j).map((y, i) => [y, J.years[i]]);
         const body = lines.map(([y, first]) => (y.n ? `<tr><td>${first}</td>${cols.map(([, cls, f]) => `<td class="${cls}">${f(y)}</td>`).join('')}</tr>` : ''));
-        const more = D.across ? `Articles in ${D.year}. A publisher leads to every year.` : D.agreement ? `${here(j)}>Articles in ${D.year}</a>` : `<a href="${esc(link(j))}">Numbers and articles in the data viewer</a>`;
-        return `<p class="oa-jissn">${K.about(J, j)}${more}</p>` +
+        const more = J.i[j] === '' ? '' : D.across ? `Articles in ${D.year}. A publisher leads to every year.` : D.agreement ? `${here(j)}>Articles in ${D.year}</a>` : `<a href="${esc(link(j))}">Numbers and articles in the data viewer</a>`;
+        return `<p class="oa-jissn">${K.about(J, j)}${more}</p>` + (units(j).length ? parts(j, cols) : '') +
           `<table class="oa-drill"><thead><tr><th>${D.across ? 'Publisher' : 'Year'}</th>${cols.map(([t, cls]) => `<th class="${cls.replace('num', '').trim()}">${t}</th>`).join('')}</tr></thead><tbody>${body.reverse().join('')}</tbody></table>`;
       }
 
@@ -115,12 +135,12 @@
         const page = pages.show(rows);
         table.tHead.innerHTML = `<tr>${columns.map(([k, title, cls]) => `<th scope="col" class="${cls}" data-k="${k}" ${sort === k ? `aria-sort="${up ? 'ascending' : 'descending'}"` : ''}><button type="button" data-sort="${k}">${title}</button></th>`).join('')}<th scope="col" class="oa-jmini">${J.years[0]} to ${J.years.at(-1)}</th></tr>`;
         table.tBodies[0].innerHTML = page.map((r) => `<tr data-j="${r.j}">${columns.map(([, , cls, f]) => `<td class="${cls}">${f(r)}</td>`).join('')}<td class="oa-jmini">${spark(r.j)}</td></tr>` +
-          (open.has(r.j) ? `<tr class="oa-jmore"><td colspan="${columns.length + 1}">${perYear(r.j)}</td></tr>` : '')).join('') || `<tr><td colspan="${columns.length + 1}">No ${kind} for this search.</td></tr>`;
+          (wide(r) ? `<tr class="oa-jmore"><td colspan="${columns.length + 1}">${perYear(r.j)}</td></tr>` : '')).join('') || `<tr><td colspan="${columns.length + 1}">No ${kind} for this search.</td></tr>`;
         if (plot) mark(w.length ? new Set(rows.map((r) => r.j)) : null);
       }
 
       // ---- One dot per institution ---------------------------------------------------
-      const dots = all.filter((r) => r.n >= D.min).sort((a, b) => b.n - a.n);
+      const dots = all.filter((r) => r.n >= D.min && r.i !== '').sort((a, b) => b.n - a.n);
       const byShare = dots.map((r) => (r.h + r.f) / r.n).sort((a, b) => a - b), mid = byShare.length >> 1;
       const median = byShare.length % 2 ? byShare[mid] : (byShare[mid - 1] + byShare[mid]) / 2;
       // Large dots first, each as close to the line as it fits
@@ -155,9 +175,18 @@
         if (svg && found) for (const c of svg.querySelectorAll('.pick')) svg.insertBefore(c, svg.querySelector('line.median'));
       }
 
-      const again = () => { pages.page = 0; scroll.style.minHeight = ''; draw(); };
+      const again = () => { pages.page = 0; unitPage.clear(); scroll.style.minHeight = ''; draw(); };
       find.addEventListener('input', again);
       table.addEventListener('click', (e) => {
+        const turn = e.target.closest('[data-unit]');
+        if (turn) {
+          const j = +turn.closest('tr.oa-jmore').previousElementSibling.dataset.j, next = turn.textContent;
+          unitPage.set(j, +turn.dataset.unit);
+          draw();
+          const buttons = [...table.querySelectorAll(`tr[data-j="${j}"] + tr [data-unit]`)];
+          (buttons.find((b) => b.textContent === next && !b.disabled) ?? buttons.find((b) => !b.disabled))?.focus({ preventScroll: true });
+          return;
+        }
         const by = e.target.closest('[data-sort]')?.dataset.sort;
         if (by) {
           up = by === sort ? !up : typeof columns.find(([k]) => k === by)[4](all[0]) === 'string';

@@ -149,11 +149,11 @@ tagList(
 
   chapter("institutions",
     sprintf("Open access by institution, %d", y1),
-    sprintf("One dot per institution with %d or more articles, sized by articles. Table: all %s institutions in %s that take part in an agreement, listed by number of articles.", min_dot, comma(nrow(own_inst)), the_country(home)),
+    sprintf("Institutions and sectors as coded by the Kompetenznetzwerk Bibliometrie (KB). One dot per institution with %d or more articles, sized by articles. Table: all %s institutions, listed by number of articles. Click a row for its university hospital or its institutes.", min_dot, comma(sum(!is.na(own_inst$ror)))),
     country_list("Search institutions", dots = TRUE),
-    use_data(file.path(home, "open-access-by-institution"), "Research articles and reviews by the first author's institutions, as assigned by OpenAlex. An article with several of them counts once for each, so the rows do not add up to the country. University hospitals and institutes with an ID of their own are listed on their own. Eligible (est.): one of the first author's institutions and the journal were listed that year.", release,
+    use_data(file.path(home, "open-access-by-institution"), "Research articles and reviews by the first author's institutions, as assigned by OpenAlex. An article with several of them counts once for each, so the rows do not add up to the country. A university counts with its hospital, Max Planck and Fraunhofer with their institutes; Helmholtz centres and Leibniz institutes stand on their own. An article with the hospital counts there, not as \"without university hospital\", also if the author names both. NA: no institute given, or an institution the KB does not have. Eligible (est.): one of the first author's institutions and the journal were listed that year.", release,
       sprintf("question=country-institutions&page_country=%s&year=%d&back=institutions&%s", home, y1, at),
-      limit = "Articles without a record in Crossref are left out here. Most of them are repository copies counted as articles. Institution names come from the agreement lists and can be wrong.")),
+      limit = "Articles without a record in Crossref are left out here. Most of them are repository copies counted as articles. A few hospitals and institutes missing in the KB were added by hand.")),
 
   chapter("agreements",
     "Agreements by end date",

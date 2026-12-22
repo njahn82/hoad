@@ -484,3 +484,8 @@ a.oa-own { font-weight: 600; }
 .oa-at .oa-adoi a:hover { text-decoration-color: var(--oa-ink); }
 @media (max-width: 960px) { .oa-afs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .oa-jt.oa-at { min-width: 660px; } .oa-at .oa-adoi { width: 150px; } .oa-at .oa-jkind { width: 160px; } .oa-at .oa-alic { width: 104px; } }
 @media (max-width: 480px) { .oa-afs { grid-template-columns: minmax(0, 1fr); } }
+
+/* Hospital and institutes below an institution, see lists.js */
+.oa-units { margin-bottom: 14px; width: auto; }
+.oa-units td:first-child { max-width: 330px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.oa-jmore .oa-pager { margin: 0 0 14px 40px; }

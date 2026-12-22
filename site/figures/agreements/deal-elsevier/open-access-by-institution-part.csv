@@ -1,0 +1,559 @@
+agreement_id,institution,part,sector,kb_id,ror,pub_year,articles,hybrid_open_agreement,fully_open_agreement,hybrid_closed_agreement,share_open,repository_only
+els2023deal,Albert-Ludwigs-Universität Freiburg,Universitätsklinikum Freiburg,University,146,https://ror.org/0245cg223,2023,59,9,18,32,0.4576,6
+els2023deal,Albert-Ludwigs-Universität Freiburg,Universitätsklinikum Freiburg,University,146,https://ror.org/0245cg223,2024,184,81,44,59,0.6793,5
+els2023deal,Albert-Ludwigs-Universität Freiburg,Universitätsklinikum Freiburg,University,146,https://ror.org/0245cg223,2025,216,97,87,32,0.8519,1
+els2023deal,Albert-Ludwigs-Universität Freiburg,Without university hospital,University,146,https://ror.org/0245cg223,2023,56,13,10,33,0.4107,4
+els2023deal,Albert-Ludwigs-Universität Freiburg,Without university hospital,University,146,https://ror.org/0245cg223,2024,204,124,32,48,0.7647,6
+els2023deal,Albert-Ludwigs-Universität Freiburg,Without university hospital,University,146,https://ror.org/0245cg223,2025,223,152,43,28,0.8744,3
+els2023deal,Eberhard Karls Universität Tübingen,Medizinische Fakultät und Universitätsklinikum - EKU Tübingen,University,85,https://ror.org/03a1kwz48,2023,40,3,18,19,0.525,2
+els2023deal,Eberhard Karls Universität Tübingen,Medizinische Fakultät und Universitätsklinikum - EKU Tübingen,University,85,https://ror.org/03a1kwz48,2024,99,45,30,24,0.7576,1
+els2023deal,Eberhard Karls Universität Tübingen,Medizinische Fakultät und Universitätsklinikum - EKU Tübingen,University,85,https://ror.org/03a1kwz48,2025,145,44,69,32,0.7793,2
+els2023deal,Eberhard Karls Universität Tübingen,Universitätsklinik für Kinder- und Jugendmedizin Tübingen,University,85,https://ror.org/03a1kwz48,2023,3,0,1,2,0.3333,0
+els2023deal,Eberhard Karls Universität Tübingen,Universitätsklinik für Kinder- und Jugendmedizin Tübingen,University,85,https://ror.org/03a1kwz48,2024,7,5,2,0,1,0
+els2023deal,Eberhard Karls Universität Tübingen,Universitätsklinik für Kinder- und Jugendmedizin Tübingen,University,85,https://ror.org/03a1kwz48,2025,16,9,6,1,0.9375,0
+els2023deal,Eberhard Karls Universität Tübingen,Without university hospital,University,85,https://ror.org/03a1kwz48,2023,75,16,11,48,0.36,14
+els2023deal,Eberhard Karls Universität Tübingen,Without university hospital,University,85,https://ror.org/03a1kwz48,2024,246,144,64,38,0.8455,7
+els2023deal,Eberhard Karls Universität Tübingen,Without university hospital,University,85,https://ror.org/03a1kwz48,2025,300,167,83,50,0.8333,12
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Center für Maritime Logistik und Dienstleistungen (CML),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,1,0,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Center für Silizium-Photovoltaik CSP,Fraunhofer,4117,https://ror.org/05hkkdn48,2023,1,1,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Center für Silizium-Photovoltaik CSP,Fraunhofer,4117,https://ror.org/05hkkdn48,2024,2,2,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Center für Silizium-Photovoltaik CSP,Fraunhofer,4117,https://ror.org/05hkkdn48,2025,4,3,0,1,0.75,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Einrichtung Forschungsfertigung Batteriezelle FFB,Fraunhofer,4117,https://ror.org/05hkkdn48,2025,1,0,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Einrichtung für Energieinfrastrukturen und Geothermie IEG,Fraunhofer,4117,https://ror.org/05hkkdn48,2023,1,0,0,1,0,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Einrichtung für Energieinfrastrukturen und Geothermie IEG,Fraunhofer,4117,https://ror.org/05hkkdn48,2024,9,5,4,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Einrichtung für Energieinfrastrukturen und Geothermie IEG,Fraunhofer,4117,https://ror.org/05hkkdn48,2025,4,4,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Einrichtung für Individualisierte und Zellbasierte Medizintechnik (IMTE),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,1,1,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Einrichtung für Individualisierte und Zellbasierte Medizintechnik (IMTE),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,4,3,0,1,0.75,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Einrichtung für Wertstoffkreisläufe und Ressourcenstrategie IWKS,Fraunhofer,4117,https://ror.org/05hkkdn48,2023,2,1,0,1,0.5,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Einrichtung für Wertstoffkreisläufe und Ressourcenstrategie IWKS,Fraunhofer,4117,https://ror.org/05hkkdn48,2024,3,3,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Einrichtung für Wertstoffkreisläufe und Ressourcenstrategie IWKS,Fraunhofer,4117,https://ror.org/05hkkdn48,2025,5,3,1,1,0.8,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Additive Produktionstechnologien (IAPT),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,1,0,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Algorithmen und Wissenschaftliches Rechnen (SCAI),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,1,0,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Algorithmen und Wissenschaftliches Rechnen (SCAI),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,5,1,2,2,0.6,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Algorithmen und Wissenschaftliches Rechnen (SCAI),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,5,1,4,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Angewandte Festkörperphysik (IAF),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,1,0,0,1,0,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Angewandte Festkörperphysik (IAF),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,3,2,0,1,0.6667,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Angewandte Informationstechnik (FIT),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,4,3,0,1,0.75,1
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Angewandte Informationstechnik (FIT),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,20,16,1,3,0.85,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Angewandte Informationstechnik (FIT),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,16,14,1,1,0.9375,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Angewandte Optik und Feinmechanik (IOF),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,1,0,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Angewandte Optik und Feinmechanik (IOF),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,4,3,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Angewandte Polymerforschung (IAP),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,2,1,0,1,0.5,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Arbeitswirtschaft und Organisation (IAO),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,2,0,1,1,0.5,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Arbeitswirtschaft und Organisation (IAO),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,2,2,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Arbeitswirtschaft und Organisation (IAO),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,2,2,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Bauphysik (IBP),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,2,1,0,1,0.5,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Betriebsfestigkeit und Systemzuverlässigkeit (LBF),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,4,2,0,2,0.5,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Betriebsfestigkeit und Systemzuverlässigkeit (LBF),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,5,4,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Betriebsfestigkeit und Systemzuverlässigkeit (LBF),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,4,4,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Biomedizinische Technik (IBMT),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,1,0,0,1,0,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Biomedizinische Technik (IBMT),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,3,2,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Biomedizinische Technik (IBMT),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,4,0,0,4,0,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Chemische Technologie (ICT),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,1,1,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Chemische Technologie (ICT),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,3,3,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Chemische Technologie (ICT),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,5,4,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Digitale Medizin (MEVIS),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,1,1,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Digitale Medizin (MEVIS),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,1,1,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Digitale Medizin (MEVIS),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,2,2,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Elektronische Nanosysteme (ENAS),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,1,0,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Elektronische Nanosysteme (ENAS),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,5,4,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Energiewirtschaft und Energiesystemtechnik (IEE),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,6,4,1,1,0.8333,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Energiewirtschaft und Energiesystemtechnik (IEE),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,6,5,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Experimentelles Software Engineering (IESE),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,3,3,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Fabrikbetrieb und -automatisierung (IFF),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,1,1,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Fabrikbetrieb und -automatisierung (IFF),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,1,1,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Fertigungstechnik und Angewandte Materialforschung (IFAM),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,1,0,0,1,0,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Fertigungstechnik und Angewandte Materialforschung (IFAM),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,10,8,1,1,0.9,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Fertigungstechnik und Angewandte Materialforschung (IFAM),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,12,9,3,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,"Fraunhofer-Institut für Gießerei-, Composite- und Verarbeitungstechnik (IGCV)",Fraunhofer,4117,https://ror.org/05hkkdn48,2023,1,1,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,"Fraunhofer-Institut für Gießerei-, Composite- und Verarbeitungstechnik (IGCV)",Fraunhofer,4117,https://ror.org/05hkkdn48,2024,4,4,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,"Fraunhofer-Institut für Gießerei-, Composite- und Verarbeitungstechnik (IGCV)",Fraunhofer,4117,https://ror.org/05hkkdn48,2025,3,2,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Graphische Datenverarbeitung (IGD),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,1,0,0,1,0,1
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Graphische Datenverarbeitung (IGD),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,5,5,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Graphische Datenverarbeitung (IGD),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,4,3,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Grenzflächen- und Bioverfahrenstechnik (IGB),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,1,0,0,1,0,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Grenzflächen- und Bioverfahrenstechnik (IGB),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,1,0,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Grenzflächen- und Bioverfahrenstechnik (IGB),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,2,1,0,1,0.5,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Großstrukturen in der Produktionstechnik (IGP),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,1,0,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Großstrukturen in der Produktionstechnik (IGP),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,2,2,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Hochfrequenzphysik und Radartechnik (FHR),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,1,1,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Hochfrequenzphysik und Radartechnik (FHR),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,1,1,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Holzforschung - Wilhelm-Klauditz-Institut (WKI),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,4,2,1,1,0.75,1
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Holzforschung - Wilhelm-Klauditz-Institut (WKI),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,2,1,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Holzforschung - Wilhelm-Klauditz-Institut (WKI),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,6,4,2,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Integrierte Schaltungen (IIS),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,7,5,1,1,0.8571,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Integrierte Schaltungen (IIS),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,5,5,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Integrierte Systeme und Bauelementetechnologie (IISB),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,2,2,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Integrierte Systeme und Bauelementetechnologie (IISB),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,4,4,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Integrierte Systeme und Bauelementetechnologie (IISB),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,6,5,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Intelligente Analyse- und Informationssysteme (IAIS),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,1,1,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Intelligente Analyse- und Informationssysteme (IAIS),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,3,3,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Intelligente Analyse- und Informationssysteme (IAIS),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,2,2,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Keramische Technologien und Systeme (IKTS),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,5,3,1,1,0.8,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Keramische Technologien und Systeme (IKTS),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,18,10,7,1,0.9444,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Keramische Technologien und Systeme (IKTS),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,14,9,5,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,"Fraunhofer-Institut für Kommunikation, Informationsverarbeitung und Ergonomie (FKIE)",Fraunhofer,4117,https://ror.org/05hkkdn48,2023,2,1,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,"Fraunhofer-Institut für Kommunikation, Informationsverarbeitung und Ergonomie (FKIE)",Fraunhofer,4117,https://ror.org/05hkkdn48,2024,3,3,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,"Fraunhofer-Institut für Kommunikation, Informationsverarbeitung und Ergonomie (FKIE)",Fraunhofer,4117,https://ror.org/05hkkdn48,2025,3,3,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,"Fraunhofer-Institut für Kurzzeitdynamik, Ernst-Mach-Institut (EMI)",Fraunhofer,4117,https://ror.org/05hkkdn48,2023,3,1,1,1,0.6667,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,"Fraunhofer-Institut für Kurzzeitdynamik, Ernst-Mach-Institut (EMI)",Fraunhofer,4117,https://ror.org/05hkkdn48,2024,8,6,0,2,0.75,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,"Fraunhofer-Institut für Kurzzeitdynamik, Ernst-Mach-Institut (EMI)",Fraunhofer,4117,https://ror.org/05hkkdn48,2025,7,5,2,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Lasertechnik (ILT),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,1,0,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Lasertechnik (ILT),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,2,1,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Mikroelektronische Schaltungen und Systeme (IMS),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,2,0,2,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Mikrostruktur von Werkstoffen und Systemen (IMWS),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,1,0,0,1,0,1
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Mikrostruktur von Werkstoffen und Systemen (IMWS),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,2,2,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Mikrostruktur von Werkstoffen und Systemen (IMWS),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,7,5,2,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Molekularbiologie und Angewandte Oekologie (IME),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,4,2,1,1,0.75,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Molekularbiologie und Angewandte Oekologie (IME),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,10,8,1,1,0.9,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Molekularbiologie und Angewandte Oekologie (IME),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,15,11,4,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,"Fraunhofer-Institut für Nachrichtentechnik, Heinrich-Hertz-Institut (HHI)",Fraunhofer,4117,https://ror.org/05hkkdn48,2023,2,1,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,"Fraunhofer-Institut für Nachrichtentechnik, Heinrich-Hertz-Institut (HHI)",Fraunhofer,4117,https://ror.org/05hkkdn48,2024,3,3,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,"Fraunhofer-Institut für Nachrichtentechnik, Heinrich-Hertz-Institut (HHI)",Fraunhofer,4117,https://ror.org/05hkkdn48,2025,2,2,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Naturwissenschaftlich-Technische Trendanalysen (INT),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,1,1,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Naturwissenschaftlich-Technische Trendanalysen (INT),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,3,2,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Offene Kommunikationssysteme (FOKUS),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,1,1,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,"Fraunhofer-Institut für Optronik, Systemtechnik und Bildauswertung IOSB",Fraunhofer,4117,https://ror.org/05hkkdn48,2023,2,0,1,1,0.5,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,"Fraunhofer-Institut für Optronik, Systemtechnik und Bildauswertung IOSB",Fraunhofer,4117,https://ror.org/05hkkdn48,2024,3,1,2,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,"Fraunhofer-Institut für Optronik, Systemtechnik und Bildauswertung IOSB",Fraunhofer,4117,https://ror.org/05hkkdn48,2025,4,2,2,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,"Fraunhofer-Institut für Organische Elektronik, Elektronenstrahl- und Plasmatechnik (FEP)",Fraunhofer,4117,https://ror.org/05hkkdn48,2023,3,3,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,"Fraunhofer-Institut für Organische Elektronik, Elektronenstrahl- und Plasmatechnik (FEP)",Fraunhofer,4117,https://ror.org/05hkkdn48,2024,2,1,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,"Fraunhofer-Institut für Organische Elektronik, Elektronenstrahl- und Plasmatechnik (FEP)",Fraunhofer,4117,https://ror.org/05hkkdn48,2025,5,4,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Photonische Mikrosysteme (IPMS),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,4,1,2,1,0.75,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Photonische Mikrosysteme (IPMS),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,2,1,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Photonische Mikrosysteme (IPMS),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,3,3,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Physikalische Messtechnik (IPM),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,1,0,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Physikalische Messtechnik (IPM),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,2,1,0,1,0.5,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Produktionsanlagen und Konstruktionstechnik (IPK),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,2,1,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Produktionsanlagen und Konstruktionstechnik (IPK),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,1,1,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Produktionstechnik und Automatisierung IPA,Fraunhofer,4117,https://ror.org/05hkkdn48,2023,1,1,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Produktionstechnik und Automatisierung IPA,Fraunhofer,4117,https://ror.org/05hkkdn48,2024,9,6,3,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Produktionstechnik und Automatisierung IPA,Fraunhofer,4117,https://ror.org/05hkkdn48,2025,12,7,5,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Produktionstechnologie (IPT),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,1,0,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Produktionstechnologie (IPT),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,6,4,1,1,0.8333,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Produktionstechnologie (IPT),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,8,5,1,2,0.75,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Schicht- und Oberflächentechnik (IST),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,1,1,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Schicht- und Oberflächentechnik (IST),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,5,5,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Schicht- und Oberflächentechnik (IST),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,1,1,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Sichere Informationstechnologie (SIT),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,1,1,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Sichere Informationstechnologie (SIT),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,1,1,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Sichere Informationstechnologie (SIT),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,1,1,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Silicatforschung (ISC),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,3,0,1,2,0.3333,1
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Silicatforschung (ISC),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,5,2,1,2,0.6,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Siliziumtechnologie (ISIT),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,1,0,0,1,0,1
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Siliziumtechnologie (ISIT),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,1,1,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Software- und Systemtechnik (ISST),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,2,2,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Software- und Systemtechnik (ISST),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,1,1,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Solare Energiesysteme (ISE),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,11,5,3,3,0.7273,1
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Solare Energiesysteme (ISE),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,37,29,7,1,0.973,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Solare Energiesysteme (ISE),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,45,40,5,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für System- und Innovationsforschung (ISI),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,12,6,3,3,0.75,1
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für System- und Innovationsforschung (ISI),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,38,26,10,2,0.9474,1
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für System- und Innovationsforschung (ISI),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,33,24,9,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Techno- und Wirtschaftsmathematik (ITWM),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,3,2,0,1,0.6667,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Techno- und Wirtschaftsmathematik (ITWM),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,14,11,2,1,0.9286,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Techno- und Wirtschaftsmathematik (ITWM),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,14,11,2,1,0.9286,1
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Toxikologie und Experimentelle Medizin (ITEM),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,11,0,0,11,0,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Toxikologie und Experimentelle Medizin (ITEM),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,14,4,1,9,0.3571,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Toxikologie und Experimentelle Medizin (ITEM),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,18,4,1,13,0.2778,1
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Translationale Medizin und Pharmakologie ITMP,Fraunhofer,4117,https://ror.org/05hkkdn48,2023,11,3,3,5,0.5455,1
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Translationale Medizin und Pharmakologie ITMP,Fraunhofer,4117,https://ror.org/05hkkdn48,2024,25,15,6,4,0.84,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Translationale Medizin und Pharmakologie ITMP,Fraunhofer,4117,https://ror.org/05hkkdn48,2025,27,13,9,5,0.8148,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,"Fraunhofer-Institut für Umwelt-, Sicherheits- und Energietechnik (UMSICHT)",Fraunhofer,4117,https://ror.org/05hkkdn48,2023,6,3,1,2,0.6667,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,"Fraunhofer-Institut für Umwelt-, Sicherheits- und Energietechnik (UMSICHT)",Fraunhofer,4117,https://ror.org/05hkkdn48,2024,5,5,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,"Fraunhofer-Institut für Umwelt-, Sicherheits- und Energietechnik (UMSICHT)",Fraunhofer,4117,https://ror.org/05hkkdn48,2025,9,6,1,2,0.7778,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Verfahrenstechnik und Verpackung (IVV),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,2,1,0,1,0.5,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Verfahrenstechnik und Verpackung (IVV),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,7,4,3,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Verfahrenstechnik und Verpackung (IVV),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,17,10,5,2,0.8824,1
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Verkehrs- und Infrastruktursysteme (IVI),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,1,1,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Verkehrs- und Infrastruktursysteme (IVI),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,1,0,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Verkehrs- und Infrastruktursysteme (IVI),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,1,0,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Werkstoff- und Strahltechnik (IWS),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,9,7,1,1,0.8889,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Werkstoff- und Strahltechnik (IWS),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,6,4,2,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Werkstoffmechanik (IWM),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,2,0,1,1,0.5,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Werkstoffmechanik (IWM),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,12,10,1,1,0.9167,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Werkstoffmechanik (IWM),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,21,18,2,1,0.9524,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Werkzeugmaschinen und Umformtechnik (IWU),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,5,4,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Werkzeugmaschinen und Umformtechnik (IWU),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,2,1,0,1,0.5,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Windenergiesysteme (IWES),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,1,1,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Windenergiesysteme (IWES),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,2,1,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Windenergiesysteme (IWES),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,6,5,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Zelltherapie und Immunologie (IZI),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,1,1,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Zelltherapie und Immunologie (IZI),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,4,1,1,2,0.5,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Zelltherapie und Immunologie (IZI),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,6,2,1,3,0.5,1
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Zerstörungsfreie Prüfverfahren (IZFP),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,2,2,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Zerstörungsfreie Prüfverfahren (IZFP),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,3,3,0,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Zuverlässigkeit und Mikrointegration,Fraunhofer,4117,https://ror.org/05hkkdn48,2023,1,0,0,1,0,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Institut für Zuverlässigkeit und Mikrointegration,Fraunhofer,4117,https://ror.org/05hkkdn48,2025,3,1,1,1,0.6667,1
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Verbund Mikroelektronik,Fraunhofer,4117,https://ror.org/05hkkdn48,2024,1,0,1,0,1,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,Fraunhofer-Zentrum für Internationales Management und Wissensökonomie (IMW),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,2,0,0,2,0,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,NA (no institute given),Fraunhofer,4117,https://ror.org/05hkkdn48,2023,6,3,1,2,0.6667,0
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,NA (no institute given),Fraunhofer,4117,https://ror.org/05hkkdn48,2024,29,15,9,5,0.8276,1
+els2023deal,Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.,NA (no institute given),Fraunhofer,4117,https://ror.org/05hkkdn48,2025,36,16,18,2,0.9444,0
+els2023deal,Friedrich-Alexander-Universität Erlangen-Nürnberg,Universitätsklinikum Erlangen,University,151,https://ror.org/00f7hpc57,2023,36,7,8,21,0.4167,0
+els2023deal,Friedrich-Alexander-Universität Erlangen-Nürnberg,Universitätsklinikum Erlangen,University,151,https://ror.org/00f7hpc57,2024,96,41,23,32,0.6667,1
+els2023deal,Friedrich-Alexander-Universität Erlangen-Nürnberg,Universitätsklinikum Erlangen,University,151,https://ror.org/00f7hpc57,2025,124,46,41,37,0.7016,0
+els2023deal,Friedrich-Alexander-Universität Erlangen-Nürnberg,Without university hospital,University,151,https://ror.org/00f7hpc57,2023,89,12,12,65,0.2697,11
+els2023deal,Friedrich-Alexander-Universität Erlangen-Nürnberg,Without university hospital,University,151,https://ror.org/00f7hpc57,2024,322,209,48,65,0.7981,4
+els2023deal,Friedrich-Alexander-Universität Erlangen-Nürnberg,Without university hospital,University,151,https://ror.org/00f7hpc57,2025,346,223,73,50,0.8555,5
+els2023deal,Friedrich-Schiller-Universität Jena,Universitätsklinikum Jena (UKJ),University,122,https://ror.org/05qpz1x62,2023,35,8,7,20,0.4286,2
+els2023deal,Friedrich-Schiller-Universität Jena,Universitätsklinikum Jena (UKJ),University,122,https://ror.org/05qpz1x62,2024,107,38,35,34,0.6822,1
+els2023deal,Friedrich-Schiller-Universität Jena,Universitätsklinikum Jena (UKJ),University,122,https://ror.org/05qpz1x62,2025,125,47,36,42,0.664,1
+els2023deal,Friedrich-Schiller-Universität Jena,Without university hospital,University,122,https://ror.org/05qpz1x62,2023,43,27,6,10,0.7674,2
+els2023deal,Friedrich-Schiller-Universität Jena,Without university hospital,University,122,https://ror.org/05qpz1x62,2024,123,82,23,18,0.8537,2
+els2023deal,Friedrich-Schiller-Universität Jena,Without university hospital,University,122,https://ror.org/05qpz1x62,2025,142,93,28,21,0.8521,1
+els2023deal,Georg-August-Universität Göttingen,Universitätsmedizin Göttingen - GAU Göttingen,University,142,https://ror.org/01y9bpm73,2023,33,3,9,21,0.3636,16
+els2023deal,Georg-August-Universität Göttingen,Universitätsmedizin Göttingen - GAU Göttingen,University,142,https://ror.org/01y9bpm73,2024,99,44,33,22,0.7778,9
+els2023deal,Georg-August-Universität Göttingen,Universitätsmedizin Göttingen - GAU Göttingen,University,142,https://ror.org/01y9bpm73,2025,113,63,30,20,0.823,8
+els2023deal,Georg-August-Universität Göttingen,Without university hospital,University,142,https://ror.org/01y9bpm73,2023,46,6,8,32,0.3043,29
+els2023deal,Georg-August-Universität Göttingen,Without university hospital,University,142,https://ror.org/01y9bpm73,2024,212,129,50,33,0.8443,21
+els2023deal,Georg-August-Universität Göttingen,Without university hospital,University,142,https://ror.org/01y9bpm73,2025,216,135,55,26,0.8796,19
+els2023deal,Goethe-Universität Frankfurt am Main,Universitätsklinikum Frankfurt,University,149,https://ror.org/04cvxnb49,2023,25,4,6,15,0.4,2
+els2023deal,Goethe-Universität Frankfurt am Main,Universitätsklinikum Frankfurt,University,149,https://ror.org/04cvxnb49,2024,117,50,39,28,0.7607,0
+els2023deal,Goethe-Universität Frankfurt am Main,Universitätsklinikum Frankfurt,University,149,https://ror.org/04cvxnb49,2025,129,42,38,49,0.6202,0
+els2023deal,Goethe-Universität Frankfurt am Main,Without university hospital,University,149,https://ror.org/04cvxnb49,2023,53,10,10,33,0.3774,9
+els2023deal,Goethe-Universität Frankfurt am Main,Without university hospital,University,149,https://ror.org/04cvxnb49,2024,188,107,37,44,0.766,4
+els2023deal,Goethe-Universität Frankfurt am Main,Without university hospital,University,149,https://ror.org/04cvxnb49,2025,194,117,40,37,0.8093,4
+els2023deal,Heinrich-Heine-Universität Düsseldorf,Medizinische Fakultät/Universitätsklinikum Düsseldorf - HHU Düsseldorf,University,156,https://ror.org/024z2rq82,2023,25,5,5,15,0.4,1
+els2023deal,Heinrich-Heine-Universität Düsseldorf,Medizinische Fakultät/Universitätsklinikum Düsseldorf - HHU Düsseldorf,University,156,https://ror.org/024z2rq82,2024,80,31,24,25,0.6875,1
+els2023deal,Heinrich-Heine-Universität Düsseldorf,Medizinische Fakultät/Universitätsklinikum Düsseldorf - HHU Düsseldorf,University,156,https://ror.org/024z2rq82,2025,88,35,29,24,0.7273,0
+els2023deal,Heinrich-Heine-Universität Düsseldorf,Without university hospital,University,156,https://ror.org/024z2rq82,2023,41,6,5,30,0.2683,4
+els2023deal,Heinrich-Heine-Universität Düsseldorf,Without university hospital,University,156,https://ror.org/024z2rq82,2024,132,74,26,32,0.7576,3
+els2023deal,Heinrich-Heine-Universität Düsseldorf,Without university hospital,University,156,https://ror.org/024z2rq82,2025,155,75,37,43,0.7226,4
+els2023deal,Johannes Gutenberg-Universität Mainz,FB 04: Universitätsmedizin der Johannes Gutenberg-Universität Mainz,University,106,https://ror.org/023b0x485,2023,64,16,17,31,0.5156,0
+els2023deal,Johannes Gutenberg-Universität Mainz,FB 04: Universitätsmedizin der Johannes Gutenberg-Universität Mainz,University,106,https://ror.org/023b0x485,2024,171,54,59,58,0.6608,4
+els2023deal,Johannes Gutenberg-Universität Mainz,FB 04: Universitätsmedizin der Johannes Gutenberg-Universität Mainz,University,106,https://ror.org/023b0x485,2025,170,71,56,43,0.7471,1
+els2023deal,Johannes Gutenberg-Universität Mainz,Without university hospital,University,106,https://ror.org/023b0x485,2023,33,21,5,7,0.7879,2
+els2023deal,Johannes Gutenberg-Universität Mainz,Without university hospital,University,106,https://ror.org/023b0x485,2024,84,52,8,24,0.7143,2
+els2023deal,Johannes Gutenberg-Universität Mainz,Without university hospital,University,106,https://ror.org/023b0x485,2025,101,61,18,22,0.7822,4
+els2023deal,Julius-Maximilians-Universität Würzburg,Universitätsklinikum Würzburg - JMU Würzburg,University,79,https://ror.org/00fbnyb24,2023,32,6,12,14,0.5625,0
+els2023deal,Julius-Maximilians-Universität Würzburg,Universitätsklinikum Würzburg - JMU Würzburg,University,79,https://ror.org/00fbnyb24,2024,91,38,34,19,0.7912,0
+els2023deal,Julius-Maximilians-Universität Würzburg,Universitätsklinikum Würzburg - JMU Würzburg,University,79,https://ror.org/00fbnyb24,2025,100,41,34,25,0.75,0
+els2023deal,Julius-Maximilians-Universität Würzburg,Without university hospital,University,79,https://ror.org/00fbnyb24,2023,36,6,10,20,0.4444,8
+els2023deal,Julius-Maximilians-Universität Würzburg,Without university hospital,University,79,https://ror.org/00fbnyb24,2024,118,64,33,21,0.822,3
+els2023deal,Julius-Maximilians-Universität Würzburg,Without university hospital,University,79,https://ror.org/00fbnyb24,2025,116,66,38,12,0.8966,1
+els2023deal,Ludwig-Maximilians-Universität München (LMU),LMU Klinikum,University,101,https://ror.org/05591te55,2023,68,6,12,50,0.2647,1
+els2023deal,Ludwig-Maximilians-Universität München (LMU),LMU Klinikum,University,101,https://ror.org/05591te55,2024,270,111,78,81,0.7,3
+els2023deal,Ludwig-Maximilians-Universität München (LMU),LMU Klinikum,University,101,https://ror.org/05591te55,2025,250,104,73,73,0.708,1
+els2023deal,Ludwig-Maximilians-Universität München (LMU),Without university hospital,University,101,https://ror.org/05591te55,2023,110,23,18,69,0.3727,9
+els2023deal,Ludwig-Maximilians-Universität München (LMU),Without university hospital,University,101,https://ror.org/05591te55,2024,324,175,66,83,0.7438,16
+els2023deal,Ludwig-Maximilians-Universität München (LMU),Without university hospital,University,101,https://ror.org/05591te55,2025,339,197,80,62,0.8171,8
+els2023deal,Martin-Luther-Universität Halle-Wittenberg,Universitätsklinikum Halle (Saale),University,138,https://ror.org/05gqaka33,2023,5,0,0,5,0,0
+els2023deal,Martin-Luther-Universität Halle-Wittenberg,Universitätsklinikum Halle (Saale),University,138,https://ror.org/05gqaka33,2024,25,3,3,19,0.24,1
+els2023deal,Martin-Luther-Universität Halle-Wittenberg,Universitätsklinikum Halle (Saale),University,138,https://ror.org/05gqaka33,2025,23,9,3,11,0.5217,0
+els2023deal,Martin-Luther-Universität Halle-Wittenberg,Without university hospital,University,138,https://ror.org/05gqaka33,2023,40,23,7,10,0.75,1
+els2023deal,Martin-Luther-Universität Halle-Wittenberg,Without university hospital,University,138,https://ror.org/05gqaka33,2024,108,63,29,16,0.8519,1
+els2023deal,Martin-Luther-Universität Halle-Wittenberg,Without university hospital,University,138,https://ror.org/05gqaka33,2025,93,53,22,18,0.8065,1
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Center for Systems Biology Dresden,Max Planck,3990,https://ror.org/01hhn8329,2023,4,2,0,2,0.5,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Center for Systems Biology Dresden,Max Planck,3990,https://ror.org/01hhn8329,2024,2,1,0,1,0.5,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Center for Systems Biology Dresden,Max Planck,3990,https://ror.org/01hhn8329,2025,4,3,0,1,0.75,1
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Ernst Strüngmann Institut (ESI) for Neuroscience in Cooperation with Max Planck Society,Max Planck,3990,https://ror.org/01hhn8329,2023,4,1,2,1,0.75,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Ernst Strüngmann Institut (ESI) for Neuroscience in Cooperation with Max Planck Society,Max Planck,3990,https://ror.org/01hhn8329,2024,6,4,2,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Ernst Strüngmann Institut (ESI) for Neuroscience in Cooperation with Max Planck Society,Max Planck,3990,https://ror.org/01hhn8329,2025,7,1,6,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Forschungsgruppe Soziale Neurowissenschaften,Max Planck,3990,https://ror.org/01hhn8329,2024,2,1,1,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Friedrich-Miescher-Laboratorium für biologische Arbeitsgruppen in der Max-Planck-Gesellschaft,Max Planck,3990,https://ror.org/01hhn8329,2025,2,1,1,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Fritz-Haber-Institut der Max-Planck-Gesellschaft (FHI),Max Planck,3990,https://ror.org/01hhn8329,2023,3,0,0,3,0,1
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Fritz-Haber-Institut der Max-Planck-Gesellschaft (FHI),Max Planck,3990,https://ror.org/01hhn8329,2024,3,2,0,1,0.6667,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Fritz-Haber-Institut der Max-Planck-Gesellschaft (FHI),Max Planck,3990,https://ror.org/01hhn8329,2025,5,4,1,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max Planck Computing and Data Facility (MPCDF),Max Planck,3990,https://ror.org/01hhn8329,2024,2,2,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max Planck Computing and Data Facility (MPCDF),Max Planck,3990,https://ror.org/01hhn8329,2025,1,1,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Forschungsstelle für Neurogenetik,Max Planck,3990,https://ror.org/01hhn8329,2025,1,0,1,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Forschungsstelle für die Wissenschaft der Pathogene,Max Planck,3990,https://ror.org/01hhn8329,2024,1,0,0,1,0,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Astronomie (MPIA),Max Planck,3990,https://ror.org/01hhn8329,2023,1,1,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Astronomie (MPIA),Max Planck,3990,https://ror.org/01hhn8329,2024,1,1,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Bildungsforschung,Max Planck,3990,https://ror.org/01hhn8329,2023,9,5,1,3,0.6667,3
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Bildungsforschung,Max Planck,3990,https://ror.org/01hhn8329,2024,19,13,3,3,0.8421,1
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Bildungsforschung,Max Planck,3990,https://ror.org/01hhn8329,2025,17,13,2,2,0.8824,2
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Biochemie (MPIB),Max Planck,3990,https://ror.org/01hhn8329,2023,7,2,4,1,0.8571,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Biochemie (MPIB),Max Planck,3990,https://ror.org/01hhn8329,2024,11,9,0,2,0.8182,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Biochemie (MPIB),Max Planck,3990,https://ror.org/01hhn8329,2025,14,8,4,2,0.8571,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Biogeochemie (MPI-BGC),Max Planck,3990,https://ror.org/01hhn8329,2023,3,3,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Biogeochemie (MPI-BGC),Max Planck,3990,https://ror.org/01hhn8329,2024,8,7,1,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Biogeochemie (MPI-BGC),Max Planck,3990,https://ror.org/01hhn8329,2025,3,3,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Biologie Tübingen,Max Planck,3990,https://ror.org/01hhn8329,2024,7,6,0,1,0.8571,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Biologie Tübingen,Max Planck,3990,https://ror.org/01hhn8329,2025,12,7,2,3,0.75,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Biologie des Alterns,Max Planck,3990,https://ror.org/01hhn8329,2023,3,1,0,2,0.3333,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Biologie des Alterns,Max Planck,3990,https://ror.org/01hhn8329,2024,4,2,1,1,0.75,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Biologie des Alterns,Max Planck,3990,https://ror.org/01hhn8329,2025,3,2,0,1,0.6667,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Biophysik,Max Planck,3990,https://ror.org/01hhn8329,2023,1,0,0,1,0,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Biophysik,Max Planck,3990,https://ror.org/01hhn8329,2024,20,8,0,12,0.4,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Biophysik,Max Planck,3990,https://ror.org/01hhn8329,2025,11,8,2,1,0.9091,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Chemie (Otto-Hahn-Institut),Max Planck,3990,https://ror.org/01hhn8329,2023,3,1,0,2,0.3333,1
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Chemie (Otto-Hahn-Institut),Max Planck,3990,https://ror.org/01hhn8329,2024,5,3,0,2,0.6,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Chemie (Otto-Hahn-Institut),Max Planck,3990,https://ror.org/01hhn8329,2025,6,5,0,1,0.8333,1
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Chemische Energiekonversion (CEC),Max Planck,3990,https://ror.org/01hhn8329,2023,2,1,0,1,0.5,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Chemische Energiekonversion (CEC),Max Planck,3990,https://ror.org/01hhn8329,2024,5,3,0,2,0.6,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Chemische Energiekonversion (CEC),Max Planck,3990,https://ror.org/01hhn8329,2025,5,4,0,1,0.8,1
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Chemische Physik fester Stoffe (MPI CPfS),Max Planck,3990,https://ror.org/01hhn8329,2023,1,1,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Chemische Physik fester Stoffe (MPI CPfS),Max Planck,3990,https://ror.org/01hhn8329,2024,4,2,1,1,0.75,1
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Chemische Physik fester Stoffe (MPI CPfS),Max Planck,3990,https://ror.org/01hhn8329,2025,6,2,0,4,0.3333,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Dynamik komplexer technischer Systeme,Max Planck,3990,https://ror.org/01hhn8329,2023,7,5,0,2,0.7143,1
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Dynamik komplexer technischer Systeme,Max Planck,3990,https://ror.org/01hhn8329,2024,21,18,3,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Dynamik komplexer technischer Systeme,Max Planck,3990,https://ror.org/01hhn8329,2025,24,18,5,1,0.9583,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Dynamik und Selbstorganisation (MPIDS),Max Planck,3990,https://ror.org/01hhn8329,2023,1,0,0,1,0,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Dynamik und Selbstorganisation (MPIDS),Max Planck,3990,https://ror.org/01hhn8329,2024,5,1,2,2,0.6,1
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Dynamik und Selbstorganisation (MPIDS),Max Planck,3990,https://ror.org/01hhn8329,2025,5,4,0,1,0.8,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Evolutionsbiologie,Max Planck,3990,https://ror.org/01hhn8329,2023,2,2,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Evolutionsbiologie,Max Planck,3990,https://ror.org/01hhn8329,2024,7,4,0,3,0.5714,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Evolutionsbiologie,Max Planck,3990,https://ror.org/01hhn8329,2025,7,5,1,1,0.8571,1
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Festkörperforschung (MPI-FKF),Max Planck,3990,https://ror.org/01hhn8329,2023,1,0,0,1,0,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Festkörperforschung (MPI-FKF),Max Planck,3990,https://ror.org/01hhn8329,2024,5,2,1,2,0.6,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Festkörperforschung (MPI-FKF),Max Planck,3990,https://ror.org/01hhn8329,2025,5,2,0,3,0.4,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Geoanthropologie,Max Planck,3990,https://ror.org/01hhn8329,2023,5,1,0,4,0.2,2
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Geoanthropologie,Max Planck,3990,https://ror.org/01hhn8329,2024,15,7,5,3,0.8,2
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Geoanthropologie,Max Planck,3990,https://ror.org/01hhn8329,2025,17,6,8,3,0.8235,1
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Gravitationsphysik (Albert-Einstein-Institut),Max Planck,3990,https://ror.org/01hhn8329,2023,1,0,0,1,0,1
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Gravitationsphysik (Albert-Einstein-Institut),Max Planck,3990,https://ror.org/01hhn8329,2024,1,1,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Herz- und Lungenforschung,Max Planck,3990,https://ror.org/01hhn8329,2024,2,2,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Herz- und Lungenforschung,Max Planck,3990,https://ror.org/01hhn8329,2025,9,7,1,1,0.8889,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Hirnforschung,Max Planck,3990,https://ror.org/01hhn8329,2023,3,1,1,1,0.6667,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Hirnforschung,Max Planck,3990,https://ror.org/01hhn8329,2024,4,3,0,1,0.75,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Hirnforschung,Max Planck,3990,https://ror.org/01hhn8329,2025,3,1,2,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Immunbiologie und Epigenetik,Max Planck,3990,https://ror.org/01hhn8329,2023,3,1,2,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Immunbiologie und Epigenetik,Max Planck,3990,https://ror.org/01hhn8329,2024,11,7,3,1,0.9091,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Immunbiologie und Epigenetik,Max Planck,3990,https://ror.org/01hhn8329,2025,2,0,1,1,0.5,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Infektionsbiologie,Max Planck,3990,https://ror.org/01hhn8329,2023,1,0,0,1,0,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Infektionsbiologie,Max Planck,3990,https://ror.org/01hhn8329,2024,2,0,1,1,0.5,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Infektionsbiologie,Max Planck,3990,https://ror.org/01hhn8329,2025,5,1,2,2,0.6,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Informatik,Max Planck,3990,https://ror.org/01hhn8329,2024,4,1,1,2,0.5,1
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Informatik,Max Planck,3990,https://ror.org/01hhn8329,2025,1,0,0,1,0,1
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Innovation und Wettbewerb,Max Planck,3990,https://ror.org/01hhn8329,2023,1,1,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Innovation und Wettbewerb,Max Planck,3990,https://ror.org/01hhn8329,2024,2,2,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Innovation und Wettbewerb,Max Planck,3990,https://ror.org/01hhn8329,2025,3,3,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Intelligente Systeme,Max Planck,3990,https://ror.org/01hhn8329,2023,1,1,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Intelligente Systeme,Max Planck,3990,https://ror.org/01hhn8329,2024,9,5,1,3,0.6667,1
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Intelligente Systeme,Max Planck,3990,https://ror.org/01hhn8329,2025,10,6,3,1,0.9,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Kernphysik,Max Planck,3990,https://ror.org/01hhn8329,2023,3,2,0,1,0.6667,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Kernphysik,Max Planck,3990,https://ror.org/01hhn8329,2024,3,3,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Kernphysik,Max Planck,3990,https://ror.org/01hhn8329,2025,2,2,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Kognitions- und Neurowissenschaften,Max Planck,3990,https://ror.org/01hhn8329,2023,6,1,4,1,0.8333,1
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Kognitions- und Neurowissenschaften,Max Planck,3990,https://ror.org/01hhn8329,2024,27,11,10,6,0.7778,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Kognitions- und Neurowissenschaften,Max Planck,3990,https://ror.org/01hhn8329,2025,38,14,19,5,0.8684,1
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Kohlenforschung,Max Planck,3990,https://ror.org/01hhn8329,2024,2,2,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Kohlenforschung,Max Planck,3990,https://ror.org/01hhn8329,2025,3,3,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Kolloid- und Grenzflächenforschung,Max Planck,3990,https://ror.org/01hhn8329,2023,1,0,0,1,0,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Kolloid- und Grenzflächenforschung,Max Planck,3990,https://ror.org/01hhn8329,2024,17,11,0,6,0.6471,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Kolloid- und Grenzflächenforschung,Max Planck,3990,https://ror.org/01hhn8329,2025,9,4,2,3,0.6667,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Marine Mikrobiologie,Max Planck,3990,https://ror.org/01hhn8329,2024,4,3,0,1,0.75,1
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Marine Mikrobiologie,Max Planck,3990,https://ror.org/01hhn8329,2025,1,1,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Mathematik,Max Planck,3990,https://ror.org/01hhn8329,2023,2,1,0,1,0.5,1
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Mathematik,Max Planck,3990,https://ror.org/01hhn8329,2024,6,4,0,2,0.6667,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Mathematik,Max Planck,3990,https://ror.org/01hhn8329,2025,7,3,0,4,0.4286,3
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Mathematik in den Naturwissenschaften (MIS),Max Planck,3990,https://ror.org/01hhn8329,2023,3,2,0,1,0.6667,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Mathematik in den Naturwissenschaften (MIS),Max Planck,3990,https://ror.org/01hhn8329,2024,11,7,0,4,0.6364,1
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Mathematik in den Naturwissenschaften (MIS),Max Planck,3990,https://ror.org/01hhn8329,2025,8,7,0,1,0.875,1
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Meteorologie (MPI-M),Max Planck,3990,https://ror.org/01hhn8329,2024,3,2,1,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Meteorologie (MPI-M),Max Planck,3990,https://ror.org/01hhn8329,2025,2,2,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Mikrostrukturphysik,Max Planck,3990,https://ror.org/01hhn8329,2024,3,2,0,1,0.6667,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Mikrostrukturphysik,Max Planck,3990,https://ror.org/01hhn8329,2025,1,0,0,1,0,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Multidisziplinäre Naturwissenschaften,Max Planck,3990,https://ror.org/01hhn8329,2023,1,0,1,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Multidisziplinäre Naturwissenschaften,Max Planck,3990,https://ror.org/01hhn8329,2024,4,3,1,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Multidisziplinäre Naturwissenschaften,Max Planck,3990,https://ror.org/01hhn8329,2025,1,1,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Nachhaltige Materialien GmbH,Max Planck,3990,https://ror.org/01hhn8329,2023,9,2,2,5,0.4444,3
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Nachhaltige Materialien GmbH,Max Planck,3990,https://ror.org/01hhn8329,2024,23,15,5,3,0.8696,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Nachhaltige Materialien GmbH,Max Planck,3990,https://ror.org/01hhn8329,2025,45,33,5,7,0.8444,4
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Neurobiologie des Verhaltens – caesar,Max Planck,3990,https://ror.org/01hhn8329,2023,1,1,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Neurobiologie des Verhaltens – caesar,Max Planck,3990,https://ror.org/01hhn8329,2024,3,2,1,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Neurobiologie des Verhaltens – caesar,Max Planck,3990,https://ror.org/01hhn8329,2025,3,2,1,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Pflanzenzüchtungsforschung (MPI-PZ),Max Planck,3990,https://ror.org/01hhn8329,2023,1,1,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Pflanzenzüchtungsforschung (MPI-PZ),Max Planck,3990,https://ror.org/01hhn8329,2024,10,8,0,2,0.8,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Pflanzenzüchtungsforschung (MPI-PZ),Max Planck,3990,https://ror.org/01hhn8329,2025,6,1,3,2,0.6667,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Physik (Werner-Heisenberg-Institut),Max Planck,3990,https://ror.org/01hhn8329,2024,6,3,0,3,0.5,2
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Physik (Werner-Heisenberg-Institut),Max Planck,3990,https://ror.org/01hhn8329,2025,4,3,0,1,0.75,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Physik komplexer Systeme,Max Planck,3990,https://ror.org/01hhn8329,2023,1,0,0,1,0,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Physik komplexer Systeme,Max Planck,3990,https://ror.org/01hhn8329,2024,3,0,0,3,0,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Physik komplexer Systeme,Max Planck,3990,https://ror.org/01hhn8329,2025,1,1,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Plasmaphysik (IPP),Max Planck,3990,https://ror.org/01hhn8329,2023,12,6,4,2,0.8333,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Plasmaphysik (IPP),Max Planck,3990,https://ror.org/01hhn8329,2024,28,12,15,1,0.9643,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Plasmaphysik (IPP),Max Planck,3990,https://ror.org/01hhn8329,2025,48,33,10,5,0.8958,2
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Polymerforschung,Max Planck,3990,https://ror.org/01hhn8329,2023,2,0,0,2,0,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Polymerforschung,Max Planck,3990,https://ror.org/01hhn8329,2024,9,3,1,5,0.4444,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Polymerforschung,Max Planck,3990,https://ror.org/01hhn8329,2025,11,6,1,4,0.6364,1
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Psychiatrie,Max Planck,3990,https://ror.org/01hhn8329,2023,6,1,2,3,0.5,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Psychiatrie,Max Planck,3990,https://ror.org/01hhn8329,2024,17,5,10,2,0.8824,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Psychiatrie,Max Planck,3990,https://ror.org/01hhn8329,2025,12,4,6,2,0.8333,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Quantenoptik (MPQ),Max Planck,3990,https://ror.org/01hhn8329,2024,1,0,1,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Radioastronomie,Max Planck,3990,https://ror.org/01hhn8329,2025,1,1,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Rechtsgeschichte und Rechtstheorie,Max Planck,3990,https://ror.org/01hhn8329,2025,1,0,0,1,0,1
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Sicherheit und Privatsphäre (MPI-SP),Max Planck,3990,https://ror.org/01hhn8329,2024,2,1,1,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Sicherheit und Privatsphäre (MPI-SP),Max Planck,3990,https://ror.org/01hhn8329,2025,2,1,0,1,0.5,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Softwaresysteme,Max Planck,3990,https://ror.org/01hhn8329,2023,2,1,0,1,0.5,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Softwaresysteme,Max Planck,3990,https://ror.org/01hhn8329,2024,3,3,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Softwaresysteme,Max Planck,3990,https://ror.org/01hhn8329,2025,1,1,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Sonnensystemforschung (MPS),Max Planck,3990,https://ror.org/01hhn8329,2023,5,4,0,1,0.8,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Sonnensystemforschung (MPS),Max Planck,3990,https://ror.org/01hhn8329,2024,7,6,0,1,0.8571,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Sonnensystemforschung (MPS),Max Planck,3990,https://ror.org/01hhn8329,2025,12,11,0,1,0.9167,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Sozialrecht und Sozialpolitik,Max Planck,3990,https://ror.org/01hhn8329,2024,1,1,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Sozialrecht und Sozialpolitik,Max Planck,3990,https://ror.org/01hhn8329,2025,1,1,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Steuerrecht und Öffentliche Finanzen,Max Planck,3990,https://ror.org/01hhn8329,2023,2,2,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Steuerrecht und Öffentliche Finanzen,Max Planck,3990,https://ror.org/01hhn8329,2024,2,2,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Steuerrecht und Öffentliche Finanzen,Max Planck,3990,https://ror.org/01hhn8329,2025,4,3,1,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Stoffwechselforschung,Max Planck,3990,https://ror.org/01hhn8329,2023,3,0,3,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Stoffwechselforschung,Max Planck,3990,https://ror.org/01hhn8329,2024,2,0,1,1,0.5,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Stoffwechselforschung,Max Planck,3990,https://ror.org/01hhn8329,2025,6,2,2,2,0.6667,1
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Struktur und Dynamik der Materie (MPSD),Max Planck,3990,https://ror.org/01hhn8329,2025,1,1,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Verhaltensbiologie,Max Planck,3990,https://ror.org/01hhn8329,2023,2,2,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Verhaltensbiologie,Max Planck,3990,https://ror.org/01hhn8329,2024,11,7,3,1,0.9091,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Verhaltensbiologie,Max Planck,3990,https://ror.org/01hhn8329,2025,19,16,1,2,0.8947,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Verhaltensökonomik,Max Planck,3990,https://ror.org/01hhn8329,2023,4,4,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Verhaltensökonomik,Max Planck,3990,https://ror.org/01hhn8329,2024,12,10,2,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Verhaltensökonomik,Max Planck,3990,https://ror.org/01hhn8329,2025,3,3,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Wissenschaftsgeschichte (MPIWG),Max Planck,3990,https://ror.org/01hhn8329,2023,1,0,0,1,0,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Wissenschaftsgeschichte (MPIWG),Max Planck,3990,https://ror.org/01hhn8329,2024,2,2,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für Wissenschaftsgeschichte (MPIWG),Max Planck,3990,https://ror.org/01hhn8329,2025,2,1,0,1,0.5,1
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für biologische Kybernetik,Max Planck,3990,https://ror.org/01hhn8329,2023,5,2,2,1,0.8,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für biologische Kybernetik,Max Planck,3990,https://ror.org/01hhn8329,2024,7,5,0,2,0.7143,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für biologische Kybernetik,Max Planck,3990,https://ror.org/01hhn8329,2025,6,1,5,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für chemische Ökologie,Max Planck,3990,https://ror.org/01hhn8329,2023,5,2,1,2,0.6,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für chemische Ökologie,Max Planck,3990,https://ror.org/01hhn8329,2024,13,5,5,3,0.7692,1
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für chemische Ökologie,Max Planck,3990,https://ror.org/01hhn8329,2025,6,5,0,1,0.8333,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für demografische Forschung (MPIDR),Max Planck,3990,https://ror.org/01hhn8329,2023,1,1,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für demografische Forschung (MPIDR),Max Planck,3990,https://ror.org/01hhn8329,2024,8,7,1,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für demografische Forschung (MPIDR),Max Planck,3990,https://ror.org/01hhn8329,2025,15,11,2,2,0.8667,2
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für die Physik des Lichts,Max Planck,3990,https://ror.org/01hhn8329,2024,2,0,1,1,0.5,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für die Physik des Lichts,Max Planck,3990,https://ror.org/01hhn8329,2025,3,2,1,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für empirische Ästhetik (MPIEA),Max Planck,3990,https://ror.org/01hhn8329,2023,1,0,1,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für empirische Ästhetik (MPIEA),Max Planck,3990,https://ror.org/01hhn8329,2024,6,3,1,2,0.6667,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für empirische Ästhetik (MPIEA),Max Planck,3990,https://ror.org/01hhn8329,2025,5,1,3,1,0.8,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für evolutionäre Anthropologie (MPI EVA),Max Planck,3990,https://ror.org/01hhn8329,2023,10,3,4,3,0.7,1
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für evolutionäre Anthropologie (MPI EVA),Max Planck,3990,https://ror.org/01hhn8329,2024,17,12,2,3,0.8235,2
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für evolutionäre Anthropologie (MPI EVA),Max Planck,3990,https://ror.org/01hhn8329,2025,34,23,4,7,0.7941,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für extraterrestrische Physik (MPE),Max Planck,3990,https://ror.org/01hhn8329,2024,2,1,1,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für extraterrestrische Physik (MPE),Max Planck,3990,https://ror.org/01hhn8329,2025,2,2,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für medizinische Forschung,Max Planck,3990,https://ror.org/01hhn8329,2023,2,0,2,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für medizinische Forschung,Max Planck,3990,https://ror.org/01hhn8329,2024,4,3,1,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für medizinische Forschung,Max Planck,3990,https://ror.org/01hhn8329,2025,2,1,1,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für molekulare Biomedizin,Max Planck,3990,https://ror.org/01hhn8329,2023,1,1,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für molekulare Biomedizin,Max Planck,3990,https://ror.org/01hhn8329,2024,3,1,0,2,0.3333,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für molekulare Biomedizin,Max Planck,3990,https://ror.org/01hhn8329,2025,2,1,1,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für molekulare Genetik (MPIMG),Max Planck,3990,https://ror.org/01hhn8329,2023,1,0,0,1,0,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für molekulare Genetik (MPIMG),Max Planck,3990,https://ror.org/01hhn8329,2024,10,5,4,1,0.9,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für molekulare Genetik (MPIMG),Max Planck,3990,https://ror.org/01hhn8329,2025,3,2,0,1,0.6667,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für molekulare Pflanzenphysiologie (MPI-MP),Max Planck,3990,https://ror.org/01hhn8329,2023,8,2,2,4,0.5,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für molekulare Pflanzenphysiologie (MPI-MP),Max Planck,3990,https://ror.org/01hhn8329,2024,19,9,3,7,0.6316,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für molekulare Pflanzenphysiologie (MPI-MP),Max Planck,3990,https://ror.org/01hhn8329,2025,19,9,6,4,0.7895,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für molekulare Physiologie,Max Planck,3990,https://ror.org/01hhn8329,2023,1,0,0,1,0,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für molekulare Physiologie,Max Planck,3990,https://ror.org/01hhn8329,2024,6,2,1,3,0.5,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für molekulare Physiologie,Max Planck,3990,https://ror.org/01hhn8329,2025,4,4,0,0,1,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für molekulare Zellbiologie und Genetik (MPI-CBG),Max Planck,3990,https://ror.org/01hhn8329,2023,5,3,1,1,0.8,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für molekulare Zellbiologie und Genetik (MPI-CBG),Max Planck,3990,https://ror.org/01hhn8329,2024,9,5,0,4,0.5556,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für molekulare Zellbiologie und Genetik (MPI-CBG),Max Planck,3990,https://ror.org/01hhn8329,2025,8,6,1,1,0.875,1
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für terrestrische Mikrobiologie (MPIterMic),Max Planck,3990,https://ror.org/01hhn8329,2023,3,1,1,1,0.6667,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für terrestrische Mikrobiologie (MPIterMic),Max Planck,3990,https://ror.org/01hhn8329,2024,7,4,2,1,0.8571,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),Max-Planck-Institut für terrestrische Mikrobiologie (MPIterMic),Max Planck,3990,https://ror.org/01hhn8329,2025,6,4,1,1,0.8333,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),"Max-Planck-Institut zur Erforschung von Kriminalität, Sicherheit und Recht",Max Planck,3990,https://ror.org/01hhn8329,2024,6,4,1,1,0.8333,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),"Max-Planck-Institut zur Erforschung von Kriminalität, Sicherheit und Recht",Max Planck,3990,https://ror.org/01hhn8329,2025,9,7,1,1,0.8889,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),NA (no institute given),Max Planck,3990,https://ror.org/01hhn8329,2023,26,12,5,9,0.6538,0
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),NA (no institute given),Max Planck,3990,https://ror.org/01hhn8329,2024,64,33,13,18,0.7188,2
+els2023deal,Max-Planck-Gesellschaft zur Förderung der Wissenschaften e.V. (MPG),NA (no institute given),Max Planck,3990,https://ror.org/01hhn8329,2025,63,32,18,13,0.7937,1
+els2023deal,Otto-von-Guericke-Universität Magdeburg,Universitätsklinikum Magdeburg,University,107,https://ror.org/00ggpsq73,2023,2,1,0,1,0.5,0
+els2023deal,Otto-von-Guericke-Universität Magdeburg,Universitätsklinikum Magdeburg,University,107,https://ror.org/00ggpsq73,2024,10,3,3,4,0.6,1
+els2023deal,Otto-von-Guericke-Universität Magdeburg,Universitätsklinikum Magdeburg,University,107,https://ror.org/00ggpsq73,2025,10,3,4,3,0.7,0
+els2023deal,Otto-von-Guericke-Universität Magdeburg,Without university hospital,University,107,https://ror.org/00ggpsq73,2023,34,7,8,19,0.4412,5
+els2023deal,Otto-von-Guericke-Universität Magdeburg,Without university hospital,University,107,https://ror.org/00ggpsq73,2024,133,102,15,16,0.8797,2
+els2023deal,Otto-von-Guericke-Universität Magdeburg,Without university hospital,University,107,https://ror.org/00ggpsq73,2025,155,113,19,23,0.8516,4
+els2023deal,Rheinisch-Westfälische Technische Hochschule Aachen,Universitätsklinikum Aachen - Medizinische Fakultät der RWTH,University,183,https://ror.org/04xfq0f34,2023,29,2,8,19,0.3448,4
+els2023deal,Rheinisch-Westfälische Technische Hochschule Aachen,Universitätsklinikum Aachen - Medizinische Fakultät der RWTH,University,183,https://ror.org/04xfq0f34,2024,104,39,24,41,0.6058,1
+els2023deal,Rheinisch-Westfälische Technische Hochschule Aachen,Universitätsklinikum Aachen - Medizinische Fakultät der RWTH,University,183,https://ror.org/04xfq0f34,2025,94,34,28,32,0.6596,3
+els2023deal,Rheinisch-Westfälische Technische Hochschule Aachen,Without university hospital,University,183,https://ror.org/04xfq0f34,2023,176,46,29,101,0.4261,22
+els2023deal,Rheinisch-Westfälische Technische Hochschule Aachen,Without university hospital,University,183,https://ror.org/04xfq0f34,2024,543,370,79,94,0.8269,19
+els2023deal,Rheinisch-Westfälische Technische Hochschule Aachen,Without university hospital,University,183,https://ror.org/04xfq0f34,2025,617,441,115,61,0.9011,8
+els2023deal,Rheinische Friedrich-Wilhelms-Universität Bonn,Universitätsklinikum Bonn (UKB),University,168,https://ror.org/041nas322,2023,37,8,13,16,0.5676,1
+els2023deal,Rheinische Friedrich-Wilhelms-Universität Bonn,Universitätsklinikum Bonn (UKB),University,168,https://ror.org/041nas322,2024,108,59,27,22,0.7963,1
+els2023deal,Rheinische Friedrich-Wilhelms-Universität Bonn,Universitätsklinikum Bonn (UKB),University,168,https://ror.org/041nas322,2025,144,54,45,45,0.6875,2
+els2023deal,Rheinische Friedrich-Wilhelms-Universität Bonn,Without university hospital,University,168,https://ror.org/041nas322,2023,71,14,22,35,0.507,12
+els2023deal,Rheinische Friedrich-Wilhelms-Universität Bonn,Without university hospital,University,168,https://ror.org/041nas322,2024,247,149,57,41,0.834,15
+els2023deal,Rheinische Friedrich-Wilhelms-Universität Bonn,Without university hospital,University,168,https://ror.org/041nas322,2025,272,144,94,34,0.875,6
+els2023deal,Ruhr-Universität Bochum,Universitätsklinikum der Ruhr-Universität Bochum,University,169,https://ror.org/04tsk2644,2023,4,1,1,2,0.5,1
+els2023deal,Ruhr-Universität Bochum,Universitätsklinikum der Ruhr-Universität Bochum,University,169,https://ror.org/04tsk2644,2024,17,9,3,5,0.7059,1
+els2023deal,Ruhr-Universität Bochum,Universitätsklinikum der Ruhr-Universität Bochum,University,169,https://ror.org/04tsk2644,2025,14,7,5,2,0.8571,0
+els2023deal,Ruhr-Universität Bochum,Without university hospital,University,169,https://ror.org/04tsk2644,2023,84,17,15,52,0.381,9
+els2023deal,Ruhr-Universität Bochum,Without university hospital,University,169,https://ror.org/04tsk2644,2024,281,185,46,50,0.8221,3
+els2023deal,Ruhr-Universität Bochum,Without university hospital,University,169,https://ror.org/04tsk2644,2025,278,175,59,44,0.8417,4
+els2023deal,Ruprecht-Karls-Universität Heidelberg,Medizinische Fakultät Mannheim - Universitätsklinikum Mannheim - Universität Heidelberg,University,129,https://ror.org/038t36y30,2023,19,1,2,16,0.1579,0
+els2023deal,Ruprecht-Karls-Universität Heidelberg,Medizinische Fakultät Mannheim - Universitätsklinikum Mannheim - Universität Heidelberg,University,129,https://ror.org/038t36y30,2024,46,14,13,19,0.587,2
+els2023deal,Ruprecht-Karls-Universität Heidelberg,Medizinische Fakultät Mannheim - Universitätsklinikum Mannheim - Universität Heidelberg,University,129,https://ror.org/038t36y30,2025,65,27,22,16,0.7538,0
+els2023deal,Ruprecht-Karls-Universität Heidelberg,Universitätsklinikum Heidelberg,University,129,https://ror.org/038t36y30,2023,87,21,14,52,0.4023,5
+els2023deal,Ruprecht-Karls-Universität Heidelberg,Universitätsklinikum Heidelberg,University,129,https://ror.org/038t36y30,2024,285,113,91,81,0.7158,1
+els2023deal,Ruprecht-Karls-Universität Heidelberg,Universitätsklinikum Heidelberg,University,129,https://ror.org/038t36y30,2025,283,95,105,83,0.7067,3
+els2023deal,Ruprecht-Karls-Universität Heidelberg,Without university hospital,University,129,https://ror.org/038t36y30,2023,85,22,14,49,0.4235,4
+els2023deal,Ruprecht-Karls-Universität Heidelberg,Without university hospital,University,129,https://ror.org/038t36y30,2024,290,144,67,79,0.7276,7
+els2023deal,Ruprecht-Karls-Universität Heidelberg,Without university hospital,University,129,https://ror.org/038t36y30,2025,308,167,75,66,0.7857,13
+els2023deal,Technische Universität Dresden,Universitätsklinikum Carl Gustav Carus Dresden,University,157,https://ror.org/042aqky30,2023,26,6,8,12,0.5385,2
+els2023deal,Technische Universität Dresden,Universitätsklinikum Carl Gustav Carus Dresden,University,157,https://ror.org/042aqky30,2024,92,46,27,19,0.7935,1
+els2023deal,Technische Universität Dresden,Universitätsklinikum Carl Gustav Carus Dresden,University,157,https://ror.org/042aqky30,2025,110,42,50,18,0.8364,2
+els2023deal,Technische Universität Dresden,Without university hospital,University,157,https://ror.org/042aqky30,2023,116,66,14,36,0.6897,3
+els2023deal,Technische Universität Dresden,Without university hospital,University,157,https://ror.org/042aqky30,2024,340,224,73,43,0.8735,7
+els2023deal,Technische Universität Dresden,Without university hospital,University,157,https://ror.org/042aqky30,2025,364,239,77,48,0.8681,3
+els2023deal,Technische Universität München (TUM),Klinikum rechts der Isar der Technischen Universität München,University,102,https://ror.org/02kkvpp62,2023,70,8,16,46,0.3429,2
+els2023deal,Technische Universität München (TUM),Klinikum rechts der Isar der Technischen Universität München,University,102,https://ror.org/02kkvpp62,2024,152,58,50,44,0.7105,2
+els2023deal,Technische Universität München (TUM),Klinikum rechts der Isar der Technischen Universität München,University,102,https://ror.org/02kkvpp62,2025,169,61,70,38,0.7751,2
+els2023deal,Technische Universität München (TUM),Without university hospital,University,102,https://ror.org/02kkvpp62,2023,205,41,31,133,0.3512,31
+els2023deal,Technische Universität München (TUM),Without university hospital,University,102,https://ror.org/02kkvpp62,2024,709,480,130,99,0.8604,20
+els2023deal,Technische Universität München (TUM),Without university hospital,University,102,https://ror.org/02kkvpp62,2025,795,537,170,88,0.8893,14
+els2023deal,Universität Augsburg,Klinikum Augsburg,University,182,https://ror.org/03p14d497,2023,10,1,3,6,0.4,2
+els2023deal,Universität Augsburg,Klinikum Augsburg,University,182,https://ror.org/03p14d497,2024,23,9,10,4,0.8261,0
+els2023deal,Universität Augsburg,Klinikum Augsburg,University,182,https://ror.org/03p14d497,2025,26,10,9,7,0.7308,0
+els2023deal,Universität Augsburg,Without university hospital,University,182,https://ror.org/03p14d497,2023,20,4,3,13,0.35,7
+els2023deal,Universität Augsburg,Without university hospital,University,182,https://ror.org/03p14d497,2024,66,49,9,8,0.8788,3
+els2023deal,Universität Augsburg,Without university hospital,University,182,https://ror.org/03p14d497,2025,94,65,17,12,0.8723,4
+els2023deal,Universität Duisburg-Essen,Universitätsklinikum Essen,University,155,https://ror.org/04mz5ra38,2023,48,8,16,24,0.5,3
+els2023deal,Universität Duisburg-Essen,Universitätsklinikum Essen,University,155,https://ror.org/04mz5ra38,2024,113,50,40,23,0.7965,1
+els2023deal,Universität Duisburg-Essen,Universitätsklinikum Essen,University,155,https://ror.org/04mz5ra38,2025,144,51,53,40,0.7222,0
+els2023deal,Universität Duisburg-Essen,Without university hospital,University,155,https://ror.org/04mz5ra38,2023,51,28,11,12,0.7647,0
+els2023deal,Universität Duisburg-Essen,Without university hospital,University,155,https://ror.org/04mz5ra38,2024,169,118,29,22,0.8698,4
+els2023deal,Universität Duisburg-Essen,Without university hospital,University,155,https://ror.org/04mz5ra38,2025,179,115,34,30,0.8324,5
+els2023deal,Universität Greifswald,Universitätsklinikum Greifswald,University,141,https://ror.org/00r1edq15,2023,24,6,7,11,0.5417,2
+els2023deal,Universität Greifswald,Universitätsklinikum Greifswald,University,141,https://ror.org/00r1edq15,2024,56,25,15,16,0.7143,0
+els2023deal,Universität Greifswald,Universitätsklinikum Greifswald,University,141,https://ror.org/00r1edq15,2025,61,23,23,15,0.7541,0
+els2023deal,Universität Greifswald,Without university hospital,University,141,https://ror.org/00r1edq15,2023,9,1,1,7,0.2222,2
+els2023deal,Universität Greifswald,Without university hospital,University,141,https://ror.org/00r1edq15,2024,46,29,14,3,0.9348,0
+els2023deal,Universität Greifswald,Without university hospital,University,141,https://ror.org/00r1edq15,2025,47,28,14,5,0.8936,0
+els2023deal,Universität Hamburg,Universitätsklinikum Hamburg-Eppendorf,University,137,https://ror.org/00g30e956,2023,105,14,23,68,0.3524,2
+els2023deal,Universität Hamburg,Universitätsklinikum Hamburg-Eppendorf,University,137,https://ror.org/00g30e956,2024,271,123,75,73,0.7306,2
+els2023deal,Universität Hamburg,Universitätsklinikum Hamburg-Eppendorf,University,137,https://ror.org/00g30e956,2025,335,119,98,118,0.6478,3
+els2023deal,Universität Hamburg,Without university hospital,University,137,https://ror.org/00g30e956,2023,47,14,7,26,0.4468,5
+els2023deal,Universität Hamburg,Without university hospital,University,137,https://ror.org/00g30e956,2024,162,120,18,24,0.8519,5
+els2023deal,Universität Hamburg,Without university hospital,University,137,https://ror.org/00g30e956,2025,173,118,24,31,0.8208,3
+els2023deal,Universität Leipzig,Universitätsklinikum Leipzig - Universität Leipzig,University,111,https://ror.org/03s7gtk40,2023,32,4,7,21,0.3438,1
+els2023deal,Universität Leipzig,Universitätsklinikum Leipzig - Universität Leipzig,University,111,https://ror.org/03s7gtk40,2024,70,27,26,17,0.7571,1
+els2023deal,Universität Leipzig,Universitätsklinikum Leipzig - Universität Leipzig,University,111,https://ror.org/03s7gtk40,2025,114,38,46,30,0.7368,3
+els2023deal,Universität Leipzig,Without university hospital,University,111,https://ror.org/03s7gtk40,2023,44,9,8,27,0.3864,3
+els2023deal,Universität Leipzig,Without university hospital,University,111,https://ror.org/03s7gtk40,2024,155,91,33,31,0.8,3
+els2023deal,Universität Leipzig,Without university hospital,University,111,https://ror.org/03s7gtk40,2025,171,96,44,31,0.8187,2
+els2023deal,Universität Regensburg,Universitätsklinikum Regensburg,University,94,https://ror.org/01eezs655,2023,19,2,3,14,0.2632,3
+els2023deal,Universität Regensburg,Universitätsklinikum Regensburg,University,94,https://ror.org/01eezs655,2024,78,32,27,19,0.7564,1
+els2023deal,Universität Regensburg,Universitätsklinikum Regensburg,University,94,https://ror.org/01eezs655,2025,78,34,26,18,0.7692,0
+els2023deal,Universität Regensburg,Without university hospital,University,94,https://ror.org/01eezs655,2023,23,2,4,17,0.2609,3
+els2023deal,Universität Regensburg,Without university hospital,University,94,https://ror.org/01eezs655,2024,84,53,13,18,0.7857,2
+els2023deal,Universität Regensburg,Without university hospital,University,94,https://ror.org/01eezs655,2025,88,53,19,16,0.8182,3
+els2023deal,Universität Rostock,Universitätsmedizin Rostock,University,92,https://ror.org/03zdwsf69,2023,9,2,1,6,0.3333,0
+els2023deal,Universität Rostock,Universitätsmedizin Rostock,University,92,https://ror.org/03zdwsf69,2024,52,18,20,14,0.7308,1
+els2023deal,Universität Rostock,Universitätsmedizin Rostock,University,92,https://ror.org/03zdwsf69,2025,64,21,23,20,0.6875,1
+els2023deal,Universität Rostock,Without university hospital,University,92,https://ror.org/03zdwsf69,2023,14,7,2,5,0.6429,1
+els2023deal,Universität Rostock,Without university hospital,University,92,https://ror.org/03zdwsf69,2024,73,54,14,5,0.9315,3
+els2023deal,Universität Rostock,Without university hospital,University,92,https://ror.org/03zdwsf69,2025,98,67,22,9,0.9082,1
+els2023deal,Universität Ulm,Universitätsklinikum Ulm,University,84,https://ror.org/032000t02,2023,15,2,3,10,0.3333,0
+els2023deal,Universität Ulm,Universitätsklinikum Ulm,University,84,https://ror.org/032000t02,2024,42,16,13,13,0.6905,1
+els2023deal,Universität Ulm,Universitätsklinikum Ulm,University,84,https://ror.org/032000t02,2025,63,20,23,20,0.6825,0
+els2023deal,Universität Ulm,Without university hospital,University,84,https://ror.org/032000t02,2023,50,15,14,21,0.58,7
+els2023deal,Universität Ulm,Without university hospital,University,84,https://ror.org/032000t02,2024,136,78,37,21,0.8456,3
+els2023deal,Universität Ulm,Without university hospital,University,84,https://ror.org/032000t02,2025,135,79,35,21,0.8444,1
+els2023deal,Universität des Saarlandes,Universitätsklinikum des Saarlandes,University,91,https://ror.org/01jdpyv68,2023,11,0,2,9,0.1818,0
+els2023deal,Universität des Saarlandes,Universitätsklinikum des Saarlandes,University,91,https://ror.org/01jdpyv68,2024,29,12,5,12,0.5862,0
+els2023deal,Universität des Saarlandes,Universitätsklinikum des Saarlandes,University,91,https://ror.org/01jdpyv68,2025,44,8,11,25,0.4318,0
+els2023deal,Universität des Saarlandes,Without university hospital,University,91,https://ror.org/01jdpyv68,2023,35,10,9,16,0.5429,0
+els2023deal,Universität des Saarlandes,Without university hospital,University,91,https://ror.org/01jdpyv68,2024,139,78,24,37,0.7338,0
+els2023deal,Universität des Saarlandes,Without university hospital,University,91,https://ror.org/01jdpyv68,2025,146,85,41,20,0.863,2
+els2023deal,Universität zu Köln,Universitätsklinikum Köln - Universität zu Köln,University,114,https://ror.org/00rcxh774,2023,73,17,23,33,0.5479,3
+els2023deal,Universität zu Köln,Universitätsklinikum Köln - Universität zu Köln,University,114,https://ror.org/00rcxh774,2024,200,74,69,57,0.715,1
+els2023deal,Universität zu Köln,Universitätsklinikum Köln - Universität zu Köln,University,114,https://ror.org/00rcxh774,2025,197,71,50,76,0.6142,2
+els2023deal,Universität zu Köln,Without university hospital,University,114,https://ror.org/00rcxh774,2023,49,21,6,22,0.551,5
+els2023deal,Universität zu Köln,Without university hospital,University,114,https://ror.org/00rcxh774,2024,130,90,17,23,0.8231,6
+els2023deal,Universität zu Köln,Without university hospital,University,114,https://ror.org/00rcxh774,2025,133,91,17,25,0.812,4
+els2023deal,Westfälische Wilhelms-Universität Münster,Universitätsklinikum Münster (UKM) - WWU Münster,University,100,https://ror.org/00pd74e08,2023,23,2,4,17,0.2609,2
+els2023deal,Westfälische Wilhelms-Universität Münster,Universitätsklinikum Münster (UKM) - WWU Münster,University,100,https://ror.org/00pd74e08,2024,96,43,30,23,0.7604,0
+els2023deal,Westfälische Wilhelms-Universität Münster,Universitätsklinikum Münster (UKM) - WWU Münster,University,100,https://ror.org/00pd74e08,2025,111,55,27,29,0.7387,0
+els2023deal,Westfälische Wilhelms-Universität Münster,Without university hospital,University,100,https://ror.org/00pd74e08,2023,68,27,5,36,0.4706,5
+els2023deal,Westfälische Wilhelms-Universität Münster,Without university hospital,University,100,https://ror.org/00pd74e08,2024,232,151,36,45,0.806,6
+els2023deal,Westfälische Wilhelms-Universität Münster,Without university hospital,University,100,https://ror.org/00pd74e08,2025,217,141,34,42,0.8065,7
