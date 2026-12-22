@@ -260,7 +260,17 @@ html.oa-zoomed body { overflow: hidden; }
 .oa-chg-track b { position: absolute; top: 50%; transform: translateY(-50%); font-size: 14px; white-space: nowrap; }
 .oa-chg-search { font: inherit; font-size: 14px; padding: 4px 8px; border: 1px solid #DADADA; border-radius: 3px; width: min(260px, 100%); }
 .oa-chg-search:focus { outline: none; border-color: var(--oa-muted); }
-.oa-chg-scroll { max-height: 400px; overflow: auto; border-bottom: 1px solid var(--oa-hair); }
+.oa-chg-scroll { overflow-x: auto; }
+/* fixed widths, so the columns stay in place from page to page */
+.oa-chg-scroll .oa-chg-table { table-layout: fixed; min-width: 600px; }
+/* Pages below a table; the same look in the reactable tables */
+.oa-pager { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding-top: 8px; font-size: 13px; color: var(--oa-muted); font-variant-numeric: tabular-nums; }
+.oa-pager select { font: inherit; color: var(--oa-ink); padding: 2px 4px; border: 1px solid #E2E2E2; border-radius: 3px; background: #fff; }
+.oa-pager-nav { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.oa-pager button { font: inherit; color: var(--oa-ink); min-height: 28px; padding: 3px 8px; border: 0; border-radius: 3px; background: none; cursor: pointer; }
+.oa-pager button:hover:not(:disabled) { background: #F0F0F0; }
+.oa-pager button:disabled { color: #A0A0A0; cursor: default; }
+.oa-chapter .reactable .rt-pagination { font-size: 13px; color: var(--oa-muted); }
 .oa-chg-table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
 .oa-chg-table th { position: sticky; top: 0; background: #fff; text-align: left; font-weight: 400; color: var(--oa-muted); font-size: 12px; padding: 4px 8px 6px 0; border-bottom: 1px solid var(--oa-ink); }
 .oa-chg-table th button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
@@ -318,20 +328,6 @@ a.oa-lic-n:hover { color: var(--oa-ink); text-decoration: underline; text-underl
 #who .oa-who-key .oa-keys { margin: 0; }
 #who .oa-who-key > span { font-size: 13px; color: #8A8A8A; }
 
-/* Card 3: the largest publishers, one bar each (hybrid, fully open, rest closed) */
-.oa-wb { display: grid; grid-template-columns: max-content minmax(34px, 1fr) max-content; gap: 11px 9px; align-items: center; font-size: 13px; font-variant-numeric: tabular-nums; padding-top: 8px; }
-.oa-wb-title { grid-column: 1 / -1; font-weight: 600; font-size: 14px; margin-bottom: 2px; }
-.oa-wb-row { display: contents; }
-.oa-wb-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px; color: var(--oa-ink); }
-.oa-wb-bar { display: flex; height: 12px; background: #DADADA; }
-.oa-wb-bar i { display: block; height: 100%; }
-.oa-wb-n { font-weight: 600; text-align: right; min-width: 32px; }
-.oa-wb-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 56px; padding: 8px 0; }
-.oa-wb-two .oa-wb { font-size: 14px; gap: 10px 14px; }
-.oa-wb-two .oa-wb-name { max-width: 220px; }
-.oa-wb-two .oa-keys { grid-column: 1 / -1; margin: 0; }
-@media (max-width: 760px) { .oa-wb-two { grid-template-columns: 1fr; } }
-.oa-q .oa-wb { gap: 6px 9px; padding-top: 4px; }
 /* names on one line, cut with … if needed (the full name is in the tooltip and on the Data page) */
 .oa-chg-table td:first-child { max-width: 210px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .oa-chg-table th { white-space: nowrap; }
@@ -351,7 +347,6 @@ a.oa-lic-n:hover { color: var(--oa-ink); text-decoration: underline; text-underl
 .oa-lcmp-track { display: inline-block; width: 64px; height: 11px; }
 .oa-lcmp-track i { display: block; height: 100%; }
 .oa-lcmp-zero { color: #A0A0A0; font-weight: 400; }
-.oa-lcmp .oa-chg-scroll { max-height: 300px; }
 /* End of the overview: how it works */
 .oa-how .oa-how-list { display: block; max-width: 940px; border-bottom: 1px solid var(--oa-hair); }
 .oa-how .oa-how-list > div { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 4px 32px; padding: 12px 0; border-top: 1px solid var(--oa-hair); }

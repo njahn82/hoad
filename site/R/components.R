@@ -17,23 +17,25 @@
 #   link_cards()      where to go from here
 
 # ---- The colour rule: hue = journal type, dark = listed in an agreement -------
+# Licences are terracotta (lic_col), metadata in Crossref is teal (md_col)
 
 muted <- "#6A6A6A"  # small grey text, contrast 5.4 on white
+md_col <- "#4E9C9A"  # a nod to Crossref's cyan, green enough not to read as hybrid blue
 
 # The publication model leads; the agreement estimate is only one small step
 # darker within each colour, so it never outweighs the confirmed totals
 part_col <- c(agr = pal[["hybrid"]], full_agr = "#C99A4E",
               full_other = pal[["full_oa"]], other = open_light,
               covered = "#BDBDBD", uncovered = "#DADADA")
-# Whether an article falls under an agreement is estimated: the first author's
-# institution and the journal were listed in an agreement that year
-part_lab <- c(agr = "Hybrid, under an agreement (estimated)", other = "Hybrid, other",
-              full_agr = "Fully open access, under an agreement (estimated)", full_other = "Fully open access, other",
-              covered = "Subscription, agreement in place (estimated)", uncovered = "Subscription, no agreement found")
+# Listed in an agreement: the first author's institution and the journal were
+# listed that year. Whether the agreement paid for the article is not known.
+part_lab <- c(agr = "Hybrid, listed in an agreement", other = "Hybrid, other",
+              full_agr = "Fully open access, listed in an agreement", full_other = "Fully open access, other",
+              covered = "Subscription, listed in an agreement", uncovered = "Subscription, not listed")
 # The same labels in two lines, beside the bars of the large chart
-part_lab2 <- c(agr = "Hybrid, under an\nagreement (estimated)", other = "Hybrid, other",
-               full_agr = "Fully open access, under an\nagreement (estimated)", full_other = "Fully open access, other",
-               covered = "Subscription, agreement in\nplace (estimated)", uncovered = "Subscription, no agreement found")
+part_lab2 <- c(agr = "Hybrid, listed in\nan agreement", other = "Hybrid, other",
+               full_agr = "Fully open access,\nlisted in an agreement", full_other = "Fully open access, other",
+               covered = "Subscription, listed in\nan agreement", uncovered = "Subscription, not listed")
 # From the zero line up: both blues together, so that hybrid reads as one
 open_parts   <- c("agr", "other", "full_agr", "full_other")
 closed_parts <- c("covered", "uncovered")
@@ -432,18 +434,22 @@ change_block <- function(totals, pubs, n_pub) {
           span(class = "oa-chg-hint", "Click a publisher for its numbers and articles.")),
         div(class = "oa-chg-scroll", tags$table(class = "oa-chg-table",
           tags$thead(tags$tr(tags$th("Publisher"),
-            tags$th(class = "num", tags$button(type = "button", `data-sort` = "to", id = "chg-th-to")),
-            tags$th(class = "num", id = "chg-th-oa"),
-            tags$th(class = "num", tags$button(type = "button", `data-sort` = "change", "Change")),
+            tags$th(class = "num", style = "width:106px", tags$button(type = "button", `data-sort` = "to", id = "chg-th-to")),
+            tags$th(class = "num", style = "width:120px", id = "chg-th-oa"),
+            tags$th(class = "num", style = "width:82px", tags$button(type = "button", `data-sort` = "change", "Change")),
             tags$th(class = "bar", "By type"))),
           tags$tbody(id = "chg-rows"))))),
     tags$script(type = "application/json", id = "chg-data", HTML(gsub("</", "<\\/", jsonlite::toJSON(data, auto_unbox = TRUE), fixed = TRUE))),
     tags$script(HTML(change_js)))
 }
+# Once per page, at the top: the tables need it, so it is not deferred
+tables_js <- tags$script(src = "../assets/tables.js")
+json_data <- function(id, x) tags$script(type = "application/json", id = id, HTML(gsub("</", "<\\/", jsonlite::toJSON(x, auto_unbox = TRUE, digits = NA), fixed = TRUE)))
 change_js <- "
 document.addEventListener('DOMContentLoaded', function(){
   var D = JSON.parse(document.getElementById('chg-data').textContent), keys = ['full_oa', 'open', 'closed'];
   var from = document.getElementById('chg-from'), search = document.getElementById('chg-search'), sort = 'to';
+  var pages = oaTables.pager(document.getElementById('chg-rows').closest('.oa-chg-scroll'), draw);
   var M = function(x){ return (x / 1e6).toFixed(2) + 'M'; };
   var sign = function(x, f){ return (x < 0 ? '\u2212' : '+') + f(Math.abs(x)); };
   var C = function(x){ return Math.round(x).toLocaleString('en-US'); };
@@ -481,7 +487,7 @@ document.addEventListener('DOMContentLoaded', function(){
     var S = function(v){ return 2 + 156 * (v - neg) / ((pos - neg) || 1); };
     rows = rows.filter(function(r){ return (r.to > 0 || r.from > 0) && (!q || r.n.toLowerCase().indexOf(q) >= 0); })
                .sort(function(p, r){ return r[sort] - p[sort]; });
-    document.getElementById('chg-rows').innerHTML = rows.map(function(r){
+    document.getElementById('chg-rows').innerHTML = pages.show(rows).map(function(r){
       var up = 0, dn = 0, rects = keys.map(function(k, i){
         var x = r.d[i], s, e;
         if (x >= 0) { s = up; e = up + x; up = e; } else { e = dn; s = dn + x; dn = s; }
@@ -498,13 +504,14 @@ document.addEventListener('DOMContentLoaded', function(){
   // the way back from the Data page brings the start year, search and order along
   function enc(s){ return encodeURIComponent(s).replace(/'/g, '%27'); }
   function keep(){ var f = search.value.trim();
-    return 'back=open&since=' + from.value + (f ? '&find=' + enc(f) : '') + (sort === 'to' ? '' : '&sort=' + sort); }
+    return 'back=open&since=' + from.value + (f ? '&find=' + enc(f) : '') + (sort === 'to' ? '' : '&sort=' + sort) + (pages.page ? '&page=' + (pages.page + 1) : ''); }
   var back = new URLSearchParams(location.search);
   if ([].some.call(from.options, function(o){ return o.value === back.get('since'); })) from.value = back.get('since');
   if (back.get('find')) search.value = back.get('find').slice(0, 80);
   if (back.get('sort') === 'change') sort = 'change';
-  from.addEventListener('change', draw); search.addEventListener('input', draw);
-  document.querySelectorAll('.oa-chg-table [data-sort]').forEach(function(btn){ btn.addEventListener('click', function(){ sort = btn.dataset.sort; draw(); }); });
+  if (/^\\d{1,2}$/.test(back.get('page') || '')) pages.page = back.get('page') - 1;
+  from.addEventListener('change', draw); search.addEventListener('input', function(){ pages.page = 0; draw(); });
+  document.querySelectorAll('.oa-chg-table [data-sort]').forEach(function(btn){ btn.addEventListener('click', function(){ sort = btn.dataset.sort; pages.page = 0; draw(); }); });
   draw();
 });"
 
@@ -623,7 +630,7 @@ use_data <- function(file, text, release, query = NULL, dir = "../figures", limi
 about_block <- function(release = "2026-11-18") div(class = "oa-about",
   div(tags$b("Open access"), p("All articles in fully open access journals, and articles in hybrid journals with a Creative Commons licence in Crossref.")),
   div(tags$b("Subscription"), p("Articles in hybrid journals without a Creative Commons licence in Crossref.")),
-  div(tags$b("Under an agreement (estimated)"), p("The first author's institution and the journal were both listed in an agreement that year. We do not know whether the agreement paid for the article: article types, quotas and the corresponding author can rule it out. In fully open access journals, an agreement can mean a discount instead of full payment. Some agreements have no open record, so the estimate is a minimum.")),
+  div(tags$b("Listed in an agreement"), p("The first author's institution and the journal were both listed in an agreement that year. We do not know whether the agreement paid for the article: article types, quotas and the corresponding author can rule it out. In fully open access journals, an agreement can mean a discount instead of full payment. Some agreements have no open record, so the listed articles are a minimum.")),
   div(tags$b("Sources"), p(sprintf("OA Forward Registry, Journal Checker Tool, Crossref, OpenAlex. Data release %s, CC0. An independent analysis of open data, not prepared by publishers or consortia.", release))))
 
 # End of the overview: how the page works, without a chapter number. The
@@ -631,14 +638,15 @@ about_block <- function(release = "2026-11-18") div(class = "oa-about",
 # and the other pages.
 how_block <- function(release, n_pub, y0, y1, left_out) tags$section(id = "how", class = "oa-chapter oa-how",
   h2("How it works"),
-  p(class = "oa-intro", sprintf("Research articles and reviews in journals of %d publishers that run hybrid journals, %d to %d.", n_pub, y0, y1)),
+  p(class = "oa-intro", sprintf("Research articles and reviews in journals of %d publishers with a portfolio of hybrid journals, %d to %d.", n_pub, y0, y1)),
   # one list: the definitions of about_block(), then how to read the page, sources last
-  div(class = "oa-about oa-how-list", about_block(release)$children[1:3],
+  div(class = "oa-about oa-how-list",
+    div(tags$b("Publishers"), p(paste0("Publishers with a portfolio of hybrid journals: at least 5% of their articles are in hybrid journals. Fully open access journals of these publishers are included. Below 5%, and not included: ", knitr::combine_words(left_out), "."))),
+    about_block(release)$children[1:3],
     div(tags$b("Licences and metadata"), p("From Crossref, where publishers deposit them for their articles. OpenAlex, which also checks publisher websites, is shown for comparison.")),
     div(tags$b("Countries"), p("By the first author's institution. An article with first-author affiliations in several countries counts once for each.")),
     div(tags$b("Income groups"), p("As used by Elsevier, based on the World Bank classification. Elsevier splits upper-middle-income countries into three groups, 1 to 3. China has no group and is shown on its own.")),
     div(tags$b("Behind each figure"), p("Data opens its numbers on the Data page, where a number leads to the articles behind it, with the query that produced them. CSV downloads the numbers. How it is counted explains the figure and links to all columns.")),
-    div(tags$b("Not included"), p(paste0("Publishers whose hybrid journals account for less than 5% of their articles: ", knitr::combine_words(left_out), "."))),
     about_block(release)$children[[4]]),
   p(class = "oa-how-links", "More detail: ",
     a(href = "../countries/", "Countries"), " · ", a(href = "../agreements/", "Agreements"), " · ",
@@ -665,7 +673,17 @@ short_country <- function(cc) recode(country_name(cc), `United Kingdom` = "UK", 
 # year; a click on a row opens the numbers per year. The name links to the
 # Data page. `d` has one row per key and year (as_parts), `all_totals` the
 # articles of all publishers or all countries per year.
+# Mini columns and the numbers per year are drawn by tables.js from who_data().
 # `order`: a fixed row order (income groups) instead of by size; `link` NULL: no link
+who_data <- function(..., all_totals) {
+  per <- function(d) {
+    d <- complete(select(d, key, name, pub_year, total, closed, open, full_oa, agr, full_agr), nesting(key, name), pub_year = years,
+                  fill = list(total = 0, closed = 0, open = 0, full_oa = 0, agr = 0, full_agr = 0)) |> arrange(key, pub_year)
+    lapply(split(d, d$key), \(r) list(name = r$name[1], v = unname(as.matrix(transmute(r, total, closed, open, full_oa, agr + full_agr)))))
+  }
+  json_data("who-data", list(years = years, all = arrange(all_totals, pub_year)$all_total, col = as.list(type_col),
+    lab = list(closed = "Subscription", open = "Hybrid, open access", full_oa = "Fully open access"), keys = do.call(c, lapply(list(...), per))))
+}
 who_table <- function(d, all_totals, what, link, id, search, order = NULL) {
   zero <- c("total", "closed", "open", "full_oa", "oa", "agr", "full_agr")
   d <- d |>
@@ -675,25 +693,13 @@ who_table <- function(d, all_totals, what, link, id, search, order = NULL) {
     transmute(key, name, total, share_all = total / all_total, oa = oa / total, hybrid = hybrid / total,
               full = full_oa / total, agr = (agr + full_agr) / total)
   if (!is.null(order)) rows <- arrange(rows, factor(name, order))
-  by_key <- split(d, d$key)
-  rows$trend <- vapply(rows$key, \(k) spark_mix(by_key[[k]], by_key[[k]]$name[1]), "")
-  share <- \(x, t) if (t > 0) pct(x / t) else "–"
-  details <- \(i) {
-    r <- by_key[[rows$key[i]]]
-    num <- \(x, cls = "num") tags$td(class = cls, x)
-    tags$table(class = "oa-drill",
-      tags$thead(tags$tr(lapply(c("Year", "Articles", "Share of all", "Closed", "Hybrid open", "Fully open", "Open access"), tags$th),
-                         tags$th(class = "oa-est", "Under an agreement (est.)"))),
-      tags$tbody(lapply(rev(seq_len(nrow(r))), \(j) with(r[j, ], tags$tr(
-        tags$td(pub_year), num(comma(total)), num(share(total, all_total)), num(share(closed, total)), num(share(hybrid, total)),
-        num(share(full_oa, total)), num(tags$b(share(oa, total))), num(share(agr + full_agr, total), "num oa-est"))))))
-  }
+  rows$trend <- 0  # drawn by tables.js
   p0 <- reactable::colFormat(percent = TRUE, digits = 0, locales = "en-US")
   rc <- \(name, width, format = p0, ...) reactable::colDef(name = name, align = "right", width = width, searchable = FALSE, format = format, ...)
   oa_reactable(rows, elementId = id, sort = if (is.null(order)) "total", searchable = is.null(order),
     language = reactable::reactableLang(searchPlaceholder = search, pageSizeOptions = "Show {rows}"),
     showPageSizeOptions = TRUE, pageSizeOptions = c(10, 25, 100),
-    details = details, onClick = "expand", rowStyle = list(cursor = "pointer"),
+    details = reactable::colDef(html = TRUE, details = reactable::JS("(r) => oaTables.whoYears(r.values.key)")), onClick = "expand", rowStyle = list(cursor = "pointer"),
     columns = list(
       key = reactable::colDef(show = FALSE, searchable = FALSE),
       name = reactable::colDef(name = what, minWidth = 200,
@@ -702,9 +708,9 @@ who_table <- function(d, all_totals, what, link, id, search, order = NULL) {
       share_all = rc("Share of all", 92),
       oa = rc("Open access", 100, style = list(fontWeight = 600)),
       hybrid = rc("Hybrid", 74),
-      full = rc("Fully open", 86),
-      agr = rc("Under an agreement (est.)", 118, class = "oa-est", headerClass = "oa-est"),
-      trend = reactable::colDef(name = paste(y0, "to", y1), html = TRUE, sortable = FALSE, searchable = FALSE, minWidth = 220)))
+      full = rc("Fully open access", 86),
+      agr = rc("Listed in an agreement", 118, class = "oa-est", headerClass = "oa-est"),
+      trend = reactable::colDef(name = paste(y0, "to", y1), html = TRUE, align = "left", cell = reactable::JS("(c) => oaTables.whoTrend(c.row.key)"), sortable = FALSE, searchable = FALSE, minWidth = 220)))
 }
 
 # The way to the Data page and back keeps the tab and the search
@@ -729,28 +735,6 @@ who_js <- tags$script(HTML("
   (function set() { try { Reactable.setSearch(id, find); } catch (e) { if (n++ < 40) setTimeout(set, 100); } })();
 })();"))
 
-# Card 3: the largest publishers (or countries) by articles, each with one bar
-# of all its articles: hybrid open, fully open, the rest closed. Listed by size,
-# not by open access share.
-# `order`: a fixed order (income groups) instead of by size; `short`: shorter
-# income group names for the card
-who_bars <- function(d, n, title = NULL, order = NULL, short = FALSE) {
-  d <- if (is.null(order)) d |> arrange(desc(total)) |> head(n) else arrange(d, factor(name, order))
-  shown <- if (short) str_replace_all(d$name, c(" income" = "", "-income" = "")) else d$name
-  div(class = "oa-wb",
-    if (!is.null(title)) div(class = "oa-wb-title", title),
-    lapply(seq_len(nrow(d)), \(i) with(d[i, ], {
-      h <- 100 * open / total; f <- 100 * full_oa / total
-      div(class = "oa-wb-row", `data-tip` = tip(name, tip_row("Hybrid open", pct(open / total), colour = pal[["hybrid"]]),
-          tip_row("Fully open", pct(full_oa / total), colour = pal[["full_oa"]]), tip_row("Closed", pct(closed / total), colour = pal[["closed"]]),
-          tip_row("Open access", pct(oa / total), class = "total"), tip_row(paste("Articles,", y1), comma(total))),
-        span(class = "oa-wb-name", shown[i]),
-        span(class = "oa-wb-bar", tags$i(style = sprintf("width:%.1f%%;background:%s", h, pal[["hybrid"]])),
-          tags$i(style = sprintf("width:%.1f%%;background:%s", f, pal[["full_oa"]]))),
-        span(class = "oa-wb-n", pct(oa / total)))
-    })))
-}
-
 # Chapter 4, part 1: licences in Crossref and OpenAlex, laid out like "Compare
 # over the years". Left: all publishers, two bars for a year you choose. Right:
 # each publisher with only the difference. Drawn by gap.js from `mdp`
@@ -761,9 +745,8 @@ gap_block <- function(mdp, n_pub) {
   trio <- \(d) unname(as.list(as.data.frame(t(as.matrix(d[, c("articles", "cc_crossref", "open_openalex")])))))
   tot <- mdp |> summarise(.by = pub_year, across(c(articles, cc_crossref, open_openalex), sum)) |> arrange(pub_year)
   pubs <- mdp |> filter(articles > 0) |> arrange(pub_year)
-  # Crossref, our source, in a muted teal (a nod to Crossref's cyan, green enough not to read as hybrid blue);
-  # OpenAlex without colour, as the grey reference
-  data <- list(end = z, n = n_pub, col = list(cr = "#4E9C9A", ox = "#A6A6A6"),
+  # Crossref, our source, in the colour of metadata; OpenAlex in grey, as the reference
+  data <- list(end = z, n = n_pub, col = list(cr = md_col, ox = "#A6A6A6"),
     total = setNames(trio(tot), tot$pub_year),
     pubs = lapply(split(pubs, pubs$publisher), \(d) setNames(trio(d), d$pub_year)))
   tagList(
@@ -781,10 +764,10 @@ gap_block <- function(mdp, n_pub) {
           span(class = "oa-chg-hint", "Share of articles in each source.")),
         div(class = "oa-chg-scroll", tags$table(class = "oa-chg-table",
           tags$thead(tags$tr(tags$th("Publisher"),
-            tags$th(class = "num", tags$button(type = "button", `data-sort` = "n", id = "gap-th-n")),
-            tags$th(class = "num", "Crossref"),
-            tags$th(class = "num", "OpenAlex"),
-            tags$th(class = "num", tags$button(type = "button", `data-sort` = "d", "Difference, points")))),
+            tags$th(class = "num", style = "width:90px", tags$button(type = "button", `data-sort` = "n", id = "gap-th-n")),
+            tags$th(class = "num", style = "width:84px", "Crossref"),
+            tags$th(class = "num", style = "width:84px", "OpenAlex"),
+            tags$th(class = "num", style = "width:128px", tags$button(type = "button", `data-sort` = "d", "Difference, points")))),
           tags$tbody(id = "gap-rows"))))),
     tags$script(type = "application/json", id = "gap-data", HTML(gsub("</", "<\\/", jsonlite::toJSON(data, auto_unbox = TRUE), fixed = TRUE))),
     tags$script(src = "../assets/gap.js", defer = NA))
@@ -798,21 +781,11 @@ md_table <- function(mdp) {
   d <- mdp |> complete(publisher, pub_year = years, fill = list(cc_licensed = 0)) |> arrange(publisher, pub_year)
   rows <- d |> filter(pub_year == y1, cc_licensed > 0) |>
     transmute(publisher, cc_licensed, across(all_of(names(vars)), ~ .x / cc_licensed))
-  by_pub <- split(d, d$publisher)
-  mini <- \(p, v) {
-    r <- by_pub[[p]]; w <- 7; gap <- 2; h <- 18
-    bars <- vapply(seq_len(nrow(r)), \(i) with(r[i, ], {
-      s <- if (cc_licensed > 0) get(v) / cc_licensed else NA
-      x <- (i - 1) * (w + gap)
-      tipx <- htmlEscape(tip(paste(p, pub_year), tip_row(vars[[v]], if (is.na(s)) "–" else pct(s)), tip_row("CC-licensed articles", comma(cc_licensed))), attribute = TRUE)
-      sprintf('<g data-tip="%s"><rect x="%d" y="0" width="%d" height="%d" fill="#EBEBEB"/>%s</g>', tipx, x, w, h,
-              if (is.na(s)) "" else sprintf('<rect x="%d" y="%.2f" width="%d" height="%.2f" fill="#4E9C9A"/>', x, h * (1 - s), w, h * s))
-    }), "")
-    sprintf('<svg class="oa-md-mini" viewBox="0 0 %d %d" width="%d" height="%d" aria-hidden="true">%s</svg>', nrow(r) * (w + gap) - gap, h, nrow(r) * (w + gap) - gap, h, paste(bars, collapse = ""))
-  }
+  data <- json_data("md-data", list(years = years, vars = as.list(vars), col = md_col,
+    pubs = lapply(split(d, d$publisher), \(r) { m <- as.matrix(r[, c("cc_licensed", names(vars))]); m[is.na(m)] <- 0; unname(m) })))
   share_col <- \(v) reactable::colDef(name = vars[[v]], align = "right", minWidth = 150, searchable = FALSE, html = TRUE,
-    cell = \(value, index) sprintf('<div class="oa-md-cell"><span>%s</span>%s</div>', pct(value), mini(rows$publisher[index], v)))
-  oa_reactable(rows, sort = "cc_licensed", searchable = TRUE, elementId = "md-table",
+    cell = reactable::JS(sprintf("(c) => oaTables.metadata(c.row.publisher, '%s')", v)))
+  tagList(data, oa_reactable(rows, sort = "cc_licensed", searchable = TRUE, elementId = "md-table",
     language = reactable::reactableLang(searchPlaceholder = "Search publishers", pageSizeOptions = "Show {rows}"),
     showPageSizeOptions = TRUE, pageSizeOptions = c(10, 25, 100),
     columns = c(list(
@@ -820,5 +793,5 @@ md_table <- function(mdp) {
         cell = \(value) a(class = "oa-who-link", href = paste0("../data/#question=metadata&year=", y1, "&back=metadata&mark=cc_licensed&row.publisher=", URLencode(value, reserved = TRUE)), value)),
       cc_licensed = reactable::colDef(name = paste("CC-licensed,", y1), align = "right", width = 130, searchable = FALSE,
         format = reactable::colFormat(separators = TRUE, locales = "en-US"))),
-      setNames(lapply(names(vars), share_col), names(vars))))
+      setNames(lapply(names(vars), share_col), names(vars)))))
 }

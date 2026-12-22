@@ -224,7 +224,7 @@ a:hover { color: #357AB6; }
   margin: 16px 0 0;
 }
 
-.oa-intro { margin: 0; color: var(--oa-muted); max-width: 40em; }
+.oa-intro { margin: 0; color: var(--oa-muted); max-width: 44em; }
 .oa-table-key { margin: 0; font-size: 14px; color: var(--oa-muted); max-width: 48em; }
 
 .oa-fig-grid {

@@ -4,6 +4,7 @@
   const D = JSON.parse(document.getElementById('gap-data').textContent);
   const year = document.getElementById('gap-year'), search = document.getElementById('gap-search');
   let sort = 'n';
+  const pages = oaTables.pager(document.getElementById('gap-rows').closest('.oa-chg-scroll'), () => draw());
   const C = (x) => Math.round(x).toLocaleString('en-US');
   const P = (x) => Math.round(100 * x) + '%';
   const pts = (x) => { const r = Math.round(x); return (r > 0 ? '+' : r < 0 ? '\u2212' : '') + Math.abs(r); };
@@ -32,14 +33,14 @@
       .sort((a, b) => (sort === 'n' ? b.v[0] - a.v[0] : a.d - b.d));
     const share = (x) => (100 * x).toFixed(1) + '%';
     const one = (x) => { const r = Math.round(10 * x) / 10; return r === 0 ? "<span class='oa-lcmp-zero'>0.0</span>" : (r > 0 ? '+' : '\u2212') + Math.abs(r).toFixed(1); };
-    document.getElementById('gap-rows').innerHTML = rows.map((r) =>
+    document.getElementById('gap-rows').innerHTML = pages.show(rows).map((r) =>
       `<tr data-tip="${esc(tip(r.n, tipRows(r.v)))}"><td title='${esc(r.n)}'>${esc(r.n)}</td><td class='num'>${C(r.v[0])}</td>` +
       `<td class='num'>${share(r.v[1] / r.v[0])}</td><td class='num'>${share(r.v[2] / r.v[0])}</td><td class='num'><b>${one(r.d)}</b></td></tr>`
     ).join('') || "<tr><td colspan='5' class='oa-fig-note'>No publisher found.</td></tr>";
     document.querySelectorAll('.oa-lcmp [data-sort]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.sort === sort));
   }
   year.addEventListener('change', draw);
-  search.addEventListener('input', draw);
-  document.querySelectorAll('.oa-lcmp [data-sort]').forEach((b) => b.addEventListener('click', () => { sort = b.dataset.sort; draw(); }));
+  search.addEventListener('input', () => { pages.page = 0; draw(); });
+  document.querySelectorAll('.oa-lcmp [data-sort]').forEach((b) => b.addEventListener('click', () => { sort = b.dataset.sort; pages.page = 0; draw(); }));
   draw();
 })();

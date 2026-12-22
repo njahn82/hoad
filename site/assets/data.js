@@ -112,6 +112,7 @@ function fromLink() {
     if (/^\d{4}$/.test(query.get('since') ?? '')) keep.set('since', query.get('since'));
     if (query.get('find')) keep.set('find', query.get('find').slice(0, 80));
     if (query.get('sort') === 'change') keep.set('sort', 'change');
+    if (/^\d{1,2}$/.test(query.get('page') ?? '')) keep.set('page', query.get('page'));
     if (query.get('pub')) keep.set('pub', query.get('pub').slice(0, 120));
     if (['income', 'countries'].includes(query.get('tab'))) keep.set('tab', query.get('tab'));
     if (query.get('wfind')) keep.set('wfind', query.get('wfind').slice(0, 80));

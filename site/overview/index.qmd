@@ -30,6 +30,7 @@ y0 <- min(years); y1 <- max(years)
 source("R/helpers.R")
 source("R/portfolio.R")
 source("site/R/components.R")
+source("site/R/map.R")
 release <- jsonlite::fromJSON("my_data/jn_release.json")$release
 
 # The page reads published tables only. chart-*.csv are the results of the SQL in
@@ -50,8 +51,6 @@ min_country <- 100  # articles a country needs to get a dot
 all <- figure_data("chart-open") |> as_parts()
 a0 <- all[1, ]; a1 <- all[nrow(all), ]
 pub_years <- figure_data("open-access-by-publisher") |> as_parts()
-left_out <- figure_data("publishers-left-out")$publisher |> recode(`Public Library of Science` = "PLOS")
-named <- intersect(c("MDPI", "PLOS"), left_out)
 
 # 2. Licences
 lic <- figure_data("chart-licences") |>
@@ -69,6 +68,7 @@ lic_pub <- figure_data("licences-by-publisher") |> filter(pub_year %in% c(y0, y1
 p1 <- figure_data("chart-publishers") |> as_parts() |> rename(name = publisher)
 c1 <- figure_data("chart-countries") |> as_parts() |> mutate(name = country_name(country_code))
 country_years <- figure_data("open-access-by-country") |> as_parts()
+countries <- country_years |> filter(country_code %in% c1$country_code) |> mutate(key = country_code, name = country_name(country_code))
 country_all <- country_years |> summarise(.by = pub_year, all_total = sum(total))
 # Income groups as used by Elsevier (based on the World Bank), as in V1; China
 # has no Elsevier group and is shown on its own
@@ -77,8 +77,6 @@ income_years <- country_years |>
   left_join(read_tsv("wb_data.tsv", na = "", show_col_types = FALSE) |> transmute(country_code = iso2c, income = trimws(income_group_els)), by = "country_code") |>
   mutate(name = case_when(country_code == "CN" ~ "China", is.na(income) | income == "" ~ "Not classified", TRUE ~ income), key = name) |>
   summarise(.by = c(pub_year, key, name), across(c(total, closed, open, full_oa, oa, agr, full_agr), sum))
-inc1 <- filter(income_years, pub_year == y1)
-inc_share <- \(k) with(filter(inc1, name == k), pct(oa / total))
 n_pub <- nrow(p1)
 row_lab <- c(sprintf("%d publishers", n_pub), sprintf("%d countries", nrow(c1)))
 who <- bind_rows(mutate(p1, row = row_lab[1], id = paste0("p-", name)), mutate(c1, row = row_lab[2], id = paste0("c-", country_code))) |>
@@ -106,6 +104,12 @@ md_rows <- md |> left_join(select(missing, publisher, starts_with("hybrid_")), b
 big3 <- md_long |> filter(row == "Abstracts") |> slice_max(n, n = 3)
 
 c_all <- split_chart(all, question = "chart-open", h_wide = 2.6); c_area <- area_chart(all); c_lic <- licence_chart(lic, question = "chart-licences"); c_who <- strip_chart(who, who_mark, n_lab = 7); c_md <- strip_chart(md_long, md_all, n_lab = 3)
+from_who <- \(column) who[[column]][match(paste0("c-", c1$country_code), who$id)]
+c_map <- c1 |> mutate(name = short_country(country_code), tooltip = from_who("tooltip"), go = from_who("go"),
+  tooltip_small = tip(name, tip_row(type_lab[["full_oa"]], pct(full_oa / total), colour = type_col[["full_oa"]]),
+    tip_row(type_lab[["open"]], pct(open / total), colour = type_col[["open"]]), tip_row(type_lab[["closed"]], pct(closed / total), colour = type_col[["closed"]]),
+    tip_row("All articles", comma(total), class = "total"))) |> map_chart()
+hover_map <- "stroke:#1E1E1E;stroke-width:0.8px;"
 ```
 
 ```{r}
@@ -116,12 +120,13 @@ lang <- \(x) reactable::reactableLang(searchPlaceholder = x)
 bold <- list(fontWeight = 600)
 all_table <- function(d, what, search) oa_reactable(d |> transmute(name, total, share = oa / total, closed, via = (agr + full_agr) / oa), sort = "total", searchable = TRUE, language = lang(search),
   columns = list(name = reactable::colDef(name = what, minWidth = 220), total = rcol("Articles", 110), share = rcol("Open access", 110, p0, style = bold), closed = rcol("Subscription", 110), via = rcol("Open access, listed", 150, p0)))
-by_year_text <- "Research articles and reviews. An article counts as open access if its journal is fully open access, or if it is in a hybrid journal and has a Creative Commons licence in Crossref. Subscription: articles in hybrid journals without such a licence. Under an agreement (estimated): the first author's institution and the journal were listed in an agreement that year."
+by_year_text <- "Research articles and reviews. An article counts as open access if its journal is fully open access, or if it is in a hybrid journal and has a Creative Commons licence in Crossref. Subscription: articles in hybrid journals without such a licence. Listed in an agreement: the first author's institution and the journal were listed in an agreement that year."
 ```
 
 ```{r}
 #| label: page
 page_head("overview")
+tables_js
 ```
 
 ::: {.oa-page}
@@ -130,7 +135,7 @@ page_head("overview")
 
 # Open access in hybrid and fully open access journals, `r y0` to `r y1` {.unnumbered}
 
-[Independent analysis of open research information about journals in the OA Forward Registry.]{.oa-lede}
+[Independent analysis of open research information about journals in the OA Forward Registry. It covers `r n_pub` publishers with a portfolio of hybrid journals.]{.oa-lede}
 
 ```{r}
 #| label: top
@@ -143,12 +148,12 @@ tagList(
     question_card("Under which licences?",
       HTML(sprintf("CC BY: <b>%s</b> in %d, %s in %d.", pct(by_share(y1)), y1, pct(by_share(y0)), y0)),
       "#licences", c_lic("small"), big = zoom_chart(c_lic, h = 3.5)),
-    question_card("How does open access differ by country and income group?",
-      HTML(sprintf("Open access in %d: high-income <b>%s</b>, China <b>%s</b>, low-income <b>%s</b>.", y1, inc_share("High-income"), inc_share("China"), inc_share("Low-income"))),
-      "#who", who_bars(filter(inc1, name != "Not classified"), Inf, order = income_levels, short = TRUE),
-      big = div(class = "oa-wb-two", who_bars(inc1, Inf, "Income groups, by first author", order = income_levels), who_bars(mutate(c1, name = short_country(country_code)), 10, "Ten largest countries, by first author"),
-        key_row(`Hybrid open` = pal[["hybrid"]], `Fully open` = pal[["full_oa"]], Closed = pal[["closed"]]))),
-    question_card("How open is the metadata in Crossref?",
+    question_card("How does open access differ by country?",
+      HTML(sprintf("Median of countries: <b>%s</b> in %d.", pct(median(c1$oa / c1$total)), y1)),
+      "#who", c_map("small"), hover_map, big = tagList(zoom_chart(c_map, h = 4.35, hover = hover_map),
+        key_row(`Hybrid, open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]], Subscription = pal[["closed"]]),
+        p(class = "oa-fig-note", sprintf("Area: number of articles in %d, by first author. %d countries with %d or more articles. Neighbouring pies are moved apart, so positions are approximate.", y1, nrow(c1), min_country)))),
+    question_card("Which metadata are in Crossref?",
       HTML(sprintf("ORCID iDs <b>%s</b>, affiliations <b>%s</b> of CC-licensed articles, %d.", md_s("ORCID iDs"), md_s("Affiliations"), y1)),
       "#metadata", c_md("small"), hover_dot, big = zoom_chart(c_md, h = 5.4, hover = hover_dot))),
   zoom_js)
@@ -158,17 +163,17 @@ tagList(
 
 ```{r}
 #| label: chapters
-limit <- "Some agreements have no open record, so the estimate is a minimum."
+limit <- "Some agreements have no open record, so the listed articles are a minimum."
 tagList(
   page_nav(list(open = "Publication model", licences = "Licences", who = "Countries and income groups", metadata = "Open metadata", how = "How it works")),
   div(class = "oa-chapters",
   chapter("open",
     sprintf("Articles by publication model and agreement, %d to %d", y0, y1),
-    HTML(sprintf('Research articles and reviews in journals of %d publishers. Bold: open access share. Agreements are estimated, see <a href="#how">How it works</a>.', n_pub)),
+    HTML(sprintf('Research articles and reviews in journals of %d publishers. Bold: open access share. Listed in an agreement: the first author\'s institution and the journal were listed that year.', n_pub)),
     both(c_all, h = 2.6, h_narrow = 3.4, alt = sprintf("Articles per year by publication model and agreement. Open access share: %s in %d, %s in %d.", pct(a0$oa / a0$total), y0, pct(a1$oa / a1$total), y1)),
     div(class = "oa-narrow", part_keys()),
     use_data("open-access-by-year", by_year_text, release, "question=chart-open", limit = limit),
-    h3(class = "oa-sub", "Compare over the years"),
+    h3(class = "oa-sub", sprintf("Change in articles by publisher, up to %d", y1)),
     p(class = "oa-intro", sprintf("Change in articles by journal type between a year you choose and %d, for all publishers and for each publisher, with its open access share in %d.", y1, y1)),
     change_block(all, pub_years, n_pub),
     use_data(c("open-access-by-year", "open-access-by-publisher"), by_year_text, release, "question=chart-publishers"),
@@ -179,25 +184,26 @@ tagList(
     "Open access articles with a Creative Commons licence in Crossref. In the columns: CC BY share. Above them: CC-licensed articles, linked to the numbers.",
     licence_block(figure_data("chart-licences"), figure_data("licences-by-publisher"), n_pub),
     use_data(c("licences-by-year", "licences-by-publisher"), "Only articles with a Creative Commons licence in Crossref. Articles in fully open access journals without a recorded licence are left out here, but count as open access elsewhere on this page.", release, "question=chart-licences"),
-    next_link("#who", "How does open access differ by country and income group?")),
+    next_link("#who", "How does open access differ by country?")),
 
   chapter("who",
     sprintf("Open access by income group and by country, %d", y1),
-    sprintf("By first author. Open access, hybrid and fully open as shares of all articles; under an agreement (estimated) in grey. Countries with %d or more articles, listed by number of articles. Click a row for every year, a country for its numbers on the Data page.", min_country),
-    div(class = "oa-who-key", key_row(Closed = pal[["closed"]], `Hybrid open` = pal[["hybrid"]], `Fully open` = pal[["full_oa"]]), span("Mini columns: articles per year, scaled per row. Hover for the numbers.")),
+    sprintf("By first author. Open access in hybrid and in fully open access journals as shares of all articles; in grey, listed in an agreement. Countries with %d or more articles, listed by number of articles. Click a row for every year, a country for its numbers on the Data page.", min_country),
+    div(class = "oa-who-key", key_row(Subscription = pal[["closed"]], `Hybrid, open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]]), span("Mini columns: articles per year, scaled per row. Hover for the numbers.")),
+    who_data(income_years, countries, all_totals = country_all),
     oa_tabs(
       `Income groups` = who_table(income_years, country_all, "Income group", NULL, "who-income", NULL, order = income_levels),
-      Countries = who_table(country_years |> filter(country_code %in% c1$country_code) |> mutate(key = country_code, name = country_name(country_code)),
+      Countries = who_table(countries,
         country_all, "Country", \(k) paste0("../data/#question=country&country=", k), "who-countries", "Search countries")),
     who_js,
     use_data("open-access-by-country", "An article counts once for each country of its first author, so countries do not add up to the total. Agreements count for the country of their consortium. Income groups as used by Elsevier, based on the World Bank classification; China is shown on its own.", release, "question=chart-countries"),
-    next_link("#metadata", "How open is the metadata in Crossref?")),
+    next_link("#metadata", "Which metadata are in Crossref?")),
 
   chapter("metadata",
     sprintf("Open metadata in Crossref by publisher, %d", y1),
     "What publishers deposit in Crossref for their articles: open licences, and author, funder and abstract information.",
     h3(class = "oa-sub", "Licences in Crossref and OpenAlex"),
-    p(class = "oa-intro", "Share of articles in all journals with a Creative Commons licence in Crossref, our source, and open access according to OpenAlex, which also checks publisher websites. A negative difference means licences missing in Crossref."),
+    p(class = "oa-intro", "Share of articles in all journals with a Creative Commons licence in Crossref, our source, and of open access articles according to OpenAlex, which also checks publisher websites. Negative: more open access in OpenAlex than CC licences in Crossref."),
     gap_block(figure_data("licences-crossref-openalex"), n_pub),
     use_data("licences-crossref-openalex", "Research articles and reviews in hybrid and fully open journals. Crossref: with a Creative Commons licence in the Crossref record. OpenAlex: open access at the publisher (gold, hybrid or diamond).", release),
     h3(class = "oa-sub", "Metadata of open access articles"),

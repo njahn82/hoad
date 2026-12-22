@@ -37,11 +37,14 @@ The tables in `figures/` were copied from `draft-v2/figures/`, plus `publishers-
 ## What the overview takes from the style guide
 
 - Plain titles: what is measured, split by what, for which years. No figures in titles.
-- Line below the title names the 63 publishers and those not included (MDPI, PLOS and four others).
+- Line below the title: 63 publishers with a portfolio of hybrid journals. Who falls below 5% is named under "How it works".
+- The third small chart is a world map with one pie per country (`R/map.R`), without national borders. Its names are placed by hand; look at them after a data update.
+- Tables have pages of ten rows and do not scroll. `assets/tables.js` draws the mini columns and tooltips from plain numbers, which keeps the page small.
 - One line says who made the page: an independent analysis of open data.
 - Small charts: the suggested questions, and two figures with their years.
 - Labels inside the first small chart instead of a colour key below the row.
 - "Subscription" and "listed in an agreement" everywhere; both blues stand together in the bars.
+- One colour rule: blue is hybrid, ochre is fully open access, grey is subscription, the darker shade is listed in an agreement. Licences are terracotta, metadata in Crossref is teal.
 - Black lines are labelled: "median" for publishers and countries, "all articles" for metadata.
 - One source line below each chart: source, release, first authors, then Data, Query, How it is counted.
 - The limit at the chart: some agreements have no open record, so listed articles are a minimum.
