@@ -259,6 +259,7 @@ by_row <- function(d, id) d |>
   transmute(id = .data[[id]], pub_year, v = paste(articles, hybrid_open_agreement + hybrid_open_other, fully_open_agreement + fully_open_other,
     hybrid_open_agreement + fully_open_agreement + hybrid_closed_agreement, repository_only, sep = ",")) |>
   mutate(v = str_remove(v, "(,0)+$")) |> complete(id, pub_year = years, fill = list(v = "")) |> arrange(id, pub_year) |> summarise(.by = id, v = paste(v, collapse = ";"))
+openapc <- arrow::read_parquet("my_data/openapc.parquet")
 for (cc in country_pages) {
   dir.create(file.path(out, cc), showWarnings = FALSE)
   keys <- c("publisher", "pub_year")
@@ -285,6 +286,18 @@ for (cc in country_pages) {
     reg |> filter(!in_data) |> transmute(agreement_id, publisher = recode(publisher, !!!same_publisher), consortium, start_date, end_date, lists = FALSE)) |>
     filter(publisher %in% in_scope) |> mutate(consortium = short_consortium(consortium)) |>
     left_join(counts, by = "agreement_id") |> arrange(publisher, consortium, start_date), file.path(cc, "agreements"))
+
+  # Eligible open access articles that an institution in the country has reported to
+  # OpenAPC, matched by DOI, and all articles reported there. `openapc` of jnanalytics
+  reported <- filter(openapc, country_code == cc)
+  open_eligible <- filter(matched, agreement_id %in% !!ids, oa_model == "full_oa" | is_oa) |> distinct(doi, pub_year) |> collect() |>
+    left_join(transmute(reported, doi, how = if_else(is.na(agreement), "apc", "agreement")), by = "doi")
+  under_agreement <- jn_tbl(src, "articles") |> filter(work_type %in% c("article", "review"), pub_year %in% !!years) |>
+    inner_join(journal_pub, by = "issn_l") |> distinct(doi, pub_year) |> collect() |>
+    semi_join(filter(reported, !is.na(agreement)), by = "doi")
+  save(open_eligible |> summarise(.by = pub_year, eligible_open = n(), in_openapc_agreement = sum(how %in% "agreement"), in_openapc_apc = sum(how %in% "apc"), not_in_openapc = sum(is.na(how))) |>
+    left_join(under_agreement |> summarise(.by = pub_year, openapc_agreement = n()), by = "pub_year") |>
+    mutate(across(everything(), \(x) coalesce(x, 0L))) |> arrange(pub_year), file.path(cc, "openapc-by-year"))
 
   # By journal and by institution, counted article by article: first author in the
   # country, listed if the article is matched to one of the country's agreements
@@ -478,7 +491,7 @@ for (k in seq_len(nrow(agreement_pages))) {
   # an article names the institution and, if there is one, the hospital or institute
   inst <- bind_rows(select(tops, ror = id, institution, other_words = words),
     places |> filter(!is.na(part)) |> summarise(.by = part, ror = first(ror), other_words = paste(unique(words), collapse = " ")) |> rename(institution = part))
-  names_at <- at_place |> inner_join(tops, by = "id") |> arrange(doi, institution) |>
+  names_at <- at_place |> inner_join(tops, by = "id") |> arrange(doi, institution, part) |>
     (\(d) bind_rows(transmute(d, doi, k = row_number(), level = 1L, institution, ror = id) |> distinct(doi, institution, ror, .keep_all = TRUE),
       transmute(d, doi, k = row_number(), level = 2L, institution = part) |> filter(!is.na(institution), !institution %in% c(no_hospital, no_institute)) |> left_join(filter(inst, !ror %in% tops$id) |> select(institution, ror), by = "institution")))() |>
     inner_join(distinct(at, doi, pub_year), by = "doi", relationship = "many-to-many") |> arrange(doi, k, level, institution, ror) |> select(doi, pub_year, institution, ror)
@@ -519,6 +532,8 @@ writeLines(c(
   "| `repository_only`, `journal_type` | In `open-access-by-journal.parquet`: subscription articles whose only free copy is in a repository according to OpenAlex, also counted in `hybrid_closed_*` and not in `share_open`; type of the journal in that year |",
   "| `repository_only`, `institution`, `ror`, `kb_id`, `sector`, `part` | In the tables by journal and by institution of a country: as above; institution of the first author with its ROR ID, KB ID and sector as coded by the Kompetenznetzwerk Bibliometrie (KB). A university counts with its hospital, Max Planck and Fraunhofer with their institutes; `open-access-by-institution-part.csv` has these parts, `kb-institutions.csv` the ROR IDs behind them. An article with first-author affiliations at several institutions counts once for each. Institutions without a KB code have the sector NA. Articles without a record in Crossref are left out by institution |",
   "| `institutions`, `articles`, `open_access`, `lists` | In `agreements.csv` of a country: participating institutions with first-author articles, these articles in the years above, those of them that are open access, and whether the release has the agreement's journal and institution lists |",
+  "| `eligible_open`, `in_openapc_agreement`, `in_openapc_apc`, `not_in_openapc` | In `openapc-by-year.csv` of a country: open access articles eligible under an agreement, those that an institution in the country has reported to OpenAPC under an agreement or with an article processing charge, and the others |",
+  "| `openapc_agreement` | In the same table: all articles reported to OpenAPC under an agreement, in the journals and years of this page; `in_openapc_agreement` are those of them in `eligible_open` |",
   "| `cc_crossref`, `open_openalex` | In `licences-crossref-openalex.csv`: articles in all journals of the publisher with a CC licence in Crossref, and open access at the publisher according to OpenAlex |",
   "| `relation` | In `agreements/*/agreements.csv`: earlier or current agreement of the page, or another one in the country with the same publisher |",
   "| `access`, `institutions` | In `agreements/*/articles.parquet`: open access in a hybrid or a fully open access journal, or subscription; institutions of the first author that take part in the agreement |",
@@ -529,5 +544,5 @@ writeLines(c(
   "`journals.json.gz`, `journals-agreements.json.gz`, `institutions.json.gz` and `articles-<year>.json.gz` hold the numbers of the pages in a packed form. Use `open-access-by-journal.parquet` and `open-access-by-institution.csv` and `articles.parquet` instead.", "",
   "`chart-*.csv` are the numbers behind the charts of the overview. The SQL that produces them is in `sql/`, see `R/charts.R`. `agreement-countries.csv` has the country of each consortium, from the release or the OA Forward Registry.", "",
   "Matching agreement: the first author's institution and the journal were listed in an agreement that year.", "",
-  "Add up counts first, then compute shares. Do not add up countries: an article counts once for each country of its first author. In the country table, agreements count for the country of their consortium."),
+  "Add up counts first, then compute shares. `openapc-by-year.csv` is made with data from [OpenAPC](https://github.com/OpenAPC/openapc-de), Open Database License 1.0. Do not add up countries: an article counts once for each country of its first author. In the country table, agreements count for the country of their consortium."),
   file.path(out, "README.md"))

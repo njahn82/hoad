@@ -72,6 +72,13 @@ FROM '${u.figures}${p.page_country}/open-access-by-publisher.csv'${p.all_publish
 ORDER BY publisher, pub_year;`,
   },
   {
+    id: 'country-openapc', fields: ['page_country'],
+    sql: (p, u) => `-- Eligible open access articles that institutions in ${p.country_of(p.page_country)} have reported to OpenAPC
+SELECT *
+FROM '${u.figures}${p.page_country}/openapc-by-year.csv'
+ORDER BY pub_year;`,
+  },
+  {
     id: 'country-journals', fields: ['page_country', 'year'],
     sql: (p, u) => `-- Open access by journal, articles with a first author in ${p.country_of(p.page_country)}, ${p.year}
 SELECT *

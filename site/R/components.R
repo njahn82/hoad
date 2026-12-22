@@ -659,10 +659,41 @@ licence_block <- function(all, pubs = NULL, n_pub = 1, country = NULL, by = "pub
 # `query`: the matching question of the data viewer, e.g. "question=chart-open".
 # Two queries behind one chart: c(Publishers = "question=…", Countries = "question=…")
 # `limit`: what the data cannot show, right at the chart
-source_text <- function(release) sprintf("Source: OA Forward Registry, Journal Checker Tool, Crossref, OpenAlex. Release %s. First authors.", release)
-use_data <- function(file, text, release, query = NULL, dir = paste0(site_root, "figures"), limit = NULL) div(class = "oa-use",
+# Eligible open access articles per year, by whether OpenAPC has them. `d`: the table
+# openapc-by-year. A colour of its own, as this is neither journal type nor licence
+apc_col <- c(yes = "#7A5C80", no = "#DDD3DF")
+apc_lab <- c(yes = "In OpenAPC", no = "Not in OpenAPC")
+openapc_chart <- function(d) {
+  d <- mutate(d, yes = in_openapc_agreement + in_openapc_apc, no = not_in_openapc, share = yes / eligible_open)
+  d$tooltip <- with(d, tip(pub_year, tip_row("Not in OpenAPC", comma(no), pct(no / eligible_open), colour = apc_col[["no"]]),
+    tip_row("In OpenAPC", comma(yes), pct(share), colour = apc_col[["yes"]]), tip_row("Eligible (est.), open access", comma(eligible_open), class = "total")))
+  z <- max(d$pub_year); top <- max(d$eligible_open)
+  function(size = "wide") {
+    fs <- by_size(size, 3, 2.9); g <- top * 0.003
+    grid_y <- setdiff(scales::breaks_extended(4)(c(0, top)), 0); grid_y <- grid_y[grid_y < top]
+    p <- ggplot(d) +
+      geom_rect(aes(xmin = pub_year - 0.33, xmax = pub_year + 0.33, ymin = 0, ymax = yes - g), fill = apc_col[["yes"]]) +
+      geom_rect(aes(xmin = pub_year - 0.33, xmax = pub_year + 0.33, ymin = yes + g, ymax = eligible_open), fill = apc_col[["no"]]) +
+      annotate("segment", x = min(d$pub_year) - 0.5, xend = z + 0.33, y = grid_y, yend = grid_y, colour = ink, alpha = 0.12, linewidth = 0.35) +
+      annotate("segment", x = min(d$pub_year) - 0.5, xend = z + 0.33, y = 0, yend = 0, colour = ink, linewidth = 0.5) +
+      geom_text(aes(pub_year, eligible_open, label = pct(share)), vjust = -0.5, fontface = "bold", size = fs, colour = ink, family = plot_font) +
+      geom_rect_interactive(aes(xmin = pub_year - 0.45, xmax = pub_year + 0.45, ymin = 0, ymax = eligible_open, tooltip = tooltip, data_id = pub_year), fill = "transparent") +
+      scale_y_continuous(breaks = c(0, grid_y), labels = fmt_axis, expand = expansion(mult = c(0.02, 0.1))) +
+      theme_chapter(by_size(size, 10, 9)) + theme(panel.grid.major = element_blank(), axis.line.x = element_blank(), axis.ticks.x = element_blank())
+    if (size == "narrow") return(p + scale_x_continuous(breaks = d$pub_year))
+    last <- d[d$pub_year == z, ]
+    lab <- tibble(part = c("yes", "no"), y = c(max(last$yes / 2, top * 0.03), last$yes + last$no / 2))
+    p + geom_segment(data = lab, aes(x = z + 0.47, xend = z + 0.47, y = y - top * 0.03, yend = y + top * 0.03, colour = part), linewidth = 1.1) +
+      scale_colour_manual(values = apc_col, guide = "none") +
+      geom_text(data = lab, aes(z + 0.56, y, label = apc_lab[part]), hjust = 0, size = fs, colour = ink, family = plot_font) +
+      scale_x_continuous(breaks = d$pub_year, expand = expansion(add = c(0.1, 2.9)))
+  }
+}
+
+source_text <- function(release, more = NULL) sprintf("Source: OA Forward Registry, Journal Checker Tool, Crossref, OpenAlex%s. Release %s. First authors.", if (is.null(more)) "" else paste0(", ", more), release)
+use_data <- function(file, text, release, query = NULL, dir = paste0(site_root, "figures"), limit = NULL, more = NULL) div(class = "oa-use",
   if (!is.null(limit)) p(class = "oa-limit", limit),
-  div(class = "oa-source-line", span(class = "oa-use-rel", source_text(release)), " ",
+  div(class = "oa-source-line", span(class = "oa-use-rel", source_text(release, more)), " ",
     span(class = "oa-use-links",
       # "Data viewer" opens the numbers there, as in the top menu; "CSV" downloads the file
       if (!is.null(query)) Map(\(q, l) a(class = "oa-open-query", href = paste0(site_root, "data/#", q), l), query, if (length(query) > 1) paste("Data viewer:", tolower(names(query))) else "Data viewer") |> unname(),
