@@ -11,7 +11,7 @@ const ROWS_AT_ONCE = 200; // more follow while scrolling
 
 const $ = (id) => document.getElementById(id);
 const config = JSON.parse($('query-config').textContent);
-const urls = { release: config.release, figures: new URL('../figures/', location.href).href };
+const urls = { release: config.release, y0: config.y0, y1: config.year, figures: new URL('../figures/', location.href).href };
 addCharts(config.charts);
 const num = (x, digits = 0) => x.toLocaleString('en-US', { maximumFractionDigits: digits });
 const megabytes = (bytes) => (bytes < 1e5 ? 'less than 0.1 MB' : `about ${num(bytes / 1e6, 1)} MB`);

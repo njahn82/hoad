@@ -103,7 +103,7 @@
     const own = agr >= 0 ? years.map((_, i) => inAgreement(agr, i).get(j) ?? [0, 0]) : null;
     const head = ['Year', 'Journal type', 'Articles', 'Subscription', 'Open access'].map((x) => `<th>${x}</th>`).join('') + '<th class="oa-est">Eligible (est.)</th><th class="oa-est">Repository only</th>' +
       (own ? '<th>Eligible under this agreement (est.)</th><th>Of these, open access</th>' : '');
-    const body = yearsOf(j).map((y, i) => (y.n ? `<tr><td>${years[i]}</td>${td(typeName(y.full), '')}${td(C(y.n))}${td(P(y.n - y.o, y.n))}${td(`<b>${P(y.o, y.n)}</b>`)}${td(P(y.lo + y.lc, y.n), 'num oa-est')}${td(P(y.r, y.n), 'num oa-est')}${own ? td(own[i][0] ? C(own[i][0]) : '–') + td(P(own[i][1], own[i][0])) : ''}</tr>` : ''));
+    const body = yearsOf(j).map((y, i) => (y.n ? `<tr><td>${oaTables.year(years[i])}</td>${td(typeName(y.full), '')}${td(C(y.n))}${td(P(y.n - y.o, y.n))}${td(`<b>${P(y.o, y.n)}</b>`)}${td(P(y.lo + y.lc, y.n), 'num oa-est')}${td(P(y.r, y.n), 'num oa-est')}${own ? td(own[i][0] ? C(own[i][0]) : '–') + td(P(own[i][1], own[i][0])) : ''}</tr>` : ''));
     const issns = [J.i[j], ...(J.o[j] ? J.o[j].split(' ') : [])].join(', ');
     return `<p class="oa-jissn">${esc(J.pubs[J.p[j]])} | ISSN ${issns} | <a href="${esc(link(j))}">Numbers and articles in the data viewer</a></p><table class="oa-drill"><thead><tr>${head}</tr></thead><tbody>${body.reverse().join('')}</tbody></table>`;
   }
@@ -114,7 +114,7 @@
   // ---- Address and links ------------------------------------------------------------
   function state() {
     const q = new URLSearchParams();
-    if (+$('jn-year').value !== years.at(-1) || noArticles()) q.set('year', $('jn-year').value);
+    if (+$('jn-year').value !== D.year || noArticles()) q.set('year', $('jn-year').value);
     if (pub >= 0) q.set('pub', J.pubs[pub]);
     if (agr >= 0) q.set('agr', A.id[agr]);
     if ($('jn-type').value) q.set('type', $('jn-type').value);
@@ -152,9 +152,9 @@
       const has = agr >= 0 ? years.filter((_, i) => A.v[agr][i]) : [];
       $('jn-sum').textContent = has.length && !has.includes(+y) ? `No articles in ${y}. ${A.id[agr]} has articles in ${has.join(', ')}.` : 'No journals for this choice.';
     } else if (agr >= 0) {
-      $('jn-sum').innerHTML = `${journals} with <b>${C(sum('an'))}</b> articles eligible under this agreement (est.) in ${y}, <b>${P(sum('ao'), sum('an'))}</b> open access.`;
+      $('jn-sum').innerHTML = `${journals} with <b>${C(sum('an'))}</b> articles eligible under this agreement (est.) in ${oaTables.year(y)}, <b>${P(sum('ao'), sum('an'))}</b> open access.`;
     } else {
-      $('jn-sum').innerHTML = `${journals} with <b>${C(n)}</b> articles in ${y}: <b>${P(sum('o'), n)}</b> open access, ${P(sum('lo') + sum('lc'), n)} eligible under an agreement (est.), ${P(sum('r'), n)} repository only.`;
+      $('jn-sum').innerHTML = `${journals} with <b>${C(n)}</b> articles in ${oaTables.year(y)}: <b>${P(sum('o'), n)}</b> open access, ${P(sum('lo') + sum('lc'), n)} eligible under an agreement (est.), ${P(sum('r'), n)} repository only.`;
     }
   }
 

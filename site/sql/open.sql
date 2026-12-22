@@ -6,7 +6,7 @@ WITH scope AS (
   FROM '{release}journal_year.parquet' y
   JOIN '{release}journals.parquet' j USING (issn_l)
   WHERE work_type IN ('article', 'review')
-    AND pub_year BETWEEN 2019 AND 2025
+    AND pub_year BETWEEN {y0} AND {y1}
   GROUP BY publisher
   HAVING coalesce(sum(articles) FILTER (y.oa_model = 'hybrid'), 0)
     >= 0.05 * sum(articles)
@@ -22,19 +22,13 @@ WITH scope AS (
   JOIN '{release}journals.parquet' j USING (issn_l)
   SEMI JOIN scope USING (publisher)
   WHERE work_type IN ('article', 'review')
-    AND pub_year BETWEEN 2019 AND 2025
+    AND pub_year BETWEEN {y0} AND {y2}
   GROUP BY ALL
 ), matched AS (
   -- first author's institution and journal were in an agreement that year
   SELECT DISTINCT doi, a.pub_year, a.oa_model, a.is_oa
   FROM read_parquet([
-    '{release}agreement_articles/agreement_articles_2019.parquet',
-    '{release}agreement_articles/agreement_articles_2020.parquet',
-    '{release}agreement_articles/agreement_articles_2021.parquet',
-    '{release}agreement_articles/agreement_articles_2022.parquet',
-    '{release}agreement_articles/agreement_articles_2023.parquet',
-    '{release}agreement_articles/agreement_articles_2024.parquet',
-    '{release}agreement_articles/agreement_articles_2025.parquet'
+    '{release}agreement_articles/agreement_articles_{year}.parquet'
   ]) a
   JOIN '{release}journals.parquet' j USING (issn_l)
   SEMI JOIN scope USING (publisher)

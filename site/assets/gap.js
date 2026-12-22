@@ -19,13 +19,13 @@
     const y = year.value, t = D.total[y];
     // all publishers: one bar for Crossref, one for OpenAlex, from zero
     const cr = t[1] / t[0], ox = t[2] / t[0], top = Math.max(cr, ox) * 1.25;
-    document.getElementById('gap-all-cap').textContent = `All ${D.n} publishers, all journals, ${y}`;
+    document.getElementById('gap-all-cap').textContent = `All ${D.n} publishers, all journals, ${oaTables.year(y)}`;
     document.getElementById('gap-all').innerHTML = [['Crossref', cr, D.col.cr], ['OpenAlex', ox, D.col.ox]].map(([l, s, c]) =>
-      `<div class='oa-gap-row' data-tip="${esc(tip(`All publishers, ${y}`, tipRows(t)))}"><span>${l}</span><span class='oa-gap-track'><i style='width:${(100 * s) / top}%;background:${c}'></i><b style='left:calc(${(100 * s) / top}% + 6px)'>${P(s)}</b></span></div>`).join('');
+      `<div class='oa-gap-row' data-tip="${esc(tip(`All publishers, ${oaTables.year(y)}`, tipRows(t)))}"><span>${l}</span><span class='oa-gap-track'><i style='width:${(100 * s) / top}%;background:${c}'></i><b style='left:calc(${(100 * s) / top}% + 6px)'>${P(s)}</b></span></div>`).join('');
     const d = Math.round(100 * (cr - ox));
     document.getElementById('gap-all-note').textContent = d === 0 ? 'No difference in points.' : `${Math.abs(d)} point${Math.abs(d) === 1 ? '' : 's'} ${d < 0 ? 'fewer' : 'more'} in Crossref. ${C(t[0])} articles.`;
     // each publisher: articles, both shares and the difference, as plain numbers
-    document.getElementById('gap-pub-cap').textContent = `By publisher: Crossref minus OpenAlex, ${y}`;
+    document.getElementById('gap-pub-cap').textContent = `By publisher: Crossref minus OpenAlex, ${oaTables.year(y)}`;
     document.getElementById('gap-th-n').textContent = 'Articles';
     const q = search.value.trim().toLowerCase();
     let rows = Object.keys(D.pubs).map((n) => { const v = D.pubs[n][y]; return v && v[0] > 0 ? { n, v, d: (100 * (v[1] - v[2])) / v[0] } : null; }).filter(Boolean);

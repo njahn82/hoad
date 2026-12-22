@@ -1,8 +1,8 @@
-// Journals and institutions of a country page, a publisher page or an agreement page. Each section reads
-// one packed file, journals.json.gz or institutions.json.gz in figures/<CC>/ or
-// figures/agreements/<page>/ (written by R/figures.R). The page Agreements reads the
-// institutions of several agreement pages and puts them side by side. They load when the reader comes near it. The search filters the table; for institutions it
-// also marks the dots above it.
+// Journals and institutions of a country, publisher or agreement page. Each section
+// loads one packed file when the reader comes near: journals.json.gz or
+// institutions.json.gz in the folder of the page in figures/, written by R/figures.R.
+// The Agreements page puts the institutions of several agreement pages side by side.
+// The search filters the table and marks the dots of the institutions above it.
 (() => {
   const D = JSON.parse(document.getElementById('lists-data').textContent);
   const { count: C, share: P, esc, trend, tip, tipRow, pager, load } = oaTables;
@@ -44,7 +44,7 @@
         articles, ...shares,
         ['hyb', 'Hybrid', 'num', (r) => P(r.h, r.n), (r) => r.h / r.n], ['full', 'Fully open access', 'num', (r) => P(r.f, r.n), (r) => r.f / r.n], ...last],
       years: [['Hybrid', 'num', (y) => P(y.h, y.n)], ['Fully open access', 'num', (y) => P(y.f, y.n)]],
-      about: (J, j) => (J.i[j] ? `ROR <a href="https://ror.org/${J.i[j]}">${J.i[j]}</a> | ` : 'Articles whose first author has no institution with a KB code or a name in the agreement lists.'),
+      about: (J, j) => (J.i[j] ? `ROR <a href="https://ror.org/${J.i[j]}">${J.i[j]}</a> | ` : `Articles whose first author has no institution with ${J.s ? 'a KB code or ' : ''}a name in the agreement lists.`),
       hay: (J, j) => `${J.t[j]} ${J.o[j]} ${J.i[j]} ${D.publisher ? J.countries[J.c[j]] : ''} ${J.s ? J.sectors[J.s[j]] : ''}`,
     },
   };
@@ -119,7 +119,7 @@
         // articles first, then the parts of open access
         if (kind === 'institutions') cols.unshift(...cols.splice(2, 3));
         // the newest year first, or one row per publisher
-        const lines = D.across ? D.across.map((p, k) => [J.part(j, k), `<a href="${p.page}/?find=${encodeURIComponent(J.names[j][k] ?? '')}#institutions">${esc(p.name)}</a>`]).reverse() : yearsOf(j).map((y, i) => [y, J.years[i]]);
+        const lines = D.across ? D.across.map((p, k) => [J.part(j, k), `<a href="${p.page}/?find=${encodeURIComponent(J.names[j][k] ?? '')}#institutions">${esc(p.name)}</a>`]).reverse() : yearsOf(j).map((y, i) => [y, oaTables.year(J.years[i])]);
         const body = lines.map(([y, first]) => (y.n ? `<tr><td>${first}</td>${cols.map(([, cls, f]) => `<td class="${cls}">${f(y)}</td>`).join('')}</tr>` : ''));
         const more = J.i[j] === '' ? '' : D.across ? `Articles in ${D.year}. A publisher leads to every year.` : D.agreement ? `${here(j)}>Articles in ${D.year}</a>` : `<a href="${esc(link(j))}">Numbers and articles in the data viewer</a>`;
         return `<p class="oa-jissn">${K.about(J, j)}${more}</p>` + (units(j).length ? parts(j, cols) : '') +
@@ -221,7 +221,7 @@
   }
 
   // mini columns in a table written by R
-  for (const td of document.querySelectorAll('td[data-trend]')) td.innerHTML = trend(td.dataset.name, JSON.parse(td.dataset.trend), { years: Array.from({ length: 7 }, (_, i) => D.year - 6 + i), lab: D.lab, col: D.col });
+  for (const td of document.querySelectorAll('td[data-trend]')) td.innerHTML = trend(td.dataset.name, JSON.parse(td.dataset.trend), { years: D.years, lab: D.lab, col: D.col });
 
   const near = new IntersectionObserver((seen) => {
     for (const x of seen) if (x.isIntersecting) { near.unobserve(x.target); start(x.target); }

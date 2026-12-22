@@ -1,18 +1,7 @@
 ```{r}
 #| label: setup
-library(tidyverse)
-library(ggiraph)
-library(bslib)
-library(htmltools)
-systemfonts::scan_local_fonts()
-source("R/theme_goe.R")
-years <- 2019:2025
-y0 <- min(years); y1 <- max(years)
-source("R/helpers.R")
-source("R/portfolio.R")
 site_root <- "../../"  # this page is one level deeper than the overview
-source("site/R/components.R")
-release <- jsonlite::fromJSON("my_data/jn_release.json")$release
+source("site/R/setup.R")
 ```
 
 ```{r}
@@ -25,7 +14,7 @@ n_pub <- nrow(figure_data("chart-publishers"))
 
 # 1. Publication model, from the same table as the overview
 all <- figure_data("open-access-by-country") |> as_parts() |> filter(country_code == home) |> arrange(pub_year)
-a0 <- all[1, ]; a1 <- all[nrow(all), ]
+a0 <- all[1, ]; a1 <- filter(all, pub_year == y1)
 stopifnot(a0$pub_year == y0, a1$pub_year == y1)
 
 # 2. Licences
@@ -45,15 +34,18 @@ top3 <- p1[1:3, ]
 agr <- own("agreements")
 until <- as.Date(paste0(substr(release, 1, 4), "-12-31"))  # end of the year of the data release
 agr_rows <- agreement_rows(agr, until)
-apc <- own("openapc-by-publisher")
+with_apc <- country_pages$openapc[country_pages$country_code == home]
+if (with_apc) apc <- own("openapc-by-publisher")
 apc_year <- y1 - 1  # the last year most institutions have reported to OpenAPC
-stopifnot(identical(sort(unique(as.integer(apc$pub_year))), years))
 
 # 5. Journals and institutions, the numbers of the tables
 own_journals <- arrow::read_parquet(file.path("site/figures", home, "open-access-by-journal.parquet")) |> filter(pub_year == y1)
 own_inst <- own("open-access-by-institution") |> filter(pub_year == y1, articles > 0)
 stopifnot(sum(own_journals$articles) == a1$total)
-min_dot <- 50  # articles an institution needs for a dot
+named <- filter(own_inst, !is.na(ror))
+min_dot <- at_least(named$articles, c(50, 20, 10), 50)  # articles an institution needs for a dot
+has_dots <- sum(named$articles >= min_dot) >= 20  # fewer do not make a distribution: table only
+kb <- home == "DE"  # institutions and sectors as coded by the KB
 
 # 6. Metadata of CC-licensed articles, as on the overview
 md_vars <- c(with_orcid = "ORCID iDs", with_funder = "Funders", with_abstract = "Abstracts", with_affiliation = "Affiliations")
@@ -83,7 +75,7 @@ tables_js
 crumbs(Countries = "../", home_name)
 ```
 
-# `r home_name`: open access in hybrid and fully open access journals, `r y0` to `r y1` {.unnumbered}
+# `r home_name`: open access in hybrid and fully open access journals, `r y0` to `r y2` {.unnumbered}
 
 [Articles with a first author `r in_home`, in journals of `r n_pub` publishers with a portfolio of hybrid journals. Independent analysis of publisher-provided open access, based on open research information.]{.oa-lede}
 
@@ -119,7 +111,7 @@ tagList(
   page_nav(list(open = "Publication model", licences = "Licences", publishers = "Publishers", journals = "Journals", institutions = "Institutions", agreements = "Agreements", metadata = "Open metadata", how = "How it works")),
   div(class = "oa-chapters",
   chapter("open",
-    sprintf("Articles by publication model and agreement, %d to %d", y0, y1),
+    sprintf("Articles by publication model and agreement, %d to %d", y0, y2),
     sprintf("Research articles and reviews with a first author %s. Bold: open access share. Eligible (est.): the first author's institution and the journal were listed that year.", in_home),
     both(c_all, h = 2.6, h_narrow = 2.6, w_narrow = 3, h_medium = 3.2, alt = sprintf("Articles from %s per year by publication model and agreement. Open access share: %s in %d, %s in %d.", the_country(home), pct(a0$oa / a0$total), y0, pct(a1$oa / a1$total), y1)),
     div(class = "oa-narrow oa-medium", part_keys()),
@@ -130,7 +122,7 @@ tagList(
     use_data(file.path(home, "open-access-by-publisher"), by_year_text, release, sprintf("question=country-publisher&page_country=%s&back=open&%s", home, at))),
 
   chapter("licences",
-    sprintf("Creative Commons licences by journal type, %d to %d", y0, y1),
+    sprintf("Creative Commons licences by journal type, %d to %d", y0, y2),
     sprintf("Open access articles with a first author %s and a Creative Commons licence in Crossref. In the columns: CC BY share. Above them: CC-licensed articles.", in_home),
     licence_block(lic_home, own("licences-by-publisher"), n_distinct(own("licences-by-publisher")$publisher), country = home),
     use_data(c("licences-by-country", file.path(home, "licences-by-publisher")), "Only articles with a Creative Commons licence in Crossref. Articles in fully open access journals without a recorded licence are left out here, but count as open access elsewhere on this page.", release, query("country-licences", "licences"))),
@@ -152,34 +144,44 @@ tagList(
 
   chapter("institutions",
     sprintf("Open access by institution, %d", y1),
-    sprintf("Institutions and sectors as coded by the Kompetenznetzwerk Bibliometrie (KB). One dot per institution with %d or more articles, sized by articles. Table: all %s institutions, listed by number of articles. Click a row for its university hospital or its institutes.", min_dot, comma(sum(!is.na(own_inst$ror)))),
-    country_list("Search institutions", dots = TRUE),
-    use_data(file.path(home, "open-access-by-institution"), "Research articles and reviews by the first author's institutions, as assigned by OpenAlex. An article with several of them counts once for each, so the rows do not add up to the country. A university counts with its hospital, Max Planck and Fraunhofer with their institutes; Helmholtz centres and Leibniz institutes stand on their own. An article with the hospital counts there, not as \"without university hospital\", also if the author names both. NA: no institute given, or an institution the KB does not have. Eligible (est.): one of the first author's institutions and the journal were listed that year.", release,
+    paste0(if (kb) "Institutions and sectors as coded by the Kompetenznetzwerk Bibliometrie (KB). " else "Institutions on the list of an agreement. ",
+      if (has_dots) sprintf("One dot per institution with %d or more articles, sized by articles. Table: all ", min_dot) else "All ",
+      sprintf("%s institutions, listed by number of articles. ", comma(nrow(named))), if (kb) "Click a row for its university hospital or its institutes." else "Click a row for every year."),
+    country_list("Search institutions", dots = has_dots),
+    use_data(file.path(home, "open-access-by-institution"), paste("Research articles and reviews by the first author's institutions, as assigned by OpenAlex. An article with several of them counts once for each, so the rows do not add up to the country.",
+      if (kb) "A university counts with its hospital, Max Planck and Fraunhofer with their institutes; Helmholtz centres and Leibniz institutes stand on their own. An article with the hospital counts there, not as \"without university hospital\", also if the author names both. NA: no institute given, or an institution the KB does not have."
+      else "University hospitals and institutes with an ID of their own are listed on their own. NA: institutions on no agreement list, because their names are not in the data.",
+      "Eligible (est.): one of the first author's institutions and the journal were listed that year."), release,
       sprintf("question=country-institutions&page_country=%s&year=%d&back=institutions&%s", home, y1, at),
-      limit = "Articles without a record in Crossref are left out here. Most of them are repository copies counted as articles. A few hospitals and institutes missing in the KB were added by hand.")),
+      limit = paste("Articles without a record in Crossref are left out here. Most of them are repository copies counted as articles.",
+        if (kb) "A few hospitals and institutes missing in the KB were added by hand." else "Institution names come from the agreement lists and can be wrong."))),
 
   chapter("agreements",
     "Agreements by end date",
-    tagList(sprintf("Agreements of consortia and institutions %s with these publishers, running in %d or later. One row per publisher and consortium, with the latest agreement on record. Eligible (est.): articles with the first author's institution and the journal listed in the agreement. Click a row for all its agreements and their articles.", in_home, y0), if (any(paste(agr$publisher, agr$consortium) %in% paste(agreement_pages$publisher, agreement_pages$consortium))) own_note("Consortia")),
+    tagList(sprintf("Agreements of consortia and institutions %s with these publishers, running in %d or later. One row per publisher and consortium, with the latest agreement on record. Eligible (est.): articles with the first author's institution and the journal listed in the agreement. Click a row for all its agreements and their articles.", in_home, y0), if (length(agreement_page(agr$agreement_id))) own_note("Consortia")),
     if (home == "DE") p(class = "oa-intro", HTML('DEAL negotiates with Elsevier, Springer Nature and Wiley. For small and medium-sized publishers and societies, library consortia negotiate; they coordinate in <a href="https://forum13plus.de/">Forum 13+</a>, a working group of consortia, university libraries and open access infrastructure projects. Publishers with a publish and read agreement in its <a href="https://forum13plus.de/articles/vertraege.html">list</a> have a page of their own here.')),
     agreement_table(agr, until),
-    use_data(file.path(home, "agreements"), sprintf("Dates from the OA Forward Registry. No later record: the latest agreement has ended or ends in %s, and the registry lists none after it. Eligible (est.): articles by first authors at participating institutions, in journals listed in the agreement, %d to %d. Open access: the share of these articles that is open access. Not every eligible article is published open access under the agreement, for example because of article caps.", substr(release, 1, 4), y0, y1), release,
-      limit = "No later record does not mean that an agreement was not renewed. Renewals can be missing in the registry.")),
+    use_data(file.path(home, "agreements"), paste("Dates from the OA Forward Registry.",
+      if (is.null(agr$dates)) sprintf("No later record: the latest agreement has ended or ends in %s, and the registry lists none after it.", substr(release, 1, 4))
+      else "Not known: the agreement is in the Journal Checker Tool, but not yet in the registry data of this release.",
+      sprintf("Eligible (est.): articles by first authors at participating institutions, in journals listed in the agreement, %d to %d. Open access: the share of these articles that is open access. Not every eligible article is published open access under the agreement, for example because of article caps.", y0, y2)), release,
+      limit = paste(if (is.null(agr$dates)) "No later record" else "A past end date", "does not mean that an agreement was not renewed. Renewals can be missing in the registry."))),
 
   chapter("metadata",
-    "Open metadata in Crossref and OpenAPC",
-    "What publishers deposit in Crossref for their articles, and what institutions report to OpenAPC.",
+    if (with_apc) "Open metadata in Crossref and OpenAPC" else "Open metadata in Crossref",
+    paste0("What publishers deposit in Crossref for their articles", if (with_apc) ", and what institutions report to OpenAPC", "."),
     h3(class = "oa-sub", sprintf("Metadata of open access articles, %d", y1)),
-    p(class = "oa-intro", sprintf("Share of CC-licensed articles with a first author %s in %d whose Crossref record has this information. Mini columns: %d to %d, on a scale from 0 to 100%%; hover for the year.", in_home, y1, y0, y1)),
+    p(class = "oa-intro", sprintf("Share of CC-licensed articles with a first author %s in %d whose Crossref record has this information. Mini columns: %d to %d, on a scale from 0 to 100%%; hover for the year.", in_home, y1, y0, y2)),
     md_table(md, link = FALSE),
     use_data(c("metadata-by-country", file.path(home, "metadata-by-publisher")), "An article counts if the information is there for at least one author or funder. Publishers deposit these records in Crossref.", release, query("country-metadata", "metadata")),
-    h3(class = "oa-sub", id = "openapc", "Our estimate and OpenAPC"),
-    p(class = "oa-intro", HTML(sprintf('Open access articles eligible under an agreement (est.), matched by DOI with the articles that institutions %s have reported to <a href="https://openapc.net/">OpenAPC</a>. Below the line: reported there under an agreement, but not in our estimate. Bold: share of the estimate that is in OpenAPC.', in_home))),
-    openapc_block(apc, apc_year),
-    use_data(file.path(home, "openapc-by-publisher"), "In OpenAPC: an institution in the country has reported the DOI, under an agreement or with an article processing charge. Only in OpenAPC: reported under an agreement, in the journals of this page. Often the first author of these is in another country, as OpenAPC goes by the corresponding author and the estimate by the first author, or the institution or the journal is not on the lists of the agreement. OpenAPC data of 18 December 2026, Open Database License 1.0.", release,
-      sprintf("question=country-openapc&page_country=%s&back=openapc&%s", home, at), more = "OpenAPC",
-      limit = sprintf("Reporting to OpenAPC is voluntary and comes with a delay. Few institutions have reported %d so far. An article missing there may have been funded, or our estimate may be wrong.", y1))),
-  how_block(release, n_pub, y0, y1, figure_data("publishers-left-out")$publisher, leave_out = c("Income groups", "OpenAlex")),
+    if (with_apc) tagList(
+      h3(class = "oa-sub", id = "openapc", "Our estimate and OpenAPC"),
+      p(class = "oa-intro", HTML(sprintf('Open access articles eligible under an agreement (est.), matched by DOI with the articles that institutions %s have reported to <a href="https://openapc.net/">OpenAPC</a>. Below the line: reported there under an agreement, but not in our estimate. Bold: share of the estimate that is in OpenAPC.', in_home))),
+      openapc_block(apc, apc_year),
+      use_data(file.path(home, "openapc-by-publisher"), "In OpenAPC: an institution in the country has reported the DOI, under an agreement or with an article processing charge. Only in OpenAPC: reported under an agreement, in the journals of this page. Often the first author of these is in another country, as OpenAPC goes by the corresponding author and the estimate by the first author, or the institution or the journal is not on the lists of the agreement. OpenAPC data of 18 December 2026, Open Database License 1.0.", release,
+        sprintf("question=country-openapc&page_country=%s&back=openapc&%s", home, at), more = "OpenAPC",
+        limit = sprintf("Reporting to OpenAPC is voluntary and comes with a delay. Few institutions have reported %d so far. An article missing there may have been funded, or our estimate may be wrong.", y1)))),
+  how_block(release, n_pub, figure_data("publishers-left-out")$publisher, leave_out = c("Income groups", "OpenAlex")),
   tip_js))
 ```
 

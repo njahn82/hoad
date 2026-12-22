@@ -1,12 +1,12 @@
 -- Chart: How do publishers differ?
--- Open access and subscription articles per publisher in 2025
+-- Open access and subscription articles per publisher in {y1}
 WITH scope AS (
   -- publishers with at least 5% of their articles in hybrid journals
   SELECT publisher
   FROM '{release}journal_year.parquet' y
   JOIN '{release}journals.parquet' j USING (issn_l)
   WHERE work_type IN ('article', 'review')
-    AND pub_year BETWEEN 2019 AND 2025
+    AND pub_year BETWEEN {y0} AND {y1}
   GROUP BY publisher
   HAVING coalesce(sum(articles) FILTER (y.oa_model = 'hybrid'), 0)
     >= 0.05 * sum(articles)
@@ -22,12 +22,12 @@ WITH scope AS (
   JOIN '{release}journals.parquet' j USING (issn_l)
   SEMI JOIN scope USING (publisher)
   WHERE work_type IN ('article', 'review')
-    AND pub_year = 2025
+    AND pub_year = {y1}
   GROUP BY ALL
 ), matched AS (
   -- first author's institution and journal were in an agreement that year
   SELECT DISTINCT doi, publisher, a.oa_model, a.is_oa
-  FROM '{release}agreement_articles/agreement_articles_2025.parquet' a
+  FROM '{release}agreement_articles/agreement_articles_{y1}.parquet' a
   JOIN '{release}journals.parquet' j USING (issn_l)
   SEMI JOIN scope USING (publisher)
   WHERE author_role = 'first'

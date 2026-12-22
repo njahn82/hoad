@@ -19,16 +19,8 @@ knitr::opts_knit$set(root.dir = normalizePath("../.."))
 
 ```{r}
 #| label: setup
-library(tidyverse)
-library(ggiraph)
-library(bslib)
-library(htmltools)
+source("site/R/setup.R")
 library(jnanalytics)
-source("R/theme_goe.R")
-years <- 2019:2025
-source("R/helpers.R")
-source("R/portfolio.R")
-source("site/R/components.R")
 src <- jn_source("my_data")  # reads the release as it is, no download
 rel <- jsonlite::fromJSON("my_data/jn_release.json")
 release_url <- sprintf("https://huggingface.co/datasets/%s/resolve/%s/", rel$repo, rel$release)
@@ -39,8 +31,8 @@ figure_data <- function(name) read_csv(file.path(fig_dir, paste0(name, ".csv")),
 
 ```{r}
 #| label: lists
-pubs <- figure_data("open-access-by-publisher") |> filter(pub_year == max(years), articles > 0) |> arrange(desc(articles)) |> pull(publisher)
-ccs <- figure_data("open-access-by-country") |> filter(pub_year == max(years), articles >= 100) |> distinct(country_code, country) |> arrange(country)
+pubs <- figure_data("open-access-by-publisher") |> filter(pub_year == y1, articles > 0) |> arrange(desc(articles)) |> pull(publisher)
+ccs <- figure_data("open-access-by-country") |> filter(pub_year == y1, articles >= 100) |> distinct(country_code, country) |> arrange(country)
 
 # Agreements with articles in these years; the ID keeps the labels apart
 with_articles <- jn_tbl(src, "agreement_articles") |> filter(author_role == "first", pub_year %in% !!years) |> distinct(agreement_id) |> collect()
@@ -124,7 +116,7 @@ starters <- tribble(~id, ~group, ~title,
 chart_ids <- str_remove(filter(starters, str_starts(id, "chart-"))$id, "chart-")
 charts <- lapply(setNames(nm = chart_ids), \(id) {
   d <- read_csv(file.path(fig_dir, sprintf("chart-%s.csv", id)), na = "", col_types = cols(.default = "c"))
-  list(sql = read_file(sprintf("site/sql/%s.sql", id)),
+  list(sql = chart_sql(id),
        columns = unname(Map(\(n, x) list(name = n, type = if (anyNA(suppressWarnings(as.numeric(x)))) "VARCHAR" else "DOUBLE"), names(d), d)),
        rows = unname(as.matrix(d)))
 })
@@ -174,7 +166,7 @@ tags$section(id = "query", class = "oa-bench", `aria-label` = "Query",
       field("page_publisher", "Publisher", pick_list("page_publisher", publisher_pages$page, publisher_pages$publisher)),
       field("country", "Country", pick_list("country", ccs$country_code, ccs$country, "DE")),
       # countries with a page of their own, which have tables by journal and institution
-      field("page_country", "Country", pick_list("page_country", country_pages, country_name(country_pages))),
+      field("page_country", "Country", pick_list("page_country", country_pages$country_code, country_name(country_pages$country_code))),
       field("ror", "ROR ID of the institution", tagList(
         tags$input(id = "f-ror", autocomplete = "off", spellcheck = "false", maxlength = "25", `aria-describedby` = "ror-hint", value = "01y9bpm73"),
         span(id = "ror-hint", class = "oa-hint", hidden = NA, "Nine characters, starting with 0. Country and publisher pages have a link for each institution."))),
@@ -186,7 +178,7 @@ tags$section(id = "query", class = "oa-bench", `aria-label` = "Query",
         tags$input(id = "f-issn", autocomplete = "off", spellcheck = "false", maxlength = "9", `aria-describedby` = "issn-hint", value = "0028-0836"),
         span(id = "issn-hint", class = "oa-hint", hidden = NA, "Four digits, a hyphen, four digits. The Journals page has a link for each journal."))),
       field("page_agreement", "Agreements", pick_list("page_agreement", agreement_pages$page, with(agreement_pages, paste(consortium, "and", publisher)))),
-      field("year", "Year", pick_list("year", as.character(rev(years)))),
+      field("year", "Year", pick_list("year", as.character(rev(years)), year_name(rev(years)), as.character(y1))),
       div(class = "oa-run",
         tags$button(type = "submit", id = "run", class = "oa-button", disabled = NA, "Run query"),
         span(id = "size", class = "oa-hint"))),
@@ -226,7 +218,7 @@ tagList(
   div(class = "oa-chapters",
   chapter("tables", "Which table to use", "The chart tables hold the figures shown on these pages. For anything else, use the release.",
     div(class = "oa-draft", "Draft for design review. The figures are provisional."),
-    facts(`Data release` = rel$release, Licence = "CC0", Articles = "2019 to 2025 on these pages, from 2016 in the release", Formats = "CSV and Parquet"),
+    facts(`Data release` = rel$release, Licence = "CC0", Articles = sprintf("%d to %s on these pages, from 2016 in the release", y0, year_name(y2)), Formats = "CSV and Parquet"),
     h3("Behind the charts"),
     simple_table(c("Table", "Contents", "Rows"), lapply(seq_len(nrow(chart_tables)), \(i) with(chart_tables[i, ],
       tags$tr(tags$td(a(href = paste0("../figures/", file), download = NA, file)), tags$td(grain), tags$td(class = "num", rows))))),
@@ -249,7 +241,7 @@ tagList(
       list("../figures/README.md", "Chart tables", "What their columns mean.")),
     p(class = "oa-intro", sprintf("When you use the data, name the release (%s), because later releases can change earlier years.", rel$release)))),
   tags$script(type = "application/json", id = "query-config", HTML(gsub("</", "<\\/", jsonlite::toJSON(list(
-    release = release_url, date = rel$release, agreements = agreements, sizes = sizes, charts = charts, colours = colours, year = max(years)), auto_unbox = TRUE), fixed = TRUE))),
+    release = release_url, date = rel$release, agreements = agreements, sizes = sizes, charts = charts, colours = colours, year = y1, y0 = y0), auto_unbox = TRUE), fixed = TRUE))),
   tags$script(type = "module", src = "../assets/data.js"),
   tags$script(HTML("
 addEventListener('load', function(){

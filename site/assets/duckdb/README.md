@@ -12,17 +12,3 @@ Downloaded from jsDelivr on 2026-12-15, so that the data viewer does not need a 
 
 In the `.mjs` files, only the import addresses were changed to these local files and the source map lines removed.
 Needs Chrome or Edge 95, Firefox 113, Safari 16.4 or later.
-
-## Publishing with Quarto
-
-Quarto does not find these files by itself. List them in `_quarto.yml`:
-
-```yaml
-project:
-  resources:
-    - duckdb/**
-    - figures/**
-    - data.js
-    - data-questions.js
-    - sql-colours.js
-```

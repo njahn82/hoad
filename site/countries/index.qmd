@@ -19,19 +19,8 @@ knitr::opts_knit$set(root.dir = normalizePath("../.."))
 
 ```{r}
 #| label: setup
-library(tidyverse)
-library(ggiraph)
-library(bslib)
-library(htmltools)
-systemfonts::scan_local_fonts()
-source("R/theme_goe.R")
-years <- 2019:2025
-y0 <- min(years); y1 <- max(years)
-source("R/helpers.R")
-source("R/portfolio.R")
-source("site/R/components.R")
+source("site/R/setup.R")
 source("site/R/map.R")
-release <- jsonlite::fromJSON("my_data/jn_release.json")$release
 ```
 
 ```{r}
@@ -57,7 +46,7 @@ tables_js
 
 # Open access in hybrid and fully open access journals by country, `r y1` {.unnumbered}
 
-[Articles by the first author's country, in journals of `r n_pub` publishers with a portfolio of hybrid journals. Country pages so far: `r knitr::combine_words(sprintf('<a href="%s">%s</a>', country_href(country_pages), country_name(country_pages)))`.]{.oa-lede}
+[Articles by the first author's country, in journals of `r n_pub` publishers with a portfolio of hybrid journals. Country pages so far: `r knitr::combine_words(sprintf('<a href="%s">%s</a>', country_href(country_pages$country_code), country_name(country_pages$country_code)), oxford_comma = FALSE)`.]{.oa-lede}
 
 ```{r}
 #| label: map
@@ -87,7 +76,7 @@ tagList(
     who_js,
     use_data("open-access-by-country", "An article counts once for each country of its first author, so countries do not add up to the total. Agreements count for the country of their consortium.", release, "question=chart-countries&back=who&at=countries/",
       limit = "Not every eligible article is published open access under an agreement, for example because of article caps. Agreements without an open record are missing.")),
-  how_block(release, n_pub, y0, y1, figure_data("publishers-left-out")$publisher, leave_out = c("Income groups", "OpenAlex")),
+  how_block(release, n_pub, figure_data("publishers-left-out")$publisher, leave_out = c("Income groups", "OpenAlex")),
   tip_js))
 ```
 

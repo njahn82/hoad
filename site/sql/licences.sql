@@ -6,7 +6,7 @@ WITH scope AS (
   FROM '{release}journal_year.parquet' y
   JOIN '{release}journals.parquet' j USING (issn_l)
   WHERE work_type IN ('article', 'review')
-    AND pub_year BETWEEN 2019 AND 2025
+    AND pub_year BETWEEN {y0} AND {y1}
   GROUP BY publisher
   HAVING coalesce(sum(articles) FILTER (y.oa_model = 'hybrid'), 0)
     >= 0.05 * sum(articles)
@@ -25,6 +25,6 @@ SEMI JOIN scope USING (publisher)
 WHERE cc_license IS NOT NULL
   AND l.oa_model IS NOT NULL
   AND work_type IN ('article', 'review')
-  AND pub_year BETWEEN 2019 AND 2025
+  AND pub_year BETWEEN {y0} AND {y2}
 GROUP BY ALL
 ORDER BY journal_type DESC, pub_year;

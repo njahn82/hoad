@@ -1,0 +1,17 @@
+# Data and output, rebuilt by the scripts in site/R/
+my_data/
+site/figures/
+site/_site/
+# Pages written by site/R/pages.R
+site/countries/*/
+site/publishers/*/
+site/agreements/*/
+*_files/
+.quarto/
+
+# Local
+review/
+.claude/
+.DS_Store
+.Rhistory
+.Rproj.user/

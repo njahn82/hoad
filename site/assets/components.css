@@ -401,7 +401,7 @@ a.oa-own { font-weight: 600; }
 
 /* Journals page: five filters in one line, a sentence with the totals, the table.
    The table looks like those of the overview, but is drawn by journals.js */
-.oa-jfs { display: grid; grid-template-columns: 88px minmax(0, 1fr) minmax(0, 1.35fr) 168px minmax(0, 1fr); gap: 10px 16px; margin: 16px 0 12px; }
+.oa-jfs { display: grid; grid-template-columns: 122px minmax(0, 1fr) minmax(0, 1.35fr) 168px minmax(0, 1fr); gap: 10px 16px; margin: 16px 0 12px; }
 .oa-jf label { display: block; margin: 0 0 3px; font-size: 13px; color: var(--oa-muted); }
 .oa-jf :is(input, select) { box-sizing: border-box; width: 100%; height: 32px; padding: 4px 8px; font: 400 14px/20px var(--oa-font); color: var(--oa-ink); border: 1px solid #BDBDBD; border-radius: 3px; background: #fff; }
 .oa-jf input::placeholder { color: var(--oa-muted); }
@@ -475,7 +475,7 @@ a.oa-own { font-weight: 600; }
 .oa-page-link:hover { text-decoration-color: var(--oa-ink); }
 .oa-period { white-space: nowrap; } .oa-period + .oa-period { margin-top: 4px; }
 .oa-jt :is(th, td).oa-jpart.first { border-left: 1px solid #E7E7E7; }
-.oa-afs { grid-template-columns: 88px 190px minmax(0, 1.35fr) minmax(0, 1fr); }
+.oa-afs { grid-template-columns: 122px 190px minmax(0, 1.35fr) minmax(0, 1fr); }
 #articles .oa-jscroll { min-height: 345px; }
 .oa-at { table-layout: fixed; }
 .oa-at .oa-adoi { width: 270px; } .oa-at .oa-jkind { width: 172px; } .oa-at .oa-alic { width: 116px; white-space: nowrap; }

@@ -57,8 +57,8 @@
     table.tHead.innerHTML = `<tr>${cols.map(([k, title, cls]) => `<th scope="col" class="${cls}" ${sort === k ? `aria-sort="${up ? 'ascending' : 'descending'}"` : ''}><button type="button" data-sort="${k}">${title}</button></th>`).join('')}</tr>`;
     $('ar-rows').innerHTML = pages.show(rows).map((k) => `<tr>${cols.map(([, , cls, cell, value]) => `<td class="${cls}"${cls === 'oa-acut' ? ` title="${esc(value(k))}"` : ''}>${cell(k)}</td>`).join('')}</tr>`).join('');
     const n = rows.length, of = (x) => rows.reduce((s, k) => s + (J.a[k] === x), 0), h = of('h'), f = of('f');
-    $('ar-sum').innerHTML = !n ? `No articles for this choice in ${J.year}.`
-      : `<b>${C(n)}</b> ${n === 1 ? 'article' : 'articles'} in ${J.year}` + ($('ar-access').value ? '.' : `: <b>${P(h + f, n)}</b> open access, ${P(h, n)} in hybrid and ${P(f, n)} in fully open access journals.`);
+    $('ar-sum').innerHTML = !n ? `No articles for this choice in ${oaTables.year(J.year)}.`
+      : `<b>${C(n)}</b> ${n === 1 ? 'article' : 'articles'} in ${oaTables.year(J.year)}` + ($('ar-access').value ? '.' : `: <b>${P(h + f, n)}</b> open access, ${P(h, n)} in hybrid and ${P(f, n)} in fully open access journals.`);
     $('ar-csv').disabled = !n;
     $('ar-clear').hidden = !($('ar-access').value || text('ar-inst') || text('ar-journal'));
   }

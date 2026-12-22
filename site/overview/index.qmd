@@ -19,19 +19,8 @@ knitr::opts_knit$set(root.dir = normalizePath("../.."))
 
 ```{r}
 #| label: setup
-library(tidyverse)
-library(ggiraph)
-library(bslib)
-library(htmltools)
-systemfonts::scan_local_fonts()
-source("R/theme_goe.R")
-years <- 2019:2025
-y0 <- min(years); y1 <- max(years)
-source("R/helpers.R")
-source("R/portfolio.R")
-source("site/R/components.R")
+source("site/R/setup.R")
 source("site/R/map.R")
-release <- jsonlite::fromJSON("my_data/jn_release.json")$release
 
 # The page reads published tables only, see figure_data() in components.R
 ```
@@ -42,7 +31,7 @@ min_country <- 100  # articles a country needs to get a dot
 
 # 1. Open or closed
 all <- figure_data("chart-open") |> as_parts()
-a0 <- all[1, ]; a1 <- all[nrow(all), ]
+a0 <- all[1, ]; a1 <- filter(all, pub_year == y1)
 pub_years <- figure_data("open-access-by-publisher") |> as_parts()
 
 # 2. Licences
@@ -115,7 +104,7 @@ tables_js
 
 ::: {.oa-overview}
 
-# Open access in hybrid and fully open access journals, `r y0` to `r y1` {.unnumbered}
+# Open access in hybrid and fully open access journals, `r y0` to `r y2` {.unnumbered}
 
 [Independent analysis of publisher-provided open access, based on open research information. It covers `r n_pub` publishers with a portfolio of hybrid journals in the OA Forward Registry.]{.oa-lede}
 
@@ -150,7 +139,7 @@ tagList(
   page_nav(list(open = "Publication model", licences = "Licences", who = "Countries and income groups", metadata = "Open metadata", how = "How it works")),
   div(class = "oa-chapters",
   chapter("open",
-    sprintf("Articles by publication model and agreement, %d to %d", y0, y1),
+    sprintf("Articles by publication model and agreement, %d to %d", y0, y2),
     HTML(sprintf('Research articles and reviews in journals of %d publishers. Bold: open access share. Eligible (est.): the first author\'s institution and the journal were listed that year.', n_pub)),
     both(c_all, h = 2.6, h_narrow = 2.6, w_narrow = 3, h_medium = 3.2, alt = sprintf("Articles per year by publication model and agreement. Open access share: %s in %d, %s in %d.", pct(a0$oa / a0$total), y0, pct(a1$oa / a1$total), y1)),
     div(class = "oa-narrow oa-medium", part_keys()),
@@ -161,7 +150,7 @@ tagList(
     use_data(c("open-access-by-year", "open-access-by-publisher"), by_year_text, release, "question=chart-publishers")),
 
   chapter("licences",
-    sprintf("Creative Commons licences by journal type, %d to %d", y0, y1),
+    sprintf("Creative Commons licences by journal type, %d to %d", y0, y2),
     "Open access articles with a Creative Commons licence in Crossref. In the columns: CC BY share. Above them: CC-licensed articles, linked to the numbers.",
     licence_block(figure_data("chart-licences"), figure_data("licences-by-publisher"), n_pub),
     use_data(c("licences-by-year", "licences-by-publisher"), "Only articles with a Creative Commons licence in Crossref. Articles in fully open access journals without a recorded licence are left out here, but count as open access elsewhere on this page.", release, "question=chart-licences")),
@@ -186,10 +175,10 @@ tagList(
     gap_block(figure_data("licences-crossref-openalex"), n_pub),
     use_data("licences-crossref-openalex", "Research articles and reviews in hybrid and fully open journals. Crossref: with a Creative Commons licence in the Crossref record. OpenAlex: open access at the publisher (gold, hybrid or diamond).", release),
     h3(class = "oa-sub", "Metadata of open access articles"),
-    p(class = "oa-intro", sprintf("Share of CC-licensed articles in %d whose Crossref record has this information. Mini columns: %d to %d, on a scale from 0 to 100%%; hover for the year.", y1, y0, y1)),
+    p(class = "oa-intro", sprintf("Share of CC-licensed articles in %d whose Crossref record has this information. Mini columns: %d to %d, on a scale from 0 to 100%%; hover for the year.", y1, y0, y2)),
     md_table(figure_data("metadata-by-publisher")),
     use_data("metadata-by-publisher", "An article counts if the information is there for at least one author or funder. Publishers deposit these records in Crossref.", release, "question=chart-metadata")),
-  how_block(release, n_pub, y0, y1, figure_data("publishers-left-out")$publisher),
+  how_block(release, n_pub, figure_data("publishers-left-out")$publisher),
   tip_js))
 ```
 

@@ -2,6 +2,8 @@
 // from plain numbers (#who-data, #md-data), which keeps the page small. Also the
 // pager of the two publisher tables. Loaded before the tables, so not deferred.
 const oaTables = (() => {
+  const last = +document.currentScript.dataset.last; // the last complete year
+  const year = (y) => (+y > last ? `${y} so far` : `${y}`);
   const C = (x) => Math.round(x).toLocaleString('en-US');
   // as pct() in R: half to even, so table and tooltip never disagree
   const even = (x) => { const f = Math.floor(x), d = +(x - f).toFixed(9); return d === 0.5 ? f + (f % 2) : Math.round(x); };
@@ -21,7 +23,7 @@ const oaTables = (() => {
     const k = h / Math.max(1, ...rows.map((r) => r[0]));
     const cols = rows.map(([n, sub, hyb, full], i) => {
       const x = (i * (w + gap)).toFixed(2), W = w.toFixed(2);
-      const t = tip(`${name} ${D.years[i]}`, row('Articles', C(n)) + row(D.lab.closed, P(sub, n), D.col.closed) + row(D.lab.open, P(hyb, n), D.col.open) +
+      const t = tip(`${name} ${year(D.years[i])}`, row('Articles', C(n)) + row(D.lab.closed, P(sub, n), D.col.closed) + row(D.lab.open, P(hyb, n), D.col.open) +
         row(D.lab.full_oa, P(full, n), D.col.full_oa) + row('Open access', P(hyb + full, n), null, 'total'));
       let y = h - (sub + hyb + full) * k;
       const part = (v, c) => { const r = `<rect x="${x}" y="${y.toFixed(2)}" width="${W}" height="${(v * k).toFixed(2)}" fill="${c}"/>`; y += v * k; return r; };
@@ -32,7 +34,7 @@ const oaTables = (() => {
   function whoYears(key) {
     const D = data('who-data'), { v, all } = D.keys[key], td = (x, cls = 'num') => `<td class="${cls}">${x}</td>`;
     const head = ['Year', 'Articles', 'Share of all', D.lab.closed, D.lab.open, D.lab.full_oa, 'Open access'].map((x) => `<th>${x}</th>`).join('');
-    const body = v.map(([n, sub, hyb, full, agr], i) => `<tr><td>${D.years[i]}</td>${td(C(n))}${td(P(n, D.all[i]))}${td(P(sub, n))}${td(P(hyb, n))}${td(P(full, n))}${td(`<b>${P(hyb + full, n)}</b>`)}${td(P(agr, n), 'num oa-est')}</tr>`);
+    const body = v.map(([n, sub, hyb, full, agr], i) => `<tr><td>${year(D.years[i])}</td>${td(C(n))}${td(P(n, D.all[i]))}${td(P(sub, n))}${td(P(hyb, n))}${td(P(full, n))}${td(`<b>${P(hyb + full, n)}</b>`)}${td(P(agr, n), 'num oa-est')}</tr>`);
     return `<table class="oa-drill"><thead><tr>${head}<th class="oa-est">Eligible (est.)</th></tr></thead><tbody>${body.reverse().join('')}</tbody></table>`;
   }
 
@@ -42,11 +44,11 @@ const oaTables = (() => {
     const D = data('md-data'), at = Object.keys(D.vars).indexOf(variable) + 1, v = D.pubs[publisher], w = 7, gap = 2, h = 18;
     const cols = v.map((r, i) => {
       const x = i * (w + gap), s = r[0] > 0 ? r[at] / r[0] : 0;
-      const t = tip(`${publisher} ${D.years[i]}`, row(D.vars[variable], P(r[at], r[0])) + row('CC-licensed articles', C(r[0])));
+      const t = tip(`${publisher} ${year(D.years[i])}`, row(D.vars[variable], P(r[at], r[0])) + row('CC-licensed articles', C(r[0])));
       return `<g data-tip="${t}"><rect x="${x}" y="0" width="${w}" height="${h}" fill="#EBEBEB"/>${s > 0 ? `<rect x="${x}" y="${(h * (1 - s)).toFixed(2)}" width="${w}" height="${(h * s).toFixed(2)}" fill="${D.col}"/>` : ''}</g>`;
     });
-    const last = v.at(-1), W = v.length * (w + gap) - gap;
-    return `<div class="oa-md-cell"><span>${P(last[at], last[0])}</span><svg class="oa-md-mini" viewBox="0 0 ${W} ${h}" width="${W}" height="${h}" aria-hidden="true">${cols.join('')}</svg></div>`;
+    const now = v[D.years.indexOf(last)], W = v.length * (w + gap) - gap;
+    return `<div class="oa-md-cell"><span>${P(now[at], now[0])}</span><svg class="oa-md-mini" viewBox="0 0 ${W} ${h}" width="${W}" height="${h}" aria-hidden="true">${cols.join('')}</svg></div>`;
   }
 
   // Agreements of a country page: dates as "Dec 2028", and all records of one
@@ -107,5 +109,5 @@ const oaTables = (() => {
     const plain = a === 0x1f && b === 0x8b ? blob.stream().pipeThrough(new DecompressionStream('gzip')) : blob.stream();
     return new Response(plain).json();
   }
-  return { whoTrend, whoYears, metadata, month, agreements, pager, trend, tip, tipRow: row, load, count: C, share: P, esc };
+  return { year, whoTrend, whoYears, metadata, month, agreements, pager, trend, tip, tipRow: row, load, count: C, share: P, esc };
 })();

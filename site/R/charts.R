@@ -1,4 +1,4 @@
-# Runs the SQL behind each chart of the overview . The overview draws
+# Runs the SQL behind each chart of the overview. The overview draws
 # these results, and the data viewer shows the same SQL, so they cannot differ.
 #   site/sql/<chart>.sql  ->  site/figures/chart-<chart>.csv
 # Run from the project root, after figures.R: Rscript site/R/charts.R
@@ -7,6 +7,7 @@
 suppressPackageStartupMessages(library(tidyverse))
 fig <- function(name) file.path("site/figures", paste0(name, ".csv"))
 read_fig <- function(name) read_csv(fig(name), na = "", show_col_types = FALSE)
+source("site/R/settings.R")
 src <- jnanalytics::jn_source("my_data")
 
 # Country of each consortium: from the release, else from the registry
@@ -16,18 +17,18 @@ jnanalytics::jn_tbl(src, "agreements") |> distinct(agreement_id, country) |> col
   left_join(registry, by = "agreement_id") |> transmute(agreement_id, country_code = coalesce(country, cc)) |>
   filter(!is.na(country_code)) |> arrange(agreement_id) |> write_csv(fig("agreement-countries"))
 
-for (file in list.files("site/sql", "sql$", full.names = TRUE)) {
-  name <- paste0("chart-", tools::file_path_sans_ext(basename(file)))
-  sql <- read_file(file) |> str_replace_all(fixed("{release}"), "my_data/") |> str_replace_all(fixed("{figures}"), "site/figures/")
+for (chart in tools::file_path_sans_ext(list.files("site/sql", "sql$"))) {
+  name <- paste0("chart-", chart)
+  sql <- chart_sql(chart) |> str_replace_all(fixed("{release}"), "my_data/") |> str_replace_all(fixed("{figures}"), "site/figures/")
   query <- tempfile(fileext = ".sql"); write_file(sql, query)
-  if (system2("duckdb", c("-no-agent", "-csv", "-bail"), stdin = query, stdout = fig(name)) != 0) stop(file, " did not run")
+  if (system2("duckdb", c("-no-agent", "-csv", "-bail"), stdin = query, stdout = fig(name)) != 0) stop(chart, ".sql did not run")
   message(name, ": ", nrow(read_fig(name)), " rows")
 }
 
 # figures.R counts the same with the jnanalytics package: both must agree
 agree <- function(chart, table, by) {
   a <- read_fig(chart); b <- read_fig(table)
-  if (!"pub_year" %in% by) b <- filter(b, pub_year == max(pub_year))
+  if (!"pub_year" %in% by) b <- filter(b, pub_year == y1)
   if ("journal_type" %in% by) b <- mutate(b, journal_type = recode(journal_type, `fully open` = "full_oa"))
   same <- setdiff(intersect(names(a), names(b)), c(by, "pub_year"))
   b <- semi_join(b, a, by = by)

@@ -96,7 +96,7 @@ map_chart <- function(d, labels = map_labels, r_max = c(wide = 1.45, small = 2.1
       geom_polygon(data = circles(mutate(e, r = r + if (small) 0.05 else 0.03)), aes(px, py, group = country_code), fill = "white") +
       geom_polygon(data = b, aes(px, py, group = id, fill = part)) +
       (if (small) geom_polygon_interactive(data = circles(e), aes(px, py, group = country_code, tooltip = tooltip_small, data_id = country_code), fill = "transparent")
-       else geom_polygon_interactive(data = circles(e), aes(px, py, group = country_code, tooltip = paste0(tooltip, if_else(country_code %in% country_pages, sub("Click for the numbers", "Click for the country page", click_hint, fixed = TRUE), click_hint)), data_id = country_code, onclick = go), fill = "transparent")) +
+       else geom_polygon_interactive(data = circles(e), aes(px, py, group = country_code, tooltip = paste0(tooltip, if_else(country_code %in% country_pages$country_code, sub("Click for the numbers", "Click for the country page", click_hint, fixed = TRUE), click_hint)), data_id = country_code, onclick = go), fill = "transparent")) +
       scale_fill_manual(values = type_col, guide = "none") +
       coord_equal(xlim = if (small) c(-12.6, 15) else c(-13.4, 16), ylim = if (small) c(-6, 8.2) else c(-5.9, 8.2), expand = FALSE, clip = "off") +
       theme_void(base_family = plot_font)
@@ -118,7 +118,7 @@ hover_map <- "stroke:#1E1E1E;stroke-width:0.8px;"
 country_map <- function(d, back = "", question = "chart-countries", labels = map_labels) {
   d$tooltip <- vapply(seq_len(nrow(d)), \(i) split_tip(recode(country_name(d$country_code[i]), `United States` = "USA", `United Kingdom` = "UK"), d[i, ]), "")
   d |> mutate(name = short_country(country_code),
-    go = if_else(country_code %in% country_pages, sprintf("location.href=`%s`", country_href(country_code)), to_number(paste0(question, back), "share_open", country_code = country_code)),
+    go = if_else(country_code %in% country_pages$country_code, sprintf("location.href=`%s`", country_href(country_code)), to_number(paste0(question, back), "share_open", country_code = country_code)),
     tooltip_small = tip(name, tip_row(type_lab[["full_oa"]], pct(full_oa / total), colour = type_col[["full_oa"]]),
       tip_row(type_lab[["open"]], pct(open / total), colour = type_col[["open"]]), tip_row(type_lab[["closed"]], pct(closed / total), colour = type_col[["closed"]]),
       tip_row("All articles", comma(total), class = "total"))) |> map_chart(labels)

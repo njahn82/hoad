@@ -104,8 +104,8 @@ ORDER BY pub_year;`,
   },
   {
     id: 'country-institutions', fields: ['page_country', 'year'],
-    sql: (p, u) => `-- Open access by institution of the first author in ${p.country_of(p.page_country)}, ${p.year},
--- institutions and sectors as coded by the Kompetenznetzwerk Bibliometrie (KB)
+    sql: (p, u) => `-- Open access by institution of the first author in ${p.country_of(p.page_country)}, ${p.year}${p.page_country === 'DE' ? `,
+-- institutions and sectors as coded by the Kompetenznetzwerk Bibliometrie (KB)` : ''}
 SELECT *
 FROM '${u.figures}${p.page_country}/open-access-by-institution.csv'
 WHERE pub_year = ${p.year}
@@ -338,7 +338,7 @@ const scope = (u) => `scope AS (
   FROM '${u.release}journal_year.parquet' y
   JOIN '${u.release}journals.parquet' j USING (issn_l)
   WHERE ${research}
-    AND pub_year BETWEEN 2019 AND 2025
+    AND pub_year BETWEEN ${u.y0} AND ${u.y1}
   GROUP BY publisher
   HAVING coalesce(sum(articles) FILTER (y.oa_model = 'hybrid'), 0)
     >= 0.05 * sum(articles)

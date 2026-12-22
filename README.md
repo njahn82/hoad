@@ -1,0 +1,61 @@
+# Hybrid Open Access Dashboard
+
+Source of the dashboard on publisher-provided open access in journals of publishers with a hybrid portfolio. It shows publication models, licences, agreements and open metadata for research articles and reviews since 2019, by country, publisher, agreement and journal.
+
+The numbers come from the data package [jn_analytics](https://github.com/njahn82/jn_analytics), published on [Hugging Face](https://huggingface.co/datasets/najkoja/jn_analytics). This repository counts and draws; it corrects no data. Errors in the data go to `data-raw/data_issues.md` in `jn_analytics`.
+
+## Build
+
+You need R, [Quarto](https://quarto.org) 1.11 and the [DuckDB command line tool](https://duckdb.org) 2.0. Run everything from this folder.
+
+```bash
+Rscript -e 'pak::local_install_deps()'
+Rscript site/R/data.R      # download the data release, about 700 MB
+Rscript site/R/figures.R   # chart tables, site/figures/
+Rscript site/R/charts.R    # results of the queries in site/sql/
+Rscript site/R/pages.R     # one index.qmd per country, publisher and agreement
+quarto render site         # the site, site/_site/
+Rscript site/R/check.R     # pages, links and size
+```
+
+After a change to one page, render only that page, for example `quarto render site/countries/DE/index.qmd`. To look at the site:
+
+```bash
+python3 -m http.server 8765
+```
+
+Then open <http://localhost:8765/site/_site/overview/>.
+
+On GitHub, `.github/workflows/site.yaml` runs the same steps on every push to `main` and publishes the result on GitHub Pages.
+
+## Add a page
+
+Which countries, publishers and agreements have a page is set in three lists in `site/R/`:
+
+| List | One row per | Columns |
+|---|---|---|
+| `country-pages.csv` | country | `country_code`; `openapc`: TRUE to compare the country with OpenAPC |
+| `publisher-pages.csv` | publisher | `page`: folder name; `publisher`: name as in the data; `because`: why it has a page |
+| `agreement-pages.csv` | consortium and publisher | `page`: folder name; `country_code`; `consortium`: name on the page; `publisher`; `agreements`: IDs of consecutive agreements, separated by `\|` |
+
+Add a row, then run `figures.R`, `pages.R` and `quarto render site`. An agreement needs a page of its country, and one of its agreements must run in the last complete year. `figures.R` stops with a message if not.
+
+For a country, compare the agreements with the [OA Forward Registry](https://oaforward.org/community-resources/agreement-registry/) first. If the release lacks entries or dates, list them in `site/R/registry-<CC>.csv`, as in `registry-DE.csv`. Only with this list does the page say "no later record".
+
+## New data release
+
+Change `data_release` in `site/R/settings.R`, then run all steps.
+
+The years are set in the same file. `y1` is the last complete year. The numbers at the top of a page, the rankings and the changes use it. `so_far` is a year the release covers in part; the charts per year and the year menus show it as "2026 so far". With the first release of 2027, set `y1 <- 2026` and `so_far <- NULL`.
+
+## Folders
+
+| Folder | Content |
+|---|---|
+| `site/overview/`, `countries/`, `publishers/`, `agreements/`, `journals/`, `data/` | the pages; `_country.qmd`, `_publisher.qmd` and `_agreement.qmd` are shared by all pages of their kind |
+| `site/R/` | settings, lists, scripts, charts and page elements |
+| `site/sql/` | queries behind the charts of the overview, also shown in the data viewer |
+| `site/assets/` | styles, fonts, scripts of the tables and the data viewer, DuckDB |
+| `data/` | two tables the data release does not have yet |
+
+Counting rules and design decisions are in [site/README.md](site/README.md).

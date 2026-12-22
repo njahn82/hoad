@@ -19,16 +19,7 @@ knitr::opts_knit$set(root.dir = normalizePath("../.."))
 
 ```{r}
 #| label: setup
-library(tidyverse)
-library(ggiraph)
-library(htmltools)
-source("R/theme_goe.R")
-years <- 2019:2025
-y0 <- min(years); y1 <- max(years)
-source("R/helpers.R")
-source("R/portfolio.R")
-source("site/R/components.R")
-release <- jsonlite::fromJSON("my_data/jn_release.json")$release
+source("site/R/setup.R")
 ```
 
 ```{r}
@@ -48,7 +39,7 @@ tables_js
 
 ::: {.oa-overview}
 
-# Open access by journal, `r y0` to `r y1` {.unnumbered}
+# Open access by journal, `r y0` to `r y2` {.unnumbered}
 
 [`r comma(length(packed$t))` journals of `r n_pub` publishers with a portfolio of hybrid journals. Click a row for every year, a title for the articles.]{.oa-lede}
 
@@ -67,7 +58,7 @@ tagList(
 #| label: how
 tagList(
   div(class = "oa-chapters",
-    how_block(release, n_pub, y0, y1, figure_data("publishers-left-out")$publisher, leave_out = c("Income groups", "OpenAlex", "Countries"),
+    how_block(release, n_pub, figure_data("publishers-left-out")$publisher, leave_out = c("Income groups", "OpenAlex", "Countries"),
       extra = tagList(
         div(tags$b("Repository only"), p("Subscription articles whose only free copy is in a repository, according to OpenAlex. They are shown in a column of their own and stay in subscription. A falling share does not mean that fewer articles are archived: when more articles are open access at the publisher, fewer can be repository only, and recent articles can still be under embargo.")),
         div(tags$b("Free to read"), p("Articles that a publisher makes free to read without a Creative Commons licence count as subscription."))))),

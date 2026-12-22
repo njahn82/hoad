@@ -1,0 +1,26 @@
+Type: project
+Package: hoad.dashboard
+Title: Hybrid Open Access Dashboard
+Version: 0.0.0.9000
+Description: Lists the R packages the dashboard needs. Install them with
+    pak::local_install_deps().
+Imports:
+    arrow,
+    countrycode,
+    gdtools,
+    ggiraph,
+    ggrepel,
+    htmltools,
+    jnanalytics,
+    jsonlite,
+    knitr,
+    lubridate,
+    maps,
+    reactable,
+    rmarkdown,
+    scales,
+    sf,
+    systemfonts,
+    tidyverse
+Remotes:
+    njahn82/jn_analytics@fbecbb0708deee0005036ccff9319f415892b8ab

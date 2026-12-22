@@ -21,13 +21,12 @@
   const tot = (v) => (v ? v[0] + v[1] + v[2] : 0);
   function panel(el, d, type, label, pub, max) {
     const cols = [D.col.cc_by, D.col.other_cc, D.col.nc_nd];
-    const last = D.years[D.years.length - 1];
     const room = Math.max(el.clientHeight - 47, 100); // px for the columns, without count and year
     const narrow = matchMedia('(max-width: 760px)').matches; // smaller type, see components.css
     const bars = D.years.map((y) => {
       const v = (d && d[y]) || [0, 0, 0], t = v[0] + v[1] + v[2];
-      const title = `${label}, ${y}`;
-      if (!t) return `<div class='oa-lic-col' data-tip="${esc(`<div class='oa-tip'><b>${esc(title)}</b><table>${row('No CC-licensed articles', '', '')}</table></div>`)}"><span class='oa-lic-stack'><span class='oa-lic-n'>0</span></span><span class='oa-lic-year'>${y}</span></div>`;
+      const title = `${label}, ${oaTables.year(y)}`;
+      if (!t) return `<div class='oa-lic-col' data-tip="${esc(`<div class='oa-tip'><b>${esc(title)}</b><table>${row('No CC-licensed articles', '', '')}</table></div>`)}"><span class='oa-lic-stack'><span class='oa-lic-n'>0</span></span><span class='oa-lic-year'>${oaTables.year(y).replace(' ', '<br>')}</span></div>`;
       // the number of CC-licensed articles, linked to the row in the data viewer
       const go = !pick ? '' : pub
         ? own ? '' : `${D.root}data/#question=licences&back=licences&pub=${enc(pub)}&all_publisher=${enc(pub)}&mark=cc_licensed&row.pub_year=${y}&row.journal_type=${type === 'full' ? 'fully%20open' : 'hybrid'}`
@@ -39,7 +38,7 @@
       // the share in bold where the CC BY part is tall enough to hold it
       const fits = (room * v[0]) / max >= (narrow ? 17 : 20) || (by < 0.12 && (room * t) / max >= 40);
       const seg = v.map((n, i) => `<i style='height:${(100 * n) / t}%;background:${cols[i]}'>${i === 0 && fits ? `<b class='${by < 0.12 ? 'low' : ''}'>${P(by)}</b>` : ''}</i>`).join('');
-      return `<div class='oa-lic-col'><span class='oa-lic-stack'>${n}<span class='oa-lic-bar' style='height:calc((100% - 22px) * ${(t / max).toFixed(4)})' data-tip="${esc(`<div class='oa-tip'><b>${esc(title)}</b><table>${rows}</table></div>`)}">${seg}</span></span><span class='oa-lic-year'>${y}</span></div>`;
+      return `<div class='oa-lic-col'><span class='oa-lic-stack'>${n}<span class='oa-lic-bar' style='height:calc((100% - 22px) * ${(t / max).toFixed(4)})' data-tip="${esc(`<div class='oa-tip'><b>${esc(title)}</b><table>${rows}</table></div>`)}">${seg}</span></span><span class='oa-lic-year'>${oaTables.year(y).replace(' ', '<br>')}</span></div>`;
     });
     const none = D.years.every((y) => !(d && d[y] && d[y][0] + d[y][1] + d[y][2]));
     el.innerHTML = none
