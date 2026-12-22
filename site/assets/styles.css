@@ -1,7 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap");
 
-/* Fonts and colours from the "Five findings" design:
-   headings in Newsreader, text and charts in Public Sans. */
+/* Colours from the "Five findings" design. One font, Public Sans, for headings,
+   text and charts. Sizes: page title 24, chapter title 20, chart and card
+   titles 14 to 16, key figures 30 (all semibold); text and tables 13 to 14,
+   labels 12 (regular, grey, sentence case). */
 :root {
   --oa-ink: #333333;
   --oa-head: #1E1E1E;
@@ -9,17 +11,17 @@
   --oa-rule: #333333;
   --oa-hair: #E2E2E2;
   --oa-font: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --oa-serif: "Newsreader", Georgia, serif;
 }
 
 body {
   --bs-body-font-family: var(--oa-font);
   color: var(--oa-ink);
   font-family: var(--oa-font);
-  font-size: 16px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
+b, strong { font-weight: 600; }
 a { color: var(--oa-ink); }
 a:hover { color: #357AB6; }
 
@@ -36,10 +38,8 @@ a:hover { color: #357AB6; }
   gap: 0 32px;
 }
 .oa-wordmark {
-  font-family: var(--oa-serif);
-  font-size: 26px;
+  font-size: 20px;
   font-weight: 600;
-  letter-spacing: 0.01em;
   padding: 8px 0;
 }
 .oa-site-name { font-size: 14px; color: var(--oa-muted); }
@@ -57,25 +57,23 @@ a:hover { color: #357AB6; }
 .oa-page h1,
 .oa-page h2,
 .oa-page h3 {
-  font-family: var(--oa-serif);
-  font-weight: 500;
+  font-weight: 600;
   color: var(--oa-head);
-  letter-spacing: -0.005em;
   font-variant-numeric: lining-nums;
   text-wrap: balance;
   border: 0;
 }
 
 .oa-page h1 {
-  font-size: 36px;
-  line-height: 1.15;
+  font-size: 24px;
+  line-height: 1.25;
   max-width: 22em;
   margin: 0 0 20px;
 }
 
 .oa-lede {
   display: block;
-  font-size: 17px;
+  font-size: 14px;
   line-height: 1.5;
   max-width: 44em;
   color: var(--oa-muted);
@@ -113,13 +111,11 @@ a:hover { color: #357AB6; }
 }
 
 .oa-panel-title {
-  font-family: var(--oa-serif);
   color: var(--oa-head);
   text-decoration: none;
-  font-weight: 500;
-  font-size: 18px;
+  font-weight: 600;
+  font-size: 16px;
   line-height: 1.3;
-  letter-spacing: -0.005em;
 }
 .oa-panel-title .oa-arrow {
   font-family: var(--oa-font);
@@ -170,7 +166,7 @@ a:hover { color: #357AB6; }
   padding: 24px 32px;
 }
 
-.oa-panel[data-full-screen="true"] .oa-panel-title { font-size: 1.6rem; }
+.oa-panel[data-full-screen="true"] .oa-panel-title { font-size: 20px; }
 .oa-panel[data-full-screen="true"] .oa-small { display: none; }
 .oa-panel[data-full-screen="true"] .oa-big { display: flex; flex-direction: column; }
 
@@ -185,24 +181,21 @@ a:hover { color: #357AB6; }
 }
 
 .oa-kicker {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 12px;
   color: var(--oa-muted);
   white-space: pre;
 }
 
 .oa-page .oa-chapter h2 {
-  font-size: 28px;
-  line-height: 1.2;
+  font-size: 20px;
+  line-height: 1.3;
   max-width: 26em;
   margin: 0;
 }
 
 .oa-page .oa-chapter h3 {
-  font-size: 21px;
-  line-height: 1.25;
+  font-size: 16px;
+  line-height: 1.3;
   margin: 16px 0 0;
 }
 
@@ -217,7 +210,7 @@ a:hover { color: #357AB6; }
 }
 
 .oa-fig { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.oa-fig figcaption { font-size: 15px; font-weight: 600; color: var(--oa-ink); }
+.oa-fig figcaption { font-size: 14px; font-weight: 600; color: var(--oa-ink); }
 .oa-fig-note { margin: 0; font-size: 14px; color: var(--oa-muted); }
 .oa-wide-fig { max-width: 900px; }
 
@@ -290,11 +283,14 @@ a:hover { color: #357AB6; }
 .oa-tablist [role="tab"][aria-selected="true"] { color: var(--oa-ink); border-bottom-color: var(--oa-ink); }
 .oa-tabpanel { display: flex; flex-direction: column; gap: 14px; padding-top: 6px; }
 .oa-tabpanel[hidden] { display: none; }
+/* !important: the shared table theme in ../R/helpers.R sets 15 and 13 px inline */
 .oa-chapter .reactable { font-family: var(--oa-font); }
+.oa-chapter .reactable .rt-td { font-size: 14px !important; }
+.oa-chapter .reactable .rt-th { font-size: 12px !important; font-weight: 400 !important; }
 
 /* Coverage table in chapter 5 */
 .oa-scroll { overflow-x: auto; }
-.oa-cov { min-width: 760px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.oa-cov { min-width: 760px; font-size: 14px; font-variant-numeric: tabular-nums; }
 .oa-cov-row {
   display: grid;
   grid-template-columns: 300px 250px 64px minmax(0, 1fr);
@@ -303,17 +299,14 @@ a:hover { color: #357AB6; }
   border-bottom: 1px solid #E7E7E7;
   padding: 8px 0;
 }
-.oa-cov-head { font-size: 13px; color: var(--oa-muted); border-bottom: 1px solid var(--oa-rule); padding: 0 0 6px; align-items: end; }
+.oa-cov-head { font-size: 12px; color: var(--oa-muted); border-bottom: 1px solid var(--oa-rule); padding: 0 0 6px; align-items: end; }
 .oa-cov-group {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 12px;
   color: var(--oa-muted);
   padding: 14px 0 2px;
 }
 .oa-cov .item { font-weight: 500; }
-.oa-cov .num { text-align: right; font-weight: 700; }
+.oa-cov .num { text-align: right; font-weight: 600; }
 .oa-cov-head .num { font-weight: 400; }
 .oa-cov .note { font-size: 14px; color: var(--oa-muted); }
 .oa-cov-bar { width: 100%; height: auto; display: block; }
@@ -355,7 +348,7 @@ svg.ggiraph-svg circle[data-id][fill="none"] { pointer-events: none; }
 .oa-tip td.note { color: var(--oa-muted); }
 .oa-tip tr.total td { border-top: 1px solid #dedede; padding-top: 3px; }
 
-.bslib-has-full-screen .oa-tip { font-size: 17px; }
+.bslib-has-full-screen .oa-tip { font-size: 14px; }
 .bslib-has-full-screen div[class^="tooltip_svg"] { padding: 12px 16px !important; }
 
 /* Note under a chart, shown only in the expanded card */
@@ -397,7 +390,7 @@ svg.ggiraph-svg circle[data-id][fill="none"] { pointer-events: none; }
 .oa-spark:hover g { opacity: 0.4; }
 .oa-spark:hover g:hover { opacity: 1; }
 .oa-drill { margin: 6px 0 12px 40px; font-size: 13px; font-variant-numeric: tabular-nums; border-collapse: collapse; }
-.oa-drill th { font-weight: 500; color: var(--oa-muted); text-align: right; padding: 4px 0 4px 20px; border-bottom: 1px solid #E2E2E2; }
+.oa-drill th { font-size: 12px; font-weight: 400; color: var(--oa-muted); text-align: right; padding: 4px 0 4px 20px; border-bottom: 1px solid #E2E2E2; }
 .oa-drill th:first-child, .oa-drill td:first-child { text-align: left; padding-left: 0; }
 .oa-drill td { padding: 3px 0 3px 20px; }
 .oa-drill td.num { text-align: right; }
@@ -448,7 +441,7 @@ svg.ggiraph-svg circle[data-id][fill="none"] { pointer-events: none; }
 .oa-jfilters form[class^="oi-"] > label,
 .oa-jpubs summary {
   display: block; width: 100%; padding: 0 0 6px;
-  font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--oa-muted);
+  font-size: 12px; color: var(--oa-muted);
 }
 .oa-journals input[type="search"] {
   width: 100%; font: inherit; font-size: 14px; color: var(--oa-ink);
@@ -478,12 +471,12 @@ svg.ggiraph-svg circle[data-id][fill="none"] { pointer-events: none; }
 .oa-jtable table { width: 100%; table-layout: fixed; font-size: 14px; }
 .oa-jtable tr > :first-child { display: none; }
 .oa-jtable thead th {
-  font-weight: 500; font-size: 13px; color: var(--oa-muted);
+  font-weight: 400; font-size: 12px; color: var(--oa-muted);
   border-bottom: 1px solid var(--oa-rule) !important; background: white; cursor: pointer;
 }
 .oa-jtable tbody td { border-bottom: 1px solid #E7E7E7 !important; padding-top: 6px !important; padding-bottom: 6px !important; }
 .oa-jtable tbody tr:hover td { background: #F5F5F5; }
-.oa-jtable td:nth-child(6) { font-weight: 700; }
+.oa-jtable td:nth-child(6) { font-weight: 600; }
 .oa-jtype { display: inline-flex; align-items: center; gap: 6px; }
 .oa-jtype i { width: 10px; height: 10px; display: inline-block; flex: none; }
 .oa-jspark { display: block; }
@@ -494,8 +487,8 @@ svg.ggiraph-svg circle[data-id][fill="none"] { pointer-events: none; }
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
   gap: 20px 32px; border-top: 1px solid var(--oa-hair); padding-top: 20px;
 }
-.oa-stat-value { font-family: var(--oa-serif); font-size: 34px; line-height: 1.1; color: var(--oa-head); font-variant-numeric: lining-nums; }
-.oa-stat-label { font-size: 14px; color: var(--oa-muted); margin-top: 4px; max-width: 16em; }
+.oa-stat-value { font-size: 30px; font-weight: 600; line-height: 1.15; color: var(--oa-head); font-variant-numeric: lining-nums; }
+.oa-stat-label { font-size: 12px; color: var(--oa-muted); margin-top: 4px; max-width: 16em; }
 .oa-agr-list { margin-left: 0; font-size: 14px; }
 .oa-agr-list tbody tr:nth-child(odd) td { background: none; }
 /* Small multiples under the key figures of a report */
@@ -520,7 +513,7 @@ svg.ggiraph-svg circle[data-id][fill="none"] { pointer-events: none; }
 .oa-choice { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 40px; }
 .oa-choice label { display: flex; flex-direction: column; margin: 0; }
 .oa-choice label > span {
-  padding: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--oa-muted);
+  padding: 0 0 6px; font-size: 12px; color: var(--oa-muted);
 }
 .oa-choice select {
   font: inherit; font-size: 14px; color: var(--oa-ink); min-width: 240px; max-width: 100%;
@@ -536,7 +529,7 @@ svg.ggiraph-svg circle[data-id][fill="none"] { pointer-events: none; }
 .oa-chooser .oa-jfilters > div:first-child { flex: none; }
 /* League table: one row per agreement, articles as a bar split by access */
 .oa-league { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
-.oa-league th { text-align: left; font-weight: 500; color: var(--oa-muted); border-bottom: 1px solid var(--oa-rule); padding: 6px 10px; white-space: nowrap; }
+.oa-league th { text-align: left; font-size: 12px; font-weight: 400; color: var(--oa-muted); border-bottom: 1px solid var(--oa-rule); padding: 6px 10px; white-space: nowrap; }
 .oa-league th.num { text-align: right; }
 .oa-league th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
 .oa-league th button:hover, .oa-league th[aria-sort="ascending"] button, .oa-league th[aria-sort="descending"] button { color: var(--oa-ink); }

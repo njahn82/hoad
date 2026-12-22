@@ -183,7 +183,7 @@ tags$section(id = "query", class = "oa-bench", `aria-label` = "Query",
 tagList(
   page_nav(list(query = "Query", tables = "Tables", rules = "Counting rules", elsewhere = "Other tools")),
   div(class = "oa-chapters",
-  chapter("tables", 1, "Tables", "Which table to use", "The chart tables hold the figures shown on these pages. For anything else, use the release.",
+  chapter("tables", "Which table to use", "The chart tables hold the figures shown on these pages. For anything else, use the release.",
     div(class = "oa-draft", "Draft for design review. The figures are provisional."),
     facts(`Data release` = rel$release, Licence = "CC0", Articles = "2019 to 2025 on these pages, from 2016 in the release", Formats = "CSV and Parquet"),
     h3("Behind the charts"),
@@ -194,14 +194,14 @@ tagList(
       tags$tr(tags$td(tags$code(table)), tags$td(grain), tags$td(class = "num", rows), tags$td(class = "num", size))))),
     p(class = "oa-intro", a(href = tree_url, "Download from Hugging Face"), " · ", a(href = "https://njahn82.github.io/jn_analytics/articles/data-model.html", "All tables and columns"))),
 
-  chapter("rules", 2, "Counting rules", "Four rules for correct figures", "They apply to every table here.",
+  chapter("rules", "Four rules for correct figures", "They apply to every table here.",
     div(class = "oa-about",
       div(tags$b("Add counts, then divide"), p("Never average shares. Add up the articles first and calculate the share from the sums.")),
       div(tags$b("Choose the work types"), p("These pages count research articles and reviews. In the release, filter ", tags$code("work_type"), " to ", tags$code("article"), " and ", tags$code("review"), ".")),
       div(tags$b("Do not add up countries"), p("An article counts once for each country of its first author. Take totals from ", tags$code("journal_year"), ".")),
       div(tags$b("Match agreements by first author"), p("Filter ", tags$code("author_role"), " to ", tags$code("first"), ". Corresponding authors are often missing in OpenAlex.")))),
 
-  chapter("elsewhere", 3, "Other tools", "Take the query with you", "The same query runs in R, Python and DuckDB on your computer. Use the copy buttons above the query.",
+  chapter("elsewhere", "Take the query with you", "The same query runs in R, Python and DuckDB on your computer. Use the copy buttons above the query.",
     link_cards(
       list(tree_url, "Data release on Hugging Face", "All files, one fixed version per release."),
       list("https://njahn82.github.io/jn_analytics/articles/data-model.html", "Data model", "Tables, columns and how they connect."),

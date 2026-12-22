@@ -140,7 +140,7 @@ question_card <- function(question, answer, href, chart, hover = hover_bar, big 
   div(class = "oa-q",
     a(class = "oa-q-title", href = href, question),
     div(class = "oa-q-chart", role = "img", `aria-label` = paste("Chart:", question),
-      if (inherits(chart, c("shiny.tag", "shiny.tag.list"))) chart else chapter_girafe(chart, w = 2.6, h = 1.75, hover = hover)),
+      if (inherits(chart, c("shiny.tag", "shiny.tag.list"))) chart else chapter_girafe(chart, w = 2.6, h = 1.95, hover = hover)),
     p(class = "oa-q-answer", answer),
     div(class = "oa-q-foot",
       a(class = "oa-q-more", href = href, `aria-hidden` = "true", tabindex = "-1", "Look closer ↓"),
@@ -177,13 +177,17 @@ link_cards <- function(...) {
   div(class = "oa-links", lapply(x, \(i) a(href = i[[1]], tags$b(i[[2]], " →"), span(i[[3]]))))
 }
 
+# A chapter without the numbered label of ../R/helpers.R: the menu names it already
+chapter <- function(id, title, intro, ...) tags$section(id = id, class = "oa-chapter",
+  h2(title), p(class = "oa-intro", intro), ...)
+
 # Wide chart for the desktop, narrow one for the phone; CSS shows one of them
 # `alt` describes the chart for screen readers, which skip the text inside it
 both <- function(f, h, h_narrow = h, hover = hover_bar, w = 9, w_narrow = 4.2, class = NULL, alt = "Chart") tagList(
-  div(class = paste("oa-wide", class), role = "img", `aria-label` = alt, chapter_girafe(f("wide"), w = w, h = h, hover = hover)),
+  div(class = paste("oa-wide", class), role = "img", `aria-label` = alt, chapter_girafe(f("wide"), w = w * 7 / 6, h = h * 7 / 6, hover = hover)),
   div(class = paste("oa-narrow", class), role = "img", `aria-label` = alt, chapter_girafe(f("narrow"), w = w_narrow, h = h_narrow, hover = hover)))
-# Wide charts are drawn 9 in wide and shown about 1072 px wide: text size 3 (mm)
-# and base size 10 (pt) come out at 14 px, the size of the HTML text beside them
+# Wide charts are drawn 10.5 in wide and shown about 1072 px wide: text size 3 (mm)
+# and base size 10 (pt) come out at 12 px, the size of labels in the HTML
 by_size <- function(size, wide, narrow, small = narrow) switch(size, wide = wide, narrow = narrow, small = small)
 
 # ---- Charts. Each returns function(size): "wide", "narrow" or "small" ----------
@@ -230,7 +234,7 @@ split_chart <- function(by_year, start = NULL, start_label = "agreement", questi
                  linewidth = 0, label.padding = unit(1.2, "pt"), family = plot_font) +
       scale_fill_manual(values = part_col) +
       scale_y_continuous(breaks = c(0, grid_y), labels = \(x) fmt_axis(abs(x)), expand = expansion(mult = c(0.02, by_size(size, 0.1, 0.1, 0.16)))) +
-      theme_chapter(by_size(size, 10, 9, 8.5)) +
+      theme_chapter(by_size(size, 10, 9, 10.7)) +
       theme(panel.grid.major = element_blank(), axis.line.x = element_blank(), axis.ticks.x = element_blank())
     if (size == "small") {
       # hue names the journal type; the card says that darker means listed
@@ -306,7 +310,7 @@ swarm_chart <- function(d) {
       annotate("text", x = med * w, y = top + 0.1, label = paste("median", pct(med)), vjust = 0, size = fs, colour = ref_col, family = plot_font) +
       scale_size_identity() +
       scale_x_continuous(breaks = by_size(size, seq(0, 1, 0.25), seq(0, 1, 0.25), c(0, 0.5, 1)) * w, labels = \(x) pct(x / w), limits = c(0, w), expand = expansion(add = 0.15)) +
-      coord_fixed(clip = "off") + theme_chapter(by_size(size, 10, 9, 8.5)) +
+      coord_fixed(clip = "off") + theme_chapter(by_size(size, 10, 9, 10.7)) +
       theme(axis.text.y = element_blank(), panel.grid.major = element_blank(), plot.margin = margin(12, 2, 2, 2))
   }
   attr(out, "h") <- vapply(laid, \(e) max(e$y + e$r) - min(e$y - e$r) + 0.85, 0)
@@ -352,7 +356,7 @@ agreement_chart <- function(d) {
       scale_fill_manual(values = c(`TRUE` = agr_col[["hybrid"]], `FALSE` = "#B9B9B9")) +
       scale_size_area(max_size = by_size(size, 13, 8, 6.5)) +
       scale_x_continuous(labels = scales::label_percent(), breaks = by_size(size, seq(0, 1, 0.25), seq(0, 1, 0.25), c(0, 0.5, 1)), limits = c(0, 1), expand = expansion(add = 0.03)) +
-      coord_cartesian(clip = "off") + theme_chapter(by_size(size, 10, 9, 8.5)) + theme(panel.grid.major = element_blank(), plot.margin = margin(12, 4, 2, 2))
+      coord_cartesian(clip = "off") + theme_chapter(by_size(size, 10, 9, 10.7)) + theme(panel.grid.major = element_blank(), plot.margin = margin(12, 4, 2, 2))
     rows <- c("Hybrid\njournals only", "Hybrid and fully\nopen journals")
     if (size == "small") p + scale_y_continuous(limits = c(-0.5, 1.6), breaks = NULL) else
       p + scale_y_continuous(limits = c(-0.95, 2.05), breaks = 0:1, labels = rows) + theme(axis.text.y = element_text(colour = ink, hjust = 0))
@@ -375,7 +379,7 @@ area_chart <- function(d) {
       tip_row(type_lab[["closed"]], comma(closed), pct(closed / total), colour = type_col[["closed"]]),
       tip_row("All articles", comma(total), class = "total")))
   function(size = "wide") {
-    big <- size != "small"; fs <- by_size(size, 3, 2.9, 2.6)
+    big <- size != "small"; fs <- by_size(size, 3, 2.9, 3.2)
     lab <- filter(long, pub_year == z) |> mutate(label = if (size == "small") c(full_oa = "Fully open\naccess", open = "Hybrid", closed = "Subscription")[as.character(type)] else type_lab[as.character(type)])
     # enlarged, as Datawrapper draws area charts: faint grid lines over the areas,
     # from the axis labels to the last year, a black baseline, no outlines
@@ -389,9 +393,9 @@ area_chart <- function(d) {
       geom_text(data = lab, aes(x = z + 0.15, y = mid, label = label), hjust = 0, lineheight = 0.85, size = fs, colour = ink, family = plot_font) +
       scale_fill_manual(values = type_col) +
       scale_y_continuous(labels = fmt_axis) +
-      theme_chapter(by_size(size, 10, 9, 8.5)) +
+      theme_chapter(by_size(size, 10, 9, 10.7)) +
       theme(axis.line.x = element_blank(), axis.ticks.x = element_blank())
-    if (size == "small") return(p + scale_x_continuous(breaks = c(a, z), expand = expansion(add = c(0, 2.2))) +
+    if (size == "small") return(p + scale_x_continuous(breaks = c(a, z), expand = expansion(add = c(0, 3.4))) +
       scale_y_continuous(expand = expansion(mult = c(0, 0.05))) + coord_cartesian(clip = "off") +
       theme(axis.text.y = element_blank(), panel.grid.major = element_blank(), plot.margin = margin(6, 2, 2, 10)))
     # the chart area ends at the last year and the labels stand in the margin
@@ -513,7 +517,7 @@ strip_chart <- function(d, marks, n_lab = 6, mark = NULL) {
   rows <- levels(d$row); d$y <- length(rows) - as.integer(d$row); marks$y <- length(rows) - as.integer(factor(marks$row, rows))
   d <- d |> mutate(.by = row, rel = n / max(n), rk = rank(-n, ties.method = "first"))
   function(size = "wide") {
-    fs <- by_size(size, 3, 2.7, 2.5); clicks <- "go" %in% names(d) && size == "wide"
+    fs <- by_size(size, 3, 2.7, 3.2); clicks <- "go" %in% names(d) && size == "wide"
     p <- ggplot(d, aes(share, y)) +
       annotate("segment", x = 0, xend = 1, y = seq_along(rows) - 1, yend = seq_along(rows) - 1, colour = track, linewidth = 0.5) +
       geom_point_interactive(data = if (clicks) mutate(arrange(d, desc(n)), tooltip = paste0(tooltip, click_hint)) else arrange(d, desc(n)),
@@ -523,13 +527,13 @@ strip_chart <- function(d, marks, n_lab = 6, mark = NULL) {
       # near 0% the label would be cut off or cross the row name: move it right
       geom_text(data = mutate(marks, label = if (size == "small" && "short" %in% names(marks)) short else label, low = share < 0.12, lx = if_else(low, by_size(size, 0, 0, 0.36), share), ly = y + if_else(low, by_size(size, 0.27, 0.25, 0.5), 0.27)),
                 aes(x = lx, y = ly, label = label, hjust = if_else(low, 0, 0.5)), vjust = 0, size = fs, colour = ref_col, family = plot_font) +
-      annotate("text", x = 0, y = length(rows) - seq_along(rows) + by_size(size, 0.46, 0.5, 0.5), label = rows, hjust = 0, vjust = 0, size = fs, fontface = "bold", colour = ink, family = plot_font)
+      annotate("text", x = 0, y = length(rows) - seq_along(rows) + by_size(size, 0.46, 0.5, 0.42), label = rows, hjust = 0, vjust = 0, size = fs, fontface = "bold", colour = ink, family = plot_font)
     if (size != "small") p <- p + ggrepel::geom_text_repel(data = filter(d, mark | rk <= by_size(size, n_lab, min(n_lab, 3))), aes(label = name, fontface = if_else(mark, "bold", "plain")), seed = 4, size = fs, colour = ink, bg.color = "white", bg.r = 0.18,
       family = plot_font, nudge_y = -0.3, direction = "both", box.padding = 0.2, force = 1.5, min.segment.length = 0.1, segment.size = 0.25, segment.colour = "#9A9A9A", max.overlaps = Inf)
     p + scale_size_area(max_size = by_size(size, 11, 7, 4.5)) +
       scale_x_continuous(labels = scales::label_percent(), breaks = by_size(size, seq(0, 1, 0.25), seq(0, 1, 0.25), c(0, 0.5, 1)), limits = c(0, 1), expand = expansion(add = 0.03)) +
       scale_y_continuous(limits = c(by_size(size, -0.5, -0.5, -0.25), length(rows) - 0.25), breaks = NULL) +
-      coord_cartesian(clip = "off") + theme_chapter(by_size(size, 10, 9, 8.5)) + theme(panel.grid.major = element_blank(), plot.margin = margin(4, 4, 2, 2))
+      coord_cartesian(clip = "off") + theme_chapter(by_size(size, 10, 9, 10.7)) + theme(panel.grid.major = element_blank(), plot.margin = if (size == "small") margin(6, 11, 2, 5) else margin(4, 4, 2, 2))
   }
 }
 
@@ -548,7 +552,7 @@ licence_chart <- function(d, question = NULL) {
   a <- min(d$pub_year); z <- max(d$pub_year)
   function(size = "wide") {
     if (size == "small") d <- summarise(d, .by = pub_year, group = "All", across(c(cc_by, other_cc, nc_nd), sum))
-    b <- shape(d) |> mutate(fill = lic_fill(part, group)); fs <- by_size(size, 3, 2.7, 2.6); last <- filter(b, pub_year == z)
+    b <- shape(d) |> mutate(fill = lic_fill(part, group)); fs <- by_size(size, 3, 2.7, 3.2); last <- filter(b, pub_year == z)
     tips <- b |> summarise(.by = c(pub_year, group), tooltip = tip(paste(first(group), first(pub_year)),
       paste0(rev(tip_row(lic_name[part], comma(n), pct(share), colour = fill)), collapse = ""), tip_row("CC-licensed", comma(sum(n)), class = "total")))
     lab <- filter(b, part == "cc_by"); if (size == "small") lab <- filter(lab, pub_year %in% c(a, z))
@@ -561,9 +565,9 @@ licence_chart <- function(d, question = NULL) {
           mutate(tooltip = paste0(tooltip, click_hint), go = to_number(question, recode(part, nc_nd = "cc_by_nc_nd"), pub_year = pub_year, journal_type = if_else(group == "Hybrid journals", "hybrid", "full_oa"))),
         aes(xmin = pub_year - 0.36, xmax = pub_year + 0.36, ymin = lo, ymax = hi, tooltip = tooltip, data_id = paste(group, pub_year, part), onclick = go), fill = "transparent")) +
       scale_fill_identity() + scale_y_continuous(breaks = NULL, expand = expansion(0.01)) +
-      coord_cartesian(clip = "off") + theme_chapter(by_size(size, 10, 9, 8.5)) + theme(panel.grid.major = element_blank(), axis.line.x = element_blank(), axis.ticks.x = element_blank())
+      coord_cartesian(clip = "off") + theme_chapter(by_size(size, 10, 9, 10.7)) + theme(panel.grid.major = element_blank(), axis.line.x = element_blank(), axis.ticks.x = element_blank())
     if (size == "small") return(p + geom_text(data = last, aes(z + 0.5, (lo + hi) / 2, label = c(cc_by = "CC BY", other_cc = "Other", nc_nd = "NC-ND")[part]), hjust = 0, size = fs, colour = ink, family = plot_font) +
-      scale_x_continuous(breaks = c(a, z), expand = expansion(add = c(0.1, 1.9))) + theme(plot.margin = margin(2, 2, 2, 2)))
+      scale_x_continuous(breaks = c(a, z), expand = expansion(add = c(0.1, 2.5))) + theme(plot.margin = margin(2, 2, 2, 2)))
     # panel titles in the colour of the journal type
     p <- p + facet_wrap(~group, nrow = by_size(size, 1, 2)) + theme(strip.text = element_blank(), panel.spacing.x = unit(26, "pt")) +
       geom_text(data = distinct(b, group), aes(a - 0.4, 1.035, label = group, colour = group), hjust = 0, vjust = 0, fontface = "bold", size = fs, family = plot_font) +
@@ -696,7 +700,7 @@ who_table <- function(d, all_totals, what, link, id, search, order = NULL) {
         cell = if (!is.null(link)) \(value, index) a(class = "oa-who-link", href = link(rows$key[index]), value)),
       total = rc(paste("Articles,", y1), 112, reactable::colFormat(separators = TRUE, locales = "en-US")),
       share_all = rc("Share of all", 92),
-      oa = rc("Open access", 100, style = list(fontWeight = 700)),
+      oa = rc("Open access", 100, style = list(fontWeight = 600)),
       hybrid = rc("Hybrid", 74),
       full = rc("Fully open", 86),
       agr = rc("Under an agreement (est.)", 118, class = "oa-est", headerClass = "oa-est"),
