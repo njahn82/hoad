@@ -5,26 +5,73 @@ format:
     css: [../assets/styles.css, ../assets/components.css]
     page-layout: full
     title-block-style: none
+    html-table-processing: none
 execute:
   echo: false
+  warning: false
+  message: false
 ---
 
 ```{r}
-#| label: head
+#| label: root
 knitr::opts_knit$set(root.dir = normalizePath("../.."))
 ```
 
 ```{r}
-#| label: page
-suppressPackageStartupMessages({ library(tidyverse); library(ggiraph); library(htmltools) })
-source("R/helpers.R"); source("site/R/components.R")
-page_head("journals")
+#| label: setup
+library(tidyverse)
+library(ggiraph)
+library(htmltools)
+source("R/theme_goe.R")
+years <- 2019:2025
+y0 <- min(years); y1 <- max(years)
+source("R/helpers.R")
+source("R/portfolio.R")
+source("site/R/components.R")
+release <- jsonlite::fromJSON("my_data/jn_release.json")$release
 ```
 
-::: {.oa-page .oa-overview .oa-stub}
+```{r}
+#| label: data
+packed <- jsonlite::fromJSON(gzfile("site/figures/journals.json.gz"))
+n_pub <- nrow(figure_data("chart-publishers"))
+stopifnot(identical(as.integer(packed$years), as.integer(years)), length(packed$pubs) == n_pub)
+```
 
-# Journals {.unnumbered}
+```{r}
+#| label: page
+page_head("journals")
+tables_js
+```
 
-This page moves into this folder next, in the design of the overview. Until then, the list is in `journals.html` in the project folder.
+::: {.oa-page .oa-journals}
+
+::: {.oa-overview}
+
+# Open access by journal, `r y0` to `r y1` {.unnumbered}
+
+[`r comma(length(packed$t))` journals of `r n_pub` publishers with a portfolio of hybrid journals. Click a row for every year, a title for the articles.]{.oa-lede}
+
+```{r}
+#| label: table
+tagList(
+  div(class = "oa-draft", "Draft. The figures are provisional."),
+  journal_block(packed$pubs),
+  use_data("open-access-by-journal.parquet", "Research articles and reviews. All shares are shares of the journal's articles in the chosen year. An article counts as open access if its journal is fully open access, or if it is in a hybrid journal and has a Creative Commons licence in Crossref. Repository only: subscription articles whose only free copy is in a repository, according to OpenAlex. They are not part of open access. Articles in this agreement: by first authors at participating institutions; an article can be in several agreements.",
+    release, "question=journal-table&back=journals&at=journals/", limit = "Some agreements have no open record, so the listed articles are a minimum."))
+```
+
+:::
+
+```{r}
+#| label: how
+tagList(
+  div(class = "oa-chapters",
+    how_block(release, n_pub, y0, y1, figure_data("publishers-left-out")$publisher, leave_out = c("Income groups", "OpenAlex", "Countries"),
+      extra = tagList(
+        div(tags$b("Repository only"), p("Subscription articles whose only free copy is in a repository, according to OpenAlex. They are shown in a column of their own and stay in subscription. A falling share does not mean that fewer articles are archived: when more articles are open access at the publisher, fewer can be repository only, and recent articles can still be under embargo.")),
+        div(tags$b("Free to read"), p("Articles that a publisher makes free to read without a Creative Commons licence count as subscription."))))),
+  tip_js)
+```
 
 :::

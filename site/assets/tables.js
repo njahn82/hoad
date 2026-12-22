@@ -14,12 +14,14 @@ const oaTables = (() => {
 
   // Chapter 3. Per key and year: articles, subscription, hybrid open access,
   // fully open access, listed in an agreement
-  function whoTrend(key) {
-    const D = data('who-data'), rows = D.keys[key].v, h = 30, gap = 4, w = (210 - gap * (rows.length - 1)) / rows.length;
+  const whoTrend = (key) => { const D = data('who-data'); return trend(D.keys[key].name, D.keys[key].v, D); };
+  // `rows` per year as above; D: years, lab and col
+  function trend(name, rows, D) {
+    const h = 30, gap = 4, w = (210 - gap * (rows.length - 1)) / rows.length;
     const k = h / Math.max(1, ...rows.map((r) => r[0]));
     const cols = rows.map(([n, sub, hyb, full], i) => {
       const x = (i * (w + gap)).toFixed(2), W = w.toFixed(2);
-      const t = tip(`${D.keys[key].name} ${D.years[i]}`, row('Articles', C(n)) + row(D.lab.closed, P(sub, n), D.col.closed) + row(D.lab.open, P(hyb, n), D.col.open) +
+      const t = tip(`${name} ${D.years[i]}`, row('Articles', C(n)) + row(D.lab.closed, P(sub, n), D.col.closed) + row(D.lab.open, P(hyb, n), D.col.open) +
         row(D.lab.full_oa, P(full, n), D.col.full_oa) + row('Open access', P(hyb + full, n), null, 'total'));
       let y = h - (sub + hyb + full) * k;
       const part = (v, c) => { const r = `<rect x="${x}" y="${y.toFixed(2)}" width="${W}" height="${(v * k).toFixed(2)}" fill="${c}"/>`; y += v * k; return r; };
@@ -47,6 +49,23 @@ const oaTables = (() => {
     return `<div class="oa-md-cell"><span>${P(last[at], last[0])}</span><svg class="oa-md-mini" viewBox="0 0 ${W} ${h}" width="${W}" height="${h}" aria-hidden="true">${cols.join('')}</svg></div>`;
   }
 
+  // Agreements of a country page: dates as "Dec 2028", and all records of one
+  // publisher and consortium. Articles lead to their list in the data viewer.
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const month = (iso) => `${MONTHS[iso.slice(5, 7) - 1]} ${iso.slice(0, 4)}`;
+  function agreements(key) {
+    const D = data('agr-data'), td = (x) => `<td class="num">${x}</td>`;
+    const head = ['Agreement', 'Starts', 'Ends', 'Institutions', `Articles, ${D.years.join(' to ')}`, 'Open access'].map((x) => `<th>${x}</th>`).join('');
+    const body = D.keys[key].map((r) => {
+      const start = `<tr><td>${esc(r.id)}</td>${td(r.s)}${td(r.e)}`;
+      if (!r.lists) return `${start}<td class="num oa-later" colspan="3">no journal and institution lists on record</td></tr>`;
+      if (!r.a) return `${start}${td('–')}${td('–')}${td('–')}</tr>`;
+      const go = `${D.root}data/#question=articles&agreement=${encodeURIComponent(r.id)}&year=${r.y}&back=agreements&at=${/countries\/[A-Z]{2}\//.exec(location.pathname)?.[0] ?? ''}`;
+      return `${start}${td(C(r.i))}${td(`<a href="${esc(go)}" title="List the articles of ${r.y} in the data viewer">${C(r.a)}</a>`)}${td(P(r.o, r.a))}</tr>`;
+    });
+    return `<table class="oa-drill"><thead><tr>${head}</tr></thead><tbody>${body.join('')}</tbody></table>`;
+  }
+
   // Pages for a table drawn from an array; looks and reads like the other
   // tables. `after`: the scroll box of the table, `redraw`: draws it again.
   // show(rows) gives the rows of the current page and updates the line below.
@@ -69,8 +88,8 @@ const oaTables = (() => {
         pages = Math.max(1, Math.ceil(rows.length / size));
         page = Math.min(Math.max(page, 0), pages - 1);
         const from = page * size, now = rows.slice(from, from + size);
-        box.querySelector('.oa-pager-rows').textContent = rows.length ? `${from + 1}–${from + now.length} of ${rows.length} rows` : '0 rows';
-        where.textContent = `${page + 1} of ${pages}`;
+        box.querySelector('.oa-pager-rows').textContent = rows.length ? `${C(from + 1)}–${C(from + now.length)} of ${C(rows.length)} ${rows.length === 1 ? 'row' : 'rows'}` : '0 rows';
+        where.textContent = `${C(page + 1)} of ${C(pages)}`;
         prev.disabled = page === 0; next.disabled = page === pages - 1;
         // a short last page keeps the height, so the buttons stay under the pointer
         if (pages > 1 && page < pages - 1) requestAnimationFrame(() => { after.style.minHeight = ''; after.style.minHeight = `${after.offsetHeight}px`; });
@@ -79,5 +98,5 @@ const oaTables = (() => {
       },
     };
   }
-  return { whoTrend, whoYears, metadata, pager };
+  return { whoTrend, whoYears, metadata, month, agreements, pager, trend, count: C, share: P, esc };
 })();

@@ -1,0 +1,49 @@
+agreement_id,publisher,consortium,start_date,end_date,in_data
+acs2023gac,American Chemical Society,"German Academic Consortium administered by Bayerische Staatsbibliothek (participants from Bavaria, Baden-Württemberg and Saxony)",2023-01-01,2024-12-31,FALSE
+acs2025gac,American Chemical Society,"German Academic Consortium administered by Bayerische Staatsbibliothek (participants from Bavaria, Baden-Württemberg and Saxony)",2025-01-01,2025-12-31,FALSE
+aps2020mpdl,American Physical Society,Max Planck Digital Library,2020-01-01,2020-12-31,FALSE
+bmj2026gac,BMJ Publishing,"German Academic Consortium, 41 participants, administered by Bayerische Staatsbibliothek",2026-01-01,2026-12-31,FALSE
+bmj2025gac,BMJ Publishing,"German Academic Consortium, 44 participants, administered by Bayerische Staatsbibliothek",2025-01-01,2025-12-31,FALSE
+bmj2022gac,BMJ Publishing,"German Academic Consortium, 45 participants, administered by Bayerische Staatsbibliothek",2022-01-01,2022-12-31,FALSE
+bmj2023gac,BMJ Publishing,"German Academic Consortium, 45 participants, administered by Bayerische Staatsbibliothek",2023-01-01,2024-12-31,FALSE
+bmj2021gac,BMJ Publishing,"German Academic Consortium, 46 participants, administered by Bayerische Staatsbibliothek",2021-01-01,2021-12-31,FALSE
+dgb2026gac,De Gruyter Brill,"German Academic consortium, 82 participating institutions, administered by SUB Göttingen",2026-01-01,2026-12-31,TRUE
+dgb2026mpdl,De Gruyter Brill,MaxIT/Max Planck Digital Library,2026-01-01,2027-12-31,TRUE
+edp2019mpdl,EDP Sciences,Max Planck Digital Library,2019-01-01,2020-12-31,FALSE
+ieee2020fg,IEEE,Fraunhofer-Gesellschaft e. V.,2020-01-01,2022-12-31,FALSE
+ieee2026mpdl,IEEE,Max Planck Digital Library,2026-01-01,2028-12-31,TRUE
+ieee2025tum,IEEE,Technical University of Munich (TUM),2025-11-01,2028-10-31,FALSE
+ieee2026tub,IEEE,Technische Universität Berlin,2026-03-06,2028-03-05,TRUE
+ieee2026tib,IEEE,TIB Consortium,2026-01-01,2027-12-31,FALSE
+igi2021zbw,IGI Global,ZBW Leibniz Information Centre for Economics,2021-01-01,2021-12-31,FALSE
+iopirl2018mpdl,IOP Publishing,Max Planck Digital Library,2018-01-01,2020-12-31,FALSE
+iop2026tib,IOP Publishing,TIB Consortium,2026-01-01,2028-12-31,TRUE
+jbp2025hub,John Benjamins Publishing,Humboldt-Universität zu Berlin,2025-01-01,2027-12-31,TRUE
+jbp2025rptu,John Benjamins Publishing,Rheinland-Pfälzische Technische Universität Kaiserslautern-Landau,2025-01-01,2027-12-31,FALSE
+jbp2024greifswald,John Benjamins Publishing,Universität Greifswald,2024-01-01,2024-12-31,FALSE
+jbp2025greifswald,John Benjamins Publishing,Universität Greifswald,2025-01-01,2025-12-31,FALSE
+jbp2025freiburg,John Benjamins Publishing,University of Freiburg,2025-01-01,2025-12-31,FALSE
+jbp2026freiburg,John Benjamins Publishing,University of Freiburg,2026-01-01,2026-12-31,FALSE
+jbp2027konstanz,John Benjamins Publishing,"University of Konstanz, KIM, Communication, Information, Media Centre",2027-01-01,2027-12-31,FALSE
+jbp2025mannheim,John Benjamins Publishing,University of Mannheim,2025-01-01,2027-12-31,FALSE
+oxf2019mpdl,Oxford University Press,Max Planck Digital Library,2019-01-01,2020-12-31,FALSE
+oxf2026mpdl,Oxford University Press,Max Planck Digital Library,2026-01-01,2030-12-31,TRUE
+oxf2025braunschweig,Oxford University Press,Technische Universität Braunschweig,2025-01-01,2027-12-31,TRUE
+oxf2025greifswald,Oxford University Press,Universität Greifswald,2025-01-01,2027-12-31,TRUE
+plos2025tib,PLOS,TIB Consortium,2025-01-01,2026-12-31,FALSE
+portpress2026mpdl,Portland Press,Max Planck Digital Library,2026-01-01,2030-12-31,TRUE
+rscrap2017mpdl,Royal Society of Chemistry,Max Planck Digital Library,2017-01-01,2018-12-31,FALSE
+rscrap2019mpdl,Royal Society of Chemistry,Max Planck Digital Library,2019-01-01,2020-12-31,FALSE
+rsc2018tib,Royal Society of Chemistry,TIB Consortium,2018-01-01,2020-12-31,FALSE
+sc2015mpdl,Springer,Max Planck Digital Library,2015-11-01,2018-12-31,FALSE
+sn2025gac,Springer Nature,"German library consortium, jointly administered by TIB and MPDL",2025-01-01,2028-12-31,FALSE
+tf2017mpdl,Taylor & Francis,Max Planck Digital Library,2017-01-01,2019-12-31,FALSE
+tf2018zbw,Taylor & Francis,ZBW Leibniz Information Centre for Economics,2018-01-01,2019-12-31,FALSE
+tf2020zbw,Taylor & Francis,ZBW Leibniz Information Centre for Economics,2020-01-01,2020-12-31,FALSE
+tf2021zbw,Taylor & Francis,ZBW Leibniz Information Centre for Economics,2021-01-01,2021-12-31,FALSE
+compbio2021fau,The Company of Biologists,Friedrich-Alexander Universität Erlangen-Nürnberg,2021-01-01,2023-12-31,FALSE
+compbio2024tuebingen,The Company of Biologists,University of Tübingen,2024-01-01,2026-12-31,FALSE
+ecs2026tib,The Electrochemical Society,TIB Consortium,2026-01-01,2026-12-31,TRUE
+gsl2026zbmed,The Geological Society of London,ZB MED,2026-01-01,2027-12-01,TRUE
+trs2021sub,The Royal Society,SUB Göttingen,2021-01-01,2021-12-31,FALSE
+degruy2019zbw,Walter de Gruyter,ZBW Leibniz Information Centre for Economics,2019-01-01,2020-12-31,FALSE

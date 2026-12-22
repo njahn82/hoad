@@ -333,14 +333,14 @@ a.oa-lic-n:hover { color: var(--oa-ink); text-decoration: underline; text-underl
 }
 
 /* Chapter 3: the publisher and country table. The agreement estimate in grey */
-#who .oa-est, #who .rt-th.oa-est { color: #8A8A8A; }
-#who .rt-th.oa-est { font-style: italic; }
-#who a.oa-who-link { color: inherit; text-decoration: underline; text-decoration-color: #BDBDBD; text-underline-offset: 3px; }
-#who a.oa-who-link:hover { text-decoration-color: var(--oa-ink); }
-#who .oa-drill th.oa-est { font-style: italic; }
-#who .oa-who-key { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; margin: 0 0 6px; }
-#who .oa-who-key .oa-keys { margin: 0; }
-#who .oa-who-key > span { font-size: 13px; color: #8A8A8A; }
+:is(#who, #publishers) .oa-est, :is(#who, #publishers) .rt-th.oa-est { color: #8A8A8A; }
+:is(#who, #publishers) .rt-th.oa-est { font-style: italic; }
+:is(#who, #publishers) a.oa-who-link { color: inherit; text-decoration: underline; text-decoration-color: #BDBDBD; text-underline-offset: 3px; }
+:is(#who, #publishers) a.oa-who-link:hover { text-decoration-color: var(--oa-ink); }
+:is(#who, #publishers) .oa-drill th.oa-est { font-style: italic; }
+:is(#who, #publishers) .oa-who-key { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; margin: 0 0 6px; }
+:is(#who, #publishers) .oa-who-key .oa-keys { margin: 0; }
+:is(#who, #publishers) .oa-who-key > span { font-size: 13px; color: #8A8A8A; }
 
 /* names on one line, cut with … if needed (the full name is in the tooltip and in the data viewer) */
 .oa-chg-table td:first-child { max-width: 210px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -379,3 +379,70 @@ a.oa-lic-n:hover { color: var(--oa-ink); text-decoration: underline; text-underl
   .oa-chapter .rt-search { position: absolute; right: 0; top: -51px; margin: 0 !important; }
   .oa-tabs .rt-search { top: -40px; }
 }
+
+/* Country pages */
+.oa-overview .oa-crumbs { display: block; margin: 0 0 10px; font-size: 14px; color: var(--oa-muted); }
+.oa-later, .oa-drill td.oa-later { color: var(--oa-muted); font-size: 13px; }
+#agreements .oa-drill a { color: inherit; text-decoration: underline; text-decoration-color: #BDBDBD; text-underline-offset: 3px; }
+#agreements .oa-drill a:hover { text-decoration-color: var(--oa-ink); }
+.oa-country-map { max-width: 940px; }
+/* Countries compared: the lines are drawn by compare.js */
+.oa-cmp { position: relative; height: 300px; }
+.oa-cmp svg { display: block; overflow: visible; font-family: var(--oa-font); font-size: 12px; }
+.oa-cmp path { fill: none; stroke: #E0E0E0; stroke-width: 1.2; }
+.oa-cmp g.pick path { stroke: #8A8A8A; stroke-width: 2; }
+.oa-cmp g.home path { stroke: #111; stroke-width: 2.6; }
+.oa-cmp g:not(.home):hover path { stroke: #555; stroke-width: 2; }
+.oa-cmp circle { fill: transparent; cursor: pointer; }
+.oa-cmp g.home circle { cursor: default; }
+.oa-cmp g:hover circle:hover { fill: #333; r: 3.5px; }
+.oa-cmp-picked { display: flex; flex-wrap: wrap; gap: 6px 8px; font-size: 14px; color: var(--oa-muted); }
+.oa-cmp-picked button { font: inherit; color: var(--oa-ink); padding: 2px 8px; border: 1px solid #DADADA; border-radius: 3px; background: #fff; cursor: pointer; }
+.oa-cmp-picked button:hover { border-color: var(--oa-muted); }
+.oa-lic-head .oa-from label { white-space: nowrap; }
+.oa-country-map + .oa-keys { margin: 10px 0 0; }
+.oa-country-map + .oa-keys + .oa-fig-note { margin-top: 6px; }
+
+/* Journals page: five filters in one line, a sentence with the totals, the table.
+   The table looks like those of the overview, but is drawn by journals.js */
+.oa-jfs { display: grid; grid-template-columns: 88px minmax(0, 1fr) minmax(0, 1.35fr) 168px minmax(0, 1fr); gap: 10px 16px; margin: 16px 0 12px; }
+.oa-jf label { display: block; margin: 0 0 3px; font-size: 13px; color: var(--oa-muted); }
+.oa-jf :is(input, select) { box-sizing: border-box; width: 100%; height: 32px; padding: 4px 8px; font: 400 14px/20px var(--oa-font); color: var(--oa-ink); border: 1px solid #BDBDBD; border-radius: 3px; background: #fff; }
+.oa-jf input::placeholder { color: var(--oa-muted); }
+.oa-jline { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; margin: 0 0 8px; font-size: 15px; }
+.oa-jline p { margin: 0; }
+.oa-jline > span { display: flex; gap: 16px; }
+.oa-jline button { font: inherit; font-size: 14px; color: var(--oa-ink); padding: 0; border: 0; background: none; text-decoration: underline; text-decoration-color: #BDBDBD; text-underline-offset: 3px; cursor: pointer; }
+.oa-jline button:hover:not(:disabled) { text-decoration-color: var(--oa-ink); }
+.oa-jline button:disabled { color: #A0A0A0; cursor: default; }
+.oa-jscroll { overflow-x: auto; }
+.oa-jt { width: 100%; min-width: 900px; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+.oa-jt > thead th { padding: 4px 8px 5px; font-size: 13px; font-weight: 500; line-height: 1.2; text-align: left; vertical-align: bottom; color: var(--oa-muted); border-bottom: 1px solid var(--oa-ink); }
+.oa-jt > thead button { font: inherit; color: inherit; padding: 0; border: 0; background: none; text-align: inherit; cursor: pointer; }
+.oa-jt > thead [aria-sort="descending"] button::before { content: "↓ "; }
+.oa-jt > thead [aria-sort="ascending"] button::before { content: "↑ "; }
+.oa-jt .num { text-align: right; }
+.oa-jt > thead .num { width: 84px; }
+.oa-jt > thead [data-k="n"] { width: 100px; }
+.oa-journals .oa-lede { max-width: none; }
+.oa-jt .oa-est { color: #8A8A8A; }
+.oa-jt th.oa-est { font-style: italic; }
+.oa-jt > tbody > tr > td { padding: 3px 8px; border-bottom: 1px solid #E7E7E7; }
+.oa-jt > tbody > tr[data-j] { cursor: pointer; }
+.oa-jt > tbody > tr[data-j]:hover { background: #F5F5F5; }
+.oa-jt > thead .num.oa-est { width: 96px; }
+.oa-jname { width: 32%; max-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.oa-jname a, .oa-jissn a { color: inherit; text-decoration: underline; text-decoration-color: #BDBDBD; text-underline-offset: 3px; }
+.oa-jname a:hover, .oa-jissn a:hover { text-decoration-color: var(--oa-ink); }
+.oa-jopen { width: 22px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.oa-jopen::before { content: ""; display: inline-block; border: 4px solid transparent; border-left: 7px solid var(--oa-ink); border-right: 0; }
+.oa-jopen[aria-expanded="true"]::before { transform: rotate(90deg); }
+.oa-jpub { max-width: 170px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.oa-jkind { white-space: nowrap; }
+.oa-jkind i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; }
+.oa-jmini { width: 126px; }
+.oa-jmini svg { display: block; width: 110px; height: 16px; }
+.oa-jmore > td { padding: 8px 8px 16px 30px !important; }
+.oa-jissn { margin: 0 0 6px; font-size: 13px; color: var(--oa-muted); }
+@media (max-width: 960px) { .oa-jfs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .oa-jfs { grid-template-columns: minmax(0, 1fr); } }

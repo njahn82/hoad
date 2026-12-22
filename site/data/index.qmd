@@ -54,7 +54,7 @@ colours <- c(
 
 # File sizes, so the page can say what a query downloads
 files <- list.files("my_data", "parquet$", recursive = TRUE)
-figs <- list.files(fig_dir, "csv$")
+figs <- list.files(fig_dir, "(csv|parquet)$")
 sizes <- as.list(c(setNames(file.size(file.path("my_data", files)), files), setNames(file.size(file.path(fig_dir, figs)), paste0("figures/", figs))))
 
 # Table overview from the README of the release
@@ -72,11 +72,13 @@ chart_tables <- tribble(~file, ~grain,
   "licences-crossref-openalex", "one row per publisher and year, all journals: CC licence in Crossref and open access in OpenAlex",
   "metadata-by-publisher", "one row per publisher and year, CC-licensed articles",
   "metadata-by-year", "one row per year, all articles",
-  "metadata-by-country", "one row per country of the first author and year, all articles",
+  "metadata-by-country", "one row per country of the first author and year, CC-licensed articles",
   "agreement-countries", "one row per agreement, with the country of its consortium",
   "publishers-left-out", "one row per publisher not included, with the hybrid share of its articles") |>
-  mutate(rows = comma(map_int(file, \(f) nrow(figure_data(f)))))
-stopifnot(setequal(paste0(chart_tables$file, ".csv"), str_subset(figs, "^chart-", negate = TRUE)), nrow(rel_tables) > 10)
+  mutate(rows = comma(map_int(file, \(f) nrow(figure_data(f)))), file = paste0(file, ".csv")) |>
+  add_row(file = "open-access-by-journal.parquet", grain = "one row per journal and year, with articles that are only in a repository",
+          rows = comma(nrow(arrow::read_parquet(file.path(fig_dir, "open-access-by-journal.parquet")))), .after = 3)
+stopifnot(setequal(chart_tables$file, str_subset(figs, "^chart-", negate = TRUE)), nrow(rel_tables) > 10)
 
 starters <- tribble(~id, ~group, ~title,
   "chart-open", "charts", "How many articles are open access?",
@@ -86,7 +88,11 @@ starters <- tribble(~id, ~group, ~title,
   "chart-metadata", "charts", "Which metadata are in Crossref?",
   "behind", "charts", "Articles behind a number",
   "publisher", "tables", "Open access at one publisher",
+  "journal-table", "tables", "Open access by journal",
+  "journal", "tables", "Open access in one journal",
   "country", "tables", "Open access in one country",
+  "country-licences", "tables", "Licences in one country",
+  "country-metadata", "tables", "Open metadata in one country",
   "compare", "tables", "Publishers or countries in another year",
   "licences", "tables", "Licences at one publisher",
   "metadata", "tables", "Open metadata in another year",
@@ -150,6 +156,9 @@ tags$section(id = "query", class = "oa-bench", `aria-label` = "Query",
         tags$input(id = "f-agreement", list = "agreement-list", autocomplete = "off", `aria-describedby` = "agreement-hint", value = agreements$label[agreements$id == "els2023deal"]),
         tags$datalist(id = "agreement-list", lapply(agreements$label, \(l) tags$option(value = l))),
         span(id = "agreement-hint", class = "oa-hint", hidden = NA, "Choose an agreement from the list, or type its ID."))),
+      field("issn", "ISSN of the journal", tagList(
+        tags$input(id = "f-issn", autocomplete = "off", spellcheck = "false", maxlength = "9", `aria-describedby` = "issn-hint", value = "0028-0836"),
+        span(id = "issn-hint", class = "oa-hint", hidden = NA, "Four digits, a hyphen, four digits. The Journals page has a link for each journal."))),
       field("year", "Year", pick_list("year", as.character(rev(years)))),
       div(class = "oa-run",
         tags$button(type = "submit", id = "run", class = "oa-button", disabled = NA, "Run query"),
@@ -188,7 +197,7 @@ tagList(
     facts(`Data release` = rel$release, Licence = "CC0", Articles = "2019 to 2025 on these pages, from 2016 in the release", Formats = "CSV and Parquet"),
     h3("Behind the charts"),
     simple_table(c("Table", "Contents", "Rows"), lapply(seq_len(nrow(chart_tables)), \(i) with(chart_tables[i, ],
-      tags$tr(tags$td(a(href = sprintf("../figures/%s.csv", file), download = NA, paste0(file, ".csv"))), tags$td(grain), tags$td(class = "num", rows))))),
+      tags$tr(tags$td(a(href = paste0("../figures/", file), download = NA, file)), tags$td(grain), tags$td(class = "num", rows))))),
     h3("Full release"),
     simple_table(c("Table", "Contents", "Rows", "Size"), lapply(seq_len(nrow(rel_tables)), \(i) with(rel_tables[i, ],
       tags$tr(tags$td(tags$code(table)), tags$td(grain), tags$td(class = "num", rows), tags$td(class = "num", size))))),

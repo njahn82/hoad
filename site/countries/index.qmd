@@ -5,26 +5,90 @@ format:
     css: [../assets/styles.css, ../assets/components.css]
     page-layout: full
     title-block-style: none
+    html-table-processing: none
 execute:
   echo: false
+  warning: false
+  message: false
 ---
 
 ```{r}
-#| label: head
+#| label: root
 knitr::opts_knit$set(root.dir = normalizePath("../.."))
 ```
 
 ```{r}
-#| label: page
-suppressPackageStartupMessages({ library(tidyverse); library(ggiraph); library(htmltools) })
-source("R/helpers.R"); source("site/R/components.R")
-page_head("countries")
+#| label: setup
+library(tidyverse)
+library(ggiraph)
+library(bslib)
+library(htmltools)
+systemfonts::scan_local_fonts()
+source("R/theme_goe.R")
+years <- 2019:2025
+y0 <- min(years); y1 <- max(years)
+source("R/helpers.R")
+source("R/portfolio.R")
+source("site/R/components.R")
+source("site/R/map.R")
+release <- jsonlite::fromJSON("my_data/jn_release.json")$release
 ```
 
-::: {.oa-page .oa-overview .oa-stub}
+```{r}
+#| label: data
+min_country <- 100  # articles a country needs, as on the overview
+n_pub <- nrow(figure_data("chart-publishers"))
+c1 <- figure_data("chart-countries") |> as_parts()
+country_years <- figure_data("open-access-by-country") |> as_parts()
+countries <- country_years |> filter(country_code %in% c1$country_code) |> mutate(key = country_code, name = country_name(country_code))
+country_all <- country_years |> summarise(.by = pub_year, all_total = sum(total))
+c_map <- country_map(c1, back = "&back=map&at=countries/")
+```
 
-# Countries {.unnumbered}
+```{r}
+#| label: page
+page_head("countries")
+tables_js
+```
 
-This page moves into this folder next, in the design of the overview. Until then, the draft for Germany is in `draft-v2/country-v2-DE.html`.
+::: {.oa-page}
+
+::: {.oa-overview}
+
+# Open access in hybrid and fully open access journals by country, `r y1` {.unnumbered}
+
+[Articles by the first author's country, in journals of `r n_pub` publishers with a portfolio of hybrid journals. Country pages so far: `r knitr::combine_words(sprintf('<a href="%s">%s</a>', country_href(country_pages), country_name(country_pages)))`.]{.oa-lede}
+
+```{r}
+#| label: map
+map_alt <- sprintf("World map with one pie per country: hybrid open access, fully open access and subscription, %d. The numbers are in the table below.", y1)
+tagList(
+  div(class = "oa-draft", "Draft. The figures are provisional."),
+  div(class = "oa-country-map", id = "map",
+    div(class = "oa-wide", role = "img", `aria-label` = map_alt, chapter_girafe(c_map("wide"), w = 9, h = 4.35, hover = hover_map)),
+    div(class = "oa-medium", role = "img", `aria-label` = map_alt, chapter_girafe(c_map("small"), w = 7, h = 3.6, hover = hover_map)),
+    div(class = "oa-narrow", role = "img", `aria-label` = map_alt, chapter_girafe(c_map("small"), w = 4.2, h = 2.16, hover = hover_map))),
+  key_row(`Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]], Subscription = pal[["closed"]]),
+  p(class = "oa-fig-note", map_note(nrow(c1), min_country)))
+```
+
+:::
+
+```{r}
+#| label: chapters
+tagList(
+  div(class = "oa-chapters",
+  chapter("who",
+    sprintf("Open access by country, %d", y1),
+    sprintf("Open access in hybrid and in fully open access journals as shares of all articles; in grey, listed in an agreement. Countries with %d or more articles, listed by number of articles. Click a row for every year, a country for its page or its numbers in the data viewer.", min_country),
+    div(class = "oa-who-key", key_row(Subscription = pal[["closed"]], `Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]]), span("Mini columns: articles per year, scaled per row.")),
+    who_data(countries, all_totals = country_all),
+    who_table(countries, country_all, "Country", country_href, "who-countries", "Search countries"),
+    who_js,
+    use_data("open-access-by-country", "An article counts once for each country of its first author, so countries do not add up to the total. Agreements count for the country of their consortium.", release, "question=chart-countries&back=who&at=countries/",
+      limit = "Some agreements have no open record, so the listed articles are a minimum.")),
+  how_block(release, n_pub, y0, y1, figure_data("publishers-left-out")$publisher, leave_out = c("Income groups", "OpenAlex")),
+  tip_js))
+```
 
 :::

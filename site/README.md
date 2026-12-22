@@ -8,9 +8,10 @@ Started 21 December 2026 from the drafts in `../draft-v2/` and the style guide i
 |---|---|---|
 | `overview/` | `overview/index.qmd` | reworked with the style guide |
 | `data/` | `data/index.qmd` | moved from `draft-v2/data.qmd`, new paths and labels |
-| `countries/` | `countries/index.qmd` | placeholder, moves next |
+| `countries/` | `countries/index.qmd` | all countries: the map and the country table of the overview |
+| `countries/DE/` | `countries/DE/index.qmd`, page in `countries/_country.qmd` | Germany, built like the overview |
 | `agreements/` | `agreements/index.qmd` | placeholder; one folder per agreement planned, e.g. `agreements/els2023deal/` |
-| `journals/` | `journals/index.qmd` | placeholder |
+| `journals/` | `journals/index.qmd` | all journals, with filters |
 
 `index.qmd` at the top sends visitors to `overview/`. Shared files: `assets/` (CSS, the Public Sans font, data viewer scripts, DuckDB), `figures/` (chart tables, CC0), `sql/` (the SQL behind each chart), `R/` (build scripts and page parts, not published).
 
@@ -32,7 +33,23 @@ Rscript site/R/charts.R
 cd site && quarto render   # writes _site/, the folder to publish
 ```
 
-The tables in `figures/` were copied from `draft-v2/figures/`, plus `publishers-left-out.csv`. `figures.R` and `charts.R` now write here but have not been run from this folder yet.
+`figures.R` was run from this folder on 22 December 2026: the existing tables came out unchanged, except `metadata-by-country`, which now covers CC-licensed articles like `metadata-by-publisher`. It needs `article_first_authors` for the years shown. `jn_download()` leaves this table out by default: `jnanalytics::jn_download("my_data", release = "2026-11-18", tables = "article_first_authors")`. `my_data/` has only 2019 to 2025. `charts.R` has not been run from here yet.
+
+## Journals page
+
+- One table with filters for year, publisher, agreement, journal type and title or ISSN. The choices stand in the address. `assets/journals.js` draws it from `figures/journals.json.gz`.
+- Open access is publisher-provided, listed in an agreement or not. "Repository only" is a grey column of its own: subscription articles with the OpenAlex status green. It is never added to open access. Tables of institutions get the same column.
+- With an agreement, the table shows the articles in this agreement instead of the share listed in any agreement.
+- A journal leads to its numbers in the data viewer, and from there to its articles.
+
+## Country pages
+
+- Same order and parts as the overview: four small charts, then publication model, licences, publishers, agreements, open metadata, how it works.
+- Readers choose the countries to compare. Black is the country of the page; there are no ranks.
+- Agreements are a table, one row per publisher and consortium, sorted by end date. `R/registry-DE.csv` lists by hand the registry entries that the release lacks or has with inferred dates. "No later record": the latest agreement ends in the year of the release or before.
+- Metadata cover CC-licensed articles, as on the overview. The country comes from `article_first_authors`; the totals match `licences-by-country` in every year.
+- In the data viewer every number of a country leads to its articles. These lists load `articles` and `article_first_authors` for one year, 65 to 95 MB in total, so they wait for "Run query". Totals, licences and metadata match the number exactly. "Not listed" can be slightly longer: agreement articles count for the country of the consortium, also if the first author is elsewhere.
+- Another country: copy `countries/DE/`, change the code and the title, add the code to `country_pages` in `R/components.R` and `R/figures.R` and the page to `_quarto.yml`, run `figures.R`. Check its agreements against the registry first and write a `registry-<CC>.csv`.
 
 ## What the overview takes from the style guide
 
@@ -54,6 +71,8 @@ The tables in `figures/` were copied from `draft-v2/figures/`, plus `publishers-
 ## Open
 
 - Name of the maker in the byline, if wanted (now: "Independent analysis of open data. Not prepared by publishers or consortia.").
-- Move the country, agreement and journal pages into their folders.
+- Move the agreement pages into their folder.
+- Articles page: filters for one institution, journal or agreement.
+- Institutions of a country: move to the agreement pages, after the repository DOIs are sorted out.
 - Publisher table with 2019 and 2025 (style guide p. 15), licence chart by publisher (p. 14).
 - Column names in the data viewer in the words of the charts.

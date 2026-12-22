@@ -7,6 +7,7 @@ project:
     - index.qmd
     - overview/index.qmd
     - countries/index.qmd
+    - countries/DE/index.qmd
     - agreements/index.qmd
     - journals/index.qmd
     - data/index.qmd

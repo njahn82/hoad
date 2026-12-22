@@ -33,14 +33,7 @@ source("site/R/components.R")
 source("site/R/map.R")
 release <- jsonlite::fromJSON("my_data/jn_release.json")$release
 
-# The page reads published tables only. chart-*.csv are the results of the SQL in
-# site/sql/, which the data viewer shows too; the others come from R/figures.R
-# NA is Namibia in the country codes, so only empty cells are missing
-figure_data <- function(name) read_csv(sprintf("site/figures/%s.csv", name), na = "", show_col_types = FALSE)
-as_parts <- function(d) d |> mutate(
-  agr = hybrid_open_agreement, other = hybrid_open_other, full_agr = fully_open_agreement, full_other = fully_open_other,
-  covered = hybrid_closed_agreement, uncovered = hybrid_closed_other, total = articles,
-  open = agr + other, full_oa = full_agr + full_other, closed = covered + uncovered, oa = open + full_oa)
+# The page reads published tables only, see figure_data() in components.R
 ```
 
 ```{r}
@@ -104,12 +97,7 @@ md_rows <- md |> left_join(select(missing, publisher, starts_with("hybrid_")), b
 big3 <- md_long |> filter(row == "Abstracts") |> slice_max(n, n = 3)
 
 c_all <- split_chart(all, question = "chart-open", h_wide = 2.6); c_area <- area_chart(all); c_lic <- licence_chart(lic, question = "chart-licences"); c_who <- strip_chart(who, who_mark, n_lab = 7); c_md <- strip_chart(md_long, md_all, n_lab = 3)
-from_who <- \(column) who[[column]][match(paste0("c-", c1$country_code), who$id)]
-c_map <- c1 |> mutate(name = short_country(country_code), tooltip = from_who("tooltip"), go = from_who("go"),
-  tooltip_small = tip(name, tip_row(type_lab[["full_oa"]], pct(full_oa / total), colour = type_col[["full_oa"]]),
-    tip_row(type_lab[["open"]], pct(open / total), colour = type_col[["open"]]), tip_row(type_lab[["closed"]], pct(closed / total), colour = type_col[["closed"]]),
-    tip_row("All articles", comma(total), class = "total"))) |> map_chart()
-hover_map <- "stroke:#1E1E1E;stroke-width:0.8px;"
+c_map <- country_map(c1)
 ```
 
 ```{r}
@@ -152,7 +140,7 @@ tagList(
       HTML(sprintf("Median of countries: <b>%s</b> in %d.", pct(median(c1$oa / c1$total)), y1)),
       "#who", c_map("small"), hover_map, big = tagList(zoom_chart(c_map, h = 4.35, hover = hover_map),
         key_row(`Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]], Subscription = pal[["closed"]]),
-        p(class = "oa-fig-note", sprintf("Area: number of articles in %d, by first author. %d countries with %d or more articles. Neighbouring pies are moved apart, so positions are approximate.", y1, nrow(c1), min_country)))),
+        p(class = "oa-fig-note", map_note(nrow(c1), min_country)))),
     question_card("Which metadata are in Crossref?",
       HTML(sprintf("ORCID iDs <b>%s</b>, affiliations <b>%s</b> of CC-licensed articles, %d.", md_s("ORCID iDs"), md_s("Affiliations"), y1)),
       "#metadata", c_md("small"), hover_dot, big = zoom_chart(c_md, h = 5.4, hover = hover_dot))),
@@ -186,13 +174,13 @@ tagList(
 
   chapter("who",
     sprintf("Open access by income group and by country, %d", y1),
-    sprintf("By first author. Open access in hybrid and in fully open access journals as shares of all articles; in grey, listed in an agreement. Countries with %d or more articles, listed by number of articles. Click a row for every year, a country for its numbers in the data viewer.", min_country),
+    sprintf("By first author. Open access in hybrid and in fully open access journals as shares of all articles; in grey, listed in an agreement. Countries with %d or more articles, listed by number of articles. Click a row for every year, a country for its page or its numbers in the data viewer.", min_country),
     div(class = "oa-who-key", key_row(Subscription = pal[["closed"]], `Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]]), span("Mini columns: articles per year, scaled per row. Hover for the numbers.")),
     who_data(income_years, countries, all_totals = country_all),
     oa_tabs(
       `Income groups` = who_table(income_years, country_all, "Income group", NULL, "who-income", NULL, order = income_levels),
       Countries = who_table(countries,
-        country_all, "Country", \(k) paste0("../data/#question=country&country=", k), "who-countries", "Search countries")),
+        country_all, "Country", country_href, "who-countries", "Search countries")),
     who_js,
     use_data("open-access-by-country", "An article counts once for each country of its first author, so countries do not add up to the total. Agreements count for the country of their consortium. Income groups as used by Elsevier, based on the World Bank classification; China is shown on its own.", release, "question=chart-countries")),
 

@@ -1,12 +1,13 @@
 // Query form of the data viewer. DuckDB runs in the reader's browser; it is
 // loaded on the first run only.
-import { addCharts, behindName, isBehind, questions, snippets } from './data-questions.js';
+import { addCharts, behindName, isBehind, isIssn, questions, snippets } from './data-questions.js';
 import { colour } from './sql-colours.js';
 
 // DuckDB and its Parquet reader are served with this site, see duckdb/README.md
 const local = (file) => new URL(`duckdb/${file}`, import.meta.url).href;
 const DUCKDB = { module: local('duckdb.mjs'), worker: local('duckdb-browser-eh.worker.js'), wasm: local('duckdb-eh.wasm.gz'), mb: 7 };
 const WHOLE_FILE_MB = 50; // larger files are read in pieces instead
+const ASK_FIRST_MB = 60; // a list that needs more waits for "Run query"
 const ROWS_AT_ONCE = 200; // more follow while scrolling
 
 const $ = (id) => document.getElementById(id);
@@ -30,6 +31,7 @@ function picks() {
     country: country.value,
     country_name: country.selectedOptions[0]?.textContent ?? '',
     agreement: optionOf(config.agreements, $('f-agreement').value)?.id,
+    issn: isIssn($('f-issn').value.trim().toUpperCase()) ? $('f-issn').value.trim().toUpperCase() : undefined,
     year: Number($('f-year').value),
     compare: $('f-compare').value,
     behind,
@@ -41,7 +43,7 @@ function picks() {
 // search and order of its table, for the way back
 let backTo = null;
 let marked = null; // the number to point out: { column, row: { column: value } }
-let behind = null; // the number whose articles are listed: { part, year, publisher, country, type, from }
+let behind = null; // the number whose articles are listed: { part, year, publisher, country, issn, type, from }
 
 function showQuestion({ write = true } = {}) {
   const x = current();
@@ -52,7 +54,10 @@ function showQuestion({ write = true } = {}) {
   const bad = x.fields.includes('agreement') && !p.agreement;
   $('f-agreement').setAttribute('aria-invalid', bad);
   $('agreement-hint').hidden = !bad;
-  if (bad) return;
+  const noIssn = x.fields.includes('issn') && !p.issn;
+  $('f-issn').setAttribute('aria-invalid', noIssn);
+  $('issn-hint').hidden = !noIssn;
+  if (bad || noIssn) return;
   $('sql').value = x.sql(p, urls);
   const query = new URLSearchParams({ question: x.id });
   for (const f of x.fields) if (p[f]) query.set(f, p[f]);
@@ -90,10 +95,11 @@ function pointOut({ columns, rows }) {
 }
 
 // Downloads needed for the query as it stands, without those already loaded
+const toLoad = () => filesIn($('sql').value).filter((u) => !loaded.has(u))
+  .reduce((s, u) => s + (config.sizes[u.replace(urls.release, '').replace(urls.figures, 'figures/')] ?? 0), 0) + (engine ? 0 : DUCKDB.mb * 1e6);
 function note() {
   colour($('sql').value, $('sql-colours'));
-  const open = filesIn($('sql').value).filter((u) => !loaded.has(u));
-  const size = open.reduce((s, u) => s + (config.sizes[u.replace(urls.release, '').replace(urls.figures, 'figures/')] ?? 0), 0) + (engine ? 0 : DUCKDB.mb * 1e6);
+  const size = toLoad();
   // The table on screen no longer belongs to the query
   const same = $('sql').value === shownSql;
   if (state() === 'done' && !same) state('old');
@@ -104,10 +110,10 @@ function note() {
 function fromLink() {
   const query = new URLSearchParams(location.hash.slice(1));
   if (running) running.stop();
-  const b = Object.fromEntries(['part', 'year', 'publisher', 'country', 'type', 'from'].map((k) => [k, query.get(k) ?? '']));
+  const b = Object.fromEntries(['part', 'year', 'publisher', 'country', 'issn', 'type', 'from'].map((k) => [k, query.get(k) ?? '']));
   if (!b.from.startsWith('#question=')) b.from = ''; // only links within this page
   behind = isBehind(b) ? b : null;
-  if (Object.values(CHAPTER).includes(query.get('back'))) {
+  if (BACK.includes(query.get('back'))) {
     const keep = new URLSearchParams();
     if (/^\d{4}$/.test(query.get('since') ?? '')) keep.set('since', query.get('since'));
     if (query.get('find')) keep.set('find', query.get('find').slice(0, 80));
@@ -116,11 +122,16 @@ function fromLink() {
     if (query.get('pub')) keep.set('pub', query.get('pub').slice(0, 120));
     if (['income', 'countries'].includes(query.get('tab'))) keep.set('tab', query.get('tab'));
     if (query.get('wfind')) keep.set('wfind', query.get('wfind').slice(0, 80));
-    backTo = `../overview/${keep.size ? '?' + keep : ''}#${query.get('back')}`;
+    // &at=countries/DE/ for a page other than the overview
+    const at = /^(?:countries\/(?:[A-Z]{2}\/)?|journals\/)$/.test(query.get('at') ?? '') ? query.get('at') : 'overview/';
+    // the Journals page gets its choices back as they were: j.pub, j.year, …
+    if (at === 'journals/') for (const [k, v] of query) if (/^j\.\w+$/.test(k)) keep.set(k.slice(2), v.slice(0, 120));
+    backTo = `../${at}${keep.size ? '?' + keep : ''}#${query.get('back')}`;
   }
   marked = markIn(query);
   if (query.get('question') === 'behind' && !behind) query.delete('question');
   if (questions.some((x) => x.id === query.get('question'))) $('question').value = query.get('question');
+  if (isIssn(query.get('issn') ?? '')) $('f-issn').value = query.get('issn');
   for (const f of ['publisher', 'all_publisher', 'country', 'year', 'compare']) {
     const v = query.get(f);
     if (v && [...$('f-' + f).options].some((o) => o.value === v)) $('f-' + f).value = v;
@@ -353,6 +364,7 @@ function present(result) {
 
 // Where the charts are on the overview
 const CHAPTER = { 'chart-open': 'open', 'chart-licences': 'licences', 'chart-publishers': 'open', 'chart-countries': 'who', 'chart-metadata': 'metadata' };
+const BACK = [...new Set([...Object.values(CHAPTER), 'compare', 'publishers', 'agreements', 'map', 'journals'])];
 
 // The line above a result: how to get to the articles, and back
 function guide() {
@@ -366,7 +378,7 @@ function guide() {
     line.append(back, behindName(behind, countryOf));
   } else if (shown && shown.sql === $('sql').value) {
     // the way back also for results without numbers that lead to articles
-    if (shown.behind && x.chart) {
+    if (shown.behind && x.chart && !(backTo && !backTo.startsWith('../overview/'))) {
       const back = document.createElement('a');
       back.href = `../overview/#${CHAPTER[x.id]}`;
       back.textContent = '← Back to the chart';
@@ -374,23 +386,25 @@ function guide() {
     } else if (backTo) {
       const back = document.createElement('a');
       back.href = backTo;
-      back.textContent = '← Back to the overview';
+      back.textContent = backTo.startsWith('../overview/') ? '← Back to the overview' : '← Back to the country page';
+      if (backTo.startsWith('../journals/')) back.textContent = '← Back to the journals';
+      if (backTo.startsWith('../countries/#') || backTo.startsWith('../countries/?')) back.textContent = '← Back to all countries';
       line.append(back);
     }
-    if (shown.behind) line.append(shown.columns.some((c) => c.name === 'country_code')
-      ? 'Select an agreement number to list its articles, or a total to list its journals. The release has no country for single articles.'
-      : 'Select a number to list its articles.');
+    if (shown.behind) line.append('Select a number to list its articles.');
   }
   line.hidden = !line.childNodes.length || (['empty', 'error'].includes(state()) && x.id !== 'behind');
 }
 
-// A number was selected: write the query for its articles and run it
+// A number was selected: write the query for its articles and run it, unless the
+// download is large. Lists by country need two article files of 30 to 45 MB.
 function list(target, mark) {
   const from = shown.from + markLink(mark);
   history.replaceState(null, '', from); // the way back points out this number
   history.pushState(null, '', '#' + new URLSearchParams({ question: 'behind', ...target, from }));
   fromLink();
-  run();
+  if (toLoad() > ASK_FIRST_MB * 1e6) say(`This list needs ${megabytes(toLoad())}. Press Run query to load it.`);
+  else run();
 }
 
 const isNumeric = (c) => /INT|DOUBLE|FLOAT|DECIMAL/.test(c.type);

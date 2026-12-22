@@ -1,4 +1,4 @@
-# Tables behind the charts (draft)
+# Tables behind the charts 
 
 Data release 2026-11-18, CC0. Research articles and reviews, 2019 to 2025, at the 63 publishers whose hybrid journals account for at least 5% of their articles.
 
@@ -9,9 +9,16 @@ Data release 2026-11-18, CC0. Research articles and reviews, 2019 to 2025, at th
 | `hybrid_closed_agreement`, `hybrid_closed_other` | Other articles in hybrid journals, with and without a matching agreement |
 | `share_open` | Open articles divided by all articles |
 | `cc_by` to `cc_by_nc_nd`, `cc_licensed` | Articles by CC licence in Crossref. Fully open articles without one are not included |
-| `with_affiliation`, `with_orcid`, `with_funder`, `with_abstract` | Articles with this information in Crossref, for at least one author or funder. By publisher: of the articles in `cc_licensed`. By year and by country: of `articles_in_crossref`, open and closed |
+| `with_affiliation`, `with_orcid`, `with_funder`, `with_abstract` | Articles with this information in Crossref, for at least one author or funder. By publisher and by country: of the articles in `cc_licensed`. By year: of `articles_in_crossref`, open and closed |
 | `hybrid_share` | In `publishers-left-out.csv`: share of the publisher's articles in hybrid journals, 2019 to 2025 |
 | `hybrid_open_crossref`, `hybrid_open_openalex` | Open articles in hybrid journals by CC licence in Crossref, and according to OpenAlex |
+| `repository_only`, `journal_type` | In `open-access-by-journal.parquet`: subscription articles whose only free copy is in a repository according to OpenAlex, also counted in `hybrid_closed_*` and not in `share_open`; type of the journal in that year |
+| `institutions`, `articles`, `open_access`, `lists` | In `agreements.csv` of a country: participating institutions with first-author articles, these articles in the years above, those of them that are open access, and whether the release has the agreement's journal and institution lists |
+| `cc_crossref`, `open_openalex` | In `licences-crossref-openalex.csv`: articles in all journals of the publisher with a CC licence in Crossref, and open access at the publisher according to OpenAlex |
+
+Folders such as `DE/` have the tables of a country page: articles with a first author in that country, by publisher.
+
+`journals.json.gz` and `journals-agreements.json.gz` hold the numbers of the Journals page in a packed form. Use `open-access-by-journal.parquet` instead.
 
 `chart-*.csv` are the numbers behind the charts of the overview. The SQL that produces them is in `sql/`, see `R/charts.R`. `agreement-countries.csv` has the country of each consortium, from the release or the OA Forward Registry.
 
