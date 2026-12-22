@@ -1,0 +1,27 @@
+agreement_id,publisher,country_code,country,consortium,start_date,end_date,dates,lists,institutions,articles,open_access
+eme2025caul,Emerald,AU,Australia,CAUL,2025-01-01,2026-12-31,TRUE,TRUE,40,711,33
+eme2020kemoe,Emerald,AT,Austria,KEMOE,2020-01-01,2022-12-31,TRUE,TRUE,14,142,0
+eme2023kemoe,Emerald,AT,Austria,KEMOE,2023-01-01,2025-12-31,TRUE,TRUE,15,140,8
+eme2026kemoe,Emerald,AT,Austria,KEMOE,2026-01-01,2026-12-31,FALSE,TRUE,,,
+eme2021czelib,Emerald,CZ,Czechia,CzechELib,2021-01-01,2022-12-31,TRUE,TRUE,3,14,0
+eme2023czelib,Emerald,CZ,Czechia,CzechELib,2023-01-01,2025-12-31,TRUE,TRUE,5,81,1
+eme2026czelib,Emerald,CZ,Czechia,CzechELib,2026-01-01,2026-12-31,FALSE,TRUE,,,
+eme2021finelib,Emerald,FI,Finland,FinELib consortium,2021-01-01,2023-12-31,TRUE,TRUE,25,475,3
+eme2025finelib,Emerald,FI,Finland,FinELib consortium,2025-01-01,2026-12-31,TRUE,TRUE,24,169,8
+eme2023zbw,Emerald,DE,Germany,ZBW,2023-01-01,2025-12-31,TRUE,TRUE,28,188,2
+eme2026zbw,Emerald,DE,Germany,ZBW,2026-01-01,2028-12-31,TRUE,TRUE,,,
+eme2023eisz,Emerald,HU,Hungary,EISZ,2023-01-01,2023-12-31,TRUE,TRUE,6,35,0
+eme2024eisz,Emerald,HU,Hungary,EISZ,2024-01-01,2024-12-31,TRUE,TRUE,6,41,2
+eme2025eisz,Emerald,HU,Hungary,EISZ,2025-01-01,2025-12-31,TRUE,TRUE,6,54,1
+eme2026eisz,Emerald,HU,Hungary,EISZ,2026-01-01,2026-12-31,FALSE,TRUE,,,
+eme2021ie,Emerald,IE,Ireland,IReL,2021-01-01,2023-12-31,TRUE,TRUE,8,224,13
+eme2024ie,Emerald,IE,Ireland,IReL,2024-01-01,2026-12-31,TRUE,TRUE,15,119,3
+eme2020crui,Emerald,IT,Italy,CRUI-CARE,2020-01-01,2024-12-31,TRUE,TRUE,38,1729,13
+eme2025lmba,Emerald,LT,Lithuania,Lithuanian Research Library Consortium,2025-01-01,2027-12-31,TRUE,TRUE,7,33,0
+eme2024ukb,Emerald,NL,Netherlands,UKB/SURF,2024-01-01,2024-12-31,TRUE,TRUE,13,114,6
+eme2021vsnu,Emerald,NL,Netherlands,VSNU-UKB,2021-01-01,2023-12-31,TRUE,TRUE,14,369,11
+eme2022fct,Emerald,PT,Portugal,b-on/FCT,2022-08-04,2024-12-31,TRUE,TRUE,9,277,2
+eme2021cosec,Emerald,SI,Slovenia,COSEC Consortium,2021-01-01,2021-12-31,TRUE,TRUE,4,28,0
+eme2022sanlic,Emerald,ZA,South Africa,SANLiC,2022-01-01,2024-12-31,TRUE,TRUE,23,709,2
+eme2021bibsam,Emerald,SE,Sweden,Bibsam Consortium,2021-01-01,2024-12-31,TRUE,TRUE,29,866,31
+eme2025bibsam,Emerald,SE,Sweden,Bibsam Consortium,2025-01-01,2027-12-31,TRUE,TRUE,27,205,9

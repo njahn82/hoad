@@ -23,8 +23,8 @@ if (!exists("site_root")) site_root <- "../"
 country_pages <- "DE"
 # Publishers with a page of their own, the mirror image of a country page.
 # Tables from figures.R, the page from publishers/_publisher.qmd
-publisher_pages <- tribble(~page, ~publisher,
-  "elsevier", "Elsevier", "springer-nature", "Springer Nature", "wiley", "Wiley")
+# Which ones: DEAL, Forum 13+ (publish and read for journals) and Oxford University Press
+publisher_pages <- read_csv("site/R/publisher-pages.csv", show_col_types = FALSE)
 # Agreements with a page: consecutive agreements of one consortium and publisher
 # share it. Tables from figures.R, the page from agreements/_agreement.qmd
 agreement_pages <- tribble(~page, ~publisher, ~consortium,

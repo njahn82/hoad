@@ -1,0 +1,46 @@
+agreement_id,publisher,country_code,country,consortium,start_date,end_date,dates,lists,institutions,articles,open_access
+degruy2022caul,Walter de Gruyter,AU,Australia,CAUL,2022-01-01,2022-12-31,TRUE,TRUE,5,40,18
+degruy2023caul,Walter de Gruyter,AU,Australia,CAUL,2023-01-01,2023-12-31,TRUE,TRUE,7,55,26
+degruy2025caul,Walter de Gruyter,AU,Australia,CAUL,2025-01-01,2025-12-31,TRUE,TRUE,9,56,46
+dgb2026caul,Walter de Gruyter,AU,Australia,CAUL,2026-01-01,2026-12-31,FALSE,TRUE,,,
+degruy2022kemoe,Walter de Gruyter,AT,Austria,KEMOE,2022-01-01,2024-12-31,TRUE,TRUE,8,534,350
+degruy2025kemoe,Walter de Gruyter,AT,Austria,KEMOE,2025-01-01,2026-12-31,TRUE,TRUE,8,162,140
+degruy2019at,Walter de Gruyter,AT,Austria,"University of Graz, University of Klagenfurt, Johannes Kepler University Linz, Paris Lodron University of Salzburg, University of Innsbruck, Medical University of Innsbruck, University of Vienna",2019-01-01,2021-12-31,TRUE,TRUE,7,329,147
+degruy2019czelib,Walter de Gruyter,CZ,Czechia,CzechELib,2019-01-01,2022-12-31,TRUE,TRUE,3,27,17
+degruy2023czelib,Walter de Gruyter,CZ,Czechia,CzechELib,2023-01-01,2025-12-31,TRUE,TRUE,7,58,36
+degruy2025uef,Walter de Gruyter,FI,Finland,University of Eastern Finland,2025-01-01,2025-12-31,TRUE,TRUE,1,4,4
+degruy2022gac,Walter de Gruyter,DE,Germany,German Academic Consortium,2022-01-01,2022-12-31,TRUE,TRUE,35,145,115
+degruy2023gac,Walter de Gruyter,DE,Germany,German Academic Consortium,2023-01-01,2024-12-31,TRUE,TRUE,56,462,359
+degruy2025gac,Walter de Gruyter,DE,Germany,German Academic Consortium,2025-01-01,2025-12-31,TRUE,TRUE,59,505,444
+dgb2026gac,Walter de Gruyter,DE,Germany,German Academic Consortium,2026-01-01,2026-12-31,TRUE,TRUE,,,
+dgb2026mpdl,Walter de Gruyter,DE,Germany,Max Planck Digital Library,2026-01-01,2027-12-31,TRUE,TRUE,,,
+degruy2019zbw,Walter de Gruyter,DE,Germany,ZBW,2019-01-01,2020-12-31,TRUE,FALSE,,,
+degruy2021zbw,Walter de Gruyter,DE,Germany,ZBW,2021-01-01,2022-12-31,TRUE,TRUE,8,25,21
+degruy2021heal,Walter de Gruyter,GR,Greece,HEAL-Link (Hellenic Academic Libraries Link),2021-01-01,2023-12-31,TRUE,TRUE,26,136,46
+degruy2024heal,Walter de Gruyter,GR,Greece,HEAL-Link (Hellenic Academic Libraries Link),2024-01-01,2024-12-31,TRUE,TRUE,17,52,39
+degruy2023eisz,Walter de Gruyter,HU,Hungary,EISZ,2023-01-01,2023-12-31,TRUE,TRUE,8,23,17
+degruy2024eisz,Walter de Gruyter,HU,Hungary,EISZ,2024-01-01,2024-12-31,TRUE,TRUE,9,19,14
+degruy2025eisz,Walter de Gruyter,HU,Hungary,EISZ,2025-01-01,2025-12-31,TRUE,TRUE,8,16,13
+degruy2026eisz,Walter de Gruyter,HU,Hungary,EISZ,2026-01-01,2026-12-31,FALSE,TRUE,,,
+dgb2026ie,Walter de Gruyter,IE,Ireland,IReL,2026-01-01,2026-12-31,FALSE,TRUE,,,
+degruy2022malmad,Walter de Gruyter,IL,Israel,MALMAD,2022-01-01,2024-12-31,TRUE,TRUE,4,36,27
+degruy2025malmad,Walter de Gruyter,IL,Israel,MALMAD,2025-01-01,2025-12-31,TRUE,TRUE,5,11,7
+dgb2026malmad,Walter de Gruyter,IL,Israel,MALMAD,2026-01-01,2026-12-31,FALSE,TRUE,,,
+dgb2026malmad2,Walter de Gruyter,IL,Israel,MALMAD,2026-01-01,2026-12-31,FALSE,TRUE,,,
+degruy2020crui,Walter de Gruyter,IT,Italy,CRUI-CARE,2020-01-01,2022-12-31,TRUE,TRUE,18,571,366
+degruy2023crui,Walter de Gruyter,IT,Italy,CRUI-CARE,2023-01-01,2025-12-31,TRUE,TRUE,21,571,323
+degruy2020ukb,Walter de Gruyter,NL,Netherlands,UKB/SURF,2020-01-01,2022-12-31,TRUE,TRUE,16,306,275
+degruy2023ukb,Walter de Gruyter,NL,Netherlands,UKB/SURF,2023-01-01,2025-12-31,TRUE,TRUE,12,255,234
+dgb2026ukb,Walter de Gruyter,NL,Netherlands,UKB/SURF,2026-01-01,2026-12-31,FALSE,TRUE,,,
+degruy2024sikt,Walter de Gruyter,NO,Norway,Sikt (previously Unit),2024-01-01,2024-12-31,TRUE,TRUE,3,40,34
+degruy2021unit,Walter de Gruyter,NO,Norway,Unit,2021-01-01,2023-12-31,TRUE,TRUE,3,96,76
+degruy2023cosec,Walter de Gruyter,SI,Slovenia,COSEC Consortium,2023-01-01,2023-12-31,TRUE,TRUE,3,7,6
+degruy2022unilj,Walter de Gruyter,SI,Slovenia,University of Ljubljana,2022-01-01,2022-12-31,TRUE,TRUE,1,2,1
+degruy2023csic,Walter de Gruyter,ES,Spain,CSIC Spanish National Research Council,2023-01-01,2025-12-31,TRUE,TRUE,21,38,32
+degruy2021bibsam,Walter de Gruyter,SE,Sweden,Bibsam Consortium,2021-01-01,2025-12-31,TRUE,TRUE,12,428,384
+degruy2022bibsam,Walter de Gruyter,SE,Sweden,Bibsam Consortium,,,TRUE,TRUE,,,
+degruy2021jisc,Walter de Gruyter,GB,United Kingdom,Jisc,2021-01-01,2023-12-31,TRUE,TRUE,10,291,177
+degruy2024jisc,Walter de Gruyter,GB,United Kingdom,Jisc,2024-01-01,2026-12-31,TRUE,TRUE,26,366,280
+degruy2019iowa,Walter de Gruyter,US,United States,Iowa State University,2019-01-01,2021-12-31,TRUE,TRUE,1,5,4
+degruy2023osu,Walter de Gruyter,US,United States,The Ohio State University,2023-01-01,2025-12-31,TRUE,TRUE,1,20,15
+degruy2025vanderbilt,Walter de Gruyter,US,United States,Vanderbilt University,2025-01-01,2028-12-31,TRUE,TRUE,1,4,4

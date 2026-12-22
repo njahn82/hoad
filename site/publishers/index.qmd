@@ -56,7 +56,7 @@ tables_js
 
 # Open access in hybrid and fully open access journals by publisher, `r y1` {.unnumbered}
 
-[`r n_pub` publishers with a portfolio of hybrid journals. Publisher pages so far: `r knitr::combine_words(sprintf('<a href="%s">%s</a>', publisher_href(publisher_pages$publisher), publisher_pages$publisher), oxford_comma = FALSE)`.]{.oa-lede}
+[`r n_pub` publishers with a portfolio of hybrid journals. The `r nrow(publisher_pages)` publishers in bold in the table have a page of their own: those of DEAL, those with a publish and read agreement in the <a href="https://forum13plus.de/articles/vertraege.html">list of Forum 13+</a>, and Oxford University Press.]{.oa-lede}
 
 ```{r}
 #| label: chart

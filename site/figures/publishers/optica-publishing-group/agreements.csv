@@ -1,0 +1,8 @@
+agreement_id,publisher,country_code,country,consortium,start_date,end_date,dates,lists,institutions,articles,open_access
+opg2023tib,Optica Publishing Group,DE,Germany,TIB,2023-01-01,2026-12-31,TRUE,TRUE,10,56,40
+opg2022ie,Optica Publishing Group,IE,Ireland,IReL,2022-01-01,2024-12-31,TRUE,TRUE,8,19,16
+opg2025ie,Optica Publishing Group,IE,Ireland,IReL,2025-01-01,2027-12-31,TRUE,TRUE,2,2,1
+opg2024delft,Optica Publishing Group,NL,Netherlands,TU Delft,2024-09-01,2027-08-31,TRUE,TRUE,1,1,1
+opg2022jisc,Optica Publishing Group,GB,United Kingdom,Jisc,2022-01-01,2024-12-31,TRUE,TRUE,23,287,270
+opg2025jisc,Optica Publishing Group,GB,United Kingdom,Jisc,2025-01-01,2026-12-31,TRUE,TRUE,13,31,30
+opg2025vanderbilt,Optica Publishing Group,US,United States,Vanderbilt University,2025-01-01,2026-12-31,TRUE,TRUE,,,

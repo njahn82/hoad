@@ -1,0 +1,610 @@
+publisher,country_code,country,pub_year,hybrid_open_agreement,hybrid_open_other,fully_open_agreement,fully_open_other,hybrid_closed_agreement,hybrid_closed_other,articles,share_open
+The Royal Society,AE,United Arab Emirates,2019,0,0,0,0,0,1,1,0
+The Royal Society,AE,United Arab Emirates,2020,0,0,0,0,0,1,1,0
+The Royal Society,AE,United Arab Emirates,2021,0,1,0,0,0,1,2,0.5
+The Royal Society,AE,United Arab Emirates,2022,0,0,0,1,0,1,2,0.5
+The Royal Society,AE,United Arab Emirates,2023,0,0,0,1,0,1,2,0.5
+The Royal Society,AE,United Arab Emirates,2024,0,0,0,3,0,1,4,0.75
+The Royal Society,AE,United Arab Emirates,2025,0,1,0,1,0,0,2,1
+The Royal Society,AL,Albania,2025,0,0,0,1,0,0,1,1
+The Royal Society,AM,Armenia,2021,0,0,0,0,0,1,1,0
+The Royal Society,AM,Armenia,2023,0,0,0,1,0,0,1,1
+The Royal Society,AR,Argentina,2019,0,0,0,1,0,6,7,0.1429
+The Royal Society,AR,Argentina,2020,0,0,0,3,0,5,8,0.375
+The Royal Society,AR,Argentina,2021,0,0,0,4,0,4,8,0.5
+The Royal Society,AR,Argentina,2022,0,0,0,3,0,9,12,0.25
+The Royal Society,AR,Argentina,2023,0,0,0,6,0,12,18,0.3333
+The Royal Society,AR,Argentina,2024,0,0,0,2,0,2,4,0.5
+The Royal Society,AR,Argentina,2025,0,2,0,6,0,18,26,0.3077
+The Royal Society,AT,Austria,2019,0,0,0,7,0,20,27,0.2593
+The Royal Society,AT,Austria,2020,0,8,0,6,0,12,26,0.5385
+The Royal Society,AT,Austria,2021,3,2,0,5,8,25,43,0.2326
+The Royal Society,AT,Austria,2022,5,0,3,2,6,9,25,0.4
+The Royal Society,AT,Austria,2023,2,5,2,5,5,19,38,0.3684
+The Royal Society,AT,Austria,2024,3,14,3,9,0,4,33,0.8788
+The Royal Society,AT,Austria,2025,11,11,9,5,0,4,40,0.9
+The Royal Society,AU,Australia,2019,0,1,0,36,0,122,159,0.2327
+The Royal Society,AU,Australia,2020,0,10,0,35,0,108,153,0.2941
+The Royal Society,AU,Australia,2021,1,6,0,28,13,86,134,0.2612
+The Royal Society,AU,Australia,2022,0,9,0,41,0,92,142,0.3521
+The Royal Society,AU,Australia,2023,20,0,42,6,59,23,150,0.4533
+The Royal Society,AU,Australia,2024,0,99,0,49,0,13,161,0.9193
+The Royal Society,AU,Australia,2025,71,0,62,3,6,10,152,0.8947
+The Royal Society,BD,Bangladesh,2019,0,0,0,0,0,3,3,0
+The Royal Society,BD,Bangladesh,2020,0,0,0,3,0,1,4,0.75
+The Royal Society,BD,Bangladesh,2021,0,0,0,3,0,1,4,0.75
+The Royal Society,BD,Bangladesh,2022,0,0,0,4,0,0,4,1
+The Royal Society,BD,Bangladesh,2023,0,0,0,2,0,1,3,0.6667
+The Royal Society,BD,Bangladesh,2024,0,0,0,5,0,0,5,1
+The Royal Society,BD,Bangladesh,2025,0,1,0,3,0,1,5,0.8
+The Royal Society,BE,Belgium,2019,0,0,0,6,0,22,28,0.2143
+The Royal Society,BE,Belgium,2020,0,6,0,9,0,16,31,0.4839
+The Royal Society,BE,Belgium,2021,0,2,0,6,0,16,24,0.3333
+The Royal Society,BE,Belgium,2022,0,0,0,4,0,16,20,0.2
+The Royal Society,BE,Belgium,2023,0,1,0,9,0,32,42,0.2381
+The Royal Society,BE,Belgium,2024,0,12,0,11,0,6,29,0.7931
+The Royal Society,BE,Belgium,2025,0,8,0,15,0,22,45,0.5111
+The Royal Society,BF,Burkina Faso,2024,0,1,0,0,0,0,1,1
+The Royal Society,BG,Bulgaria,2019,0,0,0,1,0,1,2,0.5
+The Royal Society,BG,Bulgaria,2020,0,0,0,1,0,0,1,1
+The Royal Society,BG,Bulgaria,2024,0,0,0,0,0,1,1,0
+The Royal Society,BO,Bolivia,2023,0,1,0,0,0,0,1,1
+The Royal Society,BO,Bolivia,2025,0,1,0,0,0,0,1,1
+The Royal Society,BR,Brazil,2019,0,1,0,6,0,19,26,0.2692
+The Royal Society,BR,Brazil,2020,0,1,0,11,0,21,33,0.3636
+The Royal Society,BR,Brazil,2021,0,1,0,13,0,22,36,0.3889
+The Royal Society,BR,Brazil,2022,0,1,0,7,0,23,31,0.2581
+The Royal Society,BR,Brazil,2023,0,5,0,6,0,17,28,0.3929
+The Royal Society,BR,Brazil,2024,0,4,0,10,0,13,27,0.5185
+The Royal Society,BR,Brazil,2025,0,13,0,7,0,23,43,0.4651
+The Royal Society,BS,Bahamas,2024,0,1,0,0,0,0,1,1
+The Royal Society,BS,Bahamas,2025,0,0,0,0,0,1,1,0
+The Royal Society,BT,Bhutan,2022,0,0,0,0,0,1,1,0
+The Royal Society,BW,Botswana,2021,0,0,0,0,0,1,1,0
+The Royal Society,BW,Botswana,2023,0,0,0,0,0,1,1,0
+The Royal Society,BW,Botswana,2025,0,0,0,0,0,1,1,0
+The Royal Society,BY,Belarus,2019,0,0,0,0,0,1,1,0
+The Royal Society,BY,Belarus,2021,0,0,0,0,0,1,1,0
+The Royal Society,BY,Belarus,2022,0,0,0,0,0,2,2,0
+The Royal Society,BY,Belarus,2023,0,0,0,0,0,1,1,0
+The Royal Society,BY,Belarus,2024,0,0,0,0,0,1,1,0
+The Royal Society,CA,Canada,2019,0,0,0,25,0,85,110,0.2273
+The Royal Society,CA,Canada,2020,0,13,0,22,0,71,106,0.3302
+The Royal Society,CA,Canada,2021,0,8,0,29,0,88,125,0.296
+The Royal Society,CA,Canada,2022,0,7,0,23,0,89,119,0.2521
+The Royal Society,CA,Canada,2023,0,15,0,27,0,57,99,0.4242
+The Royal Society,CA,Canada,2024,0,42,0,37,0,53,132,0.5985
+The Royal Society,CA,Canada,2025,0,39,0,24,0,35,98,0.6429
+The Royal Society,CG,Congo - Brazzaville,2019,0,0,0,0,0,1,1,0
+The Royal Society,CG,Congo - Brazzaville,2021,0,0,0,1,0,0,1,1
+The Royal Society,CH,Switzerland,2019,0,0,0,12,0,60,72,0.1667
+The Royal Society,CH,Switzerland,2020,0,16,0,13,0,44,73,0.3973
+The Royal Society,CH,Switzerland,2021,0,11,0,23,0,47,81,0.4198
+The Royal Society,CH,Switzerland,2022,0,10,0,8,0,56,74,0.2432
+The Royal Society,CH,Switzerland,2023,0,9,0,21,0,46,76,0.3947
+The Royal Society,CH,Switzerland,2024,0,29,0,20,0,15,64,0.7656
+The Royal Society,CH,Switzerland,2025,0,32,0,18,0,22,72,0.6944
+The Royal Society,CI,Côte d’Ivoire,2020,0,0,0,1,0,0,1,1
+The Royal Society,CI,Côte d’Ivoire,2022,0,1,0,0,0,0,1,1
+The Royal Society,CI,Côte d’Ivoire,2023,0,0,0,1,0,0,1,1
+The Royal Society,CL,Chile,2019,0,0,0,3,0,3,6,0.5
+The Royal Society,CL,Chile,2020,0,1,0,3,0,2,6,0.6667
+The Royal Society,CL,Chile,2021,0,1,0,0,0,8,9,0.1111
+The Royal Society,CL,Chile,2022,0,0,0,1,0,7,8,0.125
+The Royal Society,CL,Chile,2023,0,3,0,3,0,5,11,0.5455
+The Royal Society,CL,Chile,2024,0,5,0,0,0,5,10,0.5
+The Royal Society,CL,Chile,2025,0,0,0,1,0,7,8,0.125
+The Royal Society,CM,Cameroon,2020,0,0,0,1,0,0,1,1
+The Royal Society,CM,Cameroon,2021,0,0,0,2,0,1,3,0.6667
+The Royal Society,CM,Cameroon,2022,0,0,0,1,0,0,1,1
+The Royal Society,CM,Cameroon,2023,0,0,0,3,0,0,3,1
+The Royal Society,CM,Cameroon,2024,0,2,0,1,0,0,3,1
+The Royal Society,CM,Cameroon,2025,0,0,0,1,0,0,1,1
+The Royal Society,CN,China,2019,0,0,0,229,0,89,318,0.7201
+The Royal Society,CN,China,2020,0,5,0,132,0,79,216,0.6343
+The Royal Society,CN,China,2021,0,1,0,115,0,77,193,0.601
+The Royal Society,CN,China,2022,0,1,0,64,0,82,147,0.4422
+The Royal Society,CN,China,2023,0,5,0,40,0,122,167,0.2695
+The Royal Society,CN,China,2024,0,29,0,35,0,68,132,0.4848
+The Royal Society,CN,China,2025,0,30,0,47,0,97,174,0.4425
+The Royal Society,CO,Colombia,2019,0,0,0,1,0,1,2,0.5
+The Royal Society,CO,Colombia,2020,0,1,0,1,0,1,3,0.6667
+The Royal Society,CO,Colombia,2021,0,1,0,0,0,5,6,0.1667
+The Royal Society,CO,Colombia,2022,0,0,0,4,0,3,7,0.5714
+The Royal Society,CO,Colombia,2023,0,0,0,4,0,3,7,0.5714
+The Royal Society,CO,Colombia,2024,0,3,0,1,0,0,4,1
+The Royal Society,CO,Colombia,2025,0,3,0,2,0,2,7,0.7143
+The Royal Society,CR,Costa Rica,2019,0,0,0,0,0,1,1,0
+The Royal Society,CR,Costa Rica,2020,0,0,0,1,0,0,1,1
+The Royal Society,CR,Costa Rica,2021,0,0,0,1,0,0,1,1
+The Royal Society,CR,Costa Rica,2024,0,0,0,0,0,3,3,0
+The Royal Society,CR,Costa Rica,2025,0,0,0,1,0,2,3,0.3333
+The Royal Society,CU,Cuba,2022,0,0,0,1,0,0,1,1
+The Royal Society,CU,Cuba,2024,0,0,0,0,0,1,1,0
+The Royal Society,CY,Cyprus,2019,0,0,0,0,0,2,2,0
+The Royal Society,CY,Cyprus,2020,0,0,0,0,0,3,3,0
+The Royal Society,CY,Cyprus,2021,0,0,0,0,0,2,2,0
+The Royal Society,CY,Cyprus,2023,0,0,0,1,0,0,1,1
+The Royal Society,CY,Cyprus,2024,0,1,0,0,0,0,1,1
+The Royal Society,CY,Cyprus,2025,0,0,0,0,0,2,2,0
+The Royal Society,CZ,Czechia,2019,0,0,0,3,0,10,13,0.2308
+The Royal Society,CZ,Czechia,2020,0,4,0,3,0,8,15,0.4667
+The Royal Society,CZ,Czechia,2021,0,2,0,8,0,11,21,0.4762
+The Royal Society,CZ,Czechia,2022,0,0,0,7,0,17,24,0.2917
+The Royal Society,CZ,Czechia,2023,0,2,0,7,0,8,17,0.5294
+The Royal Society,CZ,Czechia,2024,0,1,0,9,0,13,23,0.4348
+The Royal Society,CZ,Czechia,2025,0,6,0,9,0,6,21,0.7143
+The Royal Society,DE,Germany,2019,0,0,0,49,0,125,174,0.2816
+The Royal Society,DE,Germany,2020,0,54,0,49,0,134,237,0.4346
+The Royal Society,DE,Germany,2021,15,10,10,36,43,104,218,0.3257
+The Royal Society,DE,Germany,2022,18,5,11,42,41,104,221,0.3439
+The Royal Society,DE,Germany,2023,18,24,13,36,40,86,217,0.4194
+The Royal Society,DE,Germany,2024,62,51,28,29,4,34,208,0.8173
+The Royal Society,DE,Germany,2025,70,59,36,30,4,48,247,0.7895
+The Royal Society,DK,Denmark,2019,0,0,0,2,0,27,29,0.069
+The Royal Society,DK,Denmark,2020,0,2,0,9,0,12,23,0.4783
+The Royal Society,DK,Denmark,2021,0,0,0,10,0,17,27,0.3704
+The Royal Society,DK,Denmark,2022,0,0,0,7,0,11,18,0.3889
+The Royal Society,DK,Denmark,2023,0,3,0,5,0,15,23,0.3478
+The Royal Society,DK,Denmark,2024,0,15,0,7,0,8,30,0.7333
+The Royal Society,DK,Denmark,2025,0,18,0,7,0,10,35,0.7143
+The Royal Society,DZ,Algeria,2020,0,1,0,0,0,0,1,1
+The Royal Society,EC,Ecuador,2019,0,0,0,0,0,1,1,0
+The Royal Society,EC,Ecuador,2020,0,0,0,1,0,2,3,0.3333
+The Royal Society,EC,Ecuador,2021,0,0,0,0,0,2,2,0
+The Royal Society,EC,Ecuador,2022,0,0,0,1,0,0,1,1
+The Royal Society,EC,Ecuador,2023,0,0,0,0,0,1,1,0
+The Royal Society,EC,Ecuador,2025,0,1,0,0,0,0,1,1
+The Royal Society,EE,Estonia,2019,0,0,0,1,0,3,4,0.25
+The Royal Society,EE,Estonia,2020,0,0,0,2,0,0,2,1
+The Royal Society,EE,Estonia,2022,0,0,0,1,0,2,3,0.3333
+The Royal Society,EE,Estonia,2023,0,0,0,1,0,4,5,0.2
+The Royal Society,EE,Estonia,2024,0,1,0,2,0,0,3,1
+The Royal Society,EE,Estonia,2025,0,1,0,0,0,0,1,1
+The Royal Society,EG,Egypt,2019,0,0,0,9,0,1,10,0.9
+The Royal Society,EG,Egypt,2020,0,0,0,7,0,1,8,0.875
+The Royal Society,EG,Egypt,2021,0,0,0,17,0,2,19,0.8947
+The Royal Society,EG,Egypt,2022,0,0,0,11,0,0,11,1
+The Royal Society,EG,Egypt,2023,0,0,0,4,0,1,5,0.8
+The Royal Society,EG,Egypt,2024,0,0,0,5,0,2,7,0.7143
+The Royal Society,EG,Egypt,2025,0,0,0,3,0,0,3,1
+The Royal Society,ES,Spain,2019,0,0,0,15,0,53,68,0.2206
+The Royal Society,ES,Spain,2020,0,1,0,19,0,50,70,0.2857
+The Royal Society,ES,Spain,2021,0,5,0,17,0,36,58,0.3793
+The Royal Society,ES,Spain,2022,4,2,1,17,12,28,64,0.375
+The Royal Society,ES,Spain,2023,0,6,0,15,0,30,51,0.4118
+The Royal Society,ES,Spain,2024,16,14,9,14,5,7,65,0.8154
+The Royal Society,ES,Spain,2025,0,24,0,25,0,21,70,0.7
+The Royal Society,ET,Ethiopia,2019,0,0,0,2,0,1,3,0.6667
+The Royal Society,ET,Ethiopia,2020,0,0,0,0,0,1,1,0
+The Royal Society,ET,Ethiopia,2022,0,0,0,2,0,0,2,1
+The Royal Society,ET,Ethiopia,2024,0,0,0,1,0,0,1,1
+The Royal Society,ET,Ethiopia,2025,0,0,0,1,0,0,1,1
+The Royal Society,FI,Finland,2019,0,0,0,4,0,26,30,0.1333
+The Royal Society,FI,Finland,2020,0,7,0,3,0,17,27,0.3704
+The Royal Society,FI,Finland,2021,0,0,0,3,0,12,15,0.2
+The Royal Society,FI,Finland,2022,0,0,0,4,0,20,24,0.1667
+The Royal Society,FI,Finland,2023,0,2,0,3,0,17,22,0.2273
+The Royal Society,FI,Finland,2024,0,14,0,6,0,4,24,0.8333
+The Royal Society,FI,Finland,2025,0,8,0,5,0,1,14,0.9286
+The Royal Society,FJ,Fiji,2022,0,0,0,1,0,0,1,1
+The Royal Society,FR,France,2019,0,0,0,19,0,116,135,0.1407
+The Royal Society,FR,France,2020,0,15,0,28,0,111,154,0.2792
+The Royal Society,FR,France,2021,0,13,0,21,0,94,128,0.2656
+The Royal Society,FR,France,2022,0,6,0,26,0,99,131,0.2443
+The Royal Society,FR,France,2023,0,9,0,21,0,77,107,0.2804
+The Royal Society,FR,France,2024,0,33,0,23,0,63,119,0.4706
+The Royal Society,FR,France,2025,0,53,0,21,0,70,144,0.5139
+The Royal Society,GB,United Kingdom,2019,0,1,0,158,0,513,672,0.2366
+The Royal Society,GB,United Kingdom,2020,0,164,0,182,0,409,755,0.4583
+The Royal Society,GB,United Kingdom,2021,14,81,0,202,101,311,709,0.4189
+The Royal Society,GB,United Kingdom,2022,8,40,98,53,242,135,576,0.3455
+The Royal Society,GB,United Kingdom,2023,86,4,121,49,233,64,557,0.4668
+The Royal Society,GB,United Kingdom,2024,311,44,146,48,6,19,574,0.9564
+The Royal Society,GB,United Kingdom,2025,388,42,145,48,20,23,666,0.9354
+The Royal Society,GE,Georgia,2020,0,0,0,0,0,1,1,0
+The Royal Society,GF,French Guiana,2023,0,0,0,1,0,0,1,1
+The Royal Society,GF,French Guiana,2024,0,0,0,0,0,1,1,0
+The Royal Society,GH,Ghana,2019,0,0,0,1,0,0,1,1
+The Royal Society,GH,Ghana,2021,0,0,0,1,0,0,1,1
+The Royal Society,GH,Ghana,2024,0,1,0,0,0,0,1,1
+The Royal Society,GH,Ghana,2025,0,1,0,1,0,0,2,1
+The Royal Society,GL,Greenland,2021,0,0,0,0,0,1,1,0
+The Royal Society,GL,Greenland,2023,0,0,0,1,0,1,2,0.5
+The Royal Society,GL,Greenland,2024,0,1,0,0,0,0,1,1
+The Royal Society,GP,Guadeloupe,2019,0,0,0,0,0,1,1,0
+The Royal Society,GP,Guadeloupe,2020,0,0,0,0,0,2,2,0
+The Royal Society,GP,Guadeloupe,2023,0,0,0,0,0,1,1,0
+The Royal Society,GP,Guadeloupe,2025,0,1,0,0,0,0,1,1
+The Royal Society,GR,Greece,2019,0,0,0,1,0,10,11,0.0909
+The Royal Society,GR,Greece,2020,0,3,0,3,0,4,10,0.6
+The Royal Society,GR,Greece,2021,0,0,0,1,0,2,3,0.3333
+The Royal Society,GR,Greece,2022,0,0,0,0,0,11,11,0
+The Royal Society,GR,Greece,2023,0,0,0,3,0,3,6,0.5
+The Royal Society,GR,Greece,2024,0,0,0,1,0,1,2,0.5
+The Royal Society,GR,Greece,2025,0,1,0,2,0,3,6,0.5
+The Royal Society,GT,Guatemala,2021,0,1,0,0,0,0,1,1
+The Royal Society,GU,Guam,2019,0,0,0,0,0,1,1,0
+The Royal Society,GU,Guam,2025,0,0,0,0,0,1,1,0
+The Royal Society,HK,Hong Kong SAR China,2019,0,0,0,2,0,5,7,0.2857
+The Royal Society,HK,Hong Kong SAR China,2020,0,0,0,2,0,4,6,0.3333
+The Royal Society,HK,Hong Kong SAR China,2021,0,0,0,3,0,7,10,0.3
+The Royal Society,HK,Hong Kong SAR China,2022,0,0,0,3,0,6,9,0.3333
+The Royal Society,HK,Hong Kong SAR China,2023,0,0,0,3,0,6,9,0.3333
+The Royal Society,HK,Hong Kong SAR China,2024,0,2,0,4,0,2,8,0.75
+The Royal Society,HK,Hong Kong SAR China,2025,0,8,0,9,0,8,25,0.68
+The Royal Society,HR,Croatia,2019,0,0,0,2,0,0,2,1
+The Royal Society,HR,Croatia,2020,0,0,0,0,0,1,1,0
+The Royal Society,HR,Croatia,2022,0,0,0,0,0,2,2,0
+The Royal Society,HR,Croatia,2023,0,0,0,1,0,0,1,1
+The Royal Society,HR,Croatia,2024,0,0,0,1,0,1,2,0.5
+The Royal Society,HR,Croatia,2025,0,1,0,1,0,0,2,1
+The Royal Society,HU,Hungary,2019,0,0,0,8,0,7,15,0.5333
+The Royal Society,HU,Hungary,2020,0,2,0,5,0,4,11,0.6364
+The Royal Society,HU,Hungary,2021,0,2,0,6,0,8,16,0.5
+The Royal Society,HU,Hungary,2022,0,0,0,8,0,2,10,0.8
+The Royal Society,HU,Hungary,2023,0,2,0,5,0,4,11,0.6364
+The Royal Society,HU,Hungary,2024,0,6,0,5,0,3,14,0.7857
+The Royal Society,HU,Hungary,2025,0,2,0,3,0,2,7,0.7143
+The Royal Society,ID,Indonesia,2020,0,0,0,1,0,1,2,0.5
+The Royal Society,ID,Indonesia,2021,0,0,0,3,0,0,3,1
+The Royal Society,ID,Indonesia,2022,0,0,0,2,0,0,2,1
+The Royal Society,ID,Indonesia,2023,0,0,0,3,0,0,3,1
+The Royal Society,ID,Indonesia,2024,0,0,0,3,0,0,3,1
+The Royal Society,ID,Indonesia,2025,0,0,0,2,0,0,2,1
+The Royal Society,IE,Ireland,2019,0,0,0,2,0,14,16,0.125
+The Royal Society,IE,Ireland,2020,0,2,0,6,0,6,14,0.5714
+The Royal Society,IE,Ireland,2021,1,0,3,0,11,0,15,0.2667
+The Royal Society,IE,Ireland,2022,0,1,7,0,7,1,16,0.5
+The Royal Society,IE,Ireland,2023,4,1,6,1,11,0,23,0.5217
+The Royal Society,IE,Ireland,2024,5,4,5,1,0,1,16,0.9375
+The Royal Society,IE,Ireland,2025,10,1,5,0,0,0,16,1
+The Royal Society,IL,Israel,2019,0,0,0,3,0,25,28,0.1071
+The Royal Society,IL,Israel,2020,0,1,0,9,0,21,31,0.3226
+The Royal Society,IL,Israel,2021,0,1,2,3,13,4,23,0.2609
+The Royal Society,IL,Israel,2022,1,0,8,1,12,5,27,0.3704
+The Royal Society,IL,Israel,2023,1,8,7,2,13,6,37,0.4865
+The Royal Society,IL,Israel,2024,7,4,0,9,2,0,22,0.9091
+The Royal Society,IL,Israel,2025,11,4,0,7,6,4,32,0.6875
+The Royal Society,IN,India,2019,0,0,0,11,0,32,43,0.2558
+The Royal Society,IN,India,2020,0,0,0,17,0,39,56,0.3036
+The Royal Society,IN,India,2021,0,0,0,13,0,21,34,0.3824
+The Royal Society,IN,India,2022,0,1,0,16,0,39,56,0.3036
+The Royal Society,IN,India,2023,0,3,0,10,0,34,47,0.2766
+The Royal Society,IN,India,2024,0,4,0,19,0,20,43,0.5349
+The Royal Society,IN,India,2025,0,9,0,20,0,42,71,0.4085
+The Royal Society,IQ,Iraq,2019,0,0,0,0,0,1,1,0
+The Royal Society,IQ,Iraq,2020,0,0,0,2,0,0,2,1
+The Royal Society,IQ,Iraq,2022,0,0,0,0,0,1,1,0
+The Royal Society,IQ,Iraq,2023,0,0,0,1,0,0,1,1
+The Royal Society,IQ,Iraq,2024,0,0,0,3,0,0,3,1
+The Royal Society,IR,Iran,2019,0,0,0,1,0,2,3,0.3333
+The Royal Society,IR,Iran,2020,0,0,0,3,0,2,5,0.6
+The Royal Society,IR,Iran,2021,0,0,0,3,0,3,6,0.5
+The Royal Society,IR,Iran,2022,0,1,0,3,0,5,9,0.4444
+The Royal Society,IR,Iran,2023,0,0,0,2,0,5,7,0.2857
+The Royal Society,IR,Iran,2024,0,0,0,2,0,2,4,0.5
+The Royal Society,IR,Iran,2025,0,0,0,6,0,1,7,0.8571
+The Royal Society,IS,Iceland,2019,0,0,0,1,0,1,2,0.5
+The Royal Society,IS,Iceland,2020,0,0,0,0,0,1,1,0
+The Royal Society,IS,Iceland,2023,0,0,0,0,0,1,1,0
+The Royal Society,IS,Iceland,2024,0,0,0,1,0,0,1,1
+The Royal Society,IS,Iceland,2025,0,0,0,1,0,0,1,1
+The Royal Society,IT,Italy,2019,0,0,0,15,0,66,81,0.1852
+The Royal Society,IT,Italy,2020,0,6,0,11,0,48,65,0.2615
+The Royal Society,IT,Italy,2021,0,0,0,15,0,63,78,0.1923
+The Royal Society,IT,Italy,2022,0,8,0,21,0,75,104,0.2788
+The Royal Society,IT,Italy,2023,0,10,0,14,0,52,76,0.3158
+The Royal Society,IT,Italy,2024,0,31,0,19,0,42,92,0.5435
+The Royal Society,IT,Italy,2025,0,23,0,18,1,57,99,0.4141
+The Royal Society,JM,Jamaica,2020,0,0,0,1,0,0,1,1
+The Royal Society,JM,Jamaica,2022,0,0,0,0,0,2,2,0
+The Royal Society,JM,Jamaica,2024,0,1,0,0,0,0,1,1
+The Royal Society,JM,Jamaica,2025,0,0,0,0,0,1,1,0
+The Royal Society,JO,Jordan,2020,0,0,0,1,0,0,1,1
+The Royal Society,JO,Jordan,2021,0,0,0,2,0,1,3,0.6667
+The Royal Society,JP,Japan,2019,0,0,0,34,0,45,79,0.4304
+The Royal Society,JP,Japan,2020,0,9,0,28,0,27,64,0.5781
+The Royal Society,JP,Japan,2021,0,6,0,41,0,51,98,0.4796
+The Royal Society,JP,Japan,2022,0,3,0,25,0,58,86,0.3256
+The Royal Society,JP,Japan,2023,0,6,0,26,0,44,76,0.4211
+The Royal Society,JP,Japan,2024,0,29,0,32,0,27,88,0.6932
+The Royal Society,JP,Japan,2025,0,26,0,28,0,25,79,0.6835
+The Royal Society,KE,Kenya,2019,0,0,0,1,0,2,3,0.3333
+The Royal Society,KE,Kenya,2020,0,0,0,0,0,1,1,0
+The Royal Society,KE,Kenya,2022,0,0,0,2,0,2,4,0.5
+The Royal Society,KE,Kenya,2023,0,1,0,3,0,0,4,1
+The Royal Society,KE,Kenya,2024,0,1,0,2,0,0,3,1
+The Royal Society,KE,Kenya,2025,0,6,0,0,0,0,6,1
+The Royal Society,KP,North Korea,2019,0,0,0,1,0,0,1,1
+The Royal Society,KR,South Korea,2019,0,0,0,9,0,4,13,0.6923
+The Royal Society,KR,South Korea,2020,0,0,0,1,0,3,4,0.25
+The Royal Society,KR,South Korea,2021,0,0,0,5,0,3,8,0.625
+The Royal Society,KR,South Korea,2022,0,0,0,4,0,1,5,0.8
+The Royal Society,KR,South Korea,2023,0,1,0,3,0,4,8,0.5
+The Royal Society,KR,South Korea,2024,0,3,0,4,0,2,9,0.7778
+The Royal Society,KR,South Korea,2025,0,3,0,8,0,3,14,0.7857
+The Royal Society,KW,Kuwait,2020,0,0,0,1,0,0,1,1
+The Royal Society,KW,Kuwait,2022,0,1,0,0,0,0,1,1
+The Royal Society,KW,Kuwait,2023,0,0,0,0,0,1,1,0
+The Royal Society,KW,Kuwait,2025,0,1,0,0,0,0,1,1
+The Royal Society,KZ,Kazakhstan,2020,0,0,0,1,0,0,1,1
+The Royal Society,KZ,Kazakhstan,2021,0,0,0,1,0,1,2,0.5
+The Royal Society,KZ,Kazakhstan,2022,0,0,0,0,0,2,2,0
+The Royal Society,KZ,Kazakhstan,2023,0,0,0,1,0,2,3,0.3333
+The Royal Society,KZ,Kazakhstan,2024,0,0,0,1,0,0,1,1
+The Royal Society,KZ,Kazakhstan,2025,0,0,0,1,0,0,1,1
+The Royal Society,LB,Lebanon,2019,0,0,0,1,0,0,1,1
+The Royal Society,LB,Lebanon,2023,0,0,0,0,0,1,1,0
+The Royal Society,LK,Sri Lanka,2019,0,0,0,1,0,0,1,1
+The Royal Society,LK,Sri Lanka,2020,0,0,0,2,0,0,2,1
+The Royal Society,LK,Sri Lanka,2021,0,0,0,2,0,0,2,1
+The Royal Society,LK,Sri Lanka,2022,0,0,0,0,0,1,1,0
+The Royal Society,LK,Sri Lanka,2023,0,0,0,1,0,1,2,0.5
+The Royal Society,LK,Sri Lanka,2024,0,1,0,0,0,0,1,1
+The Royal Society,LK,Sri Lanka,2025,0,0,0,1,0,0,1,1
+The Royal Society,LT,Lithuania,2022,0,0,0,1,0,0,1,1
+The Royal Society,LT,Lithuania,2023,0,0,0,2,0,0,2,1
+The Royal Society,LT,Lithuania,2024,0,1,0,2,0,0,3,1
+The Royal Society,LU,Luxembourg,2021,0,0,0,1,0,1,2,0.5
+The Royal Society,LU,Luxembourg,2022,0,0,0,0,0,1,1,0
+The Royal Society,LU,Luxembourg,2024,0,1,0,0,0,1,2,0.5
+The Royal Society,LV,Latvia,2022,0,0,0,0,0,1,1,0
+The Royal Society,LV,Latvia,2023,0,0,0,0,0,2,2,0
+The Royal Society,LY,Libya,2025,0,0,0,1,0,0,1,1
+The Royal Society,MA,Morocco,2019,0,0,0,0,0,2,2,0
+The Royal Society,MA,Morocco,2020,0,0,0,1,0,1,2,0.5
+The Royal Society,MA,Morocco,2021,0,1,0,0,0,0,1,1
+The Royal Society,MA,Morocco,2022,0,0,0,0,0,2,2,0
+The Royal Society,MA,Morocco,2023,0,0,0,1,0,1,2,0.5
+The Royal Society,MA,Morocco,2025,0,0,0,1,0,1,2,0.5
+The Royal Society,MC,Monaco,2022,0,0,0,1,0,0,1,1
+The Royal Society,ME,Montenegro,2021,0,0,0,0,0,1,1,0
+The Royal Society,MG,Madagascar,2020,0,0,0,0,0,1,1,0
+The Royal Society,MG,Madagascar,2024,0,0,0,0,0,1,1,0
+The Royal Society,MK,North Macedonia,2019,0,0,0,0,0,1,1,0
+The Royal Society,MK,North Macedonia,2022,0,0,0,0,0,1,1,0
+The Royal Society,MO,Macao SAR China,2019,0,0,0,0,0,1,1,0
+The Royal Society,MO,Macao SAR China,2024,0,0,0,1,0,0,1,1
+The Royal Society,MO,Macao SAR China,2025,0,0,0,1,0,0,1,1
+The Royal Society,MT,Malta,2020,0,0,0,0,0,1,1,0
+The Royal Society,MT,Malta,2022,0,0,0,0,0,1,1,0
+The Royal Society,MU,Mauritius,2019,0,0,0,1,0,0,1,1
+The Royal Society,MU,Mauritius,2020,0,0,0,1,0,0,1,1
+The Royal Society,MU,Mauritius,2022,0,0,0,1,0,0,1,1
+The Royal Society,MX,Mexico,2019,0,0,0,6,0,6,12,0.5
+The Royal Society,MX,Mexico,2020,0,0,0,8,0,8,16,0.5
+The Royal Society,MX,Mexico,2021,0,5,0,3,0,4,12,0.6667
+The Royal Society,MX,Mexico,2022,0,1,0,2,0,8,11,0.2727
+The Royal Society,MX,Mexico,2023,0,1,0,4,0,8,13,0.3846
+The Royal Society,MX,Mexico,2024,0,3,0,5,0,4,12,0.6667
+The Royal Society,MX,Mexico,2025,0,1,0,4,0,7,12,0.4167
+The Royal Society,MY,Malaysia,2019,0,0,0,7,0,3,10,0.7
+The Royal Society,MY,Malaysia,2020,0,1,0,7,0,0,8,1
+The Royal Society,MY,Malaysia,2021,0,0,0,6,0,1,7,0.8571
+The Royal Society,MY,Malaysia,2022,0,0,0,2,0,1,3,0.6667
+The Royal Society,MY,Malaysia,2023,0,0,0,2,0,0,2,1
+The Royal Society,MY,Malaysia,2024,0,0,0,2,0,0,2,1
+The Royal Society,MY,Malaysia,2025,0,0,0,7,0,0,7,1
+The Royal Society,MZ,Mozambique,2023,0,0,0,0,0,1,1,0
+The Royal Society,NA,Namibia,2021,0,0,0,1,0,0,1,1
+The Royal Society,NC,New Caledonia,2022,0,0,0,1,0,2,3,0.3333
+The Royal Society,NG,Nigeria,2019,0,0,0,1,0,0,1,1
+The Royal Society,NG,Nigeria,2020,0,1,0,1,0,0,2,1
+The Royal Society,NG,Nigeria,2021,0,0,0,2,0,3,5,0.4
+The Royal Society,NG,Nigeria,2022,0,0,0,2,0,2,4,0.5
+The Royal Society,NG,Nigeria,2025,0,0,0,1,0,0,1,1
+The Royal Society,NL,Netherlands,2019,0,0,0,10,0,50,60,0.1667
+The Royal Society,NL,Netherlands,2020,0,16,0,15,0,39,70,0.4429
+The Royal Society,NL,Netherlands,2021,0,20,0,25,5,41,91,0.4945
+The Royal Society,NL,Netherlands,2022,0,8,0,13,1,43,65,0.3231
+The Royal Society,NL,Netherlands,2023,0,7,0,26,0,31,64,0.5156
+The Royal Society,NL,Netherlands,2024,2,31,0,14,1,10,58,0.8103
+The Royal Society,NL,Netherlands,2025,5,26,0,22,0,12,65,0.8154
+The Royal Society,NO,Norway,2019,0,0,0,13,0,23,36,0.3611
+The Royal Society,NO,Norway,2020,0,15,0,9,0,5,29,0.8276
+The Royal Society,NO,Norway,2021,0,7,0,10,0,15,32,0.5312
+The Royal Society,NO,Norway,2022,0,1,0,2,0,18,21,0.1429
+The Royal Society,NO,Norway,2023,0,1,0,7,0,9,17,0.4706
+The Royal Society,NO,Norway,2024,0,13,0,7,0,4,24,0.8333
+The Royal Society,NO,Norway,2025,0,12,0,6,0,5,23,0.7826
+The Royal Society,NP,Nepal,2024,0,0,0,3,0,0,3,1
+The Royal Society,NP,Nepal,2025,0,1,0,1,0,0,2,1
+The Royal Society,NZ,New Zealand,2019,0,0,0,5,0,26,31,0.1613
+The Royal Society,NZ,New Zealand,2020,0,2,0,8,0,19,29,0.3448
+The Royal Society,NZ,New Zealand,2021,0,2,0,7,0,28,37,0.2432
+The Royal Society,NZ,New Zealand,2022,0,0,0,12,0,17,29,0.4138
+The Royal Society,NZ,New Zealand,2023,0,6,0,8,0,16,30,0.4667
+The Royal Society,NZ,New Zealand,2024,0,12,0,9,0,5,26,0.8077
+The Royal Society,NZ,New Zealand,2025,0,24,0,8,0,2,34,0.9412
+The Royal Society,OM,Oman,2020,0,0,0,0,0,1,1,0
+The Royal Society,OM,Oman,2021,0,0,0,0,0,1,1,0
+The Royal Society,OM,Oman,2024,0,0,0,0,0,2,2,0
+The Royal Society,PA,Panama,2019,0,0,0,1,0,2,3,0.3333
+The Royal Society,PA,Panama,2020,0,3,0,1,0,5,9,0.4444
+The Royal Society,PA,Panama,2021,0,0,0,2,0,0,2,1
+The Royal Society,PA,Panama,2022,0,0,0,0,0,7,7,0
+The Royal Society,PA,Panama,2023,0,0,0,2,0,3,5,0.4
+The Royal Society,PA,Panama,2024,0,3,0,0,0,5,8,0.375
+The Royal Society,PA,Panama,2025,0,2,0,0,0,2,4,0.5
+The Royal Society,PE,Peru,2022,0,0,0,2,0,3,5,0.4
+The Royal Society,PE,Peru,2023,0,0,0,0,0,1,1,0
+The Royal Society,PE,Peru,2025,0,2,0,0,0,1,3,0.6667
+The Royal Society,PF,French Polynesia,2021,0,0,0,1,0,2,3,0.3333
+The Royal Society,PF,French Polynesia,2024,0,0,0,1,0,0,1,1
+The Royal Society,PH,Philippines,2019,0,0,0,0,0,1,1,0
+The Royal Society,PH,Philippines,2020,0,0,0,3,0,0,3,1
+The Royal Society,PH,Philippines,2021,0,1,0,1,0,0,2,1
+The Royal Society,PH,Philippines,2022,0,0,0,1,0,0,1,1
+The Royal Society,PH,Philippines,2023,0,0,0,0,0,1,1,0
+The Royal Society,PH,Philippines,2025,0,0,0,1,0,1,2,0.5
+The Royal Society,PK,Pakistan,2019,0,0,0,3,0,0,3,1
+The Royal Society,PK,Pakistan,2020,0,0,0,5,0,1,6,0.8333
+The Royal Society,PK,Pakistan,2021,0,0,0,4,0,0,4,1
+The Royal Society,PK,Pakistan,2022,0,0,0,4,0,1,5,0.8
+The Royal Society,PK,Pakistan,2023,0,1,0,6,0,0,7,1
+The Royal Society,PK,Pakistan,2024,0,0,0,5,0,1,6,0.8333
+The Royal Society,PK,Pakistan,2025,0,0,0,2,0,0,2,1
+The Royal Society,PL,Poland,2019,0,0,0,2,0,8,10,0.2
+The Royal Society,PL,Poland,2020,0,1,0,7,0,10,18,0.4444
+The Royal Society,PL,Poland,2021,0,2,0,3,0,14,19,0.2632
+The Royal Society,PL,Poland,2022,0,1,0,5,0,11,17,0.3529
+The Royal Society,PL,Poland,2023,0,4,0,6,0,14,24,0.4167
+The Royal Society,PL,Poland,2024,0,4,0,7,0,8,19,0.5789
+The Royal Society,PL,Poland,2025,0,9,0,7,0,3,19,0.8421
+The Royal Society,PR,Puerto Rico,2019,0,0,0,0,0,1,1,0
+The Royal Society,PR,Puerto Rico,2020,0,1,0,0,0,0,1,1
+The Royal Society,PR,Puerto Rico,2023,0,0,0,1,0,0,1,1
+The Royal Society,PR,Puerto Rico,2025,0,1,0,1,0,0,2,1
+The Royal Society,PS,Palestinian Territories,2023,0,0,0,1,0,0,1,1
+The Royal Society,PT,Portugal,2019,0,0,0,4,0,13,17,0.2353
+The Royal Society,PT,Portugal,2020,0,3,0,3,0,5,11,0.5455
+The Royal Society,PT,Portugal,2021,0,0,0,4,0,18,22,0.1818
+The Royal Society,PT,Portugal,2022,0,2,0,3,0,8,13,0.3846
+The Royal Society,PT,Portugal,2023,0,3,0,8,0,6,17,0.6471
+The Royal Society,PT,Portugal,2024,0,1,0,1,0,12,14,0.1429
+The Royal Society,PT,Portugal,2025,0,6,0,3,0,8,17,0.5294
+The Royal Society,PW,Palau,2019,0,0,0,0,0,1,1,0
+The Royal Society,PY,Paraguay,2024,0,0,0,1,0,0,1,1
+The Royal Society,RE,Réunion,2019,0,0,0,0,0,2,2,0
+The Royal Society,RE,Réunion,2022,0,0,0,2,0,1,3,0.6667
+The Royal Society,RE,Réunion,2023,0,1,0,1,0,1,3,0.6667
+The Royal Society,RE,Réunion,2024,0,1,0,0,0,0,1,1
+The Royal Society,RO,Romania,2020,0,1,0,1,0,1,3,0.6667
+The Royal Society,RO,Romania,2021,0,0,0,1,0,4,5,0.2
+The Royal Society,RO,Romania,2022,0,0,0,1,0,0,1,1
+The Royal Society,RO,Romania,2023,0,0,0,0,0,3,3,0
+The Royal Society,RO,Romania,2024,0,0,0,1,0,2,3,0.3333
+The Royal Society,RO,Romania,2025,0,0,0,1,0,1,2,0.5
+The Royal Society,RS,Serbia,2020,0,0,0,4,0,3,7,0.5714
+The Royal Society,RS,Serbia,2021,0,0,0,3,0,0,3,1
+The Royal Society,RS,Serbia,2022,0,0,0,2,0,0,2,1
+The Royal Society,RS,Serbia,2023,0,0,0,1,0,0,1,1
+The Royal Society,RS,Serbia,2024,0,0,0,1,0,2,3,0.3333
+The Royal Society,RS,Serbia,2025,0,0,0,3,0,0,3,1
+The Royal Society,RU,Russia,2019,0,0,0,3,0,26,29,0.1034
+The Royal Society,RU,Russia,2020,0,2,0,3,0,25,30,0.1667
+The Royal Society,RU,Russia,2021,0,1,0,5,0,25,31,0.1935
+The Royal Society,RU,Russia,2022,0,1,0,8,0,30,39,0.2308
+The Royal Society,RU,Russia,2023,0,2,0,2,0,20,24,0.1667
+The Royal Society,RU,Russia,2024,0,0,0,4,0,10,14,0.2857
+The Royal Society,RU,Russia,2025,0,1,0,4,0,3,8,0.625
+The Royal Society,SA,Saudi Arabia,2019,0,0,0,7,0,2,9,0.7778
+The Royal Society,SA,Saudi Arabia,2020,0,1,0,9,0,4,14,0.7143
+The Royal Society,SA,Saudi Arabia,2021,0,0,0,2,0,3,5,0.4
+The Royal Society,SA,Saudi Arabia,2022,0,0,0,0,1,1,2,0
+The Royal Society,SA,Saudi Arabia,2023,0,1,0,3,0,2,6,0.6667
+The Royal Society,SA,Saudi Arabia,2024,3,1,2,2,0,0,8,1
+The Royal Society,SA,Saudi Arabia,2025,1,0,0,2,1,0,4,0.75
+The Royal Society,SD,Sudan,2021,0,0,0,1,0,0,1,1
+The Royal Society,SE,Sweden,2019,0,1,0,15,0,33,49,0.3265
+The Royal Society,SE,Sweden,2020,0,17,0,9,0,24,50,0.52
+The Royal Society,SE,Sweden,2021,7,0,0,11,13,24,55,0.3273
+The Royal Society,SE,Sweden,2022,6,0,0,14,14,14,48,0.4167
+The Royal Society,SE,Sweden,2023,9,4,0,14,20,4,51,0.5294
+The Royal Society,SE,Sweden,2024,26,3,0,6,2,0,37,0.9459
+The Royal Society,SE,Sweden,2025,22,13,0,7,2,3,47,0.8936
+The Royal Society,SG,Singapore,2019,0,0,0,1,0,11,12,0.0833
+The Royal Society,SG,Singapore,2020,0,4,0,3,0,3,10,0.7
+The Royal Society,SG,Singapore,2021,0,0,0,5,0,8,13,0.3846
+The Royal Society,SG,Singapore,2022,0,0,0,1,0,5,6,0.1667
+The Royal Society,SG,Singapore,2023,0,1,0,4,0,4,9,0.5556
+The Royal Society,SG,Singapore,2024,0,4,0,3,0,6,13,0.5385
+The Royal Society,SG,Singapore,2025,0,4,0,0,0,6,10,0.4
+The Royal Society,SI,Slovenia,2019,0,0,0,0,0,2,2,0
+The Royal Society,SI,Slovenia,2020,0,0,0,3,0,2,5,0.6
+The Royal Society,SI,Slovenia,2021,0,0,0,0,0,2,2,0
+The Royal Society,SI,Slovenia,2022,0,0,0,0,0,3,3,0
+The Royal Society,SI,Slovenia,2023,0,0,0,0,0,1,1,0
+The Royal Society,SI,Slovenia,2024,0,2,0,0,0,1,3,0.6667
+The Royal Society,SI,Slovenia,2025,0,1,0,0,0,1,2,0.5
+The Royal Society,SJ,Svalbard & Jan Mayen,2019,0,0,0,1,0,0,1,1
+The Royal Society,SJ,Svalbard & Jan Mayen,2025,0,1,0,0,0,0,1,1
+The Royal Society,SK,Slovakia,2019,0,0,0,0,0,2,2,0
+The Royal Society,SK,Slovakia,2020,0,0,0,0,0,1,1,0
+The Royal Society,SK,Slovakia,2021,0,0,0,0,0,3,3,0
+The Royal Society,SK,Slovakia,2022,0,0,0,1,0,0,1,1
+The Royal Society,SK,Slovakia,2023,0,0,0,0,0,1,1,0
+The Royal Society,SK,Slovakia,2024,0,0,0,1,0,0,1,1
+The Royal Society,SN,Senegal,2019,0,0,0,0,0,1,1,0
+The Royal Society,SN,Senegal,2021,0,0,0,0,0,1,1,0
+The Royal Society,SZ,Eswatini,2023,0,0,0,1,0,0,1,1
+The Royal Society,SZ,Eswatini,2025,0,1,0,0,0,0,1,1
+The Royal Society,TH,Thailand,2019,0,0,0,0,0,1,1,0
+The Royal Society,TH,Thailand,2020,0,0,0,3,0,0,3,1
+The Royal Society,TH,Thailand,2021,0,1,0,6,0,3,10,0.7
+The Royal Society,TH,Thailand,2022,0,0,0,3,0,3,6,0.5
+The Royal Society,TH,Thailand,2023,0,0,0,2,0,1,3,0.6667
+The Royal Society,TH,Thailand,2024,0,0,0,2,0,0,2,1
+The Royal Society,TH,Thailand,2025,0,0,0,1,0,0,1,1
+The Royal Society,TN,Tunisia,2019,0,0,0,0,0,1,1,0
+The Royal Society,TN,Tunisia,2020,0,0,0,0,0,3,3,0
+The Royal Society,TN,Tunisia,2023,0,0,0,1,0,0,1,1
+The Royal Society,TN,Tunisia,2025,0,0,0,1,0,0,1,1
+The Royal Society,TR,Turkey,2019,0,0,0,0,0,3,3,0
+The Royal Society,TR,Turkey,2020,0,1,0,1,0,4,6,0.3333
+The Royal Society,TR,Turkey,2021,0,0,0,3,0,6,9,0.3333
+The Royal Society,TR,Turkey,2022,0,0,0,0,0,2,2,0
+The Royal Society,TR,Turkey,2023,0,0,0,2,0,3,5,0.4
+The Royal Society,TR,Turkey,2024,0,1,0,2,0,1,4,0.75
+The Royal Society,TR,Turkey,2025,0,1,0,1,0,5,7,0.2857
+The Royal Society,TT,Trinidad & Tobago,2020,0,0,0,1,0,0,1,1
+The Royal Society,TT,Trinidad & Tobago,2024,0,1,0,0,0,0,1,1
+The Royal Society,TT,Trinidad & Tobago,2025,0,0,0,0,0,1,1,0
+The Royal Society,TW,Taiwan,2019,0,0,0,5,0,3,8,0.625
+The Royal Society,TW,Taiwan,2020,0,1,0,8,0,7,16,0.5625
+The Royal Society,TW,Taiwan,2021,0,0,0,4,0,5,9,0.4444
+The Royal Society,TW,Taiwan,2022,0,1,0,1,0,2,4,0.5
+The Royal Society,TW,Taiwan,2023,0,1,0,2,0,7,10,0.3
+The Royal Society,TW,Taiwan,2024,0,3,0,5,0,1,9,0.8889
+The Royal Society,TW,Taiwan,2025,0,3,0,8,0,5,16,0.6875
+The Royal Society,TZ,Tanzania,2019,0,0,0,0,0,1,1,0
+The Royal Society,TZ,Tanzania,2020,0,0,0,0,0,1,1,0
+The Royal Society,TZ,Tanzania,2022,0,0,0,1,0,1,2,0.5
+The Royal Society,TZ,Tanzania,2024,0,0,0,1,0,0,1,1
+The Royal Society,UA,Ukraine,2019,0,0,0,0,0,1,1,0
+The Royal Society,UA,Ukraine,2020,0,0,0,1,0,1,2,0.5
+The Royal Society,UA,Ukraine,2021,0,0,0,1,0,2,3,0.3333
+The Royal Society,UA,Ukraine,2023,0,2,0,0,0,0,2,1
+The Royal Society,UA,Ukraine,2024,0,1,0,4,0,2,7,0.7143
+The Royal Society,UA,Ukraine,2025,0,4,0,4,0,2,10,0.8
+The Royal Society,UG,Uganda,2020,0,0,0,0,0,1,1,0
+The Royal Society,UG,Uganda,2023,0,0,0,0,0,1,1,0
+The Royal Society,UG,Uganda,2025,0,2,0,0,0,0,2,1
+The Royal Society,US,United States,2019,0,3,0,111,0,671,785,0.1452
+The Royal Society,US,United States,2020,0,111,0,129,0,564,804,0.2985
+The Royal Society,US,United States,2021,11,25,7,111,51,467,672,0.2292
+The Royal Society,US,United States,2022,10,38,14,129,52,465,708,0.2698
+The Royal Society,US,United States,2023,45,46,18,85,106,337,637,0.3046
+The Royal Society,US,United States,2024,76,186,15,106,25,190,598,0.6405
+The Royal Society,US,United States,2025,72,231,21,122,20,210,676,0.6598
+The Royal Society,UY,Uruguay,2019,0,0,0,1,0,1,2,0.5
+The Royal Society,UY,Uruguay,2020,0,0,0,1,0,0,1,1
+The Royal Society,UY,Uruguay,2021,0,0,0,1,0,1,2,0.5
+The Royal Society,UY,Uruguay,2023,0,0,0,0,0,1,1,0
+The Royal Society,UY,Uruguay,2024,0,0,0,1,0,3,4,0.25
+The Royal Society,UY,Uruguay,2025,0,0,0,1,0,1,2,0.5
+The Royal Society,UZ,Uzbekistan,2019,0,0,0,0,0,1,1,0
+The Royal Society,UZ,Uzbekistan,2020,0,0,0,0,0,1,1,0
+The Royal Society,VA,Vatican City,2022,0,0,0,0,0,1,1,0
+The Royal Society,VE,Venezuela,2020,0,0,0,0,0,1,1,0
+The Royal Society,VE,Venezuela,2022,0,0,0,1,0,0,1,1
+The Royal Society,VE,Venezuela,2025,0,1,0,0,0,1,2,0.5
+The Royal Society,VN,Vietnam,2019,0,0,0,2,0,1,3,0.6667
+The Royal Society,VN,Vietnam,2020,0,0,0,2,0,1,3,0.6667
+The Royal Society,VN,Vietnam,2021,0,1,0,4,0,0,5,1
+The Royal Society,VN,Vietnam,2022,0,0,0,9,0,0,9,1
+The Royal Society,VN,Vietnam,2023,0,1,0,5,0,2,8,0.75
+The Royal Society,VN,Vietnam,2024,0,0,0,5,0,2,7,0.7143
+The Royal Society,VN,Vietnam,2025,0,1,0,9,0,1,11,0.9091
+The Royal Society,WS,Samoa,2023,0,0,0,0,0,1,1,0
+The Royal Society,ZA,South Africa,2019,0,0,0,9,0,19,28,0.3214
+The Royal Society,ZA,South Africa,2020,0,1,0,3,0,14,18,0.2222
+The Royal Society,ZA,South Africa,2021,0,0,0,5,0,11,16,0.3125
+The Royal Society,ZA,South Africa,2022,0,3,0,5,0,12,20,0.4
+The Royal Society,ZA,South Africa,2023,0,4,0,10,0,15,29,0.4828
+The Royal Society,ZA,South Africa,2024,0,10,0,3,0,3,16,0.8125
+The Royal Society,ZA,South Africa,2025,0,14,0,7,0,6,27,0.7778
+The Royal Society,ZW,Zimbabwe,2020,0,0,0,0,0,1,1,0
+The Royal Society,ZW,Zimbabwe,2024,0,1,0,1,0,0,2,1
+The Royal Society,ZW,Zimbabwe,2025,0,1,0,0,0,0,1,1

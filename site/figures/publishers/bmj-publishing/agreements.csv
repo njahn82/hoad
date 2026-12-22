@@ -1,0 +1,31 @@
+agreement_id,publisher,country_code,country,consortium,start_date,end_date,dates,lists,institutions,articles,open_access
+bmj2025rmit,BMJ Publishing,AU,Australia,RMIT University,2025-01-01,2025-12-31,TRUE,TRUE,1,3,2
+bmj2025kemoe,BMJ Publishing,AT,Austria,KEMOE,2025-01-01,2027-12-31,TRUE,TRUE,5,45,36
+bmj2024utu,BMJ Publishing,FI,Finland,University of Turku,2024-01-01,2024-12-31,TRUE,TRUE,2,5,2
+bmj2025utu,BMJ Publishing,FI,Finland,University of Turku,2025-01-01,2026-12-31,TRUE,TRUE,1,7,3
+bmj2021gac,BMJ Publishing,DE,Germany,German Academic Consortium,2021-01-01,2021-12-31,TRUE,FALSE,,,
+bmj2022gac,BMJ Publishing,DE,Germany,German Academic Consortium,2022-01-01,2022-12-31,TRUE,FALSE,,,
+bmj2023gac,BMJ Publishing,DE,Germany,German Academic Consortium,2023-01-01,2024-12-31,TRUE,FALSE,,,
+bmj2025gac,BMJ Publishing,DE,Germany,German Academic Consortium,2025-01-01,2025-12-31,TRUE,FALSE,,,
+bmj2026gac,BMJ Publishing,DE,Germany,German Academic Consortium,2026-01-01,2026-12-31,TRUE,FALSE,,,
+bmj2025eisz,BMJ Publishing,HU,Hungary,EISZ,2025-01-01,2025-12-31,TRUE,TRUE,1,4,3
+bmj2026eisz,BMJ Publishing,HU,Hungary,EISZ,2026-01-01,2026-12-31,FALSE,TRUE,,,
+bmj2025mahe,BMJ Publishing,IN,India,MAHE,2025-01-01,2026-12-31,FALSE,TRUE,1,3,2
+bmj2021ie,BMJ Publishing,IE,Ireland,IReL,2021-01-01,2023-12-31,TRUE,TRUE,7,101,32
+bmj2024ie,BMJ Publishing,IE,Ireland,IReL,2024-01-01,2026-12-31,TRUE,TRUE,9,88,37
+bmj2023crui,BMJ Publishing,IT,Italy,CRUI-CARE,2023-01-01,2024-12-31,TRUE,TRUE,23,256,118
+bmj2019ukb,BMJ Publishing,NL,Netherlands,UKB/SURF,2019-01-01,2021-12-31,TRUE,TRUE,8,377,177
+bmj2026uv,BMJ Publishing,ES,Spain,UV,2026-01-01,2026-12-31,FALSE,TRUE,,,
+bmj2021bibsam,BMJ Publishing,SE,Sweden,Bibsam Consortium,2021-01-01,2021-12-31,TRUE,TRUE,11,40,30
+bmj2022bibsam,BMJ Publishing,SE,Sweden,Bibsam Consortium,2022-01-01,2022-12-31,TRUE,TRUE,13,232,208
+bmj2023bibsam,BMJ Publishing,SE,Sweden,Bibsam Consortium,2023-01-01,2025-12-31,TRUE,TRUE,20,870,704
+bmj2024csal,BMJ Publishing,CH,Switzerland,Consortium of Swiss Academic Libraries,2024-01-01,2024-12-31,TRUE,TRUE,13,113,89
+bmj2025csal,BMJ Publishing,CH,Switzerland,Consortium of Swiss Academic Libraries,2025-01-01,2026-12-31,TRUE,TRUE,12,136,120
+bmj2024ankos,BMJ Publishing,TR,Turkey,ANKOS (Anatolian University Libraries Consortium),2024-01-01,2024-12-31,TRUE,TRUE,6,17,5
+bmj2025ankos,BMJ Publishing,TR,Turkey,ANKOS (Anatolian University Libraries Consortium),2025-01-01,2025-12-31,TRUE,TRUE,11,37,31
+bmj2021jisc,BMJ Publishing,GB,United Kingdom,Jisc,2021-01-01,2021-12-31,TRUE,TRUE,49,737,231
+bmj2022jisc,BMJ Publishing,GB,United Kingdom,Jisc,2022-01-01,2022-12-31,TRUE,TRUE,56,2180,1276
+bmj2023jisc,BMJ Publishing,GB,United Kingdom,Jisc,2023-01-01,2024-12-31,TRUE,TRUE,67,3565,2429
+bmj2025jisc,BMJ Publishing,GB,United Kingdom,Jisc,2025-01-01,2025-12-31,TRUE,TRUE,60,2038,1361
+bmj2026jisc,BMJ Publishing,GB,United Kingdom,Jisc,2026-01-01,2026-12-31,TRUE,TRUE,,,
+bmj2025vanderbilt,BMJ Publishing,US,United States,Vanderbilt University,2025-01-01,2026-12-31,TRUE,TRUE,1,8,6

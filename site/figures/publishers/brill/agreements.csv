@@ -1,0 +1,23 @@
+agreement_id,publisher,country_code,country,consortium,start_date,end_date,dates,lists,institutions,articles,open_access
+brill2022caul,Brill,AU,Australia,CAUL,2022-01-01,2022-12-31,TRUE,TRUE,15,125,81
+brill2023caul,Brill,AU,Australia,CAUL,2023-01-01,2023-12-31,TRUE,TRUE,16,129,89
+brill2025caul,Brill,AU,Australia,CAUL,2025-01-01,2025-12-31,TRUE,TRUE,20,116,81
+brill2026caul,Brill,AU,Australia,CAUL,2026-01-01,2026-12-31,FALSE,TRUE,,,
+brill2024sbg,Brill,AT,Austria,University of Salzburg,2024-01-01,2024-12-31,TRUE,TRUE,1,7,6
+brill2021univie,Brill,AT,Austria,University of Vienna,2021-01-01,2023-12-31,TRUE,TRUE,1,116,90
+brill2024univie,Brill,AT,Austria,University of Vienna,2024-01-31,2025-12-31,TRUE,TRUE,1,91,77
+brill2024fub,Brill,DE,Germany,Freie Universität Berlin,2024-01-01,2025-12-31,TRUE,TRUE,1,39,29
+brill2024eisz,Brill,HU,Hungary,EISZ,2024-01-01,2024-12-31,TRUE,TRUE,3,7,6
+brill2025eisz,Brill,HU,Hungary,EISZ,2025-01-01,2025-12-31,TRUE,TRUE,2,6,4
+brill2026eisz,Brill,HU,Hungary,EISZ,2026-01-01,2026-12-31,FALSE,TRUE,,,
+brill2024malmad,Brill,IL,Israel,MALMAD,2024-01-01,2024-12-31,TRUE,TRUE,9,96,77
+brill2025malmad,Brill,IL,Israel,MALMAD,2025-01-01,2025-12-31,TRUE,TRUE,8,87,72
+brill2020ukb,Brill,NL,Netherlands,UKB/SURF,2020-01-01,2021-12-31,TRUE,TRUE,9,446,300
+brill2022ukb,Brill,NL,Netherlands,UKB/SURF,2022-01-01,2024-12-31,TRUE,TRUE,13,723,531
+brill2023csic,Brill,ES,Spain,CSIC Spanish National Research Council,2023-01-01,2024-12-31,TRUE,TRUE,13,19,12
+brill2021bibsam,Brill,SE,Sweden,Bibsam Consortium,2021-01-01,2025-12-31,TRUE,TRUE,14,337,286
+brill2021jisc,Brill,GB,United Kingdom,Jisc,2021-01-01,2022-12-31,TRUE,TRUE,29,824,520
+brill2021shedl,Brill,GB,United Kingdom,Jisc,2021-01-01,2022-12-31,TRUE,TRUE,8,147,83
+brill2023jisc,Brill,GB,United Kingdom,Jisc,2023-01-01,2026-12-31,TRUE,TRUE,41,1212,888
+brill2023shedl,Brill,GB,United Kingdom,Jisc,2023-01-01,2026-12-31,TRUE,TRUE,39,1168,851
+brill2025vanderbilt,Brill,US,United States,Vanderbilt University,2025-01-01,2027-12-31,TRUE,TRUE,1,7,1

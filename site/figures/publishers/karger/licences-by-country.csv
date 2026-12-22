@@ -1,0 +1,900 @@
+publisher,country_code,country,pub_year,journal_type,cc_by,cc_by_sa,cc_by_nd,cc_by_nc,cc_by_nc_sa,cc_by_nc_nd,cc_licensed,share_cc_by
+Karger,AE,United Arab Emirates,2019,fully open,0,0,0,1,0,16,17,0
+Karger,AE,United Arab Emirates,2019,hybrid,0,0,0,0,0,1,1,0
+Karger,AE,United Arab Emirates,2020,fully open,0,0,0,2,0,28,30,0
+Karger,AE,United Arab Emirates,2021,fully open,0,0,0,44,0,16,60,0
+Karger,AE,United Arab Emirates,2021,hybrid,0,0,0,1,0,0,1,0
+Karger,AE,United Arab Emirates,2022,fully open,0,0,0,33,0,0,33,0
+Karger,AE,United Arab Emirates,2023,fully open,0,0,0,12,0,0,12,0
+Karger,AE,United Arab Emirates,2023,hybrid,1,0,0,0,0,0,1,1
+Karger,AE,United Arab Emirates,2024,fully open,0,0,0,3,0,0,3,0
+Karger,AE,United Arab Emirates,2024,hybrid,0,0,0,1,0,0,1,0
+Karger,AE,United Arab Emirates,2025,fully open,10,0,0,6,0,0,16,0.625
+Karger,AE,United Arab Emirates,2025,hybrid,0,0,0,1,0,0,1,0
+Karger,AG,Antigua & Barbuda,2022,fully open,0,0,0,0,0,1,1,0
+Karger,AL,Albania,2025,fully open,0,0,0,1,0,0,1,0
+Karger,AR,Argentina,2020,fully open,0,0,0,1,0,1,2,0
+Karger,AR,Argentina,2022,fully open,0,0,0,2,0,0,2,0
+Karger,AR,Argentina,2023,fully open,0,0,0,3,0,1,4,0
+Karger,AR,Argentina,2023,hybrid,1,0,0,0,0,0,1,1
+Karger,AR,Argentina,2024,fully open,1,0,0,3,0,0,4,0.25
+Karger,AR,Argentina,2024,hybrid,1,0,0,1,0,0,2,0.5
+Karger,AR,Argentina,2025,fully open,1,0,0,5,0,2,8,0.125
+Karger,AR,Argentina,2025,hybrid,0,0,0,1,0,0,1,0
+Karger,AT,Austria,2019,fully open,0,0,0,5,0,5,10,0
+Karger,AT,Austria,2019,hybrid,2,0,0,0,0,2,4,0.5
+Karger,AT,Austria,2020,fully open,0,0,0,2,0,1,3,0
+Karger,AT,Austria,2020,hybrid,0,0,0,4,0,1,5,0
+Karger,AT,Austria,2021,fully open,0,0,0,11,0,0,11,0
+Karger,AT,Austria,2021,hybrid,4,0,0,19,0,0,23,0.1739
+Karger,AT,Austria,2022,fully open,1,0,0,17,0,0,18,0.0556
+Karger,AT,Austria,2022,hybrid,2,0,0,15,0,0,17,0.1176
+Karger,AT,Austria,2023,fully open,1,0,0,10,0,0,11,0.0909
+Karger,AT,Austria,2023,hybrid,2,0,0,16,0,0,18,0.1111
+Karger,AT,Austria,2024,fully open,0,0,0,9,0,0,9,0
+Karger,AT,Austria,2024,hybrid,3,0,0,12,0,0,15,0.2
+Karger,AT,Austria,2025,fully open,3,0,0,12,0,0,15,0.2
+Karger,AT,Austria,2025,hybrid,11,0,0,13,0,0,24,0.4583
+Karger,AU,Australia,2019,fully open,0,0,0,10,0,4,14,0
+Karger,AU,Australia,2019,hybrid,0,0,0,0,0,4,4,0
+Karger,AU,Australia,2020,fully open,0,0,0,5,0,4,9,0
+Karger,AU,Australia,2020,hybrid,1,0,0,1,0,0,2,0.5
+Karger,AU,Australia,2021,fully open,0,0,0,28,0,2,30,0
+Karger,AU,Australia,2021,hybrid,0,0,0,25,0,0,25,0
+Karger,AU,Australia,2022,fully open,1,0,0,23,0,3,27,0.037
+Karger,AU,Australia,2022,hybrid,4,0,0,24,0,0,28,0.1429
+Karger,AU,Australia,2023,fully open,0,0,0,30,0,4,34,0
+Karger,AU,Australia,2023,hybrid,11,0,0,29,0,0,40,0.275
+Karger,AU,Australia,2024,fully open,1,0,0,28,0,0,29,0.0345
+Karger,AU,Australia,2024,hybrid,8,0,0,30,0,0,38,0.2105
+Karger,AU,Australia,2025,fully open,0,0,0,31,0,2,33,0
+Karger,AU,Australia,2025,hybrid,12,0,0,32,0,0,44,0.2727
+Karger,BA,Bosnia & Herzegovina,2019,fully open,0,0,0,1,0,0,1,0
+Karger,BA,Bosnia & Herzegovina,2021,fully open,0,0,0,2,0,0,2,0
+Karger,BA,Bosnia & Herzegovina,2023,fully open,0,0,0,2,0,1,3,0
+Karger,BA,Bosnia & Herzegovina,2024,fully open,0,0,0,2,0,0,2,0
+Karger,BA,Bosnia & Herzegovina,2025,fully open,0,0,0,1,0,0,1,0
+Karger,BB,Barbados,2024,fully open,0,0,0,1,0,0,1,0
+Karger,BD,Bangladesh,2019,fully open,0,0,0,0,0,1,1,0
+Karger,BD,Bangladesh,2019,hybrid,0,0,0,0,0,1,1,0
+Karger,BD,Bangladesh,2020,fully open,0,0,0,1,0,2,3,0
+Karger,BD,Bangladesh,2021,fully open,0,0,0,2,0,0,2,0
+Karger,BD,Bangladesh,2022,fully open,0,0,0,1,0,0,1,0
+Karger,BD,Bangladesh,2025,hybrid,0,0,0,1,0,0,1,0
+Karger,BE,Belgium,2019,fully open,0,0,0,7,0,4,11,0
+Karger,BE,Belgium,2019,hybrid,0,0,0,0,0,3,3,0
+Karger,BE,Belgium,2020,fully open,0,0,0,10,0,5,15,0
+Karger,BE,Belgium,2020,hybrid,1,0,0,1,0,0,2,0.5
+Karger,BE,Belgium,2021,fully open,0,0,0,18,0,2,20,0
+Karger,BE,Belgium,2021,hybrid,0,0,0,3,0,0,3,0
+Karger,BE,Belgium,2022,fully open,0,0,0,16,0,1,17,0
+Karger,BE,Belgium,2022,hybrid,0,0,0,4,0,0,4,0
+Karger,BE,Belgium,2023,fully open,0,0,0,10,0,0,10,0
+Karger,BE,Belgium,2023,hybrid,1,0,0,4,0,0,5,0.2
+Karger,BE,Belgium,2024,fully open,2,0,0,12,0,0,14,0.1429
+Karger,BE,Belgium,2024,hybrid,1,0,0,2,0,0,3,0.3333
+Karger,BE,Belgium,2025,fully open,0,0,0,8,0,0,8,0
+Karger,BE,Belgium,2025,hybrid,2,0,0,6,0,0,8,0.25
+Karger,BF,Burkina Faso,2021,fully open,0,0,0,1,0,0,1,0
+Karger,BF,Burkina Faso,2022,fully open,0,0,0,1,0,0,1,0
+Karger,BG,Bulgaria,2020,fully open,0,0,0,1,0,0,1,0
+Karger,BG,Bulgaria,2021,fully open,0,0,0,2,0,0,2,0
+Karger,BG,Bulgaria,2022,fully open,0,0,0,2,0,0,2,0
+Karger,BG,Bulgaria,2023,fully open,0,0,0,2,0,0,2,0
+Karger,BG,Bulgaria,2024,fully open,0,0,0,1,0,0,1,0
+Karger,BG,Bulgaria,2025,fully open,0,0,0,2,0,0,2,0
+Karger,BH,Bahrain,2021,fully open,0,0,0,1,0,0,1,0
+Karger,BH,Bahrain,2022,fully open,0,0,0,2,0,0,2,0
+Karger,BH,Bahrain,2023,fully open,0,0,0,1,0,0,1,0
+Karger,BH,Bahrain,2025,fully open,1,0,0,0,0,0,1,1
+Karger,BI,Burundi,2021,fully open,0,0,0,0,0,1,1,0
+Karger,BO,Bolivia,2020,fully open,0,0,0,0,0,1,1,0
+Karger,BR,Brazil,2019,fully open,0,0,0,7,0,8,15,0
+Karger,BR,Brazil,2019,hybrid,0,0,0,0,0,3,3,0
+Karger,BR,Brazil,2020,fully open,0,0,0,6,0,8,14,0
+Karger,BR,Brazil,2020,hybrid,0,0,0,0,0,1,1,0
+Karger,BR,Brazil,2021,fully open,0,0,0,26,0,1,27,0
+Karger,BR,Brazil,2021,hybrid,0,0,0,3,0,0,3,0
+Karger,BR,Brazil,2022,fully open,0,0,0,14,0,1,15,0
+Karger,BR,Brazil,2022,hybrid,2,0,0,2,0,0,4,0.5
+Karger,BR,Brazil,2023,fully open,1,0,0,18,0,1,20,0.05
+Karger,BR,Brazil,2023,hybrid,4,0,0,2,0,0,6,0.6667
+Karger,BR,Brazil,2024,fully open,0,0,0,19,0,0,19,0
+Karger,BR,Brazil,2024,hybrid,2,0,0,3,0,0,5,0.4
+Karger,BR,Brazil,2025,fully open,1,0,0,18,0,0,19,0.0526
+Karger,BR,Brazil,2025,hybrid,1,0,0,6,0,0,7,0.1429
+Karger,BW,Botswana,2022,hybrid,0,0,0,1,0,0,1,0
+Karger,CA,Canada,2019,fully open,0,0,0,6,0,7,13,0
+Karger,CA,Canada,2019,hybrid,0,0,0,0,0,2,2,0
+Karger,CA,Canada,2020,fully open,0,0,0,7,0,3,10,0
+Karger,CA,Canada,2020,hybrid,0,0,0,6,0,8,14,0
+Karger,CA,Canada,2021,fully open,0,0,0,31,0,3,34,0
+Karger,CA,Canada,2021,hybrid,2,0,0,30,0,0,32,0.0625
+Karger,CA,Canada,2022,fully open,1,0,0,33,0,2,36,0.0278
+Karger,CA,Canada,2022,hybrid,5,0,0,23,0,0,28,0.1786
+Karger,CA,Canada,2023,fully open,1,0,0,34,0,1,36,0.0278
+Karger,CA,Canada,2023,hybrid,5,0,0,16,0,0,21,0.2381
+Karger,CA,Canada,2024,fully open,7,0,0,19,0,0,26,0.2692
+Karger,CA,Canada,2024,hybrid,21,0,0,24,0,0,45,0.4667
+Karger,CA,Canada,2025,fully open,11,0,0,28,0,0,39,0.2821
+Karger,CA,Canada,2025,hybrid,26,0,0,19,0,0,45,0.5778
+Karger,CG,Congo - Brazzaville,2019,hybrid,0,0,0,0,0,1,1,0
+Karger,CH,Switzerland,2019,fully open,0,0,0,10,0,16,26,0
+Karger,CH,Switzerland,2019,hybrid,1,0,0,0,0,7,8,0.125
+Karger,CH,Switzerland,2020,fully open,8,0,0,12,0,10,30,0.2667
+Karger,CH,Switzerland,2020,hybrid,0,0,0,28,0,8,36,0
+Karger,CH,Switzerland,2021,fully open,12,0,0,14,0,3,29,0.4138
+Karger,CH,Switzerland,2021,hybrid,11,0,0,48,0,0,59,0.1864
+Karger,CH,Switzerland,2022,fully open,9,0,0,13,0,1,23,0.3913
+Karger,CH,Switzerland,2022,hybrid,5,0,0,43,0,0,48,0.1042
+Karger,CH,Switzerland,2023,fully open,12,0,0,20,0,0,32,0.375
+Karger,CH,Switzerland,2023,hybrid,10,0,0,44,0,0,54,0.1852
+Karger,CH,Switzerland,2024,fully open,0,0,0,28,0,0,28,0
+Karger,CH,Switzerland,2024,hybrid,7,0,0,31,0,0,38,0.1842
+Karger,CH,Switzerland,2025,fully open,2,0,0,20,0,0,22,0.0909
+Karger,CH,Switzerland,2025,hybrid,9,0,0,48,0,0,57,0.1579
+Karger,CI,Côte d’Ivoire,2019,fully open,0,0,0,1,0,0,1,0
+Karger,CI,Côte d’Ivoire,2021,fully open,0,0,0,1,0,0,1,0
+Karger,CL,Chile,2020,fully open,0,0,0,0,0,1,1,0
+Karger,CL,Chile,2023,fully open,0,0,0,1,0,0,1,0
+Karger,CL,Chile,2024,fully open,0,0,0,7,0,0,7,0
+Karger,CL,Chile,2024,hybrid,1,0,0,4,0,0,5,0.2
+Karger,CL,Chile,2025,fully open,0,0,0,4,0,0,4,0
+Karger,CL,Chile,2025,hybrid,0,0,0,2,0,0,2,0
+Karger,CM,Cameroon,2022,fully open,0,0,0,2,0,0,2,0
+Karger,CM,Cameroon,2024,hybrid,1,0,0,0,0,0,1,1
+Karger,CN,China,2019,fully open,0,0,0,10,0,85,95,0
+Karger,CN,China,2019,hybrid,1,0,0,0,0,16,17,0.0588
+Karger,CN,China,2020,fully open,0,0,0,13,0,95,108,0
+Karger,CN,China,2020,hybrid,0,0,0,23,0,3,26,0
+Karger,CN,China,2021,fully open,0,0,0,109,0,30,139,0
+Karger,CN,China,2021,hybrid,6,0,0,92,0,0,98,0.0612
+Karger,CN,China,2022,fully open,0,0,0,191,0,8,199,0
+Karger,CN,China,2022,hybrid,15,0,0,67,0,0,82,0.1829
+Karger,CN,China,2023,fully open,1,0,0,218,0,9,228,0.0044
+Karger,CN,China,2023,hybrid,32,0,0,69,0,0,101,0.3168
+Karger,CN,China,2024,fully open,2,0,0,199,0,17,218,0.0092
+Karger,CN,China,2024,hybrid,35,0,0,64,0,0,99,0.3535
+Karger,CN,China,2025,fully open,1,0,0,279,0,27,307,0.0033
+Karger,CN,China,2025,hybrid,12,0,0,53,0,0,65,0.1846
+Karger,CO,Colombia,2019,fully open,0,0,0,2,0,1,3,0
+Karger,CO,Colombia,2020,fully open,0,0,0,3,0,2,5,0
+Karger,CO,Colombia,2020,hybrid,0,0,0,1,0,0,1,0
+Karger,CO,Colombia,2021,fully open,0,0,0,5,0,0,5,0
+Karger,CO,Colombia,2021,hybrid,1,0,0,0,0,0,1,1
+Karger,CO,Colombia,2022,fully open,0,0,0,4,0,0,4,0
+Karger,CO,Colombia,2023,fully open,0,0,0,4,0,0,4,0
+Karger,CO,Colombia,2024,fully open,0,0,0,7,0,0,7,0
+Karger,CO,Colombia,2024,hybrid,1,0,0,0,0,0,1,1
+Karger,CO,Colombia,2025,fully open,1,0,0,1,0,0,2,0.5
+Karger,CO,Colombia,2025,hybrid,0,0,0,1,0,0,1,0
+Karger,CR,Costa Rica,2021,fully open,0,0,0,2,0,0,2,0
+Karger,CU,Cuba,2021,fully open,0,0,0,1,0,0,1,0
+Karger,CY,Cyprus,2020,fully open,0,0,0,1,0,0,1,0
+Karger,CY,Cyprus,2021,fully open,0,0,0,1,0,0,1,0
+Karger,CY,Cyprus,2022,fully open,0,0,0,1,0,0,1,0
+Karger,CY,Cyprus,2023,hybrid,0,0,0,1,0,0,1,0
+Karger,CY,Cyprus,2025,fully open,1,0,0,0,0,0,1,1
+Karger,CY,Cyprus,2025,hybrid,2,0,0,0,0,0,2,1
+Karger,CZ,Czechia,2019,fully open,0,0,0,1,0,7,8,0
+Karger,CZ,Czechia,2020,fully open,0,0,0,4,0,2,6,0
+Karger,CZ,Czechia,2020,hybrid,0,0,0,7,0,2,9,0
+Karger,CZ,Czechia,2021,fully open,0,0,0,8,0,1,9,0
+Karger,CZ,Czechia,2021,hybrid,1,0,0,10,0,0,11,0.0909
+Karger,CZ,Czechia,2022,fully open,0,0,0,5,0,0,5,0
+Karger,CZ,Czechia,2022,hybrid,1,0,0,3,0,0,4,0.25
+Karger,CZ,Czechia,2023,fully open,1,0,0,8,0,0,9,0.1111
+Karger,CZ,Czechia,2023,hybrid,3,0,0,5,0,0,8,0.375
+Karger,CZ,Czechia,2024,fully open,0,0,0,5,0,0,5,0
+Karger,CZ,Czechia,2024,hybrid,7,0,0,7,0,0,14,0.5
+Karger,CZ,Czechia,2025,fully open,3,0,0,5,0,0,8,0.375
+Karger,CZ,Czechia,2025,hybrid,9,0,0,1,0,0,10,0.9
+Karger,DE,Germany,2019,fully open,0,0,0,16,0,41,57,0
+Karger,DE,Germany,2019,hybrid,0,0,0,1,0,15,16,0
+Karger,DE,Germany,2020,fully open,0,0,0,21,0,26,47,0
+Karger,DE,Germany,2020,hybrid,5,0,0,77,0,16,98,0.051
+Karger,DE,Germany,2021,fully open,5,0,0,89,0,6,100,0.05
+Karger,DE,Germany,2021,hybrid,37,0,0,106,0,1,144,0.2569
+Karger,DE,Germany,2022,fully open,18,0,0,57,0,2,77,0.2338
+Karger,DE,Germany,2022,hybrid,72,0,0,35,0,0,107,0.6729
+Karger,DE,Germany,2023,fully open,8,0,0,66,0,1,75,0.1067
+Karger,DE,Germany,2023,hybrid,62,0,0,42,0,0,104,0.5962
+Karger,DE,Germany,2024,fully open,19,0,0,56,0,0,75,0.2533
+Karger,DE,Germany,2024,hybrid,69,0,0,39,0,0,108,0.6389
+Karger,DE,Germany,2025,fully open,20,0,0,43,0,0,63,0.3175
+Karger,DE,Germany,2025,hybrid,65,0,0,46,0,0,111,0.5856
+Karger,DK,Denmark,2019,fully open,0,0,0,5,0,2,7,0
+Karger,DK,Denmark,2019,hybrid,0,0,0,1,0,2,3,0
+Karger,DK,Denmark,2020,fully open,0,0,0,7,0,2,9,0
+Karger,DK,Denmark,2020,hybrid,0,0,0,2,0,0,2,0
+Karger,DK,Denmark,2021,fully open,1,0,0,25,0,0,26,0.0385
+Karger,DK,Denmark,2021,hybrid,1,0,0,4,0,0,5,0.2
+Karger,DK,Denmark,2022,fully open,1,0,0,12,0,0,13,0.0769
+Karger,DK,Denmark,2022,hybrid,1,0,0,5,0,0,6,0.1667
+Karger,DK,Denmark,2023,fully open,0,0,0,12,0,0,12,0
+Karger,DK,Denmark,2023,hybrid,1,0,0,10,0,0,11,0.0909
+Karger,DK,Denmark,2024,fully open,0,0,0,5,0,0,5,0
+Karger,DK,Denmark,2024,hybrid,0,0,0,5,0,0,5,0
+Karger,DK,Denmark,2025,fully open,0,0,0,11,0,0,11,0
+Karger,DK,Denmark,2025,hybrid,4,0,0,4,0,0,8,0.5
+Karger,DZ,Algeria,2021,fully open,0,0,0,1,0,0,1,0
+Karger,DZ,Algeria,2023,hybrid,1,0,0,0,0,0,1,1
+Karger,DZ,Algeria,2024,hybrid,0,0,0,1,0,0,1,0
+Karger,EC,Ecuador,2024,fully open,0,0,0,1,0,0,1,0
+Karger,EE,Estonia,2023,fully open,0,0,0,1,0,0,1,0
+Karger,EE,Estonia,2025,fully open,0,0,0,2,0,0,2,0
+Karger,EG,Egypt,2019,fully open,0,0,0,0,0,8,8,0
+Karger,EG,Egypt,2020,fully open,0,0,0,5,0,6,11,0
+Karger,EG,Egypt,2021,fully open,0,0,0,6,0,5,11,0
+Karger,EG,Egypt,2022,fully open,1,0,0,6,0,10,17,0.0588
+Karger,EG,Egypt,2023,fully open,0,0,0,4,0,4,8,0
+Karger,EG,Egypt,2023,hybrid,0,0,0,1,0,0,1,0
+Karger,EG,Egypt,2024,fully open,1,0,0,5,0,0,6,0.1667
+Karger,EG,Egypt,2024,hybrid,3,0,0,1,0,0,4,0.75
+Karger,EG,Egypt,2025,fully open,3,0,0,4,0,4,11,0.2727
+Karger,EG,Egypt,2025,hybrid,1,0,0,1,0,0,2,0.5
+Karger,ES,Spain,2019,fully open,0,0,0,4,0,7,11,0
+Karger,ES,Spain,2019,hybrid,0,0,0,0,0,4,4,0
+Karger,ES,Spain,2020,fully open,0,0,0,13,0,13,26,0
+Karger,ES,Spain,2020,hybrid,0,0,0,2,0,6,8,0
+Karger,ES,Spain,2021,fully open,0,0,0,27,0,2,29,0
+Karger,ES,Spain,2021,hybrid,4,0,0,12,0,0,16,0.25
+Karger,ES,Spain,2022,fully open,1,0,0,21,0,1,23,0.0435
+Karger,ES,Spain,2022,hybrid,2,0,0,6,0,0,8,0.25
+Karger,ES,Spain,2023,fully open,0,0,0,13,0,1,14,0
+Karger,ES,Spain,2023,hybrid,4,0,0,8,0,0,12,0.3333
+Karger,ES,Spain,2024,fully open,4,0,0,22,0,1,27,0.1481
+Karger,ES,Spain,2024,hybrid,11,0,0,10,0,0,21,0.5238
+Karger,ES,Spain,2025,fully open,1,0,0,23,0,0,24,0.0417
+Karger,ES,Spain,2025,hybrid,8,0,0,9,0,0,17,0.4706
+Karger,ET,Ethiopia,2021,fully open,0,0,0,2,0,0,2,0
+Karger,ET,Ethiopia,2022,fully open,0,0,0,1,0,0,1,0
+Karger,ET,Ethiopia,2022,hybrid,1,0,0,0,0,0,1,1
+Karger,ET,Ethiopia,2023,fully open,0,0,0,1,0,0,1,0
+Karger,ET,Ethiopia,2023,hybrid,0,0,0,1,0,0,1,0
+Karger,ET,Ethiopia,2024,hybrid,0,0,0,1,0,0,1,0
+Karger,ET,Ethiopia,2025,fully open,0,0,0,1,0,0,1,0
+Karger,FI,Finland,2019,fully open,0,0,0,0,0,3,3,0
+Karger,FI,Finland,2020,fully open,0,0,0,0,0,2,2,0
+Karger,FI,Finland,2020,hybrid,0,0,0,0,0,1,1,0
+Karger,FI,Finland,2021,fully open,0,0,0,6,0,0,6,0
+Karger,FI,Finland,2021,hybrid,0,0,0,2,0,0,2,0
+Karger,FI,Finland,2022,fully open,0,0,0,4,0,0,4,0
+Karger,FI,Finland,2022,hybrid,0,0,0,4,0,0,4,0
+Karger,FI,Finland,2023,fully open,0,0,0,4,0,0,4,0
+Karger,FI,Finland,2023,hybrid,3,0,0,3,0,0,6,0.5
+Karger,FI,Finland,2024,fully open,1,0,0,1,0,0,2,0.5
+Karger,FI,Finland,2024,hybrid,3,0,0,10,0,0,13,0.2308
+Karger,FI,Finland,2025,fully open,0,0,0,1,0,0,1,0
+Karger,FI,Finland,2025,hybrid,3,0,0,10,0,0,13,0.2308
+Karger,FR,France,2019,fully open,0,0,0,3,0,3,6,0
+Karger,FR,France,2019,hybrid,0,0,0,0,0,6,6,0
+Karger,FR,France,2020,fully open,0,0,0,3,0,8,11,0
+Karger,FR,France,2020,hybrid,0,0,0,3,0,4,7,0
+Karger,FR,France,2021,fully open,0,0,0,22,0,0,22,0
+Karger,FR,France,2021,hybrid,6,0,0,6,0,0,12,0.5
+Karger,FR,France,2022,fully open,0,0,0,17,0,0,17,0
+Karger,FR,France,2022,hybrid,3,0,0,3,0,0,6,0.5
+Karger,FR,France,2023,fully open,0,0,0,15,0,0,15,0
+Karger,FR,France,2023,hybrid,5,0,0,7,0,0,12,0.4167
+Karger,FR,France,2024,fully open,0,0,0,12,0,1,13,0
+Karger,FR,France,2024,hybrid,5,0,0,7,0,0,12,0.4167
+Karger,FR,France,2025,fully open,1,0,0,26,0,0,27,0.037
+Karger,FR,France,2025,hybrid,11,0,0,15,0,0,26,0.4231
+Karger,GB,United Kingdom,2019,fully open,0,0,0,12,0,9,21,0
+Karger,GB,United Kingdom,2019,hybrid,14,0,0,0,0,8,22,0.6364
+Karger,GB,United Kingdom,2020,fully open,1,0,0,11,0,19,31,0.0323
+Karger,GB,United Kingdom,2020,hybrid,10,0,0,7,0,9,26,0.3846
+Karger,GB,United Kingdom,2021,fully open,3,0,0,41,0,8,52,0.0577
+Karger,GB,United Kingdom,2021,hybrid,15,0,0,35,0,0,50,0.3
+Karger,GB,United Kingdom,2022,fully open,5,0,0,27,0,5,37,0.1351
+Karger,GB,United Kingdom,2022,hybrid,12,0,0,33,0,0,45,0.2667
+Karger,GB,United Kingdom,2023,fully open,3,0,0,21,0,4,28,0.1071
+Karger,GB,United Kingdom,2023,hybrid,24,0,0,31,0,0,55,0.4364
+Karger,GB,United Kingdom,2024,fully open,19,0,0,20,0,3,42,0.4524
+Karger,GB,United Kingdom,2024,hybrid,31,0,0,18,0,0,49,0.6327
+Karger,GB,United Kingdom,2025,fully open,9,0,0,26,0,1,36,0.25
+Karger,GB,United Kingdom,2025,hybrid,37,0,0,22,0,0,59,0.6271
+Karger,GD,Grenada,2024,fully open,0,0,0,1,0,0,1,0
+Karger,GE,Georgia,2023,fully open,0,0,0,1,0,0,1,0
+Karger,GF,French Guiana,2022,hybrid,1,0,0,0,0,0,1,1
+Karger,GH,Ghana,2020,hybrid,1,0,0,0,0,0,1,1
+Karger,GH,Ghana,2023,fully open,0,0,0,1,0,0,1,0
+Karger,GH,Ghana,2024,fully open,0,0,0,1,0,0,1,0
+Karger,GP,Guadeloupe,2025,fully open,0,0,0,1,0,0,1,0
+Karger,GR,Greece,2019,fully open,0,0,0,3,0,3,6,0
+Karger,GR,Greece,2019,hybrid,1,0,0,0,0,0,1,1
+Karger,GR,Greece,2020,fully open,0,0,0,5,0,4,9,0
+Karger,GR,Greece,2021,fully open,1,0,0,11,0,3,15,0.0667
+Karger,GR,Greece,2021,hybrid,0,0,0,3,0,0,3,0
+Karger,GR,Greece,2022,fully open,0,0,0,11,0,0,11,0
+Karger,GR,Greece,2022,hybrid,1,0,0,0,0,0,1,1
+Karger,GR,Greece,2023,fully open,0,0,0,8,0,0,8,0
+Karger,GR,Greece,2024,fully open,0,0,0,6,0,0,6,0
+Karger,GR,Greece,2024,hybrid,2,0,0,0,0,0,2,1
+Karger,GR,Greece,2025,fully open,0,0,0,5,0,0,5,0
+Karger,GR,Greece,2025,hybrid,0,0,0,3,0,0,3,0
+Karger,HK,Hong Kong SAR China,2019,fully open,0,0,0,0,0,3,3,0
+Karger,HK,Hong Kong SAR China,2020,fully open,0,0,0,0,0,3,3,0
+Karger,HK,Hong Kong SAR China,2021,fully open,0,0,0,8,0,0,8,0
+Karger,HK,Hong Kong SAR China,2021,hybrid,1,0,0,7,0,0,8,0.125
+Karger,HK,Hong Kong SAR China,2022,fully open,0,0,0,6,0,0,6,0
+Karger,HK,Hong Kong SAR China,2022,hybrid,0,0,0,2,0,0,2,0
+Karger,HK,Hong Kong SAR China,2023,fully open,0,0,0,11,0,0,11,0
+Karger,HK,Hong Kong SAR China,2023,hybrid,0,0,0,15,0,0,15,0
+Karger,HK,Hong Kong SAR China,2024,fully open,0,0,0,3,0,0,3,0
+Karger,HK,Hong Kong SAR China,2024,hybrid,0,0,0,6,0,0,6,0
+Karger,HK,Hong Kong SAR China,2025,fully open,0,0,0,9,0,0,9,0
+Karger,HK,Hong Kong SAR China,2025,hybrid,0,0,0,15,0,0,15,0
+Karger,HN,Honduras,2024,fully open,0,0,0,1,0,0,1,0
+Karger,HR,Croatia,2019,fully open,0,0,0,0,0,1,1,0
+Karger,HR,Croatia,2020,fully open,0,0,0,3,0,0,3,0
+Karger,HR,Croatia,2021,fully open,0,0,0,1,0,0,1,0
+Karger,HR,Croatia,2022,fully open,0,0,0,2,0,0,2,0
+Karger,HR,Croatia,2023,fully open,0,0,0,2,0,0,2,0
+Karger,HR,Croatia,2023,hybrid,1,0,0,0,0,0,1,1
+Karger,HR,Croatia,2024,fully open,1,0,0,5,0,0,6,0.1667
+Karger,HR,Croatia,2025,fully open,0,0,0,2,0,0,2,0
+Karger,HU,Hungary,2019,fully open,0,0,0,1,0,3,4,0
+Karger,HU,Hungary,2020,fully open,0,0,0,2,0,0,2,0
+Karger,HU,Hungary,2021,fully open,0,0,0,2,0,0,2,0
+Karger,HU,Hungary,2021,hybrid,0,0,0,8,0,0,8,0
+Karger,HU,Hungary,2022,fully open,0,0,0,5,0,0,5,0
+Karger,HU,Hungary,2022,hybrid,1,0,0,3,0,0,4,0.25
+Karger,HU,Hungary,2023,fully open,0,0,0,3,0,0,3,0
+Karger,HU,Hungary,2023,hybrid,1,0,0,3,0,0,4,0.25
+Karger,HU,Hungary,2024,fully open,0,0,0,4,0,0,4,0
+Karger,HU,Hungary,2024,hybrid,1,0,0,3,0,0,4,0.25
+Karger,HU,Hungary,2025,fully open,0,0,0,1,0,0,1,0
+Karger,HU,Hungary,2025,hybrid,0,0,0,4,0,0,4,0
+Karger,ID,Indonesia,2019,fully open,0,0,0,5,0,0,5,0
+Karger,ID,Indonesia,2020,fully open,0,0,0,8,0,0,8,0
+Karger,ID,Indonesia,2020,hybrid,0,0,0,0,0,1,1,0
+Karger,ID,Indonesia,2021,fully open,0,0,0,11,0,0,11,0
+Karger,ID,Indonesia,2021,hybrid,2,0,0,2,0,0,4,0.5
+Karger,ID,Indonesia,2022,fully open,0,0,0,13,0,0,13,0
+Karger,ID,Indonesia,2023,fully open,0,0,0,6,0,1,7,0
+Karger,ID,Indonesia,2023,hybrid,1,0,0,1,0,0,2,0.5
+Karger,ID,Indonesia,2024,fully open,2,0,0,5,0,1,8,0.25
+Karger,ID,Indonesia,2024,hybrid,3,0,0,0,0,0,3,1
+Karger,ID,Indonesia,2025,fully open,1,0,0,4,0,0,5,0.2
+Karger,ID,Indonesia,2025,hybrid,1,0,0,3,0,0,4,0.25
+Karger,IE,Ireland,2019,fully open,0,0,0,0,0,3,3,0
+Karger,IE,Ireland,2020,fully open,0,0,0,3,0,2,5,0
+Karger,IE,Ireland,2021,fully open,0,0,0,6,0,1,7,0
+Karger,IE,Ireland,2021,hybrid,0,0,0,1,0,0,1,0
+Karger,IE,Ireland,2022,fully open,1,0,0,4,0,2,7,0.1429
+Karger,IE,Ireland,2022,hybrid,0,0,0,1,0,0,1,0
+Karger,IE,Ireland,2023,fully open,0,0,0,6,0,1,7,0
+Karger,IE,Ireland,2023,hybrid,3,0,0,0,0,0,3,1
+Karger,IE,Ireland,2024,fully open,0,0,0,5,0,1,6,0
+Karger,IE,Ireland,2024,hybrid,0,0,0,1,0,0,1,0
+Karger,IE,Ireland,2025,fully open,0,0,0,4,0,0,4,0
+Karger,IE,Ireland,2025,hybrid,0,0,0,1,0,0,1,0
+Karger,IL,Israel,2019,fully open,0,0,0,5,0,6,11,0
+Karger,IL,Israel,2019,hybrid,1,0,0,0,0,1,2,0.5
+Karger,IL,Israel,2020,fully open,0,0,0,9,0,8,17,0
+Karger,IL,Israel,2020,hybrid,0,0,0,1,0,0,1,0
+Karger,IL,Israel,2021,fully open,0,0,0,21,0,2,23,0
+Karger,IL,Israel,2021,hybrid,3,0,0,20,0,0,23,0.1304
+Karger,IL,Israel,2022,fully open,1,0,0,15,0,1,17,0.0588
+Karger,IL,Israel,2022,hybrid,2,0,0,33,0,0,35,0.0571
+Karger,IL,Israel,2023,fully open,0,0,0,16,0,2,18,0
+Karger,IL,Israel,2023,hybrid,3,0,0,32,0,0,35,0.0857
+Karger,IL,Israel,2024,fully open,0,0,0,16,0,0,16,0
+Karger,IL,Israel,2024,hybrid,5,0,0,28,0,0,33,0.1515
+Karger,IL,Israel,2025,fully open,0,0,0,17,0,1,18,0
+Karger,IL,Israel,2025,hybrid,5,0,0,46,0,0,51,0.098
+Karger,IN,India,2019,fully open,0,0,0,10,0,10,20,0
+Karger,IN,India,2019,hybrid,0,0,0,0,0,7,7,0
+Karger,IN,India,2020,fully open,0,0,0,14,0,9,23,0
+Karger,IN,India,2020,hybrid,0,0,0,0,0,1,1,0
+Karger,IN,India,2021,fully open,0,0,0,33,0,10,43,0
+Karger,IN,India,2021,hybrid,1,0,0,0,0,0,1,1
+Karger,IN,India,2022,fully open,0,0,0,16,0,6,22,0
+Karger,IN,India,2022,hybrid,1,0,0,3,0,0,4,0.25
+Karger,IN,India,2023,fully open,2,0,0,15,0,5,22,0.0909
+Karger,IN,India,2023,hybrid,1,0,0,1,0,0,2,0.5
+Karger,IN,India,2024,fully open,0,0,0,19,0,0,19,0
+Karger,IN,India,2024,hybrid,0,0,0,14,0,0,14,0
+Karger,IN,India,2025,fully open,5,0,0,34,0,0,39,0.1282
+Karger,IN,India,2025,hybrid,2,0,0,9,0,0,11,0.1818
+Karger,IQ,Iraq,2019,hybrid,0,0,0,0,0,2,2,0
+Karger,IQ,Iraq,2020,fully open,0,0,0,0,0,1,1,0
+Karger,IQ,Iraq,2021,fully open,0,0,0,2,0,0,2,0
+Karger,IQ,Iraq,2022,fully open,0,0,0,1,0,0,1,0
+Karger,IQ,Iraq,2023,fully open,0,0,0,1,0,0,1,0
+Karger,IQ,Iraq,2024,fully open,0,0,0,3,0,0,3,0
+Karger,IQ,Iraq,2025,fully open,1,0,0,0,0,0,1,1
+Karger,IR,Iran,2019,fully open,0,0,0,1,0,8,9,0
+Karger,IR,Iran,2019,hybrid,0,0,0,0,0,3,3,0
+Karger,IR,Iran,2020,fully open,0,0,0,8,0,8,16,0
+Karger,IR,Iran,2021,fully open,0,0,0,24,0,6,30,0
+Karger,IR,Iran,2022,fully open,0,0,0,23,0,1,24,0
+Karger,IR,Iran,2022,hybrid,1,0,0,1,0,0,2,0.5
+Karger,IR,Iran,2023,fully open,0,0,0,26,0,0,26,0
+Karger,IR,Iran,2023,hybrid,4,0,0,0,0,0,4,1
+Karger,IR,Iran,2024,fully open,0,0,0,20,0,1,21,0
+Karger,IR,Iran,2024,hybrid,0,0,0,1,0,0,1,0
+Karger,IR,Iran,2025,fully open,3,0,0,21,0,0,24,0.125
+Karger,IR,Iran,2025,hybrid,2,0,0,1,0,0,3,0.6667
+Karger,IS,Iceland,2022,fully open,0,0,0,1,0,0,1,0
+Karger,IS,Iceland,2022,hybrid,1,0,0,0,0,0,1,1
+Karger,IS,Iceland,2023,hybrid,0,0,0,2,0,0,2,0
+Karger,IS,Iceland,2024,hybrid,0,0,0,1,0,0,1,0
+Karger,IS,Iceland,2025,hybrid,0,0,0,2,0,0,2,0
+Karger,IT,Italy,2019,fully open,0,0,0,24,0,17,41,0
+Karger,IT,Italy,2019,hybrid,0,0,0,0,0,7,7,0
+Karger,IT,Italy,2020,fully open,0,0,0,32,0,20,52,0
+Karger,IT,Italy,2020,hybrid,2,0,0,3,0,4,9,0.2222
+Karger,IT,Italy,2021,fully open,1,0,0,60,0,11,72,0.0139
+Karger,IT,Italy,2021,hybrid,4,0,0,11,0,0,15,0.2667
+Karger,IT,Italy,2022,fully open,1,0,0,52,0,9,62,0.0161
+Karger,IT,Italy,2022,hybrid,1,0,0,16,0,0,17,0.0588
+Karger,IT,Italy,2023,fully open,1,0,0,31,0,3,35,0.0286
+Karger,IT,Italy,2023,hybrid,3,0,0,19,0,0,22,0.1364
+Karger,IT,Italy,2024,fully open,0,0,0,61,0,1,62,0
+Karger,IT,Italy,2024,hybrid,9,0,0,21,0,0,30,0.3
+Karger,IT,Italy,2025,fully open,1,0,0,36,0,2,39,0.0256
+Karger,IT,Italy,2025,hybrid,10,0,0,15,0,0,25,0.4
+Karger,JM,Jamaica,2023,fully open,0,0,0,1,0,0,1,0
+Karger,JO,Jordan,2019,fully open,0,0,0,1,0,1,2,0
+Karger,JO,Jordan,2020,fully open,0,0,0,2,0,0,2,0
+Karger,JO,Jordan,2021,fully open,0,0,0,2,0,1,3,0
+Karger,JO,Jordan,2022,fully open,0,0,0,4,0,0,4,0
+Karger,JO,Jordan,2023,fully open,0,0,0,2,0,0,2,0
+Karger,JO,Jordan,2024,fully open,0,0,0,4,0,0,4,0
+Karger,JO,Jordan,2025,fully open,2,0,0,2,0,0,4,0.5
+Karger,JO,Jordan,2025,hybrid,0,0,0,2,0,0,2,0
+Karger,JP,Japan,2019,fully open,0,0,0,143,0,47,190,0
+Karger,JP,Japan,2019,hybrid,4,0,0,1,0,19,24,0.1667
+Karger,JP,Japan,2020,fully open,0,0,0,163,0,53,216,0
+Karger,JP,Japan,2020,hybrid,2,0,0,28,0,28,58,0.0345
+Karger,JP,Japan,2021,fully open,0,0,0,293,0,13,306,0
+Karger,JP,Japan,2021,hybrid,3,0,0,77,0,2,82,0.0366
+Karger,JP,Japan,2022,fully open,0,0,0,223,0,4,227,0
+Karger,JP,Japan,2022,hybrid,8,0,0,63,0,0,71,0.1127
+Karger,JP,Japan,2023,fully open,3,0,0,173,0,7,183,0.0164
+Karger,JP,Japan,2023,hybrid,15,0,0,64,0,0,79,0.1899
+Karger,JP,Japan,2024,fully open,0,0,0,167,0,0,167,0
+Karger,JP,Japan,2024,hybrid,13,0,0,47,0,0,60,0.2167
+Karger,JP,Japan,2025,fully open,0,0,0,163,0,4,167,0
+Karger,JP,Japan,2025,hybrid,8,0,0,74,0,0,82,0.0976
+Karger,KE,Kenya,2019,fully open,0,0,0,1,0,0,1,0
+Karger,KE,Kenya,2020,fully open,0,0,0,0,0,1,1,0
+Karger,KE,Kenya,2024,fully open,0,0,0,1,0,0,1,0
+Karger,KE,Kenya,2024,hybrid,1,0,0,1,0,0,2,0.5
+Karger,KE,Kenya,2025,fully open,0,0,0,1,0,0,1,0
+Karger,KE,Kenya,2025,hybrid,0,0,0,1,0,0,1,0
+Karger,KR,South Korea,2019,fully open,0,0,0,9,0,11,20,0
+Karger,KR,South Korea,2019,hybrid,0,0,0,0,0,2,2,0
+Karger,KR,South Korea,2020,fully open,0,0,0,19,0,14,33,0
+Karger,KR,South Korea,2020,hybrid,2,0,0,5,0,8,15,0.1333
+Karger,KR,South Korea,2021,fully open,0,0,0,27,0,4,31,0
+Karger,KR,South Korea,2021,hybrid,0,0,0,25,0,0,25,0
+Karger,KR,South Korea,2022,fully open,0,0,0,22,0,0,22,0
+Karger,KR,South Korea,2022,hybrid,2,0,0,22,0,0,24,0.0833
+Karger,KR,South Korea,2023,fully open,0,0,0,27,0,0,27,0
+Karger,KR,South Korea,2023,hybrid,3,0,0,18,0,0,21,0.1429
+Karger,KR,South Korea,2024,fully open,0,0,0,36,0,0,36,0
+Karger,KR,South Korea,2024,hybrid,7,0,0,35,0,0,42,0.1667
+Karger,KR,South Korea,2025,fully open,0,0,0,24,0,0,24,0
+Karger,KR,South Korea,2025,hybrid,0,0,0,32,0,0,32,0
+Karger,KW,Kuwait,2019,fully open,0,0,0,20,0,0,20,0
+Karger,KW,Kuwait,2020,fully open,0,0,0,10,0,0,10,0
+Karger,KW,Kuwait,2021,fully open,0,0,0,12,0,1,13,0
+Karger,KW,Kuwait,2022,fully open,0,0,0,20,0,0,20,0
+Karger,KW,Kuwait,2023,fully open,0,0,0,11,0,0,11,0
+Karger,KW,Kuwait,2024,fully open,0,0,0,16,0,0,16,0
+Karger,KW,Kuwait,2024,hybrid,0,0,0,1,0,0,1,0
+Karger,KW,Kuwait,2025,fully open,0,0,0,8,0,0,8,0
+Karger,KZ,Kazakhstan,2021,fully open,0,0,0,1,0,1,2,0
+Karger,KZ,Kazakhstan,2022,fully open,0,0,0,1,0,0,1,0
+Karger,KZ,Kazakhstan,2023,fully open,0,0,0,0,0,1,1,0
+Karger,KZ,Kazakhstan,2024,hybrid,0,0,0,1,0,0,1,0
+Karger,KZ,Kazakhstan,2025,fully open,0,0,0,1,0,0,1,0
+Karger,LB,Lebanon,2019,fully open,0,0,0,6,0,0,6,0
+Karger,LB,Lebanon,2019,hybrid,0,0,0,0,0,1,1,0
+Karger,LB,Lebanon,2020,fully open,0,0,0,6,0,0,6,0
+Karger,LB,Lebanon,2020,hybrid,0,0,0,0,0,1,1,0
+Karger,LB,Lebanon,2021,fully open,0,0,0,10,0,1,11,0
+Karger,LB,Lebanon,2022,fully open,0,0,0,5,0,0,5,0
+Karger,LB,Lebanon,2023,fully open,0,0,0,1,0,0,1,0
+Karger,LB,Lebanon,2023,hybrid,1,0,0,0,0,0,1,1
+Karger,LB,Lebanon,2024,fully open,0,0,0,4,0,0,4,0
+Karger,LB,Lebanon,2025,fully open,0,0,0,4,0,0,4,0
+Karger,LI,Liechtenstein,2022,fully open,0,0,0,2,0,0,2,0
+Karger,LI,Liechtenstein,2024,fully open,0,0,0,2,0,0,2,0
+Karger,LK,Sri Lanka,2020,hybrid,0,0,0,0,0,1,1,0
+Karger,LK,Sri Lanka,2021,fully open,0,0,0,1,0,0,1,0
+Karger,LK,Sri Lanka,2022,fully open,0,0,0,1,0,0,1,0
+Karger,LK,Sri Lanka,2023,fully open,0,0,0,1,0,0,1,0
+Karger,LK,Sri Lanka,2023,hybrid,0,0,0,1,0,0,1,0
+Karger,LK,Sri Lanka,2024,fully open,0,0,0,1,0,0,1,0
+Karger,LK,Sri Lanka,2024,hybrid,0,0,0,1,0,0,1,0
+Karger,LK,Sri Lanka,2025,hybrid,0,0,0,1,0,0,1,0
+Karger,LT,Lithuania,2021,fully open,0,0,0,2,0,1,3,0
+Karger,LT,Lithuania,2021,hybrid,0,0,0,2,0,0,2,0
+Karger,LT,Lithuania,2025,fully open,0,0,0,2,0,0,2,0
+Karger,LU,Luxembourg,2021,fully open,0,0,0,1,0,0,1,0
+Karger,LU,Luxembourg,2024,fully open,0,0,0,2,0,0,2,0
+Karger,LV,Latvia,2019,fully open,0,0,0,2,0,0,2,0
+Karger,LV,Latvia,2020,fully open,0,0,0,3,0,0,3,0
+Karger,LV,Latvia,2021,fully open,0,0,0,1,0,0,1,0
+Karger,LV,Latvia,2022,fully open,0,0,0,1,0,0,1,0
+Karger,LV,Latvia,2023,fully open,0,0,0,2,0,0,2,0
+Karger,LV,Latvia,2024,fully open,0,0,0,1,0,0,1,0
+Karger,LV,Latvia,2025,hybrid,0,0,0,1,0,0,1,0
+Karger,LY,Libya,2025,hybrid,0,0,0,1,0,0,1,0
+Karger,MA,Morocco,2020,fully open,0,0,0,1,0,0,1,0
+Karger,MA,Morocco,2021,fully open,0,0,0,5,0,0,5,0
+Karger,MA,Morocco,2022,fully open,0,0,0,3,0,0,3,0
+Karger,MA,Morocco,2023,fully open,0,0,0,1,0,1,2,0
+Karger,MA,Morocco,2024,fully open,0,0,0,3,0,0,3,0
+Karger,MA,Morocco,2025,fully open,0,0,0,2,0,0,2,0
+Karger,MA,Morocco,2025,hybrid,1,0,0,0,0,0,1,1
+Karger,MK,North Macedonia,2025,fully open,1,0,0,0,0,0,1,1
+Karger,ML,Mali,2023,hybrid,1,0,0,0,0,0,1,1
+Karger,MM,Myanmar (Burma),2022,hybrid,0,0,0,1,0,0,1,0
+Karger,MN,Mongolia,2023,fully open,0,0,0,1,0,0,1,0
+Karger,MO,Macao SAR China,2025,fully open,0,0,0,2,0,0,2,0
+Karger,MQ,Martinique,2019,fully open,0,0,0,1,0,0,1,0
+Karger,MQ,Martinique,2025,fully open,0,0,0,1,0,0,1,0
+Karger,MT,Malta,2019,fully open,0,0,0,0,0,1,1,0
+Karger,MT,Malta,2020,fully open,0,0,0,0,0,1,1,0
+Karger,MT,Malta,2021,fully open,0,0,0,3,0,0,3,0
+Karger,MT,Malta,2022,fully open,0,0,0,1,0,0,1,0
+Karger,MT,Malta,2023,fully open,0,0,0,2,0,0,2,0
+Karger,MT,Malta,2025,fully open,0,0,0,1,0,0,1,0
+Karger,MX,Mexico,2019,fully open,0,0,0,5,0,2,7,0
+Karger,MX,Mexico,2019,hybrid,0,0,0,0,0,1,1,0
+Karger,MX,Mexico,2020,fully open,0,0,0,10,0,2,12,0
+Karger,MX,Mexico,2021,fully open,0,0,0,15,0,1,16,0
+Karger,MX,Mexico,2022,fully open,0,0,0,8,0,0,8,0
+Karger,MX,Mexico,2023,fully open,0,0,0,16,0,0,16,0
+Karger,MX,Mexico,2023,hybrid,3,0,0,0,0,0,3,1
+Karger,MX,Mexico,2024,fully open,0,0,0,7,0,0,7,0
+Karger,MX,Mexico,2024,hybrid,1,0,0,4,0,0,5,0.2
+Karger,MX,Mexico,2025,fully open,0,0,0,9,0,0,9,0
+Karger,MX,Mexico,2025,hybrid,2,0,0,4,0,0,6,0.3333
+Karger,MY,Malaysia,2019,fully open,0,0,0,0,0,2,2,0
+Karger,MY,Malaysia,2019,hybrid,0,0,0,0,0,2,2,0
+Karger,MY,Malaysia,2020,fully open,0,0,0,5,0,1,6,0
+Karger,MY,Malaysia,2021,fully open,0,0,0,4,0,0,4,0
+Karger,MY,Malaysia,2022,fully open,0,0,0,9,0,0,9,0
+Karger,MY,Malaysia,2022,hybrid,0,0,0,2,0,0,2,0
+Karger,MY,Malaysia,2023,fully open,0,0,0,2,0,0,2,0
+Karger,MY,Malaysia,2023,hybrid,0,0,0,2,0,0,2,0
+Karger,MY,Malaysia,2024,fully open,0,0,0,3,0,0,3,0
+Karger,MY,Malaysia,2025,fully open,1,0,0,6,0,0,7,0.1429
+Karger,MY,Malaysia,2025,hybrid,1,0,0,2,0,0,3,0.3333
+Karger,MZ,Mozambique,2020,fully open,0,0,0,0,0,1,1,0
+Karger,NG,Nigeria,2019,fully open,0,0,0,0,0,1,1,0
+Karger,NG,Nigeria,2019,hybrid,0,0,0,0,0,6,6,0
+Karger,NG,Nigeria,2020,fully open,0,0,0,1,0,5,6,0
+Karger,NG,Nigeria,2021,fully open,0,0,0,2,0,0,2,0
+Karger,NG,Nigeria,2022,fully open,0,0,0,3,0,0,3,0
+Karger,NG,Nigeria,2023,fully open,0,0,0,2,0,0,2,0
+Karger,NG,Nigeria,2025,fully open,0,0,0,2,0,0,2,0
+Karger,NG,Nigeria,2025,hybrid,0,0,0,1,0,0,1,0
+Karger,NL,Netherlands,2019,fully open,0,0,0,7,0,15,22,0
+Karger,NL,Netherlands,2019,hybrid,1,0,0,3,0,94,98,0.0102
+Karger,NL,Netherlands,2020,fully open,0,0,0,8,0,7,15,0
+Karger,NL,Netherlands,2020,hybrid,1,0,0,27,0,55,83,0.012
+Karger,NL,Netherlands,2021,fully open,1,0,0,21,0,3,25,0.04
+Karger,NL,Netherlands,2021,hybrid,2,0,0,90,0,0,92,0.0217
+Karger,NL,Netherlands,2022,fully open,0,0,0,25,0,0,25,0
+Karger,NL,Netherlands,2022,hybrid,9,0,0,61,0,1,71,0.1268
+Karger,NL,Netherlands,2023,fully open,12,0,0,12,0,0,24,0.5
+Karger,NL,Netherlands,2023,hybrid,65,0,0,12,0,0,77,0.8442
+Karger,NL,Netherlands,2024,fully open,18,0,0,4,0,0,22,0.8182
+Karger,NL,Netherlands,2024,hybrid,74,0,0,5,0,0,79,0.9367
+Karger,NL,Netherlands,2025,fully open,11,0,0,19,0,0,30,0.3667
+Karger,NL,Netherlands,2025,hybrid,59,0,0,10,0,0,69,0.8551
+Karger,NO,Norway,2019,fully open,0,0,0,0,0,5,5,0
+Karger,NO,Norway,2019,hybrid,1,0,0,0,0,2,3,0.3333
+Karger,NO,Norway,2020,fully open,0,0,0,4,0,4,8,0
+Karger,NO,Norway,2020,hybrid,0,0,0,3,0,4,7,0
+Karger,NO,Norway,2021,fully open,1,0,0,4,0,1,6,0.1667
+Karger,NO,Norway,2021,hybrid,3,0,0,11,0,0,14,0.2143
+Karger,NO,Norway,2022,fully open,0,0,0,5,0,1,6,0
+Karger,NO,Norway,2022,hybrid,3,0,0,12,0,0,15,0.2
+Karger,NO,Norway,2023,fully open,0,0,0,2,0,1,3,0
+Karger,NO,Norway,2023,hybrid,6,0,0,7,0,0,13,0.4615
+Karger,NO,Norway,2024,fully open,0,0,0,7,0,0,7,0
+Karger,NO,Norway,2024,hybrid,4,0,0,8,0,0,12,0.3333
+Karger,NO,Norway,2025,fully open,0,0,0,11,0,1,12,0
+Karger,NO,Norway,2025,hybrid,7,0,0,13,0,0,20,0.35
+Karger,NP,Nepal,2021,fully open,0,0,0,1,0,0,1,0
+Karger,NP,Nepal,2022,fully open,0,0,0,1,0,0,1,0
+Karger,NZ,New Zealand,2019,hybrid,0,0,0,0,0,1,1,0
+Karger,NZ,New Zealand,2020,fully open,0,0,0,3,0,3,6,0
+Karger,NZ,New Zealand,2021,fully open,0,0,0,5,0,0,5,0
+Karger,NZ,New Zealand,2021,hybrid,1,0,0,2,0,0,3,0.3333
+Karger,NZ,New Zealand,2022,fully open,0,0,0,1,0,0,1,0
+Karger,NZ,New Zealand,2022,hybrid,0,0,0,5,0,0,5,0
+Karger,NZ,New Zealand,2023,fully open,0,0,0,3,0,0,3,0
+Karger,NZ,New Zealand,2023,hybrid,1,0,0,2,0,0,3,0.3333
+Karger,NZ,New Zealand,2024,fully open,0,0,0,3,0,0,3,0
+Karger,NZ,New Zealand,2024,hybrid,0,0,0,7,0,0,7,0
+Karger,NZ,New Zealand,2025,fully open,0,0,0,2,0,0,2,0
+Karger,NZ,New Zealand,2025,hybrid,1,0,0,5,0,0,6,0.1667
+Karger,OM,Oman,2019,fully open,0,0,0,2,0,1,3,0
+Karger,OM,Oman,2020,fully open,0,0,0,1,0,1,2,0
+Karger,OM,Oman,2021,fully open,0,0,0,2,0,0,2,0
+Karger,OM,Oman,2023,fully open,0,0,0,2,0,0,2,0
+Karger,PA,Panama,2021,fully open,0,0,0,1,0,0,1,0
+Karger,PE,Peru,2019,fully open,0,0,0,1,0,0,1,0
+Karger,PE,Peru,2021,fully open,0,0,0,1,0,0,1,0
+Karger,PE,Peru,2022,fully open,0,0,0,1,0,0,1,0
+Karger,PE,Peru,2024,fully open,0,0,0,2,0,0,2,0
+Karger,PE,Peru,2025,hybrid,0,0,0,1,0,0,1,0
+Karger,PH,Philippines,2019,fully open,0,0,0,0,0,1,1,0
+Karger,PH,Philippines,2020,fully open,0,0,0,2,0,0,2,0
+Karger,PH,Philippines,2021,fully open,0,0,0,6,0,0,6,0
+Karger,PH,Philippines,2022,fully open,0,0,0,1,0,0,1,0
+Karger,PH,Philippines,2023,fully open,0,0,0,2,0,0,2,0
+Karger,PH,Philippines,2023,hybrid,1,0,0,0,0,0,1,1
+Karger,PH,Philippines,2024,fully open,0,0,0,3,0,0,3,0
+Karger,PH,Philippines,2025,fully open,0,0,0,5,0,0,5,0
+Karger,PH,Philippines,2025,hybrid,1,0,0,0,0,0,1,1
+Karger,PK,Pakistan,2021,fully open,0,0,0,3,0,0,3,0
+Karger,PK,Pakistan,2021,hybrid,1,0,0,0,0,0,1,1
+Karger,PK,Pakistan,2022,fully open,0,0,0,2,0,0,2,0
+Karger,PK,Pakistan,2022,hybrid,1,0,0,1,0,0,2,0.5
+Karger,PK,Pakistan,2023,fully open,1,0,0,2,0,0,3,0.3333
+Karger,PK,Pakistan,2023,hybrid,0,0,0,1,0,0,1,0
+Karger,PK,Pakistan,2024,fully open,0,0,0,3,0,0,3,0
+Karger,PK,Pakistan,2024,hybrid,0,0,0,4,0,0,4,0
+Karger,PK,Pakistan,2025,fully open,0,0,0,7,0,0,7,0
+Karger,PK,Pakistan,2025,hybrid,2,0,0,3,0,0,5,0.4
+Karger,PL,Poland,2019,fully open,0,0,0,9,0,10,19,0
+Karger,PL,Poland,2019,hybrid,0,0,0,0,0,2,2,0
+Karger,PL,Poland,2020,fully open,0,0,0,2,0,9,11,0
+Karger,PL,Poland,2020,hybrid,0,0,0,2,0,0,2,0
+Karger,PL,Poland,2021,fully open,0,0,0,17,0,0,17,0
+Karger,PL,Poland,2022,fully open,0,0,0,5,0,0,5,0
+Karger,PL,Poland,2022,hybrid,1,0,0,2,0,0,3,0.3333
+Karger,PL,Poland,2023,fully open,0,0,0,8,0,0,8,0
+Karger,PL,Poland,2023,hybrid,0,0,0,6,0,0,6,0
+Karger,PL,Poland,2024,fully open,0,0,0,5,0,0,5,0
+Karger,PL,Poland,2024,hybrid,2,0,0,2,0,0,4,0.5
+Karger,PL,Poland,2025,fully open,0,0,0,8,0,0,8,0
+Karger,PL,Poland,2025,hybrid,1,0,0,3,0,0,4,0.25
+Karger,PR,Puerto Rico,2021,fully open,0,0,0,1,0,0,1,0
+Karger,PR,Puerto Rico,2025,fully open,0,0,0,1,0,0,1,0
+Karger,PS,Palestinian Territories,2019,fully open,0,0,0,0,0,1,1,0
+Karger,PS,Palestinian Territories,2021,fully open,0,0,0,1,0,0,1,0
+Karger,PS,Palestinian Territories,2023,fully open,0,0,0,1,0,0,1,0
+Karger,PS,Palestinian Territories,2025,fully open,0,0,0,1,0,0,1,0
+Karger,PT,Portugal,2019,fully open,0,0,0,4,0,81,85,0
+Karger,PT,Portugal,2019,hybrid,0,0,0,0,0,1,1,0
+Karger,PT,Portugal,2020,fully open,0,0,0,23,0,79,102,0
+Karger,PT,Portugal,2020,hybrid,1,0,0,1,0,0,2,0.5
+Karger,PT,Portugal,2021,fully open,0,0,0,115,0,5,120,0
+Karger,PT,Portugal,2021,hybrid,1,0,0,5,0,0,6,0.1667
+Karger,PT,Portugal,2022,fully open,2,0,0,90,0,0,92,0.0217
+Karger,PT,Portugal,2022,hybrid,0,0,0,1,0,0,1,0
+Karger,PT,Portugal,2023,fully open,1,0,0,78,0,1,80,0.0125
+Karger,PT,Portugal,2023,hybrid,2,0,0,3,0,0,5,0.4
+Karger,PT,Portugal,2024,fully open,2,0,0,83,0,0,85,0.0235
+Karger,PT,Portugal,2024,hybrid,6,0,0,0,0,0,6,1
+Karger,PT,Portugal,2025,fully open,2,0,0,72,0,0,74,0.027
+Karger,PT,Portugal,2025,hybrid,1,0,0,0,0,0,1,1
+Karger,QA,Qatar,2019,fully open,0,0,0,6,0,0,6,0
+Karger,QA,Qatar,2020,fully open,0,0,0,48,0,2,50,0
+Karger,QA,Qatar,2020,hybrid,0,0,0,1,0,1,2,0
+Karger,QA,Qatar,2021,fully open,0,0,0,14,0,2,16,0
+Karger,QA,Qatar,2022,fully open,1,0,0,7,0,0,8,0.125
+Karger,QA,Qatar,2022,hybrid,1,0,0,3,0,0,4,0.25
+Karger,QA,Qatar,2023,fully open,0,0,0,10,0,0,10,0
+Karger,QA,Qatar,2023,hybrid,0,0,0,1,0,0,1,0
+Karger,QA,Qatar,2024,fully open,0,0,0,14,0,0,14,0
+Karger,QA,Qatar,2024,hybrid,1,0,0,4,0,0,5,0.2
+Karger,QA,Qatar,2025,fully open,11,0,0,2,0,0,13,0.8462
+Karger,QA,Qatar,2025,hybrid,2,0,0,0,0,0,2,1
+Karger,RO,Romania,2019,fully open,0,0,0,2,0,0,2,0
+Karger,RO,Romania,2020,fully open,0,0,0,3,0,0,3,0
+Karger,RO,Romania,2020,hybrid,0,0,0,0,0,1,1,0
+Karger,RO,Romania,2021,fully open,0,0,0,2,0,0,2,0
+Karger,RO,Romania,2021,hybrid,1,0,0,0,0,0,1,1
+Karger,RO,Romania,2022,fully open,0,0,0,2,0,0,2,0
+Karger,RO,Romania,2022,hybrid,2,0,0,0,0,0,2,1
+Karger,RO,Romania,2023,fully open,0,0,0,1,0,0,1,0
+Karger,RO,Romania,2024,fully open,0,0,0,3,0,0,3,0
+Karger,RO,Romania,2025,hybrid,1,0,0,2,0,0,3,0.3333
+Karger,RS,Serbia,2019,fully open,0,0,0,4,0,1,5,0
+Karger,RS,Serbia,2019,hybrid,0,0,0,1,0,0,1,0
+Karger,RS,Serbia,2020,fully open,0,0,0,3,0,0,3,0
+Karger,RS,Serbia,2020,hybrid,0,0,0,1,0,0,1,0
+Karger,RS,Serbia,2021,fully open,0,0,0,3,0,1,4,0
+Karger,RS,Serbia,2022,fully open,0,0,0,4,0,0,4,0
+Karger,RS,Serbia,2023,fully open,0,0,0,2,0,0,2,0
+Karger,RS,Serbia,2024,fully open,0,0,0,1,0,0,1,0
+Karger,RS,Serbia,2024,hybrid,1,0,0,0,0,0,1,1
+Karger,RS,Serbia,2025,fully open,0,0,0,2,0,0,2,0
+Karger,RS,Serbia,2025,hybrid,1,0,0,1,0,0,2,0.5
+Karger,RU,Russia,2019,fully open,0,0,0,3,0,1,4,0
+Karger,RU,Russia,2019,hybrid,0,0,0,0,0,5,5,0
+Karger,RU,Russia,2020,fully open,0,0,0,7,0,2,9,0
+Karger,RU,Russia,2020,hybrid,0,0,0,0,0,1,1,0
+Karger,RU,Russia,2021,fully open,0,0,0,7,0,0,7,0
+Karger,RU,Russia,2021,hybrid,0,0,0,5,0,0,5,0
+Karger,RU,Russia,2022,fully open,0,0,0,2,0,1,3,0
+Karger,RU,Russia,2022,hybrid,1,0,0,1,0,0,2,0.5
+Karger,RU,Russia,2023,fully open,0,0,0,3,0,0,3,0
+Karger,RU,Russia,2023,hybrid,4,0,0,2,0,0,6,0.6667
+Karger,RU,Russia,2024,fully open,0,0,0,1,0,0,1,0
+Karger,RU,Russia,2024,hybrid,0,0,0,2,0,0,2,0
+Karger,RU,Russia,2025,fully open,1,0,0,0,0,0,1,1
+Karger,SA,Saudi Arabia,2019,fully open,0,0,0,20,0,1,21,0
+Karger,SA,Saudi Arabia,2019,hybrid,0,0,0,0,0,1,1,0
+Karger,SA,Saudi Arabia,2020,fully open,1,0,0,17,0,8,26,0.0385
+Karger,SA,Saudi Arabia,2020,hybrid,0,0,0,1,0,0,1,0
+Karger,SA,Saudi Arabia,2021,fully open,0,0,0,45,0,5,50,0
+Karger,SA,Saudi Arabia,2021,hybrid,0,0,0,3,0,0,3,0
+Karger,SA,Saudi Arabia,2022,fully open,0,0,0,26,0,0,26,0
+Karger,SA,Saudi Arabia,2023,fully open,0,0,0,21,0,0,21,0
+Karger,SA,Saudi Arabia,2023,hybrid,1,0,0,1,0,0,2,0.5
+Karger,SA,Saudi Arabia,2024,fully open,0,0,0,19,0,0,19,0
+Karger,SA,Saudi Arabia,2024,hybrid,2,0,0,4,0,0,6,0.3333
+Karger,SA,Saudi Arabia,2025,fully open,3,0,0,36,0,0,39,0.0769
+Karger,SA,Saudi Arabia,2025,hybrid,3,0,0,2,0,0,5,0.6
+Karger,SD,Sudan,2019,hybrid,0,0,0,0,0,1,1,0
+Karger,SD,Sudan,2020,fully open,0,0,0,0,0,1,1,0
+Karger,SD,Sudan,2025,fully open,0,0,0,1,0,0,1,0
+Karger,SE,Sweden,2019,fully open,0,0,0,1,0,11,12,0
+Karger,SE,Sweden,2019,hybrid,0,0,0,2,0,5,7,0
+Karger,SE,Sweden,2020,fully open,0,0,0,12,0,1,13,0
+Karger,SE,Sweden,2020,hybrid,0,0,0,29,0,6,35,0
+Karger,SE,Sweden,2021,fully open,1,0,0,12,0,0,13,0.0769
+Karger,SE,Sweden,2021,hybrid,2,0,0,25,0,0,27,0.0741
+Karger,SE,Sweden,2022,fully open,0,0,0,8,0,0,8,0
+Karger,SE,Sweden,2022,hybrid,9,0,0,26,0,0,35,0.2571
+Karger,SE,Sweden,2023,fully open,7,0,0,4,0,0,11,0.6364
+Karger,SE,Sweden,2023,hybrid,26,0,0,5,0,0,31,0.8387
+Karger,SE,Sweden,2024,fully open,11,0,0,5,0,0,16,0.6875
+Karger,SE,Sweden,2024,hybrid,27,0,0,2,0,0,29,0.931
+Karger,SE,Sweden,2025,fully open,7,0,0,4,0,0,11,0.6364
+Karger,SE,Sweden,2025,hybrid,25,0,0,7,0,0,32,0.7812
+Karger,SG,Singapore,2019,fully open,0,0,0,3,0,0,3,0
+Karger,SG,Singapore,2019,hybrid,0,0,0,0,0,2,2,0
+Karger,SG,Singapore,2020,fully open,0,0,0,9,0,1,10,0
+Karger,SG,Singapore,2020,hybrid,0,0,0,2,0,0,2,0
+Karger,SG,Singapore,2021,fully open,0,0,0,6,0,2,8,0
+Karger,SG,Singapore,2021,hybrid,3,0,0,6,0,0,9,0.3333
+Karger,SG,Singapore,2022,fully open,0,0,0,9,0,0,9,0
+Karger,SG,Singapore,2022,hybrid,0,0,0,10,0,0,10,0
+Karger,SG,Singapore,2023,fully open,0,0,0,5,0,1,6,0
+Karger,SG,Singapore,2023,hybrid,5,0,0,13,0,0,18,0.2778
+Karger,SG,Singapore,2024,fully open,0,0,0,7,0,0,7,0
+Karger,SG,Singapore,2024,hybrid,0,0,0,11,0,0,11,0
+Karger,SG,Singapore,2025,fully open,0,0,0,7,0,0,7,0
+Karger,SG,Singapore,2025,hybrid,2,0,0,11,0,0,13,0.1538
+Karger,SI,Slovenia,2019,fully open,0,0,0,1,0,0,1,0
+Karger,SI,Slovenia,2020,fully open,0,0,0,1,0,0,1,0
+Karger,SI,Slovenia,2021,fully open,0,0,0,7,0,0,7,0
+Karger,SI,Slovenia,2021,hybrid,0,0,0,1,0,0,1,0
+Karger,SI,Slovenia,2022,fully open,0,0,0,4,0,0,4,0
+Karger,SI,Slovenia,2022,hybrid,3,0,0,1,0,0,4,0.75
+Karger,SI,Slovenia,2023,fully open,0,0,0,2,0,0,2,0
+Karger,SI,Slovenia,2023,hybrid,0,0,0,1,0,0,1,0
+Karger,SI,Slovenia,2024,fully open,0,0,0,2,0,0,2,0
+Karger,SI,Slovenia,2024,hybrid,1,0,0,0,0,0,1,1
+Karger,SI,Slovenia,2025,fully open,0,0,0,5,0,0,5,0
+Karger,SI,Slovenia,2025,hybrid,1,0,0,1,0,0,2,0.5
+Karger,SK,Slovakia,2020,fully open,0,0,0,0,0,1,1,0
+Karger,SK,Slovakia,2021,fully open,0,0,0,1,0,0,1,0
+Karger,SK,Slovakia,2022,fully open,0,0,0,2,0,0,2,0
+Karger,SK,Slovakia,2022,hybrid,1,0,0,0,0,0,1,1
+Karger,SK,Slovakia,2023,fully open,0,0,0,1,0,0,1,0
+Karger,SK,Slovakia,2024,fully open,0,0,0,2,0,0,2,0
+Karger,SK,Slovakia,2025,fully open,0,0,0,1,0,0,1,0
+Karger,SN,Senegal,2023,fully open,0,0,0,1,0,0,1,0
+Karger,SN,Senegal,2025,fully open,0,0,0,1,0,0,1,0
+Karger,SR,Suriname,2020,fully open,0,0,0,1,0,0,1,0
+Karger,ST,São Tomé & Príncipe,2020,fully open,0,0,0,0,0,1,1,0
+Karger,SY,Syria,2020,fully open,0,0,0,1,0,0,1,0
+Karger,SY,Syria,2021,fully open,0,0,0,5,0,0,5,0
+Karger,SY,Syria,2022,fully open,0,0,0,2,0,0,2,0
+Karger,SY,Syria,2023,fully open,0,0,0,5,0,0,5,0
+Karger,SY,Syria,2024,fully open,0,0,0,1,0,0,1,0
+Karger,SY,Syria,2025,fully open,0,0,0,23,0,0,23,0
+Karger,TH,Thailand,2019,fully open,0,0,0,22,0,1,23,0
+Karger,TH,Thailand,2020,fully open,0,0,0,15,0,3,18,0
+Karger,TH,Thailand,2021,fully open,0,0,0,18,0,2,20,0
+Karger,TH,Thailand,2021,hybrid,0,0,0,2,0,0,2,0
+Karger,TH,Thailand,2022,fully open,0,0,0,15,0,0,15,0
+Karger,TH,Thailand,2022,hybrid,2,0,0,2,0,0,4,0.5
+Karger,TH,Thailand,2023,fully open,0,0,0,6,0,0,6,0
+Karger,TH,Thailand,2023,hybrid,0,0,0,5,0,0,5,0
+Karger,TH,Thailand,2024,fully open,1,0,0,12,0,0,13,0.0769
+Karger,TH,Thailand,2024,hybrid,0,0,0,2,0,0,2,0
+Karger,TH,Thailand,2025,fully open,0,0,0,17,0,0,17,0
+Karger,TH,Thailand,2025,hybrid,0,0,0,2,0,0,2,0
+Karger,TN,Tunisia,2019,fully open,0,0,0,1,0,1,2,0
+Karger,TN,Tunisia,2020,fully open,0,0,0,2,0,1,3,0
+Karger,TN,Tunisia,2021,fully open,0,0,0,1,0,0,1,0
+Karger,TN,Tunisia,2022,fully open,0,0,0,1,0,0,1,0
+Karger,TN,Tunisia,2023,fully open,0,0,0,2,0,0,2,0
+Karger,TN,Tunisia,2024,fully open,0,0,0,2,0,0,2,0
+Karger,TN,Tunisia,2025,fully open,0,0,0,2,0,0,2,0
+Karger,TR,Turkey,2019,fully open,0,0,0,26,0,9,35,0
+Karger,TR,Turkey,2019,hybrid,0,0,0,0,0,1,1,0
+Karger,TR,Turkey,2020,fully open,0,0,0,16,0,7,23,0
+Karger,TR,Turkey,2021,fully open,0,0,0,20,0,4,24,0
+Karger,TR,Turkey,2021,hybrid,0,0,0,3,0,0,3,0
+Karger,TR,Turkey,2022,fully open,0,0,0,26,0,2,28,0
+Karger,TR,Turkey,2022,hybrid,1,0,0,7,0,0,8,0.125
+Karger,TR,Turkey,2023,fully open,0,0,0,14,0,1,15,0
+Karger,TR,Turkey,2023,hybrid,4,0,0,14,0,0,18,0.2222
+Karger,TR,Turkey,2024,fully open,1,0,0,20,0,0,21,0.0476
+Karger,TR,Turkey,2024,hybrid,3,0,0,12,0,0,15,0.2
+Karger,TR,Turkey,2025,fully open,1,0,0,30,0,0,31,0.0323
+Karger,TR,Turkey,2025,hybrid,4,0,0,9,0,0,13,0.3077
+Karger,TT,Trinidad & Tobago,2021,fully open,0,0,0,1,0,0,1,0
+Karger,TT,Trinidad & Tobago,2022,fully open,0,0,0,1,0,0,1,0
+Karger,TT,Trinidad & Tobago,2023,fully open,0,0,0,1,0,0,1,0
+Karger,TW,Taiwan,2019,fully open,0,0,0,5,0,4,9,0
+Karger,TW,Taiwan,2020,fully open,0,0,0,6,0,8,14,0
+Karger,TW,Taiwan,2020,hybrid,1,0,0,1,0,0,2,0.5
+Karger,TW,Taiwan,2021,fully open,0,0,0,15,0,0,15,0
+Karger,TW,Taiwan,2021,hybrid,0,0,0,2,0,0,2,0
+Karger,TW,Taiwan,2022,fully open,0,0,0,8,0,0,8,0
+Karger,TW,Taiwan,2022,hybrid,0,0,0,2,0,0,2,0
+Karger,TW,Taiwan,2023,fully open,0,0,0,11,0,0,11,0
+Karger,TW,Taiwan,2023,hybrid,1,0,0,4,0,0,5,0.2
+Karger,TW,Taiwan,2024,fully open,0,0,0,17,0,0,17,0
+Karger,TW,Taiwan,2024,hybrid,2,0,0,12,0,0,14,0.1429
+Karger,TW,Taiwan,2025,fully open,0,0,0,15,0,0,15,0
+Karger,TW,Taiwan,2025,hybrid,0,0,0,7,0,0,7,0
+Karger,TZ,Tanzania,2021,fully open,0,0,0,1,0,0,1,0
+Karger,TZ,Tanzania,2024,fully open,0,0,0,2,0,0,2,0
+Karger,TZ,Tanzania,2025,fully open,0,0,0,3,0,0,3,0
+Karger,UA,Ukraine,2019,fully open,0,0,0,0,0,1,1,0
+Karger,UA,Ukraine,2021,fully open,0,0,0,1,0,0,1,0
+Karger,UA,Ukraine,2023,hybrid,0,0,0,1,0,0,1,0
+Karger,UA,Ukraine,2024,fully open,0,0,0,2,0,0,2,0
+Karger,UG,Uganda,2025,hybrid,0,0,0,2,0,0,2,0
+Karger,US,United States,2019,fully open,0,0,0,83,0,52,135,0
+Karger,US,United States,2019,hybrid,4,0,0,0,0,19,23,0.1739
+Karger,US,United States,2020,fully open,0,0,0,132,0,43,175,0
+Karger,US,United States,2020,hybrid,2,0,0,20,0,17,39,0.0513
+Karger,US,United States,2021,fully open,1,0,0,252,0,28,281,0.0036
+Karger,US,United States,2021,hybrid,11,0,0,65,0,1,77,0.1429
+Karger,US,United States,2022,fully open,1,0,0,186,0,18,205,0.0049
+Karger,US,United States,2022,hybrid,24,0,0,61,0,0,85,0.2824
+Karger,US,United States,2023,fully open,3,0,0,191,0,6,200,0.015
+Karger,US,United States,2023,hybrid,83,0,0,74,0,0,157,0.5287
+Karger,US,United States,2024,fully open,4,0,0,219,0,4,227,0.0176
+Karger,US,United States,2024,hybrid,43,0,0,80,0,0,123,0.3496
+Karger,US,United States,2025,fully open,6,0,0,236,0,6,248,0.0242
+Karger,US,United States,2025,hybrid,43,0,0,111,0,0,154,0.2792
+Karger,VE,Venezuela,2019,fully open,0,0,0,1,0,0,1,0
+Karger,VN,Vietnam,2019,fully open,0,0,0,0,0,3,3,0
+Karger,VN,Vietnam,2020,fully open,0,0,0,8,0,0,8,0
+Karger,VN,Vietnam,2021,fully open,0,0,0,11,0,0,11,0
+Karger,VN,Vietnam,2022,fully open,0,0,0,7,0,0,7,0
+Karger,VN,Vietnam,2022,hybrid,0,0,0,1,0,0,1,0
+Karger,VN,Vietnam,2023,fully open,0,0,0,3,0,0,3,0
+Karger,VN,Vietnam,2023,hybrid,1,0,0,0,0,0,1,1
+Karger,VN,Vietnam,2024,fully open,0,0,0,3,0,0,3,0
+Karger,VN,Vietnam,2024,hybrid,0,0,0,1,0,0,1,0
+Karger,VN,Vietnam,2025,fully open,0,0,0,4,0,0,4,0
+Karger,VN,Vietnam,2025,hybrid,1,0,0,0,0,0,1,1
+Karger,XK,XK,2023,fully open,1,0,0,0,0,0,1,1
+Karger,YE,Yemen,2025,fully open,1,0,0,0,0,0,1,1
+Karger,ZA,South Africa,2019,fully open,0,0,0,1,0,3,4,0
+Karger,ZA,South Africa,2019,hybrid,0,0,0,0,0,1,1,0
+Karger,ZA,South Africa,2020,fully open,0,0,0,1,0,2,3,0
+Karger,ZA,South Africa,2020,hybrid,1,0,0,0,0,0,1,1
+Karger,ZA,South Africa,2021,fully open,0,0,0,1,0,3,4,0
+Karger,ZA,South Africa,2022,fully open,0,0,0,2,0,4,6,0
+Karger,ZA,South Africa,2022,hybrid,1,0,0,0,0,0,1,1
+Karger,ZA,South Africa,2023,fully open,0,0,0,2,0,2,4,0
+Karger,ZA,South Africa,2023,hybrid,0,0,0,2,0,0,2,0
+Karger,ZA,South Africa,2024,fully open,0,0,0,1,0,0,1,0
+Karger,ZA,South Africa,2024,hybrid,0,0,0,1,0,0,1,0
+Karger,ZA,South Africa,2025,hybrid,0,0,0,1,0,0,1,0
+Karger,ZM,Zambia,2021,hybrid,0,0,0,1,0,0,1,0
+Karger,ZM,Zambia,2024,hybrid,1,0,0,0,0,0,1,1

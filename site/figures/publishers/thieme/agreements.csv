@@ -1,0 +1,10 @@
+agreement_id,publisher,country_code,country,consortium,start_date,end_date,dates,lists,institutions,articles,open_access
+thie2021kemoe,Thieme,AT,Austria,KEMOE,2021-01-01,2023-12-31,TRUE,TRUE,4,391,36
+thie2024kemoe,Thieme,AT,Austria,KEMOE,2024-01-01,2026-12-31,TRUE,TRUE,4,271,38
+thie2019ger,Thieme,DE,Germany,ZB MED,2019-01-01,2023-12-31,TRUE,TRUE,8,21,13
+thie2021ger,Thieme,DE,Germany,ZB MED,2021-01-01,2025-12-31,TRUE,TRUE,9,67,32
+thie2022vsnu,Thieme,NL,Netherlands,VSNU-UKB,2022-01-01,2024-12-31,TRUE,TRUE,8,126,68
+thie2020jisc,Thieme,GB,United Kingdom,Jisc,2020-01-01,2021-12-31,TRUE,TRUE,5,38,12
+thie2022jisc,Thieme,GB,United Kingdom,Jisc,2022-01-01,2023-12-31,TRUE,TRUE,7,100,25
+thie2024jisc,Thieme,GB,United Kingdom,Jisc,2024-01-01,2024-12-31,TRUE,TRUE,4,34,15
+thie2025jisc,Thieme,GB,United Kingdom,Jisc,2025-01-01,2026-12-31,TRUE,TRUE,5,15,6

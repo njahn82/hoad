@@ -1,0 +1,658 @@
+publisher,country_code,country,pub_year,cc_licensed,with_affiliation,with_orcid,with_funder,with_abstract
+Thieme,AE,United Arab Emirates,2019,18,18,2,0,14
+Thieme,AE,United Arab Emirates,2020,24,24,2,0,18
+Thieme,AE,United Arab Emirates,2021,30,30,0,0,24
+Thieme,AE,United Arab Emirates,2022,38,38,28,2,32
+Thieme,AE,United Arab Emirates,2023,33,33,28,1,24
+Thieme,AE,United Arab Emirates,2024,32,32,24,2,23
+Thieme,AE,United Arab Emirates,2025,48,48,41,0,45
+Thieme,AF,Afghanistan,2019,1,1,0,0,1
+Thieme,AF,Afghanistan,2022,1,1,1,0,1
+Thieme,AF,Afghanistan,2025,2,2,1,0,1
+Thieme,AL,Albania,2019,1,1,0,0,1
+Thieme,AL,Albania,2022,1,1,1,0,1
+Thieme,AM,Armenia,2022,1,1,1,0,1
+Thieme,AO,Angola,2024,1,1,0,0,0
+Thieme,AR,Argentina,2019,18,18,5,0,9
+Thieme,AR,Argentina,2020,18,18,8,0,12
+Thieme,AR,Argentina,2021,20,20,12,0,15
+Thieme,AR,Argentina,2022,5,5,2,0,4
+Thieme,AR,Argentina,2023,10,10,5,0,7
+Thieme,AR,Argentina,2024,8,8,8,0,7
+Thieme,AR,Argentina,2025,1,1,1,0,1
+Thieme,AT,Austria,2019,16,16,3,0,11
+Thieme,AT,Austria,2020,26,25,8,2,20
+Thieme,AT,Austria,2021,20,17,6,4,18
+Thieme,AT,Austria,2022,37,37,11,5,21
+Thieme,AT,Austria,2023,23,23,11,2,18
+Thieme,AT,Austria,2024,27,27,17,6,23
+Thieme,AT,Austria,2025,30,30,19,5,27
+Thieme,AU,Australia,2019,28,28,3,0,25
+Thieme,AU,Australia,2020,25,25,5,1,18
+Thieme,AU,Australia,2021,30,29,11,4,24
+Thieme,AU,Australia,2022,31,31,16,4,22
+Thieme,AU,Australia,2023,25,25,17,2,20
+Thieme,AU,Australia,2024,24,24,17,2,13
+Thieme,AU,Australia,2025,23,23,20,1,15
+Thieme,BA,Bosnia & Herzegovina,2020,1,1,0,0,1
+Thieme,BA,Bosnia & Herzegovina,2022,1,1,1,0,1
+Thieme,BA,Bosnia & Herzegovina,2023,2,2,2,0,2
+Thieme,BA,Bosnia & Herzegovina,2024,1,1,1,0,1
+Thieme,BA,Bosnia & Herzegovina,2025,1,0,0,0,0
+Thieme,BB,Barbados,2020,1,1,1,0,1
+Thieme,BD,Bangladesh,2019,2,2,1,0,2
+Thieme,BD,Bangladesh,2020,7,7,0,0,7
+Thieme,BD,Bangladesh,2021,3,3,1,1,3
+Thieme,BD,Bangladesh,2022,4,4,2,0,4
+Thieme,BD,Bangladesh,2023,4,4,1,0,3
+Thieme,BD,Bangladesh,2024,2,2,1,0,2
+Thieme,BD,Bangladesh,2025,7,7,6,2,6
+Thieme,BE,Belgium,2019,13,12,3,0,10
+Thieme,BE,Belgium,2020,10,10,0,0,7
+Thieme,BE,Belgium,2021,12,12,5,2,9
+Thieme,BE,Belgium,2022,31,31,7,2,14
+Thieme,BE,Belgium,2023,13,13,7,2,5
+Thieme,BE,Belgium,2024,13,13,10,3,6
+Thieme,BE,Belgium,2025,12,12,11,7,9
+Thieme,BF,Burkina Faso,2021,1,1,0,0,1
+Thieme,BG,Bulgaria,2019,2,2,0,0,2
+Thieme,BG,Bulgaria,2020,1,1,1,1,1
+Thieme,BG,Bulgaria,2021,4,4,2,2,4
+Thieme,BG,Bulgaria,2022,5,5,1,0,1
+Thieme,BG,Bulgaria,2023,4,4,4,0,3
+Thieme,BG,Bulgaria,2024,3,3,3,0,3
+Thieme,BG,Bulgaria,2025,3,1,3,1,1
+Thieme,BH,Bahrain,2020,2,2,0,0,2
+Thieme,BH,Bahrain,2021,1,1,0,0,1
+Thieme,BH,Bahrain,2022,2,2,0,0,1
+Thieme,BH,Bahrain,2024,1,1,1,0,1
+Thieme,BH,Bahrain,2025,1,1,1,0,1
+Thieme,BJ,Benin,2020,2,2,0,0,2
+Thieme,BJ,Benin,2022,1,1,0,0,1
+Thieme,BJ,Benin,2025,3,3,3,0,3
+Thieme,BO,Bolivia,2024,1,1,1,0,1
+Thieme,BR,Brazil,2019,1250,891,331,6,366
+Thieme,BR,Brazil,2020,570,570,466,13,442
+Thieme,BR,Brazil,2021,1150,1148,494,17,487
+Thieme,BR,Brazil,2022,993,984,495,11,503
+Thieme,BR,Brazil,2023,1158,1141,404,15,398
+Thieme,BR,Brazil,2024,1104,1077,370,18,351
+Thieme,BR,Brazil,2025,434,405,422,19,392
+Thieme,BS,Bahamas,2020,1,1,1,0,1
+Thieme,BT,Bhutan,2019,1,1,0,1,1
+Thieme,BY,Belarus,2024,1,1,1,0,1
+Thieme,CA,Canada,2019,33,33,8,1,31
+Thieme,CA,Canada,2020,38,38,14,5,33
+Thieme,CA,Canada,2021,36,36,13,8,32
+Thieme,CA,Canada,2022,35,35,17,3,30
+Thieme,CA,Canada,2023,47,44,28,8,36
+Thieme,CA,Canada,2024,50,49,38,10,41
+Thieme,CA,Canada,2025,28,28,22,4,23
+Thieme,CD,Congo - Kinshasa,2024,1,1,1,0,1
+Thieme,CG,Congo - Brazzaville,2023,1,1,0,0,1
+Thieme,CH,Switzerland,2019,16,15,3,1,11
+Thieme,CH,Switzerland,2020,13,13,6,5,11
+Thieme,CH,Switzerland,2021,28,26,16,9,25
+Thieme,CH,Switzerland,2022,35,34,18,10,27
+Thieme,CH,Switzerland,2023,34,33,12,1,28
+Thieme,CH,Switzerland,2024,31,30,21,2,25
+Thieme,CH,Switzerland,2025,20,19,14,3,16
+Thieme,CI,Côte d’Ivoire,2022,1,1,1,0,1
+Thieme,CI,Côte d’Ivoire,2023,2,2,0,0,0
+Thieme,CI,Côte d’Ivoire,2025,1,1,1,0,0
+Thieme,CL,Chile,2019,22,22,13,1,18
+Thieme,CL,Chile,2020,19,19,11,0,15
+Thieme,CL,Chile,2021,32,32,21,1,28
+Thieme,CL,Chile,2022,39,39,33,0,37
+Thieme,CL,Chile,2023,23,23,22,0,22
+Thieme,CL,Chile,2024,22,22,22,0,21
+Thieme,CL,Chile,2025,19,18,19,3,18
+Thieme,CM,Cameroon,2019,1,1,0,0,1
+Thieme,CM,Cameroon,2020,1,1,0,0,1
+Thieme,CM,Cameroon,2021,2,2,0,2,2
+Thieme,CM,Cameroon,2023,1,1,1,0,1
+Thieme,CM,Cameroon,2025,2,2,0,0,2
+Thieme,CN,China,2019,39,39,11,6,32
+Thieme,CN,China,2020,57,57,18,26,51
+Thieme,CN,China,2021,77,74,26,38,69
+Thieme,CN,China,2022,182,182,65,57,114
+Thieme,CN,China,2023,247,244,111,108,127
+Thieme,CN,China,2024,322,296,148,157,126
+Thieme,CN,China,2025,416,394,215,220,131
+Thieme,CO,Colombia,2019,37,37,12,0,30
+Thieme,CO,Colombia,2020,49,49,34,1,36
+Thieme,CO,Colombia,2021,55,55,42,1,39
+Thieme,CO,Colombia,2022,41,41,31,2,34
+Thieme,CO,Colombia,2023,14,14,11,0,11
+Thieme,CO,Colombia,2024,13,13,11,1,13
+Thieme,CO,Colombia,2025,15,15,12,1,9
+Thieme,CR,Costa Rica,2023,1,1,1,0,0
+Thieme,CR,Costa Rica,2025,1,1,1,0,0
+Thieme,CU,Cuba,2020,1,1,1,0,0
+Thieme,CU,Cuba,2021,1,1,1,0,0
+Thieme,CW,Curaçao,2024,1,1,1,1,1
+Thieme,CY,Cyprus,2020,3,3,0,0,3
+Thieme,CY,Cyprus,2021,8,8,2,0,8
+Thieme,CY,Cyprus,2022,3,3,2,0,3
+Thieme,CY,Cyprus,2023,5,5,2,0,5
+Thieme,CY,Cyprus,2025,5,1,0,0,0
+Thieme,CZ,Czechia,2019,4,4,0,0,1
+Thieme,CZ,Czechia,2020,2,2,1,0,2
+Thieme,CZ,Czechia,2022,11,11,1,0,0
+Thieme,CZ,Czechia,2023,3,2,2,1,1
+Thieme,CZ,Czechia,2024,6,6,4,2,3
+Thieme,CZ,Czechia,2025,4,4,4,2,3
+Thieme,DE,Germany,2019,177,176,14,7,170
+Thieme,DE,Germany,2020,185,176,43,36,177
+Thieme,DE,Germany,2021,210,199,85,51,199
+Thieme,DE,Germany,2022,1309,1296,101,48,235
+Thieme,DE,Germany,2023,250,242,106,46,229
+Thieme,DE,Germany,2024,257,248,141,45,236
+Thieme,DE,Germany,2025,261,258,168,50,243
+Thieme,DK,Denmark,2019,8,8,3,1,7
+Thieme,DK,Denmark,2020,9,9,2,0,5
+Thieme,DK,Denmark,2021,21,20,12,4,19
+Thieme,DK,Denmark,2022,27,26,11,6,19
+Thieme,DK,Denmark,2023,13,13,7,3,7
+Thieme,DK,Denmark,2024,14,13,9,4,13
+Thieme,DK,Denmark,2025,14,14,12,4,13
+Thieme,DO,Dominican Republic,2022,1,1,1,0,1
+Thieme,DZ,Algeria,2019,2,2,0,0,1
+Thieme,DZ,Algeria,2020,3,3,1,0,3
+Thieme,DZ,Algeria,2023,4,4,1,0,1
+Thieme,DZ,Algeria,2025,3,2,3,0,3
+Thieme,EC,Ecuador,2019,4,4,1,0,2
+Thieme,EC,Ecuador,2020,5,5,1,0,4
+Thieme,EC,Ecuador,2021,3,3,3,0,3
+Thieme,EC,Ecuador,2022,5,5,4,1,3
+Thieme,EC,Ecuador,2023,3,3,3,0,3
+Thieme,EC,Ecuador,2024,6,6,6,0,4
+Thieme,EC,Ecuador,2025,1,1,1,0,1
+Thieme,EE,Estonia,2023,1,1,0,0,1
+Thieme,EG,Egypt,2019,36,36,10,0,34
+Thieme,EG,Egypt,2020,37,37,11,1,35
+Thieme,EG,Egypt,2021,47,46,29,0,47
+Thieme,EG,Egypt,2022,54,54,34,0,44
+Thieme,EG,Egypt,2023,31,31,28,0,28
+Thieme,EG,Egypt,2024,43,43,35,0,39
+Thieme,EG,Egypt,2025,49,48,42,0,40
+Thieme,ES,Spain,2019,46,46,14,1,36
+Thieme,ES,Spain,2020,63,62,27,6,54
+Thieme,ES,Spain,2021,46,46,30,5,44
+Thieme,ES,Spain,2022,54,51,38,10,46
+Thieme,ES,Spain,2023,44,43,34,5,28
+Thieme,ES,Spain,2024,45,44,37,5,33
+Thieme,ES,Spain,2025,39,38,32,10,30
+Thieme,ET,Ethiopia,2019,1,1,1,0,1
+Thieme,ET,Ethiopia,2021,2,2,0,0,2
+Thieme,ET,Ethiopia,2023,1,1,1,0,0
+Thieme,ET,Ethiopia,2024,2,2,2,0,2
+Thieme,ET,Ethiopia,2025,7,7,4,0,7
+Thieme,FI,Finland,2019,1,1,0,0,1
+Thieme,FI,Finland,2021,3,3,1,1,3
+Thieme,FI,Finland,2022,4,4,2,1,4
+Thieme,FI,Finland,2023,7,7,2,2,7
+Thieme,FI,Finland,2024,10,10,4,4,9
+Thieme,FI,Finland,2025,5,4,3,1,5
+Thieme,FR,France,2019,46,44,6,0,35
+Thieme,FR,France,2020,40,39,8,3,36
+Thieme,FR,France,2021,61,57,25,10,49
+Thieme,FR,France,2022,64,63,21,5,24
+Thieme,FR,France,2023,56,53,37,5,21
+Thieme,FR,France,2024,51,51,35,3,22
+Thieme,FR,France,2025,45,45,34,4,26
+Thieme,GB,United Kingdom,2019,65,65,16,3,47
+Thieme,GB,United Kingdom,2020,85,82,25,11,73
+Thieme,GB,United Kingdom,2021,85,83,39,14,69
+Thieme,GB,United Kingdom,2022,125,121,77,22,102
+Thieme,GB,United Kingdom,2023,93,88,73,16,75
+Thieme,GB,United Kingdom,2024,75,73,51,13,61
+Thieme,GB,United Kingdom,2025,59,59,50,10,53
+Thieme,GE,Georgia,2020,1,1,0,0,1
+Thieme,GE,Georgia,2022,1,1,1,0,1
+Thieme,GE,Georgia,2023,1,1,0,1,1
+Thieme,GE,Georgia,2024,1,1,1,0,1
+Thieme,GF,French Guiana,2019,1,1,0,0,1
+Thieme,GF,French Guiana,2024,1,1,0,0,1
+Thieme,GH,Ghana,2019,1,1,0,0,1
+Thieme,GH,Ghana,2021,3,3,1,0,2
+Thieme,GH,Ghana,2022,1,1,0,0,1
+Thieme,GH,Ghana,2023,6,6,0,0,0
+Thieme,GH,Ghana,2024,1,1,0,0,1
+Thieme,GH,Ghana,2025,1,1,0,0,1
+Thieme,GN,Guinea,2019,1,1,1,0,0
+Thieme,GN,Guinea,2024,1,1,0,0,1
+Thieme,GP,Guadeloupe,2019,1,1,0,0,1
+Thieme,GP,Guadeloupe,2020,1,1,0,0,0
+Thieme,GP,Guadeloupe,2024,1,1,1,0,1
+Thieme,GR,Greece,2019,18,18,3,0,13
+Thieme,GR,Greece,2020,24,23,11,1,19
+Thieme,GR,Greece,2021,19,17,9,1,18
+Thieme,GR,Greece,2022,36,36,13,4,23
+Thieme,GR,Greece,2023,18,18,13,0,16
+Thieme,GR,Greece,2024,11,11,9,0,10
+Thieme,GR,Greece,2025,7,7,5,0,5
+Thieme,GT,Guatemala,2021,1,1,0,0,1
+Thieme,GT,Guatemala,2022,2,2,2,0,0
+Thieme,GT,Guatemala,2025,1,1,1,0,1
+Thieme,HK,Hong Kong SAR China,2019,5,5,0,0,4
+Thieme,HK,Hong Kong SAR China,2020,8,7,2,2,5
+Thieme,HK,Hong Kong SAR China,2021,7,7,2,0,5
+Thieme,HK,Hong Kong SAR China,2022,4,4,2,0,2
+Thieme,HK,Hong Kong SAR China,2023,2,2,2,1,2
+Thieme,HK,Hong Kong SAR China,2024,5,3,2,2,2
+Thieme,HK,Hong Kong SAR China,2025,6,6,6,2,5
+Thieme,HR,Croatia,2019,4,4,1,0,4
+Thieme,HR,Croatia,2020,3,3,2,0,3
+Thieme,HR,Croatia,2021,3,3,1,1,2
+Thieme,HR,Croatia,2022,7,7,1,0,3
+Thieme,HR,Croatia,2023,3,3,3,1,3
+Thieme,HR,Croatia,2024,5,3,2,1,3
+Thieme,HR,Croatia,2025,2,2,2,0,2
+Thieme,HU,Hungary,2019,2,2,0,0,2
+Thieme,HU,Hungary,2020,2,2,0,0,2
+Thieme,HU,Hungary,2021,3,3,2,0,3
+Thieme,HU,Hungary,2022,4,4,3,1,4
+Thieme,HU,Hungary,2023,2,2,2,1,2
+Thieme,HU,Hungary,2024,3,3,2,2,3
+Thieme,HU,Hungary,2025,1,1,1,1,1
+Thieme,ID,Indonesia,2019,20,20,9,3,20
+Thieme,ID,Indonesia,2020,38,38,11,8,37
+Thieme,ID,Indonesia,2021,36,36,14,5,35
+Thieme,ID,Indonesia,2022,69,68,42,20,67
+Thieme,ID,Indonesia,2023,57,57,43,2,56
+Thieme,ID,Indonesia,2024,51,51,39,4,51
+Thieme,ID,Indonesia,2025,66,66,57,13,66
+Thieme,IE,Ireland,2019,4,4,1,0,4
+Thieme,IE,Ireland,2020,7,7,0,1,7
+Thieme,IE,Ireland,2021,9,8,6,2,7
+Thieme,IE,Ireland,2022,5,5,1,0,2
+Thieme,IE,Ireland,2023,5,5,2,1,5
+Thieme,IE,Ireland,2024,6,5,4,0,5
+Thieme,IE,Ireland,2025,6,6,4,2,5
+Thieme,IL,Israel,2019,4,4,1,0,4
+Thieme,IL,Israel,2020,8,8,5,2,8
+Thieme,IL,Israel,2021,7,7,5,3,7
+Thieme,IL,Israel,2022,7,7,6,1,6
+Thieme,IL,Israel,2023,3,3,1,0,3
+Thieme,IL,Israel,2024,8,8,5,2,8
+Thieme,IL,Israel,2025,4,4,3,0,4
+Thieme,IN,India,2019,893,891,49,14,704
+Thieme,IN,India,2020,1048,1040,113,23,829
+Thieme,IN,India,2021,1071,1063,324,23,913
+Thieme,IN,India,2022,1010,999,494,30,818
+Thieme,IN,India,2023,859,844,547,28,675
+Thieme,IN,India,2024,805,795,558,16,662
+Thieme,IN,India,2025,655,641,521,14,547
+Thieme,IQ,Iraq,2019,11,11,5,0,8
+Thieme,IQ,Iraq,2020,13,13,4,0,9
+Thieme,IQ,Iraq,2021,11,11,7,0,11
+Thieme,IQ,Iraq,2022,5,5,4,0,5
+Thieme,IQ,Iraq,2023,15,15,13,1,15
+Thieme,IQ,Iraq,2024,15,15,15,0,15
+Thieme,IQ,Iraq,2025,11,10,8,0,11
+Thieme,IR,Iran,2019,53,53,13,2,50
+Thieme,IR,Iran,2020,61,60,16,5,57
+Thieme,IR,Iran,2021,69,67,32,7,64
+Thieme,IR,Iran,2022,41,41,20,6,40
+Thieme,IR,Iran,2023,34,34,28,4,32
+Thieme,IR,Iran,2024,36,33,28,2,34
+Thieme,IR,Iran,2025,27,27,19,2,25
+Thieme,IS,Iceland,2021,1,1,0,1,1
+Thieme,IT,Italy,2019,76,76,20,0,61
+Thieme,IT,Italy,2020,108,107,42,6,90
+Thieme,IT,Italy,2021,111,108,54,8,95
+Thieme,IT,Italy,2022,100,100,52,8,61
+Thieme,IT,Italy,2023,74,74,54,7,45
+Thieme,IT,Italy,2024,85,82,67,12,42
+Thieme,IT,Italy,2025,91,89,82,20,38
+Thieme,JM,Jamaica,2020,4,4,2,0,3
+Thieme,JO,Jordan,2019,3,3,0,0,3
+Thieme,JO,Jordan,2020,7,7,1,1,7
+Thieme,JO,Jordan,2021,5,5,2,0,5
+Thieme,JO,Jordan,2022,7,7,4,0,7
+Thieme,JO,Jordan,2023,9,9,8,0,7
+Thieme,JO,Jordan,2024,4,4,4,0,3
+Thieme,JO,Jordan,2025,7,7,6,0,7
+Thieme,JP,Japan,2019,128,128,11,3,120
+Thieme,JP,Japan,2020,130,129,11,6,112
+Thieme,JP,Japan,2021,161,160,33,22,130
+Thieme,JP,Japan,2022,268,266,157,24,106
+Thieme,JP,Japan,2023,273,271,221,23,77
+Thieme,JP,Japan,2024,371,367,295,40,118
+Thieme,JP,Japan,2025,392,392,326,28,89
+Thieme,KE,Kenya,2019,3,3,0,0,3
+Thieme,KE,Kenya,2020,3,3,2,0,3
+Thieme,KE,Kenya,2021,1,1,0,0,1
+Thieme,KE,Kenya,2022,1,1,0,0,1
+Thieme,KE,Kenya,2024,2,2,1,0,2
+Thieme,KE,Kenya,2025,2,2,2,0,2
+Thieme,KH,Cambodia,2022,1,1,0,0,0
+Thieme,KH,Cambodia,2023,1,1,1,0,1
+Thieme,KR,South Korea,2019,59,59,51,11,46
+Thieme,KR,South Korea,2020,58,50,54,14,43
+Thieme,KR,South Korea,2021,55,51,47,9,47
+Thieme,KR,South Korea,2022,49,49,37,10,43
+Thieme,KR,South Korea,2023,52,52,48,10,44
+Thieme,KR,South Korea,2024,36,35,33,11,28
+Thieme,KR,South Korea,2025,22,22,20,5,15
+Thieme,KW,Kuwait,2019,3,3,0,0,2
+Thieme,KW,Kuwait,2020,3,3,0,0,3
+Thieme,KW,Kuwait,2021,3,3,2,0,0
+Thieme,KW,Kuwait,2022,4,4,1,0,2
+Thieme,KW,Kuwait,2023,3,3,2,0,2
+Thieme,KW,Kuwait,2025,1,1,1,0,1
+Thieme,KZ,Kazakhstan,2019,1,1,1,0,1
+Thieme,KZ,Kazakhstan,2022,1,1,1,0,1
+Thieme,KZ,Kazakhstan,2025,2,2,1,1,2
+Thieme,LB,Lebanon,2020,9,9,3,0,8
+Thieme,LB,Lebanon,2021,10,10,8,0,9
+Thieme,LB,Lebanon,2022,6,6,6,0,5
+Thieme,LB,Lebanon,2023,3,3,1,0,2
+Thieme,LB,Lebanon,2024,5,5,5,0,5
+Thieme,LB,Lebanon,2025,8,8,6,1,8
+Thieme,LK,Sri Lanka,2019,1,1,0,0,1
+Thieme,LK,Sri Lanka,2021,3,3,2,0,3
+Thieme,LK,Sri Lanka,2022,3,3,0,0,2
+Thieme,LK,Sri Lanka,2023,4,4,3,0,3
+Thieme,LK,Sri Lanka,2025,1,1,0,0,1
+Thieme,LT,Lithuania,2019,1,1,0,0,1
+Thieme,LT,Lithuania,2021,1,1,0,0,1
+Thieme,LU,Luxembourg,2021,1,1,1,0,1
+Thieme,LV,Latvia,2019,1,1,0,0,1
+Thieme,LV,Latvia,2020,1,1,1,0,1
+Thieme,LY,Libya,2019,18,18,0,0,14
+Thieme,LY,Libya,2020,17,17,0,0,15
+Thieme,LY,Libya,2021,20,20,0,0,17
+Thieme,LY,Libya,2022,16,16,9,0,14
+Thieme,LY,Libya,2023,17,17,12,1,15
+Thieme,LY,Libya,2024,16,16,12,0,14
+Thieme,LY,Libya,2025,16,16,7,0,11
+Thieme,MA,Morocco,2019,2,2,0,0,2
+Thieme,MA,Morocco,2020,7,7,0,0,7
+Thieme,MA,Morocco,2021,3,3,0,0,3
+Thieme,MA,Morocco,2022,5,5,1,0,5
+Thieme,MA,Morocco,2023,7,7,5,1,6
+Thieme,MA,Morocco,2024,5,5,5,0,4
+Thieme,MA,Morocco,2025,4,4,3,0,4
+Thieme,ME,Montenegro,2022,1,0,0,0,0
+Thieme,MG,Madagascar,2020,1,1,0,0,0
+Thieme,MK,North Macedonia,2019,2,2,0,0,2
+Thieme,MK,North Macedonia,2020,1,1,0,0,1
+Thieme,MK,North Macedonia,2021,1,1,1,0,1
+Thieme,MK,North Macedonia,2023,1,1,0,0,1
+Thieme,MK,North Macedonia,2025,1,1,1,0,1
+Thieme,ML,Mali,2020,1,1,1,0,1
+Thieme,MM,Myanmar (Burma),2020,1,1,0,0,1
+Thieme,MM,Myanmar (Burma),2022,1,1,1,0,1
+Thieme,MM,Myanmar (Burma),2023,1,1,0,0,0
+Thieme,MM,Myanmar (Burma),2024,1,1,0,0,1
+Thieme,MN,Mongolia,2022,1,1,0,0,1
+Thieme,MT,Malta,2019,1,1,1,0,1
+Thieme,MT,Malta,2020,2,2,1,1,2
+Thieme,MT,Malta,2021,2,2,1,0,2
+Thieme,MT,Malta,2022,3,3,3,0,3
+Thieme,MT,Malta,2025,1,1,1,0,1
+Thieme,MX,Mexico,2019,14,14,8,0,10
+Thieme,MX,Mexico,2020,9,9,5,1,8
+Thieme,MX,Mexico,2021,19,17,15,1,17
+Thieme,MX,Mexico,2022,15,15,6,0,13
+Thieme,MX,Mexico,2023,13,13,11,0,10
+Thieme,MX,Mexico,2024,13,13,12,0,10
+Thieme,MX,Mexico,2025,9,9,9,0,7
+Thieme,MY,Malaysia,2019,22,22,4,2,21
+Thieme,MY,Malaysia,2020,23,22,7,2,21
+Thieme,MY,Malaysia,2021,16,16,4,2,15
+Thieme,MY,Malaysia,2022,18,18,8,2,16
+Thieme,MY,Malaysia,2023,12,12,10,1,12
+Thieme,MY,Malaysia,2024,18,17,14,3,16
+Thieme,MY,Malaysia,2025,11,11,9,2,11
+Thieme,NE,Niger,2019,1,1,0,0,1
+Thieme,NE,Niger,2020,2,2,0,0,2
+Thieme,NE,Niger,2022,1,1,0,0,1
+Thieme,NG,Nigeria,2019,9,9,1,0,9
+Thieme,NG,Nigeria,2020,11,11,1,1,10
+Thieme,NG,Nigeria,2021,19,19,5,0,19
+Thieme,NG,Nigeria,2022,11,11,3,0,11
+Thieme,NG,Nigeria,2023,11,11,5,1,10
+Thieme,NG,Nigeria,2024,10,10,7,1,9
+Thieme,NG,Nigeria,2025,3,3,2,1,3
+Thieme,NL,Netherlands,2019,25,25,5,0,22
+Thieme,NL,Netherlands,2020,32,32,10,8,28
+Thieme,NL,Netherlands,2021,29,28,13,9,28
+Thieme,NL,Netherlands,2022,58,58,31,11,48
+Thieme,NL,Netherlands,2023,66,64,51,23,60
+Thieme,NL,Netherlands,2024,70,69,57,21,64
+Thieme,NL,Netherlands,2025,71,71,57,25,67
+Thieme,NO,Norway,2019,13,13,0,0,12
+Thieme,NO,Norway,2020,6,6,1,2,5
+Thieme,NO,Norway,2021,10,9,3,2,8
+Thieme,NO,Norway,2022,4,4,2,1,4
+Thieme,NO,Norway,2023,8,8,4,1,6
+Thieme,NO,Norway,2024,6,6,3,1,5
+Thieme,NO,Norway,2025,3,3,3,2,2
+Thieme,NP,Nepal,2019,7,7,4,0,7
+Thieme,NP,Nepal,2020,7,7,2,0,6
+Thieme,NP,Nepal,2021,13,13,7,0,13
+Thieme,NP,Nepal,2022,5,5,3,0,5
+Thieme,NP,Nepal,2023,6,6,3,0,4
+Thieme,NP,Nepal,2024,4,4,3,0,4
+Thieme,NP,Nepal,2025,5,5,4,0,5
+Thieme,NZ,New Zealand,2019,4,4,0,0,4
+Thieme,NZ,New Zealand,2020,5,5,1,1,5
+Thieme,NZ,New Zealand,2021,4,4,1,0,4
+Thieme,NZ,New Zealand,2022,5,5,2,0,5
+Thieme,NZ,New Zealand,2023,3,3,2,0,3
+Thieme,NZ,New Zealand,2024,2,2,2,0,2
+Thieme,NZ,New Zealand,2025,5,5,3,0,5
+Thieme,OM,Oman,2019,6,6,0,0,5
+Thieme,OM,Oman,2020,7,7,2,0,7
+Thieme,OM,Oman,2021,4,4,1,0,3
+Thieme,OM,Oman,2022,5,5,3,0,4
+Thieme,OM,Oman,2023,7,7,5,0,5
+Thieme,OM,Oman,2024,2,2,1,0,2
+Thieme,OM,Oman,2025,5,5,4,0,4
+Thieme,PE,Peru,2019,1,1,0,0,1
+Thieme,PE,Peru,2020,11,11,6,0,10
+Thieme,PE,Peru,2021,9,9,8,0,9
+Thieme,PE,Peru,2022,10,10,3,0,8
+Thieme,PE,Peru,2023,6,6,6,0,6
+Thieme,PE,Peru,2024,9,9,9,0,6
+Thieme,PE,Peru,2025,8,8,8,0,6
+Thieme,PH,Philippines,2019,1,1,0,0,1
+Thieme,PH,Philippines,2020,8,8,0,0,7
+Thieme,PH,Philippines,2021,3,3,1,0,3
+Thieme,PH,Philippines,2022,11,11,6,0,10
+Thieme,PH,Philippines,2023,2,2,1,0,2
+Thieme,PH,Philippines,2024,3,3,2,0,0
+Thieme,PH,Philippines,2025,5,5,2,0,4
+Thieme,PK,Pakistan,2019,16,16,0,0,15
+Thieme,PK,Pakistan,2020,32,32,16,1,29
+Thieme,PK,Pakistan,2021,24,24,7,0,22
+Thieme,PK,Pakistan,2022,31,31,13,1,27
+Thieme,PK,Pakistan,2023,21,20,20,0,19
+Thieme,PK,Pakistan,2024,24,22,20,1,20
+Thieme,PK,Pakistan,2025,23,21,22,0,21
+Thieme,PL,Poland,2019,1,1,0,0,1
+Thieme,PL,Poland,2020,3,3,1,1,3
+Thieme,PL,Poland,2021,5,5,3,0,5
+Thieme,PL,Poland,2022,18,18,10,1,13
+Thieme,PL,Poland,2023,8,8,6,1,5
+Thieme,PL,Poland,2024,5,5,2,1,5
+Thieme,PL,Poland,2025,9,5,7,2,7
+Thieme,PR,Puerto Rico,2019,2,2,0,0,1
+Thieme,PR,Puerto Rico,2020,1,1,0,0,1
+Thieme,PR,Puerto Rico,2022,1,1,0,0,0
+Thieme,PR,Puerto Rico,2023,3,3,1,0,3
+Thieme,PS,Palestinian Territories,2019,1,1,0,0,1
+Thieme,PS,Palestinian Territories,2022,1,1,0,1,1
+Thieme,PS,Palestinian Territories,2023,1,1,1,0,1
+Thieme,PS,Palestinian Territories,2024,2,2,1,0,2
+Thieme,PS,Palestinian Territories,2025,6,5,5,0,5
+Thieme,PT,Portugal,2019,41,37,19,0,29
+Thieme,PT,Portugal,2020,41,41,34,0,37
+Thieme,PT,Portugal,2021,65,65,41,1,55
+Thieme,PT,Portugal,2022,53,53,34,0,34
+Thieme,PT,Portugal,2023,23,23,21,2,17
+Thieme,PT,Portugal,2024,29,29,21,4,17
+Thieme,PT,Portugal,2025,17,17,16,2,11
+Thieme,PY,Paraguay,2021,4,4,0,0,0
+Thieme,PY,Paraguay,2022,1,1,1,0,1
+Thieme,PY,Paraguay,2023,6,6,0,0,0
+Thieme,PY,Paraguay,2024,1,1,1,0,0
+Thieme,PY,Paraguay,2025,2,2,2,0,2
+Thieme,QA,Qatar,2019,6,6,0,0,6
+Thieme,QA,Qatar,2020,6,6,0,0,5
+Thieme,QA,Qatar,2021,10,10,0,0,10
+Thieme,QA,Qatar,2022,6,6,3,0,5
+Thieme,QA,Qatar,2023,7,7,4,0,7
+Thieme,QA,Qatar,2024,9,9,6,0,9
+Thieme,QA,Qatar,2025,4,4,4,0,4
+Thieme,RO,Romania,2019,3,3,1,0,1
+Thieme,RO,Romania,2020,3,3,1,0,3
+Thieme,RO,Romania,2021,3,3,0,1,3
+Thieme,RO,Romania,2022,2,2,0,0,0
+Thieme,RO,Romania,2023,1,1,0,0,1
+Thieme,RO,Romania,2024,2,2,2,1,1
+Thieme,RO,Romania,2025,8,8,8,0,5
+Thieme,RS,Serbia,2019,1,1,1,0,1
+Thieme,RS,Serbia,2020,1,1,0,0,0
+Thieme,RS,Serbia,2021,1,1,0,0,1
+Thieme,RS,Serbia,2022,7,7,0,2,2
+Thieme,RS,Serbia,2024,2,2,1,0,2
+Thieme,RU,Russia,2019,4,4,1,0,4
+Thieme,RU,Russia,2020,16,16,5,1,15
+Thieme,RU,Russia,2021,9,7,7,3,9
+Thieme,RU,Russia,2022,12,12,3,0,4
+Thieme,RU,Russia,2023,6,6,4,0,4
+Thieme,RU,Russia,2024,3,3,3,0,3
+Thieme,RU,Russia,2025,4,4,3,2,4
+Thieme,RW,Rwanda,2021,1,1,0,0,1
+Thieme,SA,Saudi Arabia,2019,46,45,9,0,35
+Thieme,SA,Saudi Arabia,2020,71,70,15,5,65
+Thieme,SA,Saudi Arabia,2021,58,58,19,0,53
+Thieme,SA,Saudi Arabia,2022,54,54,37,0,52
+Thieme,SA,Saudi Arabia,2023,43,43,29,1,40
+Thieme,SA,Saudi Arabia,2024,46,46,40,6,44
+Thieme,SA,Saudi Arabia,2025,63,63,47,2,57
+Thieme,SD,Sudan,2021,4,4,2,0,4
+Thieme,SD,Sudan,2022,1,1,1,0,1
+Thieme,SD,Sudan,2024,2,2,2,0,2
+Thieme,SD,Sudan,2025,3,3,2,0,3
+Thieme,SE,Sweden,2019,14,14,5,1,11
+Thieme,SE,Sweden,2020,14,14,5,6,11
+Thieme,SE,Sweden,2021,11,11,1,3,10
+Thieme,SE,Sweden,2022,11,10,5,3,8
+Thieme,SE,Sweden,2023,19,18,10,6,14
+Thieme,SE,Sweden,2024,11,11,8,4,11
+Thieme,SE,Sweden,2025,9,9,9,6,8
+Thieme,SG,Singapore,2019,18,18,5,0,16
+Thieme,SG,Singapore,2020,11,11,5,2,10
+Thieme,SG,Singapore,2021,12,12,6,3,7
+Thieme,SG,Singapore,2022,7,7,3,0,5
+Thieme,SG,Singapore,2023,10,10,9,0,7
+Thieme,SG,Singapore,2024,6,6,5,0,3
+Thieme,SG,Singapore,2025,7,7,7,0,5
+Thieme,SI,Slovenia,2022,1,1,1,0,1
+Thieme,SI,Slovenia,2024,4,4,2,2,3
+Thieme,SI,Slovenia,2025,1,1,1,0,1
+Thieme,SK,Slovakia,2021,2,1,1,1,2
+Thieme,SK,Slovakia,2022,1,1,0,0,0
+Thieme,SN,Senegal,2020,1,1,0,0,1
+Thieme,SN,Senegal,2021,1,1,1,0,1
+Thieme,SN,Senegal,2023,1,1,1,0,1
+Thieme,SX,Sint Maarten,2022,1,1,1,0,1
+Thieme,SY,Syria,2020,4,4,2,1,4
+Thieme,SY,Syria,2021,4,4,3,1,4
+Thieme,SY,Syria,2022,3,3,2,0,3
+Thieme,SY,Syria,2023,2,2,2,0,2
+Thieme,SY,Syria,2024,1,1,1,1,0
+Thieme,SY,Syria,2025,4,4,4,0,3
+Thieme,TG,Togo,2022,1,1,0,0,1
+Thieme,TH,Thailand,2019,31,31,2,2,31
+Thieme,TH,Thailand,2020,36,36,7,6,35
+Thieme,TH,Thailand,2021,41,41,19,11,39
+Thieme,TH,Thailand,2022,52,52,26,12,50
+Thieme,TH,Thailand,2023,40,39,28,6,38
+Thieme,TH,Thailand,2024,70,70,55,13,69
+Thieme,TH,Thailand,2025,58,58,50,9,58
+Thieme,TJ,Tajikistan,2022,1,1,0,0,1
+Thieme,TN,Tunisia,2019,3,3,1,0,3
+Thieme,TN,Tunisia,2022,3,3,1,0,1
+Thieme,TN,Tunisia,2023,1,1,0,0,1
+Thieme,TN,Tunisia,2024,6,6,4,0,6
+Thieme,TN,Tunisia,2025,7,7,6,0,6
+Thieme,TR,Turkey,2019,54,54,22,1,53
+Thieme,TR,Turkey,2020,58,58,42,2,56
+Thieme,TR,Turkey,2021,68,68,53,2,66
+Thieme,TR,Turkey,2022,97,96,81,8,83
+Thieme,TR,Turkey,2023,58,58,56,0,47
+Thieme,TR,Turkey,2024,44,44,39,1,42
+Thieme,TR,Turkey,2025,46,45,42,2,41
+Thieme,TT,Trinidad & Tobago,2020,2,2,2,0,2
+Thieme,TT,Trinidad & Tobago,2022,1,1,1,0,1
+Thieme,TT,Trinidad & Tobago,2023,2,2,1,1,2
+Thieme,TW,Taiwan,2019,5,5,1,0,4
+Thieme,TW,Taiwan,2020,5,3,3,0,4
+Thieme,TW,Taiwan,2021,5,4,5,0,3
+Thieme,TW,Taiwan,2022,11,11,6,2,8
+Thieme,TW,Taiwan,2023,10,10,8,2,5
+Thieme,TW,Taiwan,2024,13,13,9,3,6
+Thieme,TW,Taiwan,2025,13,13,9,3,6
+Thieme,TZ,Tanzania,2021,1,1,1,0,1
+Thieme,TZ,Tanzania,2022,1,1,1,0,1
+Thieme,TZ,Tanzania,2024,1,1,0,0,1
+Thieme,TZ,Tanzania,2025,1,1,0,0,1
+Thieme,UA,Ukraine,2019,1,1,0,0,1
+Thieme,UA,Ukraine,2020,2,2,1,0,2
+Thieme,UA,Ukraine,2022,8,8,1,1,1
+Thieme,UA,Ukraine,2023,6,6,4,3,5
+Thieme,UA,Ukraine,2024,5,5,4,4,5
+Thieme,UA,Ukraine,2025,3,3,1,1,3
+Thieme,UG,Uganda,2021,1,1,0,0,1
+Thieme,UG,Uganda,2023,1,1,0,0,0
+Thieme,US,United States,2019,368,365,64,17,325
+Thieme,US,United States,2020,453,445,148,57,415
+Thieme,US,United States,2021,410,405,146,44,358
+Thieme,US,United States,2022,453,450,197,41,392
+Thieme,US,United States,2023,404,400,235,40,321
+Thieme,US,United States,2024,297,289,190,30,246
+Thieme,US,United States,2025,257,250,173,36,210
+Thieme,UY,Uruguay,2019,4,4,0,0,3
+Thieme,UY,Uruguay,2021,6,6,5,0,4
+Thieme,UY,Uruguay,2022,2,2,0,0,0
+Thieme,UY,Uruguay,2023,2,2,2,0,1
+Thieme,UY,Uruguay,2025,6,6,3,1,6
+Thieme,UZ,Uzbekistan,2023,1,1,1,0,1
+Thieme,UZ,Uzbekistan,2024,1,1,1,0,1
+Thieme,UZ,Uzbekistan,2025,1,1,1,0,1
+Thieme,VE,Venezuela,2021,2,2,2,0,2
+Thieme,VE,Venezuela,2023,1,1,1,0,1
+Thieme,VN,Vietnam,2019,2,2,0,0,1
+Thieme,VN,Vietnam,2020,5,5,3,0,5
+Thieme,VN,Vietnam,2021,5,4,4,0,5
+Thieme,VN,Vietnam,2022,9,9,4,1,6
+Thieme,VN,Vietnam,2023,8,8,7,0,8
+Thieme,VN,Vietnam,2024,5,5,5,0,5
+Thieme,VN,Vietnam,2025,11,10,9,1,11
+Thieme,XK,XK,2019,2,2,0,0,2
+Thieme,XK,XK,2020,1,1,1,0,1
+Thieme,XK,XK,2021,1,1,1,0,1
+Thieme,XK,XK,2022,2,2,2,0,2
+Thieme,XK,XK,2023,2,2,0,0,2
+Thieme,XK,XK,2024,5,5,3,0,5
+Thieme,XK,XK,2025,3,3,0,0,3
+Thieme,YE,Yemen,2019,1,1,0,0,1
+Thieme,YE,Yemen,2020,1,1,1,0,1
+Thieme,YE,Yemen,2025,3,3,3,0,3
+Thieme,ZA,South Africa,2019,2,2,0,1,2
+Thieme,ZA,South Africa,2020,10,10,6,1,10
+Thieme,ZA,South Africa,2021,7,7,4,2,7
+Thieme,ZA,South Africa,2022,8,6,5,2,4
+Thieme,ZA,South Africa,2023,26,26,7,0,7
+Thieme,ZA,South Africa,2024,5,5,2,0,5
+Thieme,ZA,South Africa,2025,3,3,2,0,3
+Thieme,ZM,Zambia,2023,1,1,0,0,0
+Thieme,ZM,Zambia,2024,1,1,1,0,1
+Thieme,ZW,Zimbabwe,2019,2,2,0,0,2
+Thieme,ZW,Zimbabwe,2021,1,1,0,0,1

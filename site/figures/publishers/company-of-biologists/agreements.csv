@@ -1,0 +1,92 @@
+agreement_id,publisher,country_code,country,consortium,start_date,end_date,dates,lists,institutions,articles,open_access
+compbio2025caul,The Company of Biologists,AU,Australia,CAUL,2025-01-01,2025-12-31,TRUE,TRUE,18,39,32
+compbio2026caul,The Company of Biologists,AU,Australia,CAUL,2026-01-01,2026-12-31,FALSE,TRUE,,,
+compbio2021ist,The Company of Biologists,AT,Austria,Institute of Science and Technology Austria,2021-01-01,2021-12-31,TRUE,TRUE,1,1,0
+compbio2023sbg,The Company of Biologists,AT,Austria,University of Salzburg,2023-01-01,2025-12-31,TRUE,TRUE,,,
+compbio2026sbg,The Company of Biologists,AT,Austria,University of Salzburg,2026-01-01,2028-12-31,TRUE,TRUE,,,
+compbio2021univie,The Company of Biologists,AT,Austria,University of Vienna,2021-01-01,2023-12-31,TRUE,TRUE,1,6,4
+compbio2024univie,The Company of Biologists,AT,Austria,University of Vienna,2024-01-01,2026-12-31,TRUE,TRUE,1,3,3
+compbio2023uantw,The Company of Biologists,BE,Belgium,University of Antwerp,2023-01-01,2025-12-31,TRUE,TRUE,1,7,5
+compbio2023mtroyal,The Company of Biologists,CA,Canada,Mount Royal University,2023-06-15,2026-06-15,TRUE,TRUE,,,
+compbio2025cuni,The Company of Biologists,CZ,Czechia,"Charles University, Faculty of Sciences",2025-01-01,2028-12-31,TRUE,TRUE,,,
+compbio2024jyu,The Company of Biologists,FI,Finland,University of Jyväskylä,2024-01-01,2026-12-31,TRUE,TRUE,1,3,1
+compbio2022utu,The Company of Biologists,FI,Finland,University of Turku,2022-01-01,2024-12-31,TRUE,TRUE,1,18,14
+compbio2025utu,The Company of Biologists,FI,Finland,University of Turku,2025-01-01,2027-12-31,TRUE,TRUE,1,1,1
+compbio2021fau,The Company of Biologists,DE,Germany,Friedrich-Alexander Universität Erlangen-Nürnberg,2021-01-01,2023-12-31,TRUE,FALSE,,,
+compbio2023leipzig,The Company of Biologists,DE,Germany,Leipzig University,2023-01-01,2025-12-31,TRUE,TRUE,1,1,1
+compbio2023lmu,The Company of Biologists,DE,Germany,Ludwig-Maximilians-Universität München,2023-01-01,2025-12-31,TRUE,TRUE,1,8,6
+compbio2021mpdl,The Company of Biologists,DE,Germany,Max Planck Digital Library,2021-01-01,2023-12-31,TRUE,TRUE,1,45,34
+compbio2024mpdl,The Company of Biologists,DE,Germany,Max Planck Digital Library,2024-01-01,2026-12-31,TRUE,TRUE,,,
+compbio2022tum,The Company of Biologists,DE,Germany,Technical University of Munich,2022-01-01,2023-12-31,TRUE,TRUE,1,2,2
+compbio2023tud,The Company of Biologists,DE,Germany,Technische Universität Darmstadt,2023-01-01,2025-12-31,TRUE,TRUE,,,
+compbio2023freiburg,The Company of Biologists,DE,Germany,University of Freiburg,2023-01-01,2023-12-31,TRUE,TRUE,1,4,4
+compbio2021tuebingen,The Company of Biologists,DE,Germany,University of Tübingen,2021-01-01,2024-12-31,TRUE,TRUE,1,9,7
+compbio2024tuebingen,The Company of Biologists,DE,Germany,University of Tübingen,2024-01-01,2026-12-31,TRUE,FALSE,,,
+compbio2023frankfurt,The Company of Biologists,DE,Germany,Universitätsbibliothek Johann Christian Senckenberg,2023-01-01,2025-12-31,TRUE,TRUE,,,
+compbio2024zbmed,The Company of Biologists,DE,Germany,ZB MED,2024-01-01,2026-12-31,TRUE,TRUE,44,111,90
+compbio2023julac,The Company of Biologists,HK,Hong Kong SAR China,JULAC,2023-01-01,2025-12-31,TRUE,TRUE,3,7,4
+compbio2025actrec,The Company of Biologists,IN,India,"Advanced Centre for Treatment, Research and Education in Cancer (ACTREC)",2025-01-01,2025-12-31,TRUE,TRUE,1,4,3
+compbio2024iiser,The Company of Biologists,IN,India,IISER Library Consortium,2024-01-01,2024-12-31,TRUE,TRUE,2,5,4
+compbio2020ie,The Company of Biologists,IE,Ireland,IReL,2020-01-01,2022-12-31,TRUE,TRUE,2,3,1
+compbio2023ie,The Company of Biologists,IE,Ireland,IReL,2023-01-01,2025-12-31,TRUE,TRUE,5,9,7
+compbio2020malmad,The Company of Biologists,IL,Israel,MALMAD,2020-01-01,2022-12-31,TRUE,TRUE,7,27,18
+compbio2023malmad,The Company of Biologists,IL,Israel,MALMAD,2023-01-01,2025-12-31,TRUE,TRUE,7,37,28
+compbio2026malmad,The Company of Biologists,IL,Israel,MALMAD,2026-01-01,2026-12-31,FALSE,TRUE,,,
+compbio2025unipd,The Company of Biologists,IT,Italy,University of Padua,2025-01-01,2027-12-31,TRUE,TRUE,1,1,1
+compbio2023unimib,The Company of Biologists,IT,Italy,Università degli Studi di Milano Bicocca,2023-03-29,2025-12-31,TRUE,TRUE,,,
+compbio2024justice,The Company of Biologists,JP,Japan,Japan Alliance of University Library Consortia for E-Resources (JUSTICE),2024-01-01,2026-12-31,TRUE,TRUE,14,50,34
+compbio2021ru,The Company of Biologists,NL,Netherlands,Radboud University,2021-01-01,2023-12-31,TRUE,TRUE,1,3,3
+compbio2024ru,The Company of Biologists,NL,Netherlands,Radboud University,2024-01-01,2026-12-31,TRUE,TRUE,,,
+compbio2021leiden,The Company of Biologists,NL,Netherlands,Universiteit Leiden,2021-01-01,2023-12-31,TRUE,TRUE,1,1,1
+compbio2024leiden,The Company of Biologists,NL,Netherlands,Universiteit Leiden,2024-01-01,2026-12-31,TRUE,TRUE,1,1,0
+compbio2021uva,The Company of Biologists,NL,Netherlands,University of Amsterdam,2021-02-01,2023-12-31,TRUE,TRUE,1,10,8
+compbio2024uva,The Company of Biologists,NL,Netherlands,University of Amsterdam,2024-01-01,2025-12-31,TRUE,TRUE,1,4,2
+compbio2026uva,The Company of Biologists,NL,Netherlands,University of Amsterdam,2026-01-01,2026-12-31,FALSE,TRUE,,,
+compbio2021rug,The Company of Biologists,NL,Netherlands,University of Groningen,2021-01-01,2023-12-31,TRUE,TRUE,1,14,10
+compbio2024rug,The Company of Biologists,NL,Netherlands,University of Groningen,2024-01-01,2026-12-31,TRUE,TRUE,1,6,5
+compbio2021uu,The Company of Biologists,NL,Netherlands,Utrecht University,2021-01-01,2023-12-31,TRUE,TRUE,1,7,5
+compbio2024uu,The Company of Biologists,NL,Netherlands,Utrecht University,2024-01-01,2026-12-31,TRUE,TRUE,1,7,5
+compbio2022vu,The Company of Biologists,NL,Netherlands,Vrije Universiteit Amsterdam,2022-01-01,2022-12-31,TRUE,TRUE,1,3,3
+compbio2021uit,The Company of Biologists,NO,Norway,UiT the Arctic University of Norway,2021-01-01,2022-12-31,TRUE,TRUE,,,
+compbio2023uit,The Company of Biologists,NO,Norway,UiT the Arctic University of Norway,2023-01-01,2024-12-31,TRUE,TRUE,1,4,3
+compbio2021uio,The Company of Biologists,NO,Norway,University of Oslo (UiO) incl. Oslo University Hospital,2021-01-01,2023-12-31,TRUE,TRUE,2,9,7
+compbio2024sanlic,The Company of Biologists,ZA,South Africa,SANLiC,2024-01-01,2026-12-31,TRUE,TRUE,4,12,7
+compbio2024kesli,The Company of Biologists,KR,South Korea,KESLI,2024-01-01,2024-12-31,TRUE,TRUE,,,
+compbio2021csic,The Company of Biologists,ES,Spain,CSIC Spanish National Research Council,2021-01-01,2023-12-31,TRUE,TRUE,12,20,13
+compbio2024csic,The Company of Biologists,ES,Spain,CSIC Spanish National Research Council,2024-01-01,2026-12-31,TRUE,TRUE,11,15,9
+compbio2022ub,The Company of Biologists,ES,Spain,Universitat de Barcelona,2022-01-01,2024-12-31,TRUE,TRUE,1,12,10
+compbio2025ub,The Company of Biologists,ES,Spain,Universitat de Barcelona,2025-01-01,2027-03-31,TRUE,TRUE,1,1,1
+compbio2022bibsam,The Company of Biologists,SE,Sweden,Bibsam Consortium,2022-01-01,2024-12-31,TRUE,TRUE,6,44,35
+compbio2025bibsam,The Company of Biologists,SE,Sweden,Bibsam Consortium,2025-01-01,2027-12-31,TRUE,TRUE,6,12,8
+compbio2023unige,The Company of Biologists,CH,Switzerland,Université de Genève,2023-01-01,2025-12-31,TRUE,TRUE,1,11,11
+compbio2024nycu,The Company of Biologists,TW,Taiwan,National Yang Ming Chiao Tung University,2024-01-01,2026-12-31,TRUE,TRUE,,,
+compbio2025bogazici,The Company of Biologists,TR,Turkey,Boğaziçi University,2025-01-01,2025-12-31,TRUE,TRUE,,,
+compbio2020jisc,The Company of Biologists,GB,United Kingdom,Jisc,2020-01-01,2021-12-31,TRUE,TRUE,20,151,95
+compbio2022jisc,The Company of Biologists,GB,United Kingdom,Jisc,2022-01-01,2024-12-31,TRUE,TRUE,43,428,366
+compbio2025jisc,The Company of Biologists,GB,United Kingdom,Jisc,2025-01-01,2026-12-31,TRUE,TRUE,26,140,107
+compbio2021cdl,The Company of Biologists,US,United States,California Digital Library (University of California),2021-01-01,2023-12-31,TRUE,TRUE,10,145,71
+compbio2024cdl,The Company of Biologists,US,United States,California Digital Library (University of California),2024-01-01,2026-12-31,TRUE,TRUE,9,100,68
+compbio2023dickinson,The Company of Biologists,US,United States,Dickinson College,2023-01-01,2025-12-31,TRUE,TRUE,,,
+compbio2023georgetown,The Company of Biologists,US,United States,Georgetown University Medical Center/Dahlgren Memorial Library,2023-01-01,2023-12-31,TRUE,TRUE,,,
+compbio2023gettysburg,The Company of Biologists,US,United States,Gettysburg College,2023-01-01,2025-12-31,TRUE,TRUE,,,
+compbio2023gc,The Company of Biologists,US,United States,Grinnell College,2023-01-01,2025-12-31,TRUE,TRUE,,,
+compbio2024mssm,The Company of Biologists,US,United States,Icahn School of Medicine at Mount Sinai,2024-01-01,2026-12-31,TRUE,TRUE,1,8,8
+compbio2023ilstu,The Company of Biologists,US,United States,Illinois State University,2023-01-01,2028-12-31,TRUE,TRUE,1,5,4
+compbio2025llu,The Company of Biologists,US,United States,Loma Linda University,2025-01-01,2027-12-31,TRUE,TRUE,,,
+compbio2021msu,The Company of Biologists,US,United States,Montana State University,2021-01-01,2023-12-31,TRUE,TRUE,,,
+compbio2023oxy,The Company of Biologists,US,United States,Occidental College,2023-01-01,2025-12-31,TRUE,TRUE,,,
+compbio2021pdx,The Company of Biologists,US,United States,Portland State University Library,2021-01-01,2023-12-31,TRUE,TRUE,1,1,1
+compbio2023osu,The Company of Biologists,US,United States,The Ohio State University,2023-01-01,2025-12-31,TRUE,TRUE,1,16,13
+compbio2021uaz,The Company of Biologists,US,United States,University of Arizona,2021-01-01,2023-12-31,TRUE,TRUE,1,6,5
+compbio2024maine,The Company of Biologists,US,United States,University of Maine,2024-01-01,2026-12-31,TRUE,TRUE,1,2,2
+compbio2022unl,The Company of Biologists,US,United States,University of Nebraska-Lincoln,2022-01-01,2024-12-31,TRUE,TRUE,,,
+compbio2024unm,The Company of Biologists,US,United States,University of New Mexico,2024-01-01,2026-12-31,TRUE,TRUE,1,3,3
+compbio2023und,The Company of Biologists,US,United States,University of North Dakota,2023-01-01,2025-12-31,TRUE,TRUE,,,
+compbio2025uri,The Company of Biologists,US,United States,University of Rhode Island,2025-01-01,2025-12-31,TRUE,TRUE,1,6,5
+compbio2024richmond,The Company of Biologists,US,United States,University of Richmond,2024-01-01,2026-12-31,TRUE,TRUE,,,
+compbio2024sandiego,The Company of Biologists,US,United States,University of San Diego,2024-01-01,2026-12-31,TRUE,TRUE,,,
+compbio2024uscc,The Company of Biologists,US,United States,University of South Carolina Columbia,2024-01-01,2026-12-31,TRUE,TRUE,1,3,2
+compbio2023vanderbilt,The Company of Biologists,US,United States,Vanderbilt University,2023-01-01,2025-12-31,TRUE,TRUE,1,14,13
+compbio2024williams,The Company of Biologists,US,United States,Williams College,2024-01-01,2026-12-31,TRUE,TRUE,,,
+compbio2021eifl,The Company of Biologists,,,EIFL,2021-04-23,2023-12-31,TRUE,TRUE,,,
+compbio2024eifl,The Company of Biologists,,,EIFL,2024-01-01,2026-12-31,TRUE,TRUE,,,

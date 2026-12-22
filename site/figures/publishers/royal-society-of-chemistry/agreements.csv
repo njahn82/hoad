@@ -1,0 +1,64 @@
+agreement_id,publisher,country_code,country,consortium,start_date,end_date,dates,lists,institutions,articles,open_access
+rsc2021kemoe,Royal Society of Chemistry,AT,Austria,KEMOE,2021-01-01,2024-12-31,TRUE,TRUE,7,288,260
+rsc2025kemoe,Royal Society of Chemistry,AT,Austria,KEMOE,2025-01-01,2027-12-31,TRUE,TRUE,9,146,139
+rsc2023leuven,Royal Society of Chemistry,BE,Belgium,KU Leuven,2023-01-01,2025-12-31,TRUE,TRUE,1,144,117
+rsc2025crkn,Royal Society of Chemistry,CA,Canada,Canadian Research Knowledge Network,2025-01-01,2027-12-31,TRUE,TRUE,39,505,469
+rsc2025cas,Royal Society of Chemistry,CN,China,National Science Library of Chinese Academy of Sciences,2025-01-01,2025-12-31,TRUE,TRUE,18,57,17
+rsc2025xmu,Royal Society of Chemistry,CN,China,Xiamen University Libraries,2025-01-01,2025-12-31,TRUE,TRUE,1,123,47
+rsc2023czelib,Royal Society of Chemistry,CZ,Czechia,CzechELib,2023-01-01,2025-12-31,TRUE,TRUE,13,448,401
+rsc2026czelib,Royal Society of Chemistry,CZ,Czechia,CzechELib,2026-01-01,2026-12-31,FALSE,TRUE,,,
+rsc2020finelib,Royal Society of Chemistry,FI,Finland,FinELib consortium,2020-01-01,2021-12-31,TRUE,TRUE,9,120,105
+rsc2022finelib,Royal Society of Chemistry,FI,Finland,FinELib consortium,2022-01-01,2023-12-31,TRUE,TRUE,10,173,160
+rsc2024finelib,Royal Society of Chemistry,FI,Finland,FinELib consortium,2024-01-01,2025-12-31,TRUE,TRUE,10,250,240
+rsc2025coup,Royal Society of Chemistry,FR,France,Couperin,2025-01-01,2027-12-31,TRUE,TRUE,19,519,354
+rscrap2017mpdl,Royal Society of Chemistry,DE,Germany,Max Planck Digital Library,2017-01-01,2018-12-31,TRUE,FALSE,,,
+rscrap2019mpdl,Royal Society of Chemistry,DE,Germany,Max Planck Digital Library,2019-01-01,2020-12-31,TRUE,FALSE,,,
+rsc2021mpdl,Royal Society of Chemistry,DE,Germany,Max Planck Digital Library,2021-01-01,2022-12-31,TRUE,TRUE,1,172,141
+rsc2023mpdl,Royal Society of Chemistry,DE,Germany,Max Planck Digital Library,2023-01-01,2024-12-31,TRUE,TRUE,,,
+rsc2018tib,Royal Society of Chemistry,DE,Germany,TIB,2018-01-01,2020-12-31,TRUE,FALSE,,,
+rsc2021tib,Royal Society of Chemistry,DE,Germany,TIB,2021-01-01,2023-12-31,TRUE,TRUE,31,1423,1170
+rsc2024tib,Royal Society of Chemistry,DE,Germany,TIB,2024-01-01,2027-12-31,TRUE,TRUE,78,1993,1804
+rsc2019heal,Royal Society of Chemistry,GR,Greece,HEAL-Link (Hellenic Academic Libraries Link),2019-01-01,2021-12-31,TRUE,TRUE,15,108,78
+rsc2022heal,Royal Society of Chemistry,GR,Greece,HEAL-Link (Hellenic Academic Libraries Link),2022-01-01,2024-12-31,TRUE,TRUE,12,175,157
+rsc2023hkbu,Royal Society of Chemistry,HK,Hong Kong SAR China,Hong Kong Baptist University,2023-01-01,2025-12-31,TRUE,TRUE,1,32,15
+rsc2023eisz,Royal Society of Chemistry,HU,Hungary,EISZ,2023-01-01,2023-12-31,TRUE,TRUE,3,5,5
+rsc2024eisz,Royal Society of Chemistry,HU,Hungary,EISZ,2024-01-01,2024-12-31,TRUE,TRUE,5,25,19
+rsc2025eisz,Royal Society of Chemistry,HU,Hungary,EISZ,2025-01-01,2025-12-31,TRUE,TRUE,3,11,10
+rsc2026eisz,Royal Society of Chemistry,HU,Hungary,EISZ,2026-01-01,2026-12-31,FALSE,TRUE,,,
+rsc2023mahe,Royal Society of Chemistry,IN,India,MAHE,2023-01-01,2026-12-31,FALSE,TRUE,1,111,97
+rsc2022ie,Royal Society of Chemistry,IE,Ireland,IReL,2022-01-01,2024-12-31,TRUE,TRUE,9,193,162
+rsc2025ie,Royal Society of Chemistry,IE,Ireland,IReL,2025-01-01,2028-12-31,TRUE,TRUE,9,110,99
+rsc2024malmad,Royal Society of Chemistry,IL,Israel,MALMAD,2024-01-01,2024-12-31,TRUE,TRUE,4,37,26
+rsc2025malmad,Royal Society of Chemistry,IL,Israel,MALMAD,2025-01-01,2025-12-31,TRUE,TRUE,5,70,61
+rsc2026malmad,Royal Society of Chemistry,IL,Israel,MALMAD,2026-01-01,2026-12-31,FALSE,TRUE,,,
+rsc2022crui,Royal Society of Chemistry,IT,Italy,CRUI-CARE,2022-01-01,2024-12-31,TRUE,TRUE,28,793,696
+rsc2024lmba,Royal Society of Chemistry,LT,Lithuania,Lithuanian Research Library Consortium,2024-01-01,2026-12-31,TRUE,TRUE,2,25,23
+rsc2019ukb,Royal Society of Chemistry,NL,Netherlands,UKB/SURF,2019-01-01,2021-12-31,TRUE,TRUE,9,609,485
+rsc2022ukb,Royal Society of Chemistry,NL,Netherlands,UKB/SURF,2022-01-01,2024-12-31,TRUE,TRUE,9,484,444
+rsc2025ukb,Royal Society of Chemistry,NL,Netherlands,UKB/SURF,2025-01-01,2027-12-31,TRUE,TRUE,13,250,242
+rsc2023uit,Royal Society of Chemistry,NO,Norway,UiT the Arctic University of Norway,2023-01-01,2025-12-31,TRUE,TRUE,1,7,7
+rsc2021unit,Royal Society of Chemistry,NO,Norway,Unit,2021-01-01,2022-12-31,TRUE,TRUE,3,48,45
+rsc2023fct,Royal Society of Chemistry,PT,Portugal,b-on / FCT,2023-01-01,2024-12-31,TRUE,TRUE,15,202,99
+rsc2019kaust,Royal Society of Chemistry,SA,Saudi Arabia,KAUST,2019-01-01,2021-12-31,TRUE,TRUE,1,93,78
+rsc2022kaust,Royal Society of Chemistry,SA,Saudi Arabia,KAUST,2022-01-01,2024-12-31,TRUE,TRUE,1,102,94
+rsc2025kaust,Royal Society of Chemistry,SA,Saudi Arabia,KAUST,2025-01-01,2027-12-31,TRUE,TRUE,1,25,23
+rsc2021slov,Royal Society of Chemistry,SI,Slovenia,CONNECTK (Slovenian Consortium CTK),2021-01-01,2021-12-31,TRUE,TRUE,1,5,3
+rsc2022slov,Royal Society of Chemistry,SI,Slovenia,CONNECTK (Slovenian Consortium CTK),2022-01-01,2022-12-31,TRUE,TRUE,4,23,17
+rsc2023slov,Royal Society of Chemistry,SI,Slovenia,CONNECTK (Slovenian Consortium CTK),2023-01-01,2023-12-31,TRUE,TRUE,4,27,24
+rsc2024slov,Royal Society of Chemistry,SI,Slovenia,CONNECTK (Slovenian Consortium CTK),2024-01-01,2024-12-31,TRUE,TRUE,3,21,20
+rsc2025slov,Royal Society of Chemistry,SI,Slovenia,CONNECTK (Slovenian Consortium CTK),2025-01-01,2025-12-31,TRUE,TRUE,4,16,14
+rsc2026slov,Royal Society of Chemistry,SI,Slovenia,CONNECTK (Slovenian Consortium CTK),2026-01-01,2026-12-31,TRUE,TRUE,,,
+rsc2024sanlic,Royal Society of Chemistry,ZA,South Africa,SANLiC,2024-01-01,2027-12-31,TRUE,TRUE,9,86,78
+rsc2021csic,Royal Society of Chemistry,ES,Spain,CSIC Spanish National Research Council,2021-01-01,2022-12-31,TRUE,TRUE,1,279,205
+rsc2023csic,Royal Society of Chemistry,ES,Spain,CSIC Spanish National Research Council,2023-01-01,2025-08-31,TRUE,TRUE,48,404,378
+rsc2018bibsam,Royal Society of Chemistry,SE,Sweden,Bibsam Consortium,2018-01-01,2021-12-31,TRUE,TRUE,13,501,426
+rsc2022bibsam,Royal Society of Chemistry,SE,Sweden,Bibsam Consortium,2022-01-01,2027-12-31,TRUE,TRUE,14,737,684
+rsc2021csal,Royal Society of Chemistry,CH,Switzerland,Consortium of Swiss Academic Libraries,2021-01-01,2023-12-31,TRUE,TRUE,6,379,349
+rsc2024csal,Royal Society of Chemistry,CH,Switzerland,Consortium of Swiss Academic Libraries,2024-01-01,2026-12-31,TRUE,TRUE,15,441,429
+rsc2026tubitak,Royal Society of Chemistry,TR,Turkey,EKUAL/TUBITAK,2026-01-01,2026-12-31,FALSE,TRUE,,,
+rsc2022jisc,Royal Society of Chemistry,GB,United Kingdom,Jisc,2022-01-01,2025-12-31,TRUE,TRUE,61,3332,3028
+rsc2026jisc,Royal Society of Chemistry,GB,United Kingdom,Jisc,2026-01-01,2029-12-31,TRUE,TRUE,,,
+rsc2024ilstu,Royal Society of Chemistry,US,United States,Illinois State University,2024-01-01,2026-12-31,TRUE,TRUE,1,2,2
+rsc2019iow,Royal Society of Chemistry,US,United States,Iowa State University,2019-01-01,2021-12-31,TRUE,TRUE,1,76,53
+rsc2024lyrasis,Royal Society of Chemistry,US,United States,Lyrasis,2024-01-01,2025-12-31,TRUE,TRUE,21,607,377
+rsc2024vanderbilt,Royal Society of Chemistry,US,United States,Vanderbilt University,2024-01-01,2026-12-31,TRUE,TRUE,1,21,20

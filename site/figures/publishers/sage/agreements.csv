@@ -1,0 +1,52 @@
+agreement_id,publisher,country_code,country,consortium,start_date,end_date,dates,lists,institutions,articles,open_access
+sage2023caul,Sage,AU,Australia,CAUL,2023-01-01,2025-12-31,TRUE,TRUE,47,7415,6052
+sage2026caul,Sage,AU,Australia,CAUL,2026-01-01,2026-12-31,FALSE,TRUE,,,
+sage2019kemoe,Sage,AT,Austria,KEMOE,2019-01-01,2022-12-31,TRUE,TRUE,15,630,356
+sage2023kemoe,Sage,AT,Austria,KEMOE,2023-01-01,2026-12-31,TRUE,TRUE,18,592,489
+sage2021crkn,Sage,CA,Canada,Canadian Research Knowledge Network,2021-01-01,2023-12-31,TRUE,TRUE,61,7152,5604
+sage2024crkn,Sage,CA,Canada,Canadian Research Knowledge Network,2024-01-01,2026-12-31,TRUE,TRUE,68,5129,4265
+sage2025co,Sage,CO,Colombia,Consorcio Colombia,2025-01-01,2027-12-31,TRUE,TRUE,41,143,83
+sage2026czelib,Sage,CZ,Czechia,CzechELib,2026-01-01,2026-12-31,FALSE,TRUE,,,
+sage2020finelib,Sage,FI,Finland,FinELib consortium,2020-01-01,2022-12-31,TRUE,TRUE,29,1047,885
+sage2023finelib,Sage,FI,Finland,FinELib consortium,2023-01-01,2024-12-31,TRUE,TRUE,35,792,739
+sage2025finelib,Sage,FI,Finland,FinELib consortium,2025-01-01,2026-12-31,TRUE,TRUE,27,484,450
+sage2021gac,Sage,DE,Germany,German Academic Consortium,2021-01-01,2023-12-31,TRUE,TRUE,103,2491,1771
+sage2024gac,Sage,DE,Germany,German Academic Consortium,2024-01-01,2025-12-31,TRUE,TRUE,122,2397,1970
+sage2026gac,Sage,DE,Germany,German Academic Consortium,2026-01-01,2028-12-31,TRUE,TRUE,,,
+sage2024eisz,Sage,HU,Hungary,EISZ,2024-01-01,2024-12-31,TRUE,TRUE,8,54,41
+sage2025eisz,Sage,HU,Hungary,EISZ,2025-01-01,2025-12-31,TRUE,TRUE,9,54,35
+sage2026eisz,Sage,HU,Hungary,EISZ,2026-01-01,2026-12-31,FALSE,TRUE,,,
+sage2021ie,Sage,IE,Ireland,IReL,2021-01-01,2023-12-31,TRUE,TRUE,14,804,624
+sage2024ie,Sage,IE,Ireland,IReL,2024-01-01,2026-12-31,TRUE,TRUE,15,550,481
+sage2022kis,Sage,LV,Latvia,Culture Information Systems Centre,2022-01-01,2022-12-31,TRUE,TRUE,2,5,2
+sage2023kis,Sage,LV,Latvia,Culture Information Systems Centre,2023-01-01,2023-12-31,TRUE,TRUE,2,11,8
+sage2022lmba,Sage,LT,Lithuania,Lithuanian Research Library Consortium,2022-01-01,2023-12-31,TRUE,TRUE,10,70,58
+sage2024lmba,Sage,LT,Lithuania,Lithuanian Research Library Consortium,2024-01-01,2026-12-31,TRUE,TRUE,9,85,72
+sage2022ukb,Sage,NL,Netherlands,UKB/SURF,2022-01-01,2024-12-31,TRUE,TRUE,23,3039,2600
+sage2025ukb,Sage,NL,Netherlands,UKB/SURF,2025-01-01,2026-12-31,TRUE,TRUE,14,769,682
+sage2026ukb,Sage,NL,Netherlands,UKB/SURF,2026-01-01,2026-12-31,TRUE,TRUE,,,
+sage2020vsnu,Sage,NL,Netherlands,VSNU-UKB,2020-01-01,2021-12-31,TRUE,TRUE,14,1365,1089
+sage2023sikt,Sage,NO,Norway,Sikt (previously Unit),2023-01-01,2024-12-31,TRUE,TRUE,32,941,818
+sage2025sikt,Sage,NO,Norway,Sikt (previously Unit),2025-01-01,2025-12-31,TRUE,TRUE,38,572,488
+sage2020unit,Sage,NO,Norway,Unit,2020-01-01,2022-12-31,TRUE,TRUE,37,1289,1034
+sage2022fct,Sage,PT,Portugal,b-on/FCT,2022-09-16,2024-12-31,TRUE,TRUE,40,627,515
+sage2025fct,Sage,PT,Portugal,b-on/FCT,2025-08-01,2027-12-31,TRUE,TRUE,23,129,106
+sage2021cosec,Sage,SI,Slovenia,COSEC Consortium,2021-01-01,2021-12-31,TRUE,TRUE,5,27,15
+sage2022cosec,Sage,SI,Slovenia,COSEC Consortium,2022-01-01,2022-12-31,TRUE,TRUE,4,13,9
+sage2023cosec,Sage,SI,Slovenia,COSEC Consortium,2023-01-01,2023-12-31,TRUE,TRUE,4,42,35
+sage2022sanlic,Sage,ZA,South Africa,SANLiC,2022-01-01,2024-12-31,TRUE,TRUE,19,1219,915
+sage2024csic,Sage,ES,Spain,CSIC Spanish National Research Council,2024-01-01,2025-12-31,TRUE,TRUE,23,46,34
+sage2020bibsam,Sage,SE,Sweden,Bibsam Consortium,2020-01-01,2023-12-31,TRUE,TRUE,39,2735,2271
+sage2025bibsam,Sage,SE,Sweden,Bibsam Consortium,2025-01-01,2027-12-31,TRUE,TRUE,37,826,765
+sage2021csal,Sage,CH,Switzerland,Consortium of Swiss Academic Libraries,2021-01-01,2022-12-31,TRUE,TRUE,12,581,453
+sage2023csal,Sage,CH,Switzerland,Consortium of Swiss Academic Libraries,2023-01-01,2025-12-31,TRUE,TRUE,37,1144,1006
+sage2020jisc,Sage,GB,United Kingdom,Jisc,2020-01-01,2022-12-31,TRUE,TRUE,97,10147,7271
+sage2020shedl,Sage,GB,United Kingdom,Jisc,2020-01-01,2022-12-31,TRUE,TRUE,18,1177,849
+sage2023jisc,Sage,GB,United Kingdom,Jisc,2023-01-01,2025-12-31,TRUE,TRUE,105,11115,9135
+sage2023shedl,Sage,GB,United Kingdom,Jisc,2023-01-01,2025-12-31,TRUE,TRUE,19,1108,847
+sage2026jisc,Sage,GB,United Kingdom,Jisc,2026-01-01,2028-12-31,TRUE,TRUE,,,
+sage2022cdl,Sage,US,United States,California Digital Library (University of California),2022-01-01,2024-12-31,TRUE,TRUE,11,2379,1402
+sage2024galileo,Sage,US,United States,GALILEO,2024-01-01,2028-12-31,TRUE,TRUE,3,70,56
+sage2024ilstu,Sage,US,United States,Illinois State University,2024-01-01,2026-12-31,TRUE,TRUE,1,47,34
+sage2022psu,Sage,US,United States,Pennsylvania State University,2022-01-01,2023-12-31,TRUE,TRUE,1,425,303
+sage2023vanderbilt,Sage,US,United States,Vanderbilt University,2023-01-01,2027-12-31,TRUE,TRUE,1,314,257

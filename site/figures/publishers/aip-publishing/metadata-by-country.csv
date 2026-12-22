@@ -1,0 +1,604 @@
+publisher,country_code,country,pub_year,cc_licensed,with_affiliation,with_orcid,with_funder,with_abstract
+AIP Publishing,AE,United Arab Emirates,2019,4,4,3,1,4
+AIP Publishing,AE,United Arab Emirates,2020,4,4,3,0,4
+AIP Publishing,AE,United Arab Emirates,2021,6,6,6,4,6
+AIP Publishing,AE,United Arab Emirates,2022,4,4,4,3,4
+AIP Publishing,AE,United Arab Emirates,2023,3,3,3,1,3
+AIP Publishing,AE,United Arab Emirates,2024,10,10,10,7,10
+AIP Publishing,AE,United Arab Emirates,2025,8,8,8,6,8
+AIP Publishing,AR,Argentina,2019,1,1,1,1,1
+AIP Publishing,AR,Argentina,2021,3,3,3,3,3
+AIP Publishing,AR,Argentina,2022,4,4,4,4,4
+AIP Publishing,AR,Argentina,2023,2,2,2,2,2
+AIP Publishing,AR,Argentina,2024,11,11,11,10,11
+AIP Publishing,AR,Argentina,2025,10,10,10,10,10
+AIP Publishing,AT,Austria,2019,19,19,16,17,18
+AIP Publishing,AT,Austria,2020,40,40,37,35,40
+AIP Publishing,AT,Austria,2021,51,51,51,46,50
+AIP Publishing,AT,Austria,2022,59,59,58,52,59
+AIP Publishing,AT,Austria,2023,42,42,41,37,42
+AIP Publishing,AT,Austria,2024,65,65,65,58,64
+AIP Publishing,AT,Austria,2025,44,44,44,40,43
+AIP Publishing,AU,Australia,2019,42,42,35,33,35
+AIP Publishing,AU,Australia,2020,34,34,28,25,32
+AIP Publishing,AU,Australia,2021,46,46,40,34,46
+AIP Publishing,AU,Australia,2022,30,30,27,27,29
+AIP Publishing,AU,Australia,2023,93,92,91,70,93
+AIP Publishing,AU,Australia,2024,138,136,137,92,135
+AIP Publishing,AU,Australia,2025,109,108,107,85,109
+AIP Publishing,AZ,Azerbaijan,2025,2,2,2,1,2
+AIP Publishing,BA,Bosnia & Herzegovina,2022,1,1,1,1,1
+AIP Publishing,BB,Barbados,2021,1,1,1,0,1
+AIP Publishing,BD,Bangladesh,2019,6,6,5,1,6
+AIP Publishing,BD,Bangladesh,2020,23,23,22,8,23
+AIP Publishing,BD,Bangladesh,2021,28,28,28,7,28
+AIP Publishing,BD,Bangladesh,2022,24,24,24,6,24
+AIP Publishing,BD,Bangladesh,2023,37,37,37,12,37
+AIP Publishing,BD,Bangladesh,2024,44,42,44,11,44
+AIP Publishing,BD,Bangladesh,2025,55,54,55,19,55
+AIP Publishing,BE,Belgium,2019,13,13,10,8,12
+AIP Publishing,BE,Belgium,2020,10,10,9,8,9
+AIP Publishing,BE,Belgium,2021,9,9,8,6,9
+AIP Publishing,BE,Belgium,2022,17,17,15,13,17
+AIP Publishing,BE,Belgium,2023,14,14,14,12,14
+AIP Publishing,BE,Belgium,2024,26,26,25,22,26
+AIP Publishing,BE,Belgium,2025,32,32,32,26,32
+AIP Publishing,BG,Bulgaria,2024,1,1,1,0,1
+AIP Publishing,BH,Bahrain,2020,1,1,1,0,1
+AIP Publishing,BH,Bahrain,2024,1,1,1,1,1
+AIP Publishing,BH,Bahrain,2025,1,1,1,1,1
+AIP Publishing,BJ,Benin,2024,1,1,1,1,1
+AIP Publishing,BR,Brazil,2019,11,11,10,10,11
+AIP Publishing,BR,Brazil,2020,14,14,14,12,14
+AIP Publishing,BR,Brazil,2021,13,13,13,12,12
+AIP Publishing,BR,Brazil,2022,10,10,10,8,10
+AIP Publishing,BR,Brazil,2023,13,13,12,10,13
+AIP Publishing,BR,Brazil,2024,41,41,41,38,41
+AIP Publishing,BR,Brazil,2025,48,48,47,42,48
+AIP Publishing,BT,Bhutan,2025,1,1,1,0,1
+AIP Publishing,BW,Botswana,2025,2,2,2,1,2
+AIP Publishing,BY,Belarus,2019,1,1,1,1,1
+AIP Publishing,BY,Belarus,2020,1,1,1,0,1
+AIP Publishing,BY,Belarus,2021,3,3,3,3,3
+AIP Publishing,BY,Belarus,2022,1,1,1,0,1
+AIP Publishing,BY,Belarus,2023,1,1,1,0,1
+AIP Publishing,BY,Belarus,2024,2,2,2,1,2
+AIP Publishing,BY,Belarus,2025,2,2,2,2,2
+AIP Publishing,CA,Canada,2019,49,49,29,35,48
+AIP Publishing,CA,Canada,2020,44,44,33,37,42
+AIP Publishing,CA,Canada,2021,45,45,38,34,45
+AIP Publishing,CA,Canada,2022,56,56,51,46,55
+AIP Publishing,CA,Canada,2023,43,42,39,38,43
+AIP Publishing,CA,Canada,2024,76,74,74,67,76
+AIP Publishing,CA,Canada,2025,70,70,68,59,70
+AIP Publishing,CH,Switzerland,2019,45,45,42,36,44
+AIP Publishing,CH,Switzerland,2020,48,48,46,41,48
+AIP Publishing,CH,Switzerland,2021,52,52,50,43,50
+AIP Publishing,CH,Switzerland,2022,127,127,126,106,127
+AIP Publishing,CH,Switzerland,2023,110,110,109,85,109
+AIP Publishing,CH,Switzerland,2024,126,125,125,101,124
+AIP Publishing,CH,Switzerland,2025,115,115,112,98,114
+AIP Publishing,CI,Côte d’Ivoire,2025,1,1,1,0,1
+AIP Publishing,CL,Chile,2019,1,1,1,1,1
+AIP Publishing,CL,Chile,2020,5,5,3,4,5
+AIP Publishing,CL,Chile,2021,1,1,1,1,1
+AIP Publishing,CL,Chile,2022,1,1,1,1,1
+AIP Publishing,CL,Chile,2023,4,4,4,4,4
+AIP Publishing,CL,Chile,2024,7,7,7,7,7
+AIP Publishing,CL,Chile,2025,8,8,8,8,8
+AIP Publishing,CM,Cameroon,2020,2,2,1,2,2
+AIP Publishing,CM,Cameroon,2021,4,4,4,2,4
+AIP Publishing,CM,Cameroon,2022,1,1,1,0,1
+AIP Publishing,CM,Cameroon,2023,4,4,4,1,4
+AIP Publishing,CM,Cameroon,2024,1,1,1,0,1
+AIP Publishing,CM,Cameroon,2025,5,5,5,0,5
+AIP Publishing,CN,China,2019,861,835,597,777,846
+AIP Publishing,CN,China,2020,807,776,715,712,794
+AIP Publishing,CN,China,2021,981,930,930,865,965
+AIP Publishing,CN,China,2022,927,848,896,787,927
+AIP Publishing,CN,China,2023,1115,1043,1073,907,1112
+AIP Publishing,CN,China,2024,2117,2048,2094,1827,2112
+AIP Publishing,CN,China,2025,2370,2288,2356,1995,2366
+AIP Publishing,CO,Colombia,2020,2,2,2,2,2
+AIP Publishing,CO,Colombia,2023,1,1,1,1,1
+AIP Publishing,CO,Colombia,2024,5,5,5,4,5
+AIP Publishing,CO,Colombia,2025,4,4,4,3,3
+AIP Publishing,CR,Costa Rica,2019,1,1,1,1,1
+AIP Publishing,CR,Costa Rica,2020,1,1,1,1,1
+AIP Publishing,CR,Costa Rica,2025,1,1,1,1,1
+AIP Publishing,CU,Cuba,2021,1,1,1,1,1
+AIP Publishing,CU,Cuba,2023,1,1,1,0,1
+AIP Publishing,CU,Cuba,2025,1,1,1,1,1
+AIP Publishing,CY,Cyprus,2019,2,2,2,2,2
+AIP Publishing,CY,Cyprus,2021,1,1,1,1,1
+AIP Publishing,CY,Cyprus,2022,2,2,2,2,2
+AIP Publishing,CY,Cyprus,2024,4,3,4,2,4
+AIP Publishing,CY,Cyprus,2025,1,1,1,1,1
+AIP Publishing,CZ,Czechia,2019,23,23,17,20,23
+AIP Publishing,CZ,Czechia,2020,13,13,11,12,13
+AIP Publishing,CZ,Czechia,2021,13,13,13,12,13
+AIP Publishing,CZ,Czechia,2022,20,20,20,18,20
+AIP Publishing,CZ,Czechia,2023,35,35,35,33,34
+AIP Publishing,CZ,Czechia,2024,49,49,49,46,49
+AIP Publishing,CZ,Czechia,2025,36,36,36,32,36
+AIP Publishing,DE,Germany,2019,158,158,123,127,152
+AIP Publishing,DE,Germany,2020,242,242,222,192,235
+AIP Publishing,DE,Germany,2021,398,398,376,316,391
+AIP Publishing,DE,Germany,2022,478,476,465,394,478
+AIP Publishing,DE,Germany,2023,515,512,510,410,515
+AIP Publishing,DE,Germany,2024,580,580,575,470,576
+AIP Publishing,DE,Germany,2025,494,491,490,416,494
+AIP Publishing,DK,Denmark,2019,18,18,14,15,17
+AIP Publishing,DK,Denmark,2020,15,15,12,13,13
+AIP Publishing,DK,Denmark,2021,21,21,15,14,21
+AIP Publishing,DK,Denmark,2022,18,18,18,14,18
+AIP Publishing,DK,Denmark,2023,20,20,20,17,20
+AIP Publishing,DK,Denmark,2024,22,22,22,21,22
+AIP Publishing,DK,Denmark,2025,27,27,27,25,27
+AIP Publishing,DZ,Algeria,2019,2,2,2,1,2
+AIP Publishing,DZ,Algeria,2020,1,1,0,0,1
+AIP Publishing,DZ,Algeria,2021,1,1,1,0,1
+AIP Publishing,DZ,Algeria,2023,4,4,4,1,4
+AIP Publishing,DZ,Algeria,2024,11,11,11,1,11
+AIP Publishing,DZ,Algeria,2025,18,18,18,7,18
+AIP Publishing,EC,Ecuador,2023,1,1,1,0,1
+AIP Publishing,EE,Estonia,2019,1,1,1,1,1
+AIP Publishing,EE,Estonia,2020,5,5,4,5,5
+AIP Publishing,EE,Estonia,2021,3,3,3,3,3
+AIP Publishing,EE,Estonia,2022,1,1,1,1,1
+AIP Publishing,EE,Estonia,2023,2,2,2,2,2
+AIP Publishing,EE,Estonia,2024,2,2,2,2,2
+AIP Publishing,EE,Estonia,2025,1,1,1,1,1
+AIP Publishing,EG,Egypt,2019,6,6,5,4,5
+AIP Publishing,EG,Egypt,2020,10,10,10,3,10
+AIP Publishing,EG,Egypt,2021,10,10,10,7,10
+AIP Publishing,EG,Egypt,2022,10,10,10,8,10
+AIP Publishing,EG,Egypt,2023,18,18,18,15,18
+AIP Publishing,EG,Egypt,2024,37,37,37,26,37
+AIP Publishing,EG,Egypt,2025,19,19,19,12,19
+AIP Publishing,ES,Spain,2019,32,32,27,29,31
+AIP Publishing,ES,Spain,2020,35,35,31,32,33
+AIP Publishing,ES,Spain,2021,44,44,42,40,44
+AIP Publishing,ES,Spain,2022,46,46,44,42,45
+AIP Publishing,ES,Spain,2023,78,77,78,72,78
+AIP Publishing,ES,Spain,2024,106,106,105,95,104
+AIP Publishing,ES,Spain,2025,95,95,95,83,95
+AIP Publishing,ET,Ethiopia,2019,3,3,3,1,3
+AIP Publishing,ET,Ethiopia,2020,2,2,2,1,2
+AIP Publishing,ET,Ethiopia,2021,3,3,3,0,3
+AIP Publishing,ET,Ethiopia,2022,3,3,3,0,3
+AIP Publishing,ET,Ethiopia,2023,9,8,8,1,9
+AIP Publishing,ET,Ethiopia,2024,7,7,7,1,7
+AIP Publishing,ET,Ethiopia,2025,21,21,21,1,21
+AIP Publishing,FI,Finland,2019,21,21,16,20,20
+AIP Publishing,FI,Finland,2020,26,26,23,24,26
+AIP Publishing,FI,Finland,2021,26,26,24,22,26
+AIP Publishing,FI,Finland,2022,21,21,21,17,21
+AIP Publishing,FI,Finland,2023,19,19,19,17,19
+AIP Publishing,FI,Finland,2024,29,29,28,26,29
+AIP Publishing,FI,Finland,2025,36,36,35,33,36
+AIP Publishing,FR,France,2019,58,58,45,46,56
+AIP Publishing,FR,France,2020,55,55,47,41,54
+AIP Publishing,FR,France,2021,79,79,73,62,77
+AIP Publishing,FR,France,2022,67,67,61,55,66
+AIP Publishing,FR,France,2023,81,81,78,70,81
+AIP Publishing,FR,France,2024,176,176,174,126,176
+AIP Publishing,FR,France,2025,179,179,179,130,179
+AIP Publishing,GB,United Kingdom,2019,132,132,101,123,130
+AIP Publishing,GB,United Kingdom,2020,118,117,107,95,115
+AIP Publishing,GB,United Kingdom,2021,398,397,377,335,391
+AIP Publishing,GB,United Kingdom,2022,392,389,385,331,389
+AIP Publishing,GB,United Kingdom,2023,384,381,374,312,379
+AIP Publishing,GB,United Kingdom,2024,419,412,414,344,417
+AIP Publishing,GB,United Kingdom,2025,214,211,209,164,212
+AIP Publishing,GE,Georgia,2021,1,1,1,1,1
+AIP Publishing,GE,Georgia,2022,1,1,1,1,1
+AIP Publishing,GE,Georgia,2024,3,3,3,1,3
+AIP Publishing,GE,Georgia,2025,1,1,1,0,1
+AIP Publishing,GH,Ghana,2019,2,2,2,1,2
+AIP Publishing,GH,Ghana,2020,1,1,1,0,1
+AIP Publishing,GH,Ghana,2021,1,1,1,0,1
+AIP Publishing,GH,Ghana,2022,1,1,1,1,1
+AIP Publishing,GH,Ghana,2023,4,4,4,1,4
+AIP Publishing,GH,Ghana,2024,4,4,4,1,4
+AIP Publishing,GR,Greece,2019,4,4,2,2,4
+AIP Publishing,GR,Greece,2020,5,5,5,2,5
+AIP Publishing,GR,Greece,2021,5,5,5,4,5
+AIP Publishing,GR,Greece,2022,8,8,8,6,8
+AIP Publishing,GR,Greece,2023,8,8,8,5,8
+AIP Publishing,GR,Greece,2024,15,15,15,12,15
+AIP Publishing,GR,Greece,2025,14,14,14,7,14
+AIP Publishing,HK,Hong Kong SAR China,2019,6,6,1,6,6
+AIP Publishing,HK,Hong Kong SAR China,2020,11,11,10,9,11
+AIP Publishing,HK,Hong Kong SAR China,2021,9,9,9,8,8
+AIP Publishing,HK,Hong Kong SAR China,2022,24,23,22,22,24
+AIP Publishing,HK,Hong Kong SAR China,2023,19,17,18,16,19
+AIP Publishing,HK,Hong Kong SAR China,2024,41,41,41,35,41
+AIP Publishing,HK,Hong Kong SAR China,2025,21,21,20,18,21
+AIP Publishing,HN,Honduras,2023,1,1,1,1,1
+AIP Publishing,HR,Croatia,2019,1,1,1,1,1
+AIP Publishing,HR,Croatia,2022,1,1,1,1,1
+AIP Publishing,HR,Croatia,2023,2,2,2,0,2
+AIP Publishing,HR,Croatia,2024,3,3,3,3,3
+AIP Publishing,HR,Croatia,2025,3,3,3,1,3
+AIP Publishing,HU,Hungary,2019,2,2,1,2,2
+AIP Publishing,HU,Hungary,2020,5,5,4,5,5
+AIP Publishing,HU,Hungary,2021,3,3,3,2,3
+AIP Publishing,HU,Hungary,2022,5,5,5,5,5
+AIP Publishing,HU,Hungary,2023,4,4,3,3,4
+AIP Publishing,HU,Hungary,2024,7,7,7,7,7
+AIP Publishing,HU,Hungary,2025,6,6,6,3,6
+AIP Publishing,ID,Indonesia,2019,4,4,2,4,4
+AIP Publishing,ID,Indonesia,2020,3,3,3,2,3
+AIP Publishing,ID,Indonesia,2021,1,1,1,1,1
+AIP Publishing,ID,Indonesia,2022,3,2,2,0,2
+AIP Publishing,ID,Indonesia,2023,2,2,2,2,2
+AIP Publishing,ID,Indonesia,2024,12,12,12,9,12
+AIP Publishing,ID,Indonesia,2025,4,4,4,3,4
+AIP Publishing,IE,Ireland,2019,10,10,7,10,10
+AIP Publishing,IE,Ireland,2020,27,27,26,22,26
+AIP Publishing,IE,Ireland,2021,16,16,16,14,16
+AIP Publishing,IE,Ireland,2022,22,22,22,19,22
+AIP Publishing,IE,Ireland,2023,23,23,23,21,23
+AIP Publishing,IE,Ireland,2024,26,26,26,22,26
+AIP Publishing,IE,Ireland,2025,22,22,22,18,22
+AIP Publishing,IL,Israel,2019,10,10,7,7,10
+AIP Publishing,IL,Israel,2020,13,13,13,11,11
+AIP Publishing,IL,Israel,2021,12,12,12,7,12
+AIP Publishing,IL,Israel,2022,63,63,63,54,63
+AIP Publishing,IL,Israel,2023,68,68,66,49,68
+AIP Publishing,IL,Israel,2024,69,67,69,50,69
+AIP Publishing,IL,Israel,2025,96,96,96,72,96
+AIP Publishing,IN,India,2019,59,59,41,32,59
+AIP Publishing,IN,India,2020,78,78,73,39,78
+AIP Publishing,IN,India,2021,71,71,63,42,71
+AIP Publishing,IN,India,2022,53,53,52,15,53
+AIP Publishing,IN,India,2023,86,86,85,43,84
+AIP Publishing,IN,India,2024,357,356,355,197,357
+AIP Publishing,IN,India,2025,339,338,339,179,339
+AIP Publishing,IQ,Iraq,2019,2,2,1,1,2
+AIP Publishing,IQ,Iraq,2021,1,1,1,0,1
+AIP Publishing,IQ,Iraq,2022,1,1,1,0,1
+AIP Publishing,IQ,Iraq,2023,5,5,4,1,5
+AIP Publishing,IQ,Iraq,2024,4,4,4,4,4
+AIP Publishing,IQ,Iraq,2025,6,6,6,0,6
+AIP Publishing,IR,Iran,2019,13,13,12,0,13
+AIP Publishing,IR,Iran,2020,16,16,16,1,16
+AIP Publishing,IR,Iran,2021,10,10,10,1,10
+AIP Publishing,IR,Iran,2022,12,12,12,6,12
+AIP Publishing,IR,Iran,2023,32,32,31,9,32
+AIP Publishing,IR,Iran,2024,34,33,34,5,34
+AIP Publishing,IR,Iran,2025,40,40,40,8,40
+AIP Publishing,IS,Iceland,2019,1,1,1,1,1
+AIP Publishing,IS,Iceland,2020,1,1,1,1,1
+AIP Publishing,IS,Iceland,2021,2,2,2,2,2
+AIP Publishing,IS,Iceland,2022,5,5,5,5,5
+AIP Publishing,IS,Iceland,2023,4,4,4,4,4
+AIP Publishing,IS,Iceland,2024,3,3,3,3,3
+AIP Publishing,IS,Iceland,2025,3,3,3,3,3
+AIP Publishing,IT,Italy,2019,26,26,21,16,26
+AIP Publishing,IT,Italy,2020,45,45,42,33,41
+AIP Publishing,IT,Italy,2021,77,77,76,61,73
+AIP Publishing,IT,Italy,2022,60,60,55,44,60
+AIP Publishing,IT,Italy,2023,154,154,153,104,154
+AIP Publishing,IT,Italy,2024,165,165,165,123,165
+AIP Publishing,IT,Italy,2025,165,165,164,118,165
+AIP Publishing,JO,Jordan,2020,2,2,2,0,2
+AIP Publishing,JO,Jordan,2021,1,1,1,0,1
+AIP Publishing,JO,Jordan,2022,2,2,2,1,2
+AIP Publishing,JO,Jordan,2023,5,5,5,2,5
+AIP Publishing,JO,Jordan,2024,5,5,5,1,5
+AIP Publishing,JO,Jordan,2025,3,3,3,1,3
+AIP Publishing,JP,Japan,2019,264,261,209,197,263
+AIP Publishing,JP,Japan,2020,297,294,276,228,292
+AIP Publishing,JP,Japan,2021,300,289,282,236,298
+AIP Publishing,JP,Japan,2022,269,254,257,215,269
+AIP Publishing,JP,Japan,2023,270,257,266,218,270
+AIP Publishing,JP,Japan,2024,407,394,402,324,406
+AIP Publishing,JP,Japan,2025,406,394,405,338,406
+AIP Publishing,KE,Kenya,2019,2,2,2,2,2
+AIP Publishing,KE,Kenya,2020,3,3,3,1,3
+AIP Publishing,KE,Kenya,2021,2,2,2,1,2
+AIP Publishing,KE,Kenya,2022,3,3,3,2,3
+AIP Publishing,KE,Kenya,2023,1,1,1,0,1
+AIP Publishing,KE,Kenya,2024,3,3,3,0,3
+AIP Publishing,KE,Kenya,2025,3,3,3,3,3
+AIP Publishing,KG,Kyrgyzstan,2019,1,1,1,0,1
+AIP Publishing,KG,Kyrgyzstan,2020,1,1,1,0,1
+AIP Publishing,KG,Kyrgyzstan,2021,1,1,1,0,1
+AIP Publishing,KP,North Korea,2020,2,2,2,0,2
+AIP Publishing,KP,North Korea,2021,4,3,4,0,4
+AIP Publishing,KP,North Korea,2022,2,2,2,0,2
+AIP Publishing,KP,North Korea,2023,2,2,2,1,2
+AIP Publishing,KP,North Korea,2024,2,1,2,0,2
+AIP Publishing,KP,North Korea,2025,1,1,1,1,1
+AIP Publishing,KR,South Korea,2019,99,99,73,88,99
+AIP Publishing,KR,South Korea,2020,116,116,108,102,113
+AIP Publishing,KR,South Korea,2021,102,98,100,96,101
+AIP Publishing,KR,South Korea,2022,90,87,89,85,90
+AIP Publishing,KR,South Korea,2023,114,109,113,105,114
+AIP Publishing,KR,South Korea,2024,156,154,155,149,156
+AIP Publishing,KR,South Korea,2025,127,127,127,114,127
+AIP Publishing,KW,Kuwait,2019,2,2,1,1,2
+AIP Publishing,KW,Kuwait,2021,2,2,2,2,2
+AIP Publishing,KW,Kuwait,2022,1,1,1,0,1
+AIP Publishing,KW,Kuwait,2023,1,1,1,0,1
+AIP Publishing,KW,Kuwait,2024,1,1,1,0,1
+AIP Publishing,KW,Kuwait,2025,1,1,1,1,1
+AIP Publishing,KZ,Kazakhstan,2019,1,1,1,1,1
+AIP Publishing,KZ,Kazakhstan,2021,4,4,4,3,4
+AIP Publishing,KZ,Kazakhstan,2023,1,1,1,1,1
+AIP Publishing,KZ,Kazakhstan,2024,6,6,6,5,6
+AIP Publishing,KZ,Kazakhstan,2025,6,6,6,6,6
+AIP Publishing,LA,Laos,2024,1,1,0,1,1
+AIP Publishing,LB,Lebanon,2022,2,2,2,1,2
+AIP Publishing,LB,Lebanon,2023,2,2,2,1,2
+AIP Publishing,LB,Lebanon,2024,3,3,3,2,3
+AIP Publishing,LB,Lebanon,2025,1,1,1,1,1
+AIP Publishing,LI,Liechtenstein,2024,1,1,1,0,1
+AIP Publishing,LK,Sri Lanka,2020,1,1,1,1,1
+AIP Publishing,LK,Sri Lanka,2022,1,1,1,1,1
+AIP Publishing,LK,Sri Lanka,2023,2,2,2,0,2
+AIP Publishing,LK,Sri Lanka,2024,2,2,2,0,2
+AIP Publishing,LK,Sri Lanka,2025,1,1,1,1,1
+AIP Publishing,LT,Lithuania,2020,2,2,2,2,2
+AIP Publishing,LT,Lithuania,2021,3,3,3,1,3
+AIP Publishing,LT,Lithuania,2022,1,1,1,1,1
+AIP Publishing,LT,Lithuania,2023,5,5,5,5,5
+AIP Publishing,LT,Lithuania,2024,5,5,5,5,5
+AIP Publishing,LT,Lithuania,2025,5,5,5,5,5
+AIP Publishing,LU,Luxembourg,2019,2,2,1,2,2
+AIP Publishing,LU,Luxembourg,2020,5,5,5,5,4
+AIP Publishing,LU,Luxembourg,2021,7,7,7,6,7
+AIP Publishing,LU,Luxembourg,2022,7,7,7,7,7
+AIP Publishing,LU,Luxembourg,2023,3,3,3,2,3
+AIP Publishing,LU,Luxembourg,2024,5,5,5,4,5
+AIP Publishing,LU,Luxembourg,2025,8,8,8,8,8
+AIP Publishing,LV,Latvia,2020,1,1,1,1,1
+AIP Publishing,LV,Latvia,2022,2,2,2,2,2
+AIP Publishing,LV,Latvia,2024,1,1,1,1,1
+AIP Publishing,LV,Latvia,2025,3,3,3,2,3
+AIP Publishing,MA,Morocco,2019,1,1,1,0,1
+AIP Publishing,MA,Morocco,2020,2,2,2,0,2
+AIP Publishing,MA,Morocco,2022,1,1,1,1,1
+AIP Publishing,MA,Morocco,2024,4,4,4,1,4
+AIP Publishing,MA,Morocco,2025,3,3,3,1,3
+AIP Publishing,MD,Moldova,2020,1,1,1,1,1
+AIP Publishing,MD,Moldova,2021,1,1,1,1,1
+AIP Publishing,MD,Moldova,2022,1,1,1,1,1
+AIP Publishing,MD,Moldova,2025,1,1,1,0,1
+AIP Publishing,ME,Montenegro,2019,1,1,1,1,1
+AIP Publishing,ME,Montenegro,2024,1,1,1,0,1
+AIP Publishing,MN,Mongolia,2025,2,2,2,2,2
+AIP Publishing,MO,Macao SAR China,2019,1,1,1,1,1
+AIP Publishing,MO,Macao SAR China,2020,2,2,2,2,2
+AIP Publishing,MO,Macao SAR China,2021,1,1,1,0,1
+AIP Publishing,MO,Macao SAR China,2022,1,1,1,1,1
+AIP Publishing,MO,Macao SAR China,2023,1,1,1,1,1
+AIP Publishing,MT,Malta,2022,2,2,2,2,2
+AIP Publishing,MX,Mexico,2019,12,12,10,7,12
+AIP Publishing,MX,Mexico,2020,11,11,11,9,11
+AIP Publishing,MX,Mexico,2021,7,7,7,6,7
+AIP Publishing,MX,Mexico,2022,7,7,7,5,7
+AIP Publishing,MX,Mexico,2023,31,31,31,29,31
+AIP Publishing,MX,Mexico,2024,46,46,46,42,46
+AIP Publishing,MX,Mexico,2025,31,31,31,23,31
+AIP Publishing,MY,Malaysia,2019,6,6,5,6,6
+AIP Publishing,MY,Malaysia,2020,2,2,2,2,2
+AIP Publishing,MY,Malaysia,2021,6,6,6,5,6
+AIP Publishing,MY,Malaysia,2022,4,4,4,2,4
+AIP Publishing,MY,Malaysia,2023,5,5,4,3,5
+AIP Publishing,MY,Malaysia,2024,14,14,14,9,14
+AIP Publishing,MY,Malaysia,2025,11,10,11,7,11
+AIP Publishing,NA,Namibia,2025,1,1,1,0,1
+AIP Publishing,NE,Niger,2024,1,1,1,0,1
+AIP Publishing,NE,Niger,2025,1,1,1,0,1
+AIP Publishing,NG,Nigeria,2019,1,1,1,0,1
+AIP Publishing,NG,Nigeria,2020,5,5,4,4,5
+AIP Publishing,NG,Nigeria,2021,3,3,3,2,3
+AIP Publishing,NG,Nigeria,2022,5,5,5,4,5
+AIP Publishing,NG,Nigeria,2023,2,2,2,2,2
+AIP Publishing,NG,Nigeria,2024,5,5,5,5,5
+AIP Publishing,NG,Nigeria,2025,4,4,4,2,4
+AIP Publishing,NL,Netherlands,2019,34,34,27,27,33
+AIP Publishing,NL,Netherlands,2020,30,30,29,24,30
+AIP Publishing,NL,Netherlands,2021,46,46,42,41,46
+AIP Publishing,NL,Netherlands,2022,74,72,71,58,73
+AIP Publishing,NL,Netherlands,2023,112,112,110,94,112
+AIP Publishing,NL,Netherlands,2024,154,152,153,126,152
+AIP Publishing,NL,Netherlands,2025,90,90,89,75,90
+AIP Publishing,NO,Norway,2019,12,12,8,11,11
+AIP Publishing,NO,Norway,2020,10,10,9,8,10
+AIP Publishing,NO,Norway,2021,20,20,20,17,20
+AIP Publishing,NO,Norway,2022,22,22,21,18,22
+AIP Publishing,NO,Norway,2023,17,17,17,13,17
+AIP Publishing,NO,Norway,2024,21,21,21,19,20
+AIP Publishing,NO,Norway,2025,15,15,14,9,14
+AIP Publishing,NP,Nepal,2019,3,3,3,1,3
+AIP Publishing,NP,Nepal,2020,3,3,3,2,3
+AIP Publishing,NP,Nepal,2021,5,5,5,4,5
+AIP Publishing,NP,Nepal,2022,4,4,4,2,4
+AIP Publishing,NP,Nepal,2023,7,6,7,6,7
+AIP Publishing,NP,Nepal,2024,14,14,14,8,14
+AIP Publishing,NP,Nepal,2025,10,10,10,6,10
+AIP Publishing,NZ,New Zealand,2019,2,2,2,2,2
+AIP Publishing,NZ,New Zealand,2020,4,4,4,4,4
+AIP Publishing,NZ,New Zealand,2021,8,8,7,8,8
+AIP Publishing,NZ,New Zealand,2022,3,3,3,3,3
+AIP Publishing,NZ,New Zealand,2023,17,16,17,15,17
+AIP Publishing,NZ,New Zealand,2024,19,18,18,17,19
+AIP Publishing,NZ,New Zealand,2025,12,12,12,9,12
+AIP Publishing,OM,Oman,2025,2,2,2,0,2
+AIP Publishing,PA,Panama,2019,1,1,0,1,1
+AIP Publishing,PE,Peru,2021,2,2,2,2,2
+AIP Publishing,PE,Peru,2022,1,1,1,1,1
+AIP Publishing,PE,Peru,2024,5,5,5,5,5
+AIP Publishing,PE,Peru,2025,1,1,1,1,1
+AIP Publishing,PG,Papua New Guinea,2023,1,1,1,1,1
+AIP Publishing,PH,Philippines,2022,1,1,1,1,1
+AIP Publishing,PH,Philippines,2024,1,1,1,1,1
+AIP Publishing,PH,Philippines,2025,1,1,1,1,1
+AIP Publishing,PK,Pakistan,2019,42,42,33,10,41
+AIP Publishing,PK,Pakistan,2020,34,34,31,12,34
+AIP Publishing,PK,Pakistan,2021,20,20,20,8,20
+AIP Publishing,PK,Pakistan,2022,10,10,10,2,10
+AIP Publishing,PK,Pakistan,2023,18,18,18,6,18
+AIP Publishing,PK,Pakistan,2024,73,73,73,31,73
+AIP Publishing,PK,Pakistan,2025,56,56,56,26,56
+AIP Publishing,PL,Poland,2019,12,12,9,9,11
+AIP Publishing,PL,Poland,2020,21,21,20,18,20
+AIP Publishing,PL,Poland,2021,12,12,12,10,11
+AIP Publishing,PL,Poland,2022,19,19,19,15,19
+AIP Publishing,PL,Poland,2023,20,19,20,18,20
+AIP Publishing,PL,Poland,2024,51,51,51,42,51
+AIP Publishing,PL,Poland,2025,40,40,40,32,40
+AIP Publishing,PR,Puerto Rico,2020,1,1,1,1,1
+AIP Publishing,PR,Puerto Rico,2021,1,1,1,1,1
+AIP Publishing,PR,Puerto Rico,2022,1,1,1,1,1
+AIP Publishing,PR,Puerto Rico,2023,2,2,2,2,2
+AIP Publishing,PR,Puerto Rico,2024,3,3,3,3,3
+AIP Publishing,PR,Puerto Rico,2025,4,4,4,4,4
+AIP Publishing,PS,Palestinian Territories,2022,1,1,1,1,1
+AIP Publishing,PS,Palestinian Territories,2023,1,1,1,0,1
+AIP Publishing,PS,Palestinian Territories,2024,3,3,3,2,3
+AIP Publishing,PS,Palestinian Territories,2025,3,3,3,1,3
+AIP Publishing,PT,Portugal,2019,3,3,3,3,3
+AIP Publishing,PT,Portugal,2020,3,3,2,2,3
+AIP Publishing,PT,Portugal,2021,5,5,4,5,5
+AIP Publishing,PT,Portugal,2022,16,16,15,13,16
+AIP Publishing,PT,Portugal,2023,16,16,15,16,16
+AIP Publishing,PT,Portugal,2024,13,13,13,13,13
+AIP Publishing,PT,Portugal,2025,19,19,19,17,19
+AIP Publishing,QA,Qatar,2020,1,1,0,1,1
+AIP Publishing,QA,Qatar,2021,2,2,2,1,2
+AIP Publishing,RO,Romania,2019,3,3,3,3,3
+AIP Publishing,RO,Romania,2020,10,10,8,10,10
+AIP Publishing,RO,Romania,2021,3,3,3,2,3
+AIP Publishing,RO,Romania,2022,2,2,2,2,2
+AIP Publishing,RO,Romania,2023,4,4,4,2,4
+AIP Publishing,RO,Romania,2024,7,7,7,7,7
+AIP Publishing,RO,Romania,2025,6,6,6,5,6
+AIP Publishing,RS,Serbia,2020,2,2,1,2,2
+AIP Publishing,RS,Serbia,2021,1,1,1,1,1
+AIP Publishing,RS,Serbia,2023,2,2,2,1,2
+AIP Publishing,RS,Serbia,2024,3,3,3,3,3
+AIP Publishing,RS,Serbia,2025,3,3,3,3,3
+AIP Publishing,RU,Russia,2019,31,31,25,26,31
+AIP Publishing,RU,Russia,2020,38,38,35,36,38
+AIP Publishing,RU,Russia,2021,49,49,47,47,46
+AIP Publishing,RU,Russia,2022,32,32,32,26,32
+AIP Publishing,RU,Russia,2023,21,20,20,16,21
+AIP Publishing,RU,Russia,2024,128,127,128,96,128
+AIP Publishing,RU,Russia,2025,156,155,155,102,156
+AIP Publishing,RW,Rwanda,2020,1,1,1,1,1
+AIP Publishing,RW,Rwanda,2021,1,1,1,1,1
+AIP Publishing,RW,Rwanda,2022,1,1,1,1,1
+AIP Publishing,RW,Rwanda,2023,1,1,1,1,1
+AIP Publishing,SA,Saudi Arabia,2019,19,19,15,12,18
+AIP Publishing,SA,Saudi Arabia,2020,39,39,38,30,39
+AIP Publishing,SA,Saudi Arabia,2021,31,31,31,18,31
+AIP Publishing,SA,Saudi Arabia,2022,29,29,29,24,29
+AIP Publishing,SA,Saudi Arabia,2023,60,59,60,37,60
+AIP Publishing,SA,Saudi Arabia,2024,116,114,116,83,115
+AIP Publishing,SA,Saudi Arabia,2025,67,67,66,45,67
+AIP Publishing,SD,Sudan,2021,1,1,1,0,1
+AIP Publishing,SD,Sudan,2023,1,1,1,0,1
+AIP Publishing,SD,Sudan,2024,3,3,3,1,3
+AIP Publishing,SD,Sudan,2025,1,1,1,0,1
+AIP Publishing,SE,Sweden,2019,54,54,46,45,54
+AIP Publishing,SE,Sweden,2020,72,72,71,65,72
+AIP Publishing,SE,Sweden,2021,83,83,76,76,82
+AIP Publishing,SE,Sweden,2022,93,93,90,83,93
+AIP Publishing,SE,Sweden,2023,102,101,100,89,101
+AIP Publishing,SE,Sweden,2024,109,109,107,97,109
+AIP Publishing,SE,Sweden,2025,112,111,110,99,111
+AIP Publishing,SG,Singapore,2019,15,15,14,13,14
+AIP Publishing,SG,Singapore,2020,24,24,22,20,22
+AIP Publishing,SG,Singapore,2021,24,24,24,23,24
+AIP Publishing,SG,Singapore,2022,13,13,12,10,13
+AIP Publishing,SG,Singapore,2023,22,22,22,19,22
+AIP Publishing,SG,Singapore,2024,22,22,22,19,22
+AIP Publishing,SG,Singapore,2025,27,27,27,24,27
+AIP Publishing,SI,Slovenia,2019,4,4,4,4,4
+AIP Publishing,SI,Slovenia,2020,2,2,2,2,2
+AIP Publishing,SI,Slovenia,2021,3,3,3,3,3
+AIP Publishing,SI,Slovenia,2022,4,4,4,4,4
+AIP Publishing,SI,Slovenia,2023,9,9,9,9,9
+AIP Publishing,SI,Slovenia,2024,6,6,6,6,6
+AIP Publishing,SI,Slovenia,2025,7,7,7,6,7
+AIP Publishing,SK,Slovakia,2019,2,2,1,2,2
+AIP Publishing,SK,Slovakia,2021,4,4,3,4,4
+AIP Publishing,SK,Slovakia,2022,2,2,2,2,2
+AIP Publishing,SK,Slovakia,2023,2,2,2,2,2
+AIP Publishing,SK,Slovakia,2024,5,5,5,5,5
+AIP Publishing,SK,Slovakia,2025,4,4,4,4,4
+AIP Publishing,SY,Syria,2020,2,2,2,0,2
+AIP Publishing,SY,Syria,2024,2,2,2,2,2
+AIP Publishing,SY,Syria,2025,2,2,2,1,2
+AIP Publishing,SZ,Eswatini,2023,1,1,1,1,1
+AIP Publishing,TG,Togo,2024,1,1,1,0,1
+AIP Publishing,TH,Thailand,2019,3,3,3,3,3
+AIP Publishing,TH,Thailand,2020,8,8,8,5,8
+AIP Publishing,TH,Thailand,2021,12,12,11,12,12
+AIP Publishing,TH,Thailand,2022,4,4,4,3,4
+AIP Publishing,TH,Thailand,2023,9,9,9,9,9
+AIP Publishing,TH,Thailand,2024,16,16,16,15,16
+AIP Publishing,TH,Thailand,2025,14,14,14,12,14
+AIP Publishing,TL,Timor-Leste,2023,1,1,1,1,1
+AIP Publishing,TL,Timor-Leste,2025,3,3,3,1,3
+AIP Publishing,TN,Tunisia,2019,1,1,1,0,1
+AIP Publishing,TN,Tunisia,2020,2,2,2,2,2
+AIP Publishing,TN,Tunisia,2021,1,1,1,0,1
+AIP Publishing,TN,Tunisia,2023,2,2,2,0,2
+AIP Publishing,TN,Tunisia,2024,5,5,5,2,5
+AIP Publishing,TN,Tunisia,2025,3,3,3,1,3
+AIP Publishing,TR,Turkey,2019,9,9,7,4,9
+AIP Publishing,TR,Turkey,2020,7,7,7,5,7
+AIP Publishing,TR,Turkey,2021,12,12,12,7,11
+AIP Publishing,TR,Turkey,2022,3,3,3,1,3
+AIP Publishing,TR,Turkey,2023,6,6,6,4,6
+AIP Publishing,TR,Turkey,2024,12,12,12,8,12
+AIP Publishing,TR,Turkey,2025,19,19,19,11,19
+AIP Publishing,TW,Taiwan,2019,51,51,35,42,51
+AIP Publishing,TW,Taiwan,2020,46,45,41,40,46
+AIP Publishing,TW,Taiwan,2021,22,21,17,19,21
+AIP Publishing,TW,Taiwan,2022,40,40,39,36,40
+AIP Publishing,TW,Taiwan,2023,36,34,33,32,36
+AIP Publishing,TW,Taiwan,2024,69,68,69,64,69
+AIP Publishing,TW,Taiwan,2025,65,64,62,59,65
+AIP Publishing,TZ,Tanzania,2022,1,1,1,1,1
+AIP Publishing,TZ,Tanzania,2025,2,2,2,1,2
+AIP Publishing,UA,Ukraine,2019,5,5,4,5,5
+AIP Publishing,UA,Ukraine,2020,9,9,7,6,9
+AIP Publishing,UA,Ukraine,2021,6,6,6,3,6
+AIP Publishing,UA,Ukraine,2022,7,7,7,6,7
+AIP Publishing,UA,Ukraine,2023,7,7,7,6,7
+AIP Publishing,UA,Ukraine,2024,33,33,33,24,33
+AIP Publishing,UA,Ukraine,2025,31,31,31,17,31
+AIP Publishing,US,United States,2019,546,546,380,437,534
+AIP Publishing,US,United States,2020,545,545,474,445,529
+AIP Publishing,US,United States,2021,630,630,538,538,610
+AIP Publishing,US,United States,2022,644,643,605,538,638
+AIP Publishing,US,United States,2023,651,643,621,529,642
+AIP Publishing,US,United States,2024,1279,1276,1262,1112,1267
+AIP Publishing,US,United States,2025,1262,1261,1241,1099,1253
+AIP Publishing,UZ,Uzbekistan,2020,1,1,1,0,1
+AIP Publishing,UZ,Uzbekistan,2025,2,2,2,1,2
+AIP Publishing,VE,Venezuela,2022,1,1,1,1,1
+AIP Publishing,VE,Venezuela,2025,1,1,1,1,1
+AIP Publishing,VN,Vietnam,2019,8,8,8,5,8
+AIP Publishing,VN,Vietnam,2020,13,13,12,11,13
+AIP Publishing,VN,Vietnam,2021,7,7,7,5,7
+AIP Publishing,VN,Vietnam,2022,9,9,9,7,9
+AIP Publishing,VN,Vietnam,2023,5,5,5,3,5
+AIP Publishing,VN,Vietnam,2024,12,12,12,8,12
+AIP Publishing,VN,Vietnam,2025,8,8,8,5,8
+AIP Publishing,YE,Yemen,2022,1,1,1,1,1
+AIP Publishing,YE,Yemen,2024,2,2,2,0,2
+AIP Publishing,ZA,South Africa,2019,8,8,8,5,8
+AIP Publishing,ZA,South Africa,2020,5,5,4,4,4
+AIP Publishing,ZA,South Africa,2021,8,8,8,7,8
+AIP Publishing,ZA,South Africa,2022,10,10,8,9,10
+AIP Publishing,ZA,South Africa,2023,9,9,9,8,9
+AIP Publishing,ZA,South Africa,2024,8,8,8,4,8
+AIP Publishing,ZA,South Africa,2025,9,9,9,3,9

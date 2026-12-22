@@ -1,0 +1,64 @@
+agreement_id,publisher,country_code,country,consortium,start_date,end_date,dates,lists,institutions,articles,open_access
+tf2023caul,Taylor and Francis,AU,Australia,CAUL,2023-01-01,2025-12-31,TRUE,TRUE,45,14900,10067
+tf2026caul,Taylor and Francis,AU,Australia,CAUL,2026-01-01,2026-12-31,FALSE,TRUE,,,
+tf2022csiro,Taylor and Francis,AU,Australia,CSIRO,2022-01-01,2024-12-31,TRUE,TRUE,1,70,63
+tf2020kemoe,Taylor and Francis,AT,Austria,KEMOE,2020-01-01,2023-12-31,TRUE,TRUE,16,1540,1198
+tf2024kemoe,Taylor and Francis,AT,Austria,KEMOE,2024-01-01,2027-12-31,TRUE,TRUE,24,971,794
+tf2024unicamp,Taylor and Francis,BR,Brazil,Universidade Estadual de Campinas,2024-01-01,2026-12-31,TRUE,TRUE,1,212,172
+tf2022co,Taylor and Francis,CO,Colombia,Consorcio Colombia,2022-01-01,2024-12-31,TRUE,TRUE,58,670,196
+tf2025co,Taylor and Francis,CO,Colombia,Consorcio Colombia,2025-01-01,2027-12-31,TRUE,TRUE,45,197,48
+tf2021czelib,Taylor and Francis,CZ,Czechia,CzechELib,2021-01-01,2022-12-31,TRUE,TRUE,5,30,8
+tf2023czelib,Taylor and Francis,CZ,Czechia,CzechELib,2023-01-01,2025-12-31,TRUE,TRUE,20,1141,525
+tf2026czelib,Taylor and Francis,CZ,Czechia,CzechELib,2026-01-01,2026-12-31,FALSE,TRUE,,,
+tf2024kb,Taylor and Francis,DK,Denmark,Royal Danish Library,2024-01-01,2028-12-31,TRUE,TRUE,21,1544,1044
+tf2020finelib,Taylor and Francis,FI,Finland,FinELib consortium,2020-01-01,2022-12-31,TRUE,TRUE,21,2152,1471
+tf2023finelib,Taylor and Francis,FI,Finland,FinELib consortium,2023-01-01,2024-12-31,TRUE,TRUE,20,1323,1171
+tf2025finelib,Taylor and Francis,FI,Finland,FinELib consortium,2025-01-01,2026-12-31,TRUE,TRUE,22,878,751
+tf2026utu,Taylor and Francis,FI,Finland,University of Turku,2026-01-01,2026-12-31,TRUE,TRUE,,,
+tf2017mpdl,Taylor and Francis,DE,Germany,Max Planck Digital Library,2017-01-01,2019-12-31,TRUE,FALSE,,,
+tf2020mpdl,Taylor and Francis,DE,Germany,Max Planck Digital Library,2020-01-01,2022-12-31,TRUE,TRUE,1,303,232
+tf2023mpdl,Taylor and Francis,DE,Germany,Max Planck Digital Library,2023-01-01,2023-12-31,TRUE,TRUE,1,80,58
+tf2018zbw,Taylor and Francis,DE,Germany,ZBW,2018-01-01,2019-12-31,TRUE,FALSE,,,
+tf2020zbw,Taylor and Francis,DE,Germany,ZBW,2020-01-01,2020-12-31,TRUE,FALSE,,,
+tf2021zbw,Taylor and Francis,DE,Germany,ZBW,2021-01-01,2021-12-31,TRUE,FALSE,,,
+tf2022zbw,Taylor and Francis,DE,Germany,ZBW,2022-01-01,2022-12-31,TRUE,TRUE,17,49,39
+tf2023zbw,Taylor and Francis,DE,Germany,ZBW,2023-01-01,2023-12-31,TRUE,TRUE,16,41,35
+tf2024zbw,Taylor and Francis,DE,Germany,ZBW,2024-01-01,2026-12-31,TRUE,TRUE,135,3875,3025
+tf2023hkbu,Taylor and Francis,HK,Hong Kong SAR China,Hong Kong Baptist University,2023-01-01,2025-12-31,TRUE,TRUE,1,172,117
+tf2023eisz,Taylor and Francis,HU,Hungary,EISZ,2023-01-01,2023-12-31,TRUE,TRUE,8,61,42
+tf2024eisz,Taylor and Francis,HU,Hungary,EISZ,2024-01-01,2024-12-31,TRUE,TRUE,8,89,58
+tf2025eisz,Taylor and Francis,HU,Hungary,EISZ,2025-01-01,2025-12-31,TRUE,TRUE,3,11,6
+tf2026eisz,Taylor and Francis,HU,Hungary,EISZ,2026-01-01,2026-12-31,FALSE,TRUE,,,
+tf2025mahe,Taylor and Francis,IN,India,MAHE,2025-01-01,2026-12-31,FALSE,TRUE,1,234,162
+tf2021ie,Taylor and Francis,IE,Ireland,IReL,2021-01-01,2023-12-31,TRUE,TRUE,16,1759,1072
+tf2024ie,Taylor and Francis,IE,Ireland,IReL,2024-01-01,2026-12-31,TRUE,TRUE,16,1237,635
+tf2023malmad,Taylor and Francis,IL,Israel,MALMAD,2023-01-01,2025-12-31,TRUE,TRUE,20,2341,1400
+tf2026malmad,Taylor and Francis,IL,Israel,MALMAD,2026-01-01,2026-12-31,FALSE,TRUE,,,
+tf2023justice,Taylor and Francis,JP,Japan,Japan Alliance of University Library Consortia for E-Resources (JUSTICE),2023-01-01,2025-12-31,TRUE,TRUE,1,70,49
+tf2026oase,Taylor and Francis,JP,Japan,OASE,2026-01-01,2026-12-31,FALSE,TRUE,,,
+tf2021lu,Taylor and Francis,LU,Luxembourg,Consortium Luxembourg,2021-01-01,2023-12-31,TRUE,TRUE,3,107,87
+tf2024ukb,Taylor and Francis,NL,Netherlands,UNL/UKB,2024-01-01,2026-12-31,TRUE,TRUE,23,3501,2849
+tf2021vsnu,Taylor and Francis,NL,Netherlands,VSNU-UKB,2021-01-01,2023-12-31,TRUE,TRUE,23,4790,4118
+tf2023sikt,Taylor and Francis,NO,Norway,Sikt (previously Unit),2023-01-01,2024-12-31,TRUE,TRUE,47,2010,1813
+tf2025sikt,Taylor and Francis,NO,Norway,Sikt (previously Unit),2025-01-01,2026-12-31,TRUE,TRUE,54,1268,1170
+tf2020unit,Taylor and Francis,NO,Norway,Unit,2020-01-01,2022-12-31,TRUE,TRUE,49,3370,2446
+tf2023fct,Taylor and Francis,PT,Portugal,b-on/FCT,2023-02-02,2024-12-31,TRUE,TRUE,52,1311,323
+tf2021cosec,Taylor and Francis,SI,Slovenia,COSEC Consortium,2021-01-01,2021-12-31,TRUE,TRUE,7,71,42
+tf2022cosec,Taylor and Francis,SI,Slovenia,COSEC Consortium,2022-01-01,2022-12-31,TRUE,TRUE,5,80,69
+tf2023cosec,Taylor and Francis,SI,Slovenia,COSEC Consortium,2023-01-01,2023-12-31,TRUE,TRUE,7,91,69
+tf2024sanlic,Taylor and Francis,ZA,South Africa,SANLiC,2024-01-01,2026-12-31,TRUE,TRUE,30,3251,2441
+tf2021csic,Taylor and Francis,ES,Spain,CSIC Spanish National Research Council,2021-01-01,2023-12-31,TRUE,TRUE,1,266,149
+tf2024csic,Taylor and Francis,ES,Spain,CSIC Spanish National Research Council,2024-01-01,2026-12-31,TRUE,TRUE,61,187,130
+tf2018bibsam,Taylor and Francis,SE,Sweden,Bibsam Consortium,2018-01-01,2021-12-31,TRUE,TRUE,41,4158,3629
+tf2022bibsam,Taylor and Francis,SE,Sweden,Bibsam Consortium,2022-01-01,2024-12-31,TRUE,TRUE,41,5157,4778
+tf2025bibsam,Taylor and Francis,SE,Sweden,Bibsam Consortium,2025-01-01,2027-12-31,TRUE,TRUE,40,1879,1758
+tf2021csal,Taylor and Francis,CH,Switzerland,Consortium of Swiss Academic Libraries,2021-01-01,2023-12-31,TRUE,TRUE,29,1714,1187
+tf2024csal,Taylor and Francis,CH,Switzerland,Consortium of Swiss Academic Libraries,2024-01-01,2027-12-31,TRUE,TRUE,44,1439,1209
+tf2021jisc,Taylor and Francis,GB,United Kingdom,Jisc,2021-01-01,2023-12-31,TRUE,TRUE,128,23099,14413
+tf2024jisc,Taylor and Francis,GB,United Kingdom,Jisc,2024-01-01,2025-12-31,TRUE,TRUE,138,16382,12841
+tf2026jisc,Taylor and Francis,GB,United Kingdom,Jisc,2026-01-01,2028-12-31,TRUE,TRUE,,,
+tf2022msu,Taylor and Francis,US,United States,Montana State University,2022-03-10,2024-12-31,TRUE,TRUE,1,47,33
+tf2023pdx,Taylor and Francis,US,United States,Portland State University Library,2023-01-01,2025-12-31,TRUE,TRUE,1,84,50
+tf2020osu,Taylor and Francis,US,United States,The Ohio State University,2020-04-13,2022-12-31,TRUE,TRUE,1,655,363
+tf2023osu,Taylor and Francis,US,United States,The Ohio State University,2023-01-01,2025-12-31,TRUE,TRUE,1,663,505
+tf2024vanderbilt,Taylor and Francis,US,United States,Vanderbilt University,2024-01-01,2026-12-31,TRUE,TRUE,1,191,133

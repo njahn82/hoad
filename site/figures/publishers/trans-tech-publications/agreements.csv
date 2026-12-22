@@ -1,0 +1,4 @@
+agreement_id,publisher,country_code,country,consortium,start_date,end_date,dates,lists,institutions,articles,open_access
+ttp2024tib,Trans Tech Publications,DE,Germany,TIB,2024-01-01,2026-12-31,TRUE,TRUE,6,6,3
+ttp2021delft,Trans Tech Publications,NL,Netherlands,TU Delft,2021-05-30,2024-12-31,TRUE,TRUE,,,
+ttp2025delft,Trans Tech Publications,NL,Netherlands,TU Delft,2025-01-01,2027-12-31,TRUE,TRUE,,,

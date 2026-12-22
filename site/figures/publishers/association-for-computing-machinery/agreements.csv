@@ -1,0 +1,62 @@
+agreement_id,publisher,country_code,country,consortium,start_date,end_date,dates,lists,institutions,articles,open_access
+acm2024caul,Association for Computing Machinery,AU,Australia,CAUL,2024-01-01,2028-12-31,TRUE,TRUE,32,337,107
+acm2022kemoe,Association for Computing Machinery,AT,Austria,KEMOE,2022-01-01,2024-12-31,TRUE,TRUE,12,96,58
+acm2025kemoe,Association for Computing Machinery,AT,Austria,KEMOE,2025-01-01,2029-12-31,TRUE,TRUE,13,50,17
+acm2023aubg,Association for Computing Machinery,BG,Bulgaria,American University in Bulgaria,2023-12-08,2026-12-31,TRUE,TRUE,,,
+acm2021cas,Association for Computing Machinery,CN,China,National Science Library of Chinese Academy of Sciences,2021-01-01,2025-12-31,TRUE,TRUE,22,386,133
+acm2025cas,Association for Computing Machinery,CN,China,National Science Library of Chinese Academy of Sciences,2025-01-01,2025-12-31,TRUE,TRUE,14,132,54
+acm2023czelib,Association for Computing Machinery,CZ,Czechia,CzechELib,2023-01-01,2025-12-31,TRUE,TRUE,5,27,8
+acm2024kb,Association for Computing Machinery,DK,Denmark,Royal Danish Library,2024-01-01,2026-12-31,TRUE,TRUE,8,94,62
+acm2022finelib,Association for Computing Machinery,FI,Finland,FinELib consortium,2022-01-01,2024-12-31,TRUE,TRUE,10,119,85
+acm2025finelib,Association for Computing Machinery,FI,Finland,FinELib consortium,2025-01-01,2027-12-31,TRUE,TRUE,11,48,16
+acm2024coup,Association for Computing Machinery,FR,France,Couperin,2024-01-01,2026-12-31,TRUE,TRUE,27,232,80
+acm2022fg,Association for Computing Machinery,DE,Germany,Fraunhofer,2022-01-01,2024-12-31,TRUE,TRUE,1,30,20
+acm2025fg,Association for Computing Machinery,DE,Germany,Fraunhofer,2025-01-01,2025-12-31,TRUE,TRUE,1,9,0
+acm2020mpdl,Association for Computing Machinery,DE,Germany,Max Planck Digital Library,2020-05-01,2023-12-31,TRUE,TRUE,1,95,59
+acm2024mpdl,Association for Computing Machinery,DE,Germany,Max Planck Digital Library,2024-01-01,2026-12-31,TRUE,TRUE,1,44,32
+acm2021hebis,Association for Computing Machinery,DE,Germany,hebis,2021-01-01,2028-12-31,TRUE,TRUE,72,885,298
+acm2022heal,Association for Computing Machinery,GR,Greece,HEAL-Link (Hellenic Academic Libraries Link),2022-01-01,2024-12-31,TRUE,TRUE,22,71,25
+acm2023julac,Association for Computing Machinery,HK,Hong Kong SAR China,JULAC,2023-12-01,2026-12-31,TRUE,TRUE,9,440,79
+acm2020ie,Association for Computing Machinery,IE,Ireland,IReL,2020-01-01,2022-12-31,TRUE,TRUE,6,44,11
+acm2023ie,Association for Computing Machinery,IE,Ireland,IReL,2023-01-01,2025-12-31,TRUE,TRUE,7,49,27
+acm2026ie,Association for Computing Machinery,IE,Ireland,IReL,2026-01-01,2026-12-31,FALSE,TRUE,,,
+acm2023malmad,Association for Computing Machinery,IL,Israel,MALMAD,2023-01-01,2028-12-31,TRUE,TRUE,11,127,45
+acm2022crui,Association for Computing Machinery,IT,Italy,CRUI-CARE,2022-05-01,2025-12-31,TRUE,TRUE,38,431,133
+acm2021lu,Association for Computing Machinery,LU,Luxembourg,Consortium Luxembourg,2021-01-01,2023-12-31,TRUE,TRUE,2,41,21
+acm2021hva,Association for Computing Machinery,NL,Netherlands,Amsterdam University of Applied Sciences,2021-02-01,2023-12-31,TRUE,TRUE,1,1,1
+acm2020tue,Association for Computing Machinery,NL,Netherlands,Eindhoven University of Technology,2020-11-01,2025-12-31,TRUE,TRUE,1,52,32
+acm2026tue,Association for Computing Machinery,NL,Netherlands,Eindhoven University of Technology,2026-01-01,2026-12-31,TRUE,TRUE,,,
+acm2021ru,Association for Computing Machinery,NL,Netherlands,Radboud University,2021-01-01,2023-12-31,TRUE,TRUE,1,14,10
+acm2024ru,Association for Computing Machinery,NL,Netherlands,Radboud University,2024-01-01,2026-12-31,TRUE,TRUE,1,6,5
+acm2020delft,Association for Computing Machinery,NL,Netherlands,TU Delft,2020-11-01,2023-12-31,TRUE,TRUE,1,67,43
+acm2024delft,Association for Computing Machinery,NL,Netherlands,TU Delft,2024-01-01,2026-12-31,TRUE,TRUE,1,48,28
+acm2021tilburg,Association for Computing Machinery,NL,Netherlands,Tilburg University,2021-01-01,2024-12-31,TRUE,TRUE,1,6,4
+acm2021leiden,Association for Computing Machinery,NL,Netherlands,Universiteit Leiden,2021-01-21,2023-12-31,TRUE,TRUE,1,10,4
+acm2024leiden,Association for Computing Machinery,NL,Netherlands,Universiteit Leiden,2024-01-01,2026-12-31,TRUE,TRUE,1,6,3
+acm2023uva,Association for Computing Machinery,NL,Netherlands,University of Amsterdam,2023-01-01,2025-12-31,TRUE,TRUE,1,37,23
+acm2026uva,Association for Computing Machinery,NL,Netherlands,University of Amsterdam,2026-01-01,2026-12-31,FALSE,TRUE,,,
+acm2024rug,Association for Computing Machinery,NL,Netherlands,University of Groningen,2024-01-01,2026-12-31,TRUE,TRUE,1,8,4
+acm2021utwente,Association for Computing Machinery,NL,Netherlands,University of Twente,2021-01-01,2025-12-31,TRUE,TRUE,1,30,17
+acm2022sikt,Association for Computing Machinery,NO,Norway,Sikt (previously Unit),2022-01-01,2024-12-31,TRUE,TRUE,9,57,25
+acm2023fct,Association for Computing Machinery,PT,Portugal,b-on/FCT,2023-02-27,2024-12-31,TRUE,TRUE,14,47,24
+acm2020kaust,Association for Computing Machinery,SA,Saudi Arabia,KAUST,2020-01-01,2022-12-31,TRUE,TRUE,1,22,5
+acm2023kaust,Association for Computing Machinery,SA,Saudi Arabia,KAUST,2023-01-01,2025-12-31,TRUE,TRUE,1,23,10
+acm2026kaust,Association for Computing Machinery,SA,Saudi Arabia,KAUST,2026-01-01,2026-12-31,FALSE,TRUE,,,
+acm2025slov,Association for Computing Machinery,SI,Slovenia,Slovenian Consortium CTK,2025-01-01,2027-12-31,TRUE,TRUE,1,1,0
+acm2021sanlic,Association for Computing Machinery,ZA,South Africa,SANLiC,2021-01-01,2023-12-31,TRUE,TRUE,7,9,1
+acm2026uv,Association for Computing Machinery,ES,Spain,UV,2026-01-01,2026-12-31,FALSE,TRUE,,,
+acm2022bibsam,Association for Computing Machinery,SE,Sweden,Bibsam Consortium,2022-01-01,2026-12-31,TRUE,TRUE,18,219,120
+acm2022csal,Association for Computing Machinery,CH,Switzerland,Consortium of Swiss Academic Libraries,2022-06-01,2025-12-31,TRUE,TRUE,15,112,61
+acm2026csal,Association for Computing Machinery,CH,Switzerland,Consortium of Swiss Academic Libraries,2026-01-01,2026-12-31,FALSE,TRUE,,,
+acm2024ankos,Association for Computing Machinery,TR,Turkey,ANKOS (Anatolian University Libraries Consortium),2024-02-01,2025-12-31,TRUE,TRUE,13,26,9
+acm2020jisc,Association for Computing Machinery,GB,United Kingdom,Jisc,2020-01-01,2022-12-31,TRUE,TRUE,3,48,21
+acm2023jisc,Association for Computing Machinery,GB,United Kingdom,Jisc,2023-01-01,2025-12-31,TRUE,TRUE,69,654,311
+acm2026jisc,Association for Computing Machinery,GB,United Kingdom,Jisc,2026-01-01,2026-12-31,FALSE,TRUE,,,
+acm2023cdl,Association for Computing Machinery,US,United States,California Digital Library (University of California),2023-01-01,2025-12-31,TRUE,TRUE,12,369,191
+acm2024ilstu,Association for Computing Machinery,US,United States,Illinois State University,2024-01-01,2026-12-31,TRUE,TRUE,1,2,2
+acm2020iowa,Association for Computing Machinery,US,United States,Iowa State University,2020-01-01,2022-12-31,TRUE,TRUE,1,10,2
+acm2023lyrasis,Association for Computing Machinery,US,United States,Lyrasis,2023-07-01,2026-06-30,TRUE,TRUE,59,521,186
+acm2023nerl,Association for Computing Machinery,US,United States,NorthEast Research Libraries,2023-01-01,2028-12-31,TRUE,TRUE,8,117,49
+acm2021uta,Association for Computing Machinery,US,United States,University of Texas at Arlington,2021-01-01,2023-12-31,TRUE,TRUE,1,2,2
+acm2025eifl,Association for Computing Machinery,,,EIFL,2025-01-01,2027-12-31,TRUE,TRUE,2,2,0
+acm2023fcr,Association for Computing Machinery,,,FCR,2023-01-01,2026-12-31,FALSE,TRUE,15,81,37

@@ -1,0 +1,4 @@
+agreement_id,publisher,country_code,country,consortium,start_date,end_date,dates,lists,institutions,articles,open_access
+hogrefe2021gac,Hogrefe,DE,Germany,German Academic Consortium,2021-01-01,2023-12-31,TRUE,TRUE,92,882,599
+hogrefe2024gac,Hogrefe,DE,Germany,German Academic Consortium,2024-01-01,2026-12-31,TRUE,TRUE,90,460,322
+hogrefe2022ph,Hogrefe,CH,Switzerland,"IG Hochschulbibliotheken PH (PH-Konsortium), 8 participating institutions",2022-01-01,2025-12-31,TRUE,TRUE,2,4,4

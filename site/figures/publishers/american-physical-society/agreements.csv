@@ -1,0 +1,17 @@
+agreement_id,publisher,country_code,country,consortium,start_date,end_date,dates,lists,institutions,articles,open_access
+aps2025kemoe,American Physical Society,AT,Austria,KEMOE,2025-01-01,2027-12-31,TRUE,TRUE,8,142,120
+aps2026czelib,American Physical Society,CZ,Czechia,CzechELib,2026-01-01,2026-12-31,FALSE,TRUE,,,
+aps2020mpdl,American Physical Society,DE,Germany,Max Planck Digital Library,2020-01-01,2020-12-31,TRUE,FALSE,,,
+aps2021mpdl,American Physical Society,DE,Germany,Max Planck Digital Library,2021-01-01,2025-12-31,TRUE,TRUE,1,2150,1852
+aps2026mpdl,American Physical Society,DE,Germany,Max Planck Digital Library,2026-01-01,2030-12-31,TRUE,TRUE,,,
+aps2025tib,American Physical Society,DE,Germany,TIB,2025-01-01,2028-12-31,TRUE,TRUE,56,1148,910
+aps2025ie,American Physical Society,IE,Ireland,IReL,2025-01-01,2027-12-31,TRUE,TRUE,8,48,41
+aps2026tue,American Physical Society,NL,Netherlands,Eindhoven University of Technology,2026-01-01,2028-12-31,TRUE,TRUE,,,
+aps2026delft,American Physical Society,NL,Netherlands,TU Delft,2026-01-01,2028-12-31,TRUE,TRUE,,,
+aps2022kaust,American Physical Society,SA,Saudi Arabia,KAUST,2022-01-01,2024-12-31,TRUE,TRUE,1,21,19
+aps2025kaust,American Physical Society,SA,Saudi Arabia,KAUST,2025-01-01,2027-12-31,TRUE,TRUE,1,9,8
+aps2023bibsam,American Physical Society,SE,Sweden,Bibsam Consortium,2023-01-01,2025-12-31,TRUE,TRUE,15,739,692
+aps2021cern,American Physical Society,CH,Switzerland,CERN,2021-01-01,2023-12-31,TRUE,TRUE,1,131,125
+aps2024cern,American Physical Society,CH,Switzerland,CERN,2024-01-01,2026-12-31,TRUE,TRUE,1,93,84
+aps2023jisc,American Physical Society,GB,United Kingdom,Jisc,2023-01-01,2025-12-31,TRUE,TRUE,42,2151,1867
+aps2026jisc,American Physical Society,GB,United Kingdom,Jisc,2026-01-01,2028-12-31,TRUE,TRUE,,,

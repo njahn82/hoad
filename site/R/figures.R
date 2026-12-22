@@ -13,8 +13,9 @@ country_fill <- read_csv("site/R/registry-countries.csv", show_col_types = FALSE
   transmute(agreement_id, cc = countrycode::countrycode(country_name, "country.name", "iso2c", warn = FALSE))
 
 country_pages <- "DE"  # as in components.R
-publisher_pages <- tribble(~page, ~publisher,  # as in components.R
-  "elsevier", "Elsevier", "springer-nature", "Springer Nature", "wiley", "Wiley")
+# Publishers with a page: DEAL, the publish and read agreements for journals in the
+# list of Forum 13+ (forum13plus.csv, copied by hand), and Oxford University Press
+publisher_pages <- read_csv("site/R/publisher-pages.csv", show_col_types = FALSE)
 out <- "site/figures"
 dir.create(out, showWarnings = FALSE)
 save <- function(d, name) { write_csv(d, file.path(out, paste0(name, ".csv")), na = ""); message(name, ": ", nrow(d), " rows") }
@@ -250,7 +251,7 @@ six <- function(d, by) d |> group_by(across(all_of(by))) |>
             fully_open_agreement = sum((1L - hybrid) * listed), fully_open_other = sum((1L - hybrid) * (1L - listed)),
             hybrid_closed_agreement = sum(hybrid * (1L - cc) * listed), hybrid_closed_other = sum(hybrid * (1L - cc) * (1L - listed)),
             articles = n(), repository_only = sum(hybrid * (1L - cc) * green), .groups = "drop") |>
-  collect() |> mutate(across(!any_of(c("issn_l", "ror", "id", "part")), as.integer),
+  collect() |> mutate(across(!any_of(c("publisher", "issn_l", "ror", "id", "part")), as.integer),
     share_open = round((articles - hybrid_closed_agreement - hybrid_closed_other) / articles, 4))
 # One string per row of the page's table, years separated by ";":
 # articles, hybrid open access, fully open access, listed, repository only
@@ -335,31 +336,43 @@ agr_pub <- jn_tbl(src, "agreements") |> collect() |> filter(publisher %in% publi
 codes <- jn_tbl(src, "agreements") |> collect() |> left_join(agr_cc, by = "agreement_id") |>
   mutate(code = str_remove(str_extract(agreement_id, "(?<=20\\d\\d).*$"), "\\d$")) |> arrange(desc(start_date)) |>
   summarise(.by = code, code_name = first(na.omit(lead_institution)), code_country = if (n_distinct(country_code, na.rm = TRUE) == 1) first(na.omit(country_code)) else NA)
+# The large tables are read once, for all publishers with a page
+keys <- c("country_code", "pub_year")
+oa_pages <- jn_oa(src, by = c("pub_year", "country_code", "publisher", "oa_model")) |> filter(pub_year %in% years, publisher %in% publisher_pages$publisher, !is.na(country_code)) |> collect()
+lic_pages <- jn_licenses(src, by = c("pub_year", "country_code", "publisher", "oa_model")) |> filter(pub_year %in% years, publisher %in% publisher_pages$publisher, !is.na(cc_license), !is.na(oa_model), !is.na(country_code)) |> collect()
+cover_pages <- filter(matched, publisher %in% !!publisher_pages$publisher) |> inner_join(filter(agr_cc, !is.na(country_code)), by = "agreement_id") |>
+  distinct(publisher, doi, pub_year, country_code, oa_model, is_oa) |> count(publisher, country_code, pub_year, oa_model, is_oa) |> collect() |>
+  summarise(.by = c(publisher, country_code, pub_year), full_agr = sum(n[oa_model == "full_oa"]), agr = sum(n[oa_model == "hybrid" & is_oa]), cov = sum(n[oa_model == "hybrid" & !is_oa]))
+in_agreement <- filter(matched, agreement_id %in% !!agr_pub$agreement_id)
+counts_pages <- in_agreement |> distinct(agreement_id, ror) |> count(agreement_id, name = "institutions") |> collect() |>
+  left_join(in_agreement |> distinct(agreement_id, doi) |> count(agreement_id, name = "articles") |> collect(), by = "agreement_id") |>
+  left_join(in_agreement |> filter(is_oa) |> distinct(agreement_id, doi) |> count(agreement_id, name = "open_access") |> collect(), by = "agreement_id") |>
+  mutate(open_access = coalesce(open_access, 0L))
+first_of <- jn_tbl(src, "article_first_authors") |> filter(pub_year %in% !!years, !is.na(ror))
+where_pages <- first_of |> filter(!is.na(country_code)) |> count(ror, country_code) |> collect() |>
+  arrange(ror, desc(n), country_code) |> distinct(ror, .keep_all = TRUE) |> transmute(ror, country = country_name(country_code))
+inst_pages <- one_by_one(matched) |> filter(is_in_crossref, publisher %in% !!publisher_pages$publisher) |>
+  inner_join(first_of |> distinct(doi, ror), by = "doi") |> six(c("publisher", "ror", "pub_year"))
 for (k in seq_len(nrow(publisher_pages))) {
   pub <- publisher_pages$publisher[k]; dir <- file.path("publishers", publisher_pages$page[k])
   dir.create(file.path(out, dir), showWarnings = FALSE, recursive = TRUE)
-  keys <- c("country_code", "pub_year")
   named <- \(d) d |> mutate(publisher = pub, country = country_name(country_code), .before = 1) |> relocate(country, .after = country_code)
 
   # As open-access-by-country: agreements count for the country of their consortium
-  oa <- jn_oa(src, by = c("pub_year", "country_code", "publisher", "oa_model")) |> filter(pub_year %in% years, publisher == pub, !is.na(country_code)) |> collect()
-  cover <- filter(matched, publisher == pub) |> distinct(doi, pub_year, agreement_id, oa_model, is_oa) |> collect() |>
-    inner_join(filter(agr_cc, !is.na(country_code)), by = "agreement_id") |> distinct(doi, pub_year, country_code, oa_model, is_oa) |>
-    summarise(.by = all_of(keys), full_agr = sum(oa_model == "full_oa"), agr = sum(oa_model == "hybrid" & is_oa), cov = sum(oa_model == "hybrid" & !is_oa))
+  oa <- filter(oa_pages, publisher == pub) |> select(-publisher)
+  cover <- filter(cover_pages, publisher == pub) |> select(-publisher)
   save(parts(oa, cover, keys) |> named(), file.path(dir, "open-access-by-country"))
 
-  lic <- jn_licenses(src, by = c("pub_year", "country_code", "publisher", "oa_model")) |> filter(pub_year %in% years, publisher == pub, !is.na(cc_license), !is.na(oa_model), !is.na(country_code)) |> collect()
+  lic <- filter(lic_pages, publisher == pub)
   save(licences(c(keys, "oa_model")) |> arrange(country_code, pub_year, journal_type) |> named(), file.path(dir, "licences-by-country"))
   save(meta_country |> filter(publisher == pub) |> select(-publisher) |> arrange(country_code, pub_year) |> named(), file.path(dir, "metadata-by-country"))
 
   # Agreements worldwide. Countries with a page: as there, checked against the registry
   checked <- map(country_pages, \(cc) read_csv(file.path(out, cc, "agreements.csv"), show_col_types = FALSE) |> mutate(country_code = cc, dates = TRUE)) |> bind_rows() |> filter(publisher == pub)
   mine <- filter(agr_pub, publisher == pub)
-  counts <- filter(matched, agreement_id %in% !!mine$agreement_id) |> distinct(agreement_id, ror, doi, oa_model, is_oa) |> collect() |>
-    summarise(.by = agreement_id, institutions = n_distinct(ror), articles = n_distinct(doi), open_access = n_distinct(doi[is_oa]))
   rest <- mine |> left_join(codes, by = "code") |> mutate(country_code = coalesce(country_code, code_country)) |> filter(!country_code %in% country_pages) |>
     arrange(start_date) |> mutate(.by = c(country_code, code), consortium = coalesce(last(na.omit(lead_institution)), first(code_name), toupper(first(code)))) |>
-    left_join(counts, by = "agreement_id") |>
+    left_join(counts_pages, by = "agreement_id") |>
     transmute(agreement_id, publisher, country_code, consortium = str_squish(consortium), start_date, end_date, dates = !is_period_inferred, lists = TRUE, institutions, articles, open_access)
   save(bind_rows(checked, rest) |> mutate(country = if_else(is.na(country_code), NA, country_name(country_code))) |>
     select(agreement_id, publisher, country_code, country, consortium, start_date, end_date, dates, lists, institutions, articles, open_access) |> arrange(country, consortium, start_date), file.path(dir, "agreements"))
@@ -372,12 +385,9 @@ for (k in seq_len(nrow(publisher_pages))) {
   # Institutions that take part in an agreement with the publisher, each with the
   # country OpenAlex gives most often. Listed: matched to any agreement
   inst <- institution_names(mine$agreement_id)
-  first_of <- jn_tbl(src, "article_first_authors") |> filter(pub_year %in% !!years, !is.na(ror))
-  where <- first_of |> filter(ror %in% !!inst$ror, !is.na(country_code)) |> count(ror, country_code) |> collect() |>
-    arrange(ror, desc(n), country_code) |> distinct(ror, .keep_all = TRUE) |> transmute(ror, country = country_name(country_code))
-  own_inst <- one_by_one(filter(matched, publisher == pub)) |> filter(is_in_crossref, publisher == pub) |>
-    inner_join(first_of |> distinct(doi, ror), by = "doi") |> six(c("ror", "pub_year")) |>
-    inner_join(inst, by = "ror") |> inner_join(where, by = "ror") |> mutate(publisher = pub) |>
+  where <- filter(where_pages, ror %in% inst$ror)
+  own_inst <- filter(inst_pages, publisher == pub) |>
+    inner_join(inst, by = "ror") |> inner_join(where, by = "ror") |>
     select(publisher, institution, ror, country, pub_year, hybrid_open_agreement:articles, share_open, repository_only) |> arrange(institution, ror, pub_year)
   save(own_inst, file.path(dir, "open-access-by-institution"))
   p <- by_row(own_inst, "ror") |> inner_join(inst, by = c(id = "ror")) |> inner_join(where, by = c(id = "ror")) |> arrange(institution)
@@ -471,7 +481,7 @@ for (k in seq_len(nrow(agreement_pages))) {
   names_at <- at_place |> inner_join(tops, by = "id") |> arrange(doi, institution) |>
     (\(d) bind_rows(transmute(d, doi, k = row_number(), level = 1L, institution, ror = id) |> distinct(doi, institution, ror, .keep_all = TRUE),
       transmute(d, doi, k = row_number(), level = 2L, institution = part) |> filter(!is.na(institution), !institution %in% c(no_hospital, no_institute)) |> left_join(filter(inst, !ror %in% tops$id) |> select(institution, ror), by = "institution")))() |>
-    inner_join(distinct(at, doi, pub_year), by = "doi", relationship = "many-to-many") |> arrange(doi, k, level) |> select(doi, pub_year, institution, ror)
+    inner_join(distinct(at, doi, pub_year), by = "doi", relationship = "many-to-many") |> arrange(doi, k, level, institution, ror) |> select(doi, pub_year, institution, ror)
   stopifnot(!anyNA(names_at$ror), !anyDuplicated(inst$ror))
   list <- art |> inner_join(select(titles, issn_l, title), by = "issn_l") |>
     left_join(summarise(names_at, .by = c(doi, pub_year), institutions = paste(institution, collapse = "; ")), by = c("doi", "pub_year")) |>

@@ -1,0 +1,956 @@
+publisher,country_code,country,pub_year,hybrid_open_agreement,hybrid_open_other,fully_open_agreement,fully_open_other,hybrid_closed_agreement,hybrid_closed_other,articles,share_open
+BMJ Publishing,AE,United Arab Emirates,2019,0,1,0,14,0,17,32,0.4688
+BMJ Publishing,AE,United Arab Emirates,2020,0,1,0,11,0,9,21,0.5714
+BMJ Publishing,AE,United Arab Emirates,2021,0,3,0,13,0,14,30,0.5333
+BMJ Publishing,AE,United Arab Emirates,2022,0,1,0,6,0,6,13,0.5385
+BMJ Publishing,AE,United Arab Emirates,2023,0,0,0,10,0,6,16,0.625
+BMJ Publishing,AE,United Arab Emirates,2024,0,1,0,14,0,9,24,0.625
+BMJ Publishing,AE,United Arab Emirates,2025,0,8,0,14,0,11,33,0.6667
+BMJ Publishing,AF,Afghanistan,2022,0,0,0,1,0,1,2,0.5
+BMJ Publishing,AF,Afghanistan,2023,0,0,0,2,0,1,3,0.6667
+BMJ Publishing,AF,Afghanistan,2024,0,0,0,1,0,0,1,1
+BMJ Publishing,AL,Albania,2019,0,0,0,1,0,0,1,1
+BMJ Publishing,AL,Albania,2024,0,0,0,1,0,0,1,1
+BMJ Publishing,AL,Albania,2025,0,0,0,0,0,1,1,0
+BMJ Publishing,AM,Armenia,2020,0,1,0,0,0,0,1,1
+BMJ Publishing,AM,Armenia,2022,0,0,0,2,0,1,3,0.6667
+BMJ Publishing,AM,Armenia,2024,0,0,0,1,0,0,1,1
+BMJ Publishing,AO,Angola,2020,0,0,0,1,0,0,1,1
+BMJ Publishing,AR,Argentina,2019,0,0,0,2,0,7,9,0.2222
+BMJ Publishing,AR,Argentina,2020,0,0,0,4,0,7,11,0.3636
+BMJ Publishing,AR,Argentina,2021,0,0,0,7,0,12,19,0.3684
+BMJ Publishing,AR,Argentina,2022,0,3,0,4,0,5,12,0.5833
+BMJ Publishing,AR,Argentina,2023,0,2,0,9,0,8,19,0.5789
+BMJ Publishing,AR,Argentina,2024,0,0,0,7,0,5,12,0.5833
+BMJ Publishing,AR,Argentina,2025,0,3,0,9,0,8,20,0.6
+BMJ Publishing,AT,Austria,2019,0,1,0,18,0,22,41,0.4634
+BMJ Publishing,AT,Austria,2020,0,5,0,17,0,26,48,0.4583
+BMJ Publishing,AT,Austria,2021,0,12,0,31,0,20,63,0.6825
+BMJ Publishing,AT,Austria,2022,0,7,0,21,0,16,44,0.6364
+BMJ Publishing,AT,Austria,2023,0,5,0,20,0,24,49,0.5102
+BMJ Publishing,AT,Austria,2024,0,7,0,29,0,16,52,0.6923
+BMJ Publishing,AT,Austria,2025,7,5,28,14,9,9,72,0.75
+BMJ Publishing,AU,Australia,2019,0,23,0,536,0,622,1181,0.4733
+BMJ Publishing,AU,Australia,2020,0,74,0,465,0,509,1048,0.5143
+BMJ Publishing,AU,Australia,2021,0,81,0,533,0,435,1049,0.5853
+BMJ Publishing,AU,Australia,2022,0,58,0,562,0,323,943,0.6575
+BMJ Publishing,AU,Australia,2023,0,86,0,411,0,374,871,0.5706
+BMJ Publishing,AU,Australia,2024,0,92,0,422,0,364,878,0.5854
+BMJ Publishing,AU,Australia,2025,0,112,2,505,1,393,1013,0.6111
+BMJ Publishing,AZ,Azerbaijan,2020,0,0,0,0,0,1,1,0
+BMJ Publishing,BA,Bosnia & Herzegovina,2020,0,0,0,0,0,1,1,0
+BMJ Publishing,BA,Bosnia & Herzegovina,2021,0,0,0,0,0,1,1,0
+BMJ Publishing,BA,Bosnia & Herzegovina,2022,0,0,0,1,0,1,2,0.5
+BMJ Publishing,BA,Bosnia & Herzegovina,2023,0,1,0,1,0,0,2,1
+BMJ Publishing,BA,Bosnia & Herzegovina,2024,0,0,0,2,0,0,2,1
+BMJ Publishing,BA,Bosnia & Herzegovina,2025,0,0,0,2,0,0,2,1
+BMJ Publishing,BB,Barbados,2019,0,0,0,1,0,2,3,0.3333
+BMJ Publishing,BB,Barbados,2021,0,0,0,2,0,0,2,1
+BMJ Publishing,BB,Barbados,2023,0,0,0,1,0,0,1,1
+BMJ Publishing,BB,Barbados,2024,0,1,0,0,0,0,1,1
+BMJ Publishing,BD,Bangladesh,2019,0,0,0,30,0,5,35,0.8571
+BMJ Publishing,BD,Bangladesh,2020,0,0,0,29,0,7,36,0.8056
+BMJ Publishing,BD,Bangladesh,2021,0,1,0,41,0,5,47,0.8936
+BMJ Publishing,BD,Bangladesh,2022,0,3,0,41,0,3,47,0.9362
+BMJ Publishing,BD,Bangladesh,2023,0,2,0,35,0,3,40,0.925
+BMJ Publishing,BD,Bangladesh,2024,0,6,0,23,0,2,31,0.9355
+BMJ Publishing,BD,Bangladesh,2025,0,4,0,61,0,4,69,0.942
+BMJ Publishing,BE,Belgium,2019,0,3,0,59,0,74,136,0.4559
+BMJ Publishing,BE,Belgium,2020,0,15,0,54,0,61,130,0.5308
+BMJ Publishing,BE,Belgium,2021,0,14,0,77,0,51,142,0.6408
+BMJ Publishing,BE,Belgium,2022,0,15,0,60,0,51,126,0.5952
+BMJ Publishing,BE,Belgium,2023,0,15,0,68,0,56,139,0.5971
+BMJ Publishing,BE,Belgium,2024,0,10,0,60,0,58,128,0.5469
+BMJ Publishing,BE,Belgium,2025,0,14,0,91,0,67,172,0.6105
+BMJ Publishing,BF,Burkina Faso,2019,0,0,0,9,0,0,9,1
+BMJ Publishing,BF,Burkina Faso,2020,0,0,0,2,0,0,2,1
+BMJ Publishing,BF,Burkina Faso,2021,0,0,0,3,0,0,3,1
+BMJ Publishing,BF,Burkina Faso,2022,0,1,0,2,0,0,3,1
+BMJ Publishing,BF,Burkina Faso,2023,0,0,0,4,0,0,4,1
+BMJ Publishing,BF,Burkina Faso,2024,0,0,0,0,0,1,1,0
+BMJ Publishing,BF,Burkina Faso,2025,0,0,0,4,0,0,4,1
+BMJ Publishing,BG,Bulgaria,2019,0,0,0,1,0,3,4,0.25
+BMJ Publishing,BG,Bulgaria,2020,0,1,0,0,0,0,1,1
+BMJ Publishing,BG,Bulgaria,2021,0,5,0,0,0,1,6,0.8333
+BMJ Publishing,BG,Bulgaria,2022,0,1,0,2,0,0,3,1
+BMJ Publishing,BG,Bulgaria,2023,0,0,0,2,0,1,3,0.6667
+BMJ Publishing,BG,Bulgaria,2024,0,0,0,1,0,0,1,1
+BMJ Publishing,BG,Bulgaria,2025,0,1,0,1,0,2,4,0.5
+BMJ Publishing,BH,Bahrain,2019,0,0,0,1,0,7,8,0.125
+BMJ Publishing,BH,Bahrain,2021,0,0,0,0,0,6,6,0
+BMJ Publishing,BH,Bahrain,2023,0,0,0,0,0,2,2,0
+BMJ Publishing,BH,Bahrain,2024,0,0,0,1,0,4,5,0.2
+BMJ Publishing,BH,Bahrain,2025,0,0,0,3,0,3,6,0.5
+BMJ Publishing,BI,Burundi,2019,0,0,0,5,0,0,5,1
+BMJ Publishing,BI,Burundi,2024,0,0,0,1,0,0,1,1
+BMJ Publishing,BJ,Benin,2019,0,0,0,1,0,0,1,1
+BMJ Publishing,BJ,Benin,2020,0,0,0,1,0,0,1,1
+BMJ Publishing,BJ,Benin,2021,0,0,0,1,0,0,1,1
+BMJ Publishing,BJ,Benin,2022,0,0,0,3,0,0,3,1
+BMJ Publishing,BJ,Benin,2023,0,1,0,2,0,0,3,1
+BMJ Publishing,BJ,Benin,2024,0,0,0,2,0,0,2,1
+BMJ Publishing,BJ,Benin,2025,0,0,0,4,0,1,5,0.8
+BMJ Publishing,BN,Brunei,2020,0,0,0,0,0,1,1,0
+BMJ Publishing,BN,Brunei,2021,0,0,0,1,0,0,1,1
+BMJ Publishing,BN,Brunei,2022,0,0,0,4,0,0,4,1
+BMJ Publishing,BN,Brunei,2023,0,0,0,1,0,0,1,1
+BMJ Publishing,BN,Brunei,2025,0,1,0,0,0,1,2,0.5
+BMJ Publishing,BO,Bolivia,2019,0,0,0,1,0,0,1,1
+BMJ Publishing,BO,Bolivia,2020,0,0,0,0,0,1,1,0
+BMJ Publishing,BR,Brazil,2019,0,0,0,61,0,53,114,0.5351
+BMJ Publishing,BR,Brazil,2020,0,8,0,67,0,54,129,0.5814
+BMJ Publishing,BR,Brazil,2021,0,4,0,77,0,53,134,0.6045
+BMJ Publishing,BR,Brazil,2022,0,1,0,79,0,28,108,0.7407
+BMJ Publishing,BR,Brazil,2023,0,5,0,74,0,46,125,0.632
+BMJ Publishing,BR,Brazil,2024,0,6,0,70,0,50,126,0.6032
+BMJ Publishing,BR,Brazil,2025,0,0,0,109,0,77,186,0.586
+BMJ Publishing,BS,Bahamas,2021,0,0,0,1,0,0,1,1
+BMJ Publishing,BS,Bahamas,2023,0,0,0,1,0,0,1,1
+BMJ Publishing,BS,Bahamas,2024,0,0,0,1,0,0,1,1
+BMJ Publishing,BT,Bhutan,2022,0,0,0,1,0,0,1,1
+BMJ Publishing,BT,Bhutan,2025,0,0,0,2,0,0,2,1
+BMJ Publishing,BW,Botswana,2019,0,0,0,6,0,0,6,1
+BMJ Publishing,BW,Botswana,2020,0,0,0,2,0,0,2,1
+BMJ Publishing,BW,Botswana,2021,0,0,0,3,0,2,5,0.6
+BMJ Publishing,BW,Botswana,2022,0,0,0,1,0,0,1,1
+BMJ Publishing,BW,Botswana,2023,0,0,0,0,0,1,1,0
+BMJ Publishing,BW,Botswana,2024,0,0,0,1,0,0,1,1
+BMJ Publishing,BW,Botswana,2025,0,1,0,2,0,0,3,1
+BMJ Publishing,BY,Belarus,2019,0,0,0,0,0,2,2,0
+BMJ Publishing,BY,Belarus,2020,0,1,0,0,0,0,1,1
+BMJ Publishing,BY,Belarus,2023,0,0,0,0,0,1,1,0
+BMJ Publishing,BY,Belarus,2024,0,1,0,0,0,0,1,1
+BMJ Publishing,CA,Canada,2019,0,13,0,381,0,417,811,0.4858
+BMJ Publishing,CA,Canada,2020,0,71,0,413,0,346,830,0.5831
+BMJ Publishing,CA,Canada,2021,0,92,0,467,0,311,870,0.6425
+BMJ Publishing,CA,Canada,2022,0,71,0,482,0,266,819,0.6752
+BMJ Publishing,CA,Canada,2023,0,61,0,389,0,254,704,0.6392
+BMJ Publishing,CA,Canada,2024,0,68,0,400,0,255,723,0.6473
+BMJ Publishing,CA,Canada,2025,0,74,0,506,0,237,817,0.7099
+BMJ Publishing,CD,Congo - Kinshasa,2019,0,0,0,1,0,1,2,0.5
+BMJ Publishing,CD,Congo - Kinshasa,2021,0,0,0,1,0,0,1,1
+BMJ Publishing,CD,Congo - Kinshasa,2022,0,0,0,2,0,0,2,1
+BMJ Publishing,CD,Congo - Kinshasa,2023,0,0,0,3,0,0,3,1
+BMJ Publishing,CD,Congo - Kinshasa,2024,0,0,0,4,0,0,4,1
+BMJ Publishing,CD,Congo - Kinshasa,2025,0,0,0,5,0,0,5,1
+BMJ Publishing,CF,Central African Republic,2024,0,0,0,0,0,1,1,0
+BMJ Publishing,CG,Congo - Brazzaville,2019,0,0,0,8,0,0,8,1
+BMJ Publishing,CG,Congo - Brazzaville,2020,0,0,0,4,0,0,4,1
+BMJ Publishing,CG,Congo - Brazzaville,2021,0,0,0,1,0,0,1,1
+BMJ Publishing,CG,Congo - Brazzaville,2022,0,0,0,3,0,0,3,1
+BMJ Publishing,CG,Congo - Brazzaville,2023,0,0,0,9,0,1,10,0.9
+BMJ Publishing,CG,Congo - Brazzaville,2024,0,0,0,3,0,0,3,1
+BMJ Publishing,CG,Congo - Brazzaville,2025,0,0,0,6,0,0,6,1
+BMJ Publishing,CH,Switzerland,2019,0,4,0,101,0,148,253,0.415
+BMJ Publishing,CH,Switzerland,2020,0,33,0,121,0,94,248,0.621
+BMJ Publishing,CH,Switzerland,2021,0,51,0,138,0,103,292,0.6473
+BMJ Publishing,CH,Switzerland,2022,0,33,0,169,0,79,281,0.7189
+BMJ Publishing,CH,Switzerland,2023,0,31,0,162,0,67,260,0.7423
+BMJ Publishing,CH,Switzerland,2024,13,21,76,81,19,49,259,0.7375
+BMJ Publishing,CH,Switzerland,2025,20,19,100,72,16,41,268,0.7873
+BMJ Publishing,CI,Côte d’Ivoire,2019,0,0,0,1,0,1,2,0.5
+BMJ Publishing,CI,Côte d’Ivoire,2021,0,0,0,1,0,0,1,1
+BMJ Publishing,CI,Côte d’Ivoire,2022,0,0,0,2,0,0,2,1
+BMJ Publishing,CI,Côte d’Ivoire,2023,0,0,0,2,0,0,2,1
+BMJ Publishing,CI,Côte d’Ivoire,2024,0,0,0,2,0,0,2,1
+BMJ Publishing,CL,Chile,2019,0,0,0,9,0,13,22,0.4091
+BMJ Publishing,CL,Chile,2020,0,0,0,10,0,9,19,0.5263
+BMJ Publishing,CL,Chile,2021,0,2,0,6,0,14,22,0.3636
+BMJ Publishing,CL,Chile,2022,0,3,0,12,0,6,21,0.7143
+BMJ Publishing,CL,Chile,2023,0,1,0,14,0,6,21,0.7143
+BMJ Publishing,CL,Chile,2024,0,2,0,10,0,14,26,0.4615
+BMJ Publishing,CL,Chile,2025,0,3,0,20,0,14,37,0.6216
+BMJ Publishing,CM,Cameroon,2019,0,0,0,19,0,0,19,1
+BMJ Publishing,CM,Cameroon,2020,0,0,0,10,0,2,12,0.8333
+BMJ Publishing,CM,Cameroon,2021,0,0,0,5,0,2,7,0.7143
+BMJ Publishing,CM,Cameroon,2022,0,0,0,3,0,0,3,1
+BMJ Publishing,CM,Cameroon,2023,0,0,0,3,0,2,5,0.6
+BMJ Publishing,CM,Cameroon,2024,0,0,0,2,0,0,2,1
+BMJ Publishing,CM,Cameroon,2025,0,1,0,9,0,1,11,0.9091
+BMJ Publishing,CN,China,2019,0,31,0,511,0,277,819,0.6618
+BMJ Publishing,CN,China,2020,0,125,0,640,0,276,1041,0.7349
+BMJ Publishing,CN,China,2021,0,92,0,716,0,227,1035,0.7807
+BMJ Publishing,CN,China,2022,0,93,0,922,0,222,1237,0.8205
+BMJ Publishing,CN,China,2023,0,85,0,941,0,240,1266,0.8104
+BMJ Publishing,CN,China,2024,0,111,0,1126,0,299,1536,0.8053
+BMJ Publishing,CN,China,2025,0,199,0,1500,0,371,2070,0.8208
+BMJ Publishing,CO,Colombia,2019,0,0,0,2,0,13,15,0.1333
+BMJ Publishing,CO,Colombia,2020,0,0,0,11,0,10,21,0.5238
+BMJ Publishing,CO,Colombia,2021,0,1,0,6,0,12,19,0.3684
+BMJ Publishing,CO,Colombia,2022,0,3,0,13,0,3,19,0.8421
+BMJ Publishing,CO,Colombia,2023,0,0,0,13,0,4,17,0.7647
+BMJ Publishing,CO,Colombia,2024,0,0,0,18,0,12,30,0.6
+BMJ Publishing,CO,Colombia,2025,0,5,0,22,0,7,34,0.7941
+BMJ Publishing,CR,Costa Rica,2019,0,0,0,1,0,0,1,1
+BMJ Publishing,CR,Costa Rica,2020,0,0,0,1,0,1,2,0.5
+BMJ Publishing,CR,Costa Rica,2022,0,0,0,0,0,1,1,0
+BMJ Publishing,CR,Costa Rica,2023,0,0,0,1,0,0,1,1
+BMJ Publishing,CR,Costa Rica,2024,0,0,0,1,0,0,1,1
+BMJ Publishing,CR,Costa Rica,2025,0,0,0,1,0,2,3,0.3333
+BMJ Publishing,CU,Cuba,2019,0,0,0,2,0,1,3,0.6667
+BMJ Publishing,CU,Cuba,2020,0,0,0,3,0,1,4,0.75
+BMJ Publishing,CU,Cuba,2021,0,0,0,1,0,0,1,1
+BMJ Publishing,CU,Cuba,2022,0,0,0,2,0,0,2,1
+BMJ Publishing,CU,Cuba,2023,0,0,0,1,0,0,1,1
+BMJ Publishing,CU,Cuba,2024,0,1,0,0,0,0,1,1
+BMJ Publishing,CV,Cape Verde,2019,0,0,0,1,0,0,1,1
+BMJ Publishing,CV,Cape Verde,2021,0,0,0,0,0,1,1,0
+BMJ Publishing,CW,Curaçao,2024,0,0,0,0,0,1,1,0
+BMJ Publishing,CY,Cyprus,2019,0,1,0,3,0,7,11,0.3636
+BMJ Publishing,CY,Cyprus,2020,0,0,0,0,0,4,4,0
+BMJ Publishing,CY,Cyprus,2021,0,0,0,2,0,4,6,0.3333
+BMJ Publishing,CY,Cyprus,2022,0,1,0,1,0,1,3,0.6667
+BMJ Publishing,CY,Cyprus,2023,0,2,0,4,0,0,6,1
+BMJ Publishing,CY,Cyprus,2024,0,0,0,1,0,2,3,0.3333
+BMJ Publishing,CY,Cyprus,2025,0,1,0,0,0,0,1,1
+BMJ Publishing,CZ,Czechia,2019,0,0,0,6,0,10,16,0.375
+BMJ Publishing,CZ,Czechia,2020,0,0,0,4,0,3,7,0.5714
+BMJ Publishing,CZ,Czechia,2021,0,2,0,10,0,9,21,0.5714
+BMJ Publishing,CZ,Czechia,2022,0,6,0,6,0,6,18,0.6667
+BMJ Publishing,CZ,Czechia,2023,0,8,0,13,0,9,30,0.7
+BMJ Publishing,CZ,Czechia,2024,0,4,0,3,0,5,12,0.5833
+BMJ Publishing,CZ,Czechia,2025,0,6,0,13,0,6,25,0.76
+BMJ Publishing,DE,Germany,2019,0,19,0,191,0,163,373,0.563
+BMJ Publishing,DE,Germany,2020,0,51,0,222,0,147,420,0.65
+BMJ Publishing,DE,Germany,2021,0,80,0,288,0,99,467,0.788
+BMJ Publishing,DE,Germany,2022,0,67,0,261,0,91,419,0.7828
+BMJ Publishing,DE,Germany,2023,0,83,0,246,0,97,426,0.7723
+BMJ Publishing,DE,Germany,2024,0,68,0,242,0,87,397,0.7809
+BMJ Publishing,DE,Germany,2025,0,73,0,338,0,72,483,0.8509
+BMJ Publishing,DK,Denmark,2019,0,3,0,149,0,130,282,0.539
+BMJ Publishing,DK,Denmark,2020,0,28,0,147,0,87,262,0.6679
+BMJ Publishing,DK,Denmark,2021,0,28,0,151,0,94,273,0.6557
+BMJ Publishing,DK,Denmark,2022,0,26,0,160,0,58,244,0.7623
+BMJ Publishing,DK,Denmark,2023,0,33,0,133,0,80,246,0.6748
+BMJ Publishing,DK,Denmark,2024,0,32,0,147,0,81,260,0.6885
+BMJ Publishing,DK,Denmark,2025,0,33,0,150,0,93,276,0.663
+BMJ Publishing,DO,Dominican Republic,2021,0,0,0,1,0,0,1,1
+BMJ Publishing,DO,Dominican Republic,2025,0,0,0,1,0,0,1,1
+BMJ Publishing,DZ,Algeria,2021,0,0,0,1,0,2,3,0.3333
+BMJ Publishing,EC,Ecuador,2019,0,0,0,0,0,3,3,0
+BMJ Publishing,EC,Ecuador,2020,0,1,0,2,0,1,4,0.75
+BMJ Publishing,EC,Ecuador,2021,0,1,0,8,0,1,10,0.9
+BMJ Publishing,EC,Ecuador,2022,0,0,0,3,0,0,3,1
+BMJ Publishing,EC,Ecuador,2023,0,0,0,4,0,0,4,1
+BMJ Publishing,EC,Ecuador,2024,0,1,0,3,0,0,4,1
+BMJ Publishing,EC,Ecuador,2025,0,0,0,2,0,1,3,0.6667
+BMJ Publishing,EE,Estonia,2019,0,0,0,1,0,5,6,0.1667
+BMJ Publishing,EE,Estonia,2020,0,0,0,1,0,1,2,0.5
+BMJ Publishing,EE,Estonia,2021,0,0,0,2,0,0,2,1
+BMJ Publishing,EE,Estonia,2022,0,0,0,2,0,1,3,0.6667
+BMJ Publishing,EE,Estonia,2023,0,0,0,3,0,1,4,0.75
+BMJ Publishing,EE,Estonia,2024,0,0,0,2,0,0,2,1
+BMJ Publishing,EE,Estonia,2025,0,0,0,3,0,0,3,1
+BMJ Publishing,EG,Egypt,2019,0,0,0,3,0,15,18,0.1667
+BMJ Publishing,EG,Egypt,2020,0,0,0,6,0,8,14,0.4286
+BMJ Publishing,EG,Egypt,2021,0,1,0,18,0,13,32,0.5938
+BMJ Publishing,EG,Egypt,2022,0,0,0,8,0,9,17,0.4706
+BMJ Publishing,EG,Egypt,2023,0,0,0,8,0,10,18,0.4444
+BMJ Publishing,EG,Egypt,2024,0,0,0,13,0,14,27,0.4815
+BMJ Publishing,EG,Egypt,2025,0,1,0,18,0,18,37,0.5135
+BMJ Publishing,ER,Eritrea,2021,0,0,0,1,0,0,1,1
+BMJ Publishing,ER,Eritrea,2022,0,0,0,4,0,0,4,1
+BMJ Publishing,ES,Spain,2019,0,3,0,103,0,133,239,0.4435
+BMJ Publishing,ES,Spain,2020,0,19,0,133,0,126,278,0.5468
+BMJ Publishing,ES,Spain,2021,0,27,0,135,0,127,289,0.5606
+BMJ Publishing,ES,Spain,2022,0,18,0,121,0,93,232,0.5991
+BMJ Publishing,ES,Spain,2023,0,20,0,93,0,93,206,0.5485
+BMJ Publishing,ES,Spain,2024,0,31,0,119,0,105,255,0.5882
+BMJ Publishing,ES,Spain,2025,0,27,0,146,0,146,319,0.5423
+BMJ Publishing,ET,Ethiopia,2019,0,1,0,47,0,1,49,0.9796
+BMJ Publishing,ET,Ethiopia,2020,0,0,0,60,0,2,62,0.9677
+BMJ Publishing,ET,Ethiopia,2021,0,1,0,94,0,3,98,0.9694
+BMJ Publishing,ET,Ethiopia,2022,0,3,0,131,0,1,135,0.9926
+BMJ Publishing,ET,Ethiopia,2023,0,5,0,138,0,2,145,0.9862
+BMJ Publishing,ET,Ethiopia,2024,0,2,0,167,0,0,169,1
+BMJ Publishing,ET,Ethiopia,2025,0,4,0,190,0,9,203,0.9557
+BMJ Publishing,FI,Finland,2019,0,4,0,48,0,47,99,0.5253
+BMJ Publishing,FI,Finland,2020,0,11,0,45,0,32,88,0.6364
+BMJ Publishing,FI,Finland,2021,0,12,0,46,0,29,87,0.6667
+BMJ Publishing,FI,Finland,2022,0,12,0,60,0,14,86,0.8372
+BMJ Publishing,FI,Finland,2023,0,8,0,47,0,20,75,0.7333
+BMJ Publishing,FI,Finland,2024,1,18,0,46,3,19,87,0.7471
+BMJ Publishing,FI,Finland,2025,3,15,0,46,4,16,84,0.7619
+BMJ Publishing,FJ,Fiji,2022,0,0,0,1,0,0,1,1
+BMJ Publishing,FJ,Fiji,2023,0,0,0,2,0,0,2,1
+BMJ Publishing,FJ,Fiji,2024,0,0,0,0,0,1,1,0
+BMJ Publishing,FO,Faroe Islands,2019,0,0,0,1,0,0,1,1
+BMJ Publishing,FO,Faroe Islands,2025,0,0,0,1,0,0,1,1
+BMJ Publishing,FR,France,2019,0,7,0,139,0,202,348,0.4195
+BMJ Publishing,FR,France,2020,0,38,0,146,0,200,384,0.4792
+BMJ Publishing,FR,France,2021,0,39,0,145,0,172,356,0.5169
+BMJ Publishing,FR,France,2022,0,29,0,176,0,115,320,0.6406
+BMJ Publishing,FR,France,2023,0,32,0,159,0,135,326,0.5859
+BMJ Publishing,FR,France,2024,0,49,0,177,0,134,360,0.6278
+BMJ Publishing,FR,France,2025,0,38,0,231,0,124,393,0.6845
+BMJ Publishing,GA,Gabon,2019,0,0,0,9,0,0,9,1
+BMJ Publishing,GA,Gabon,2021,0,0,0,1,0,0,1,1
+BMJ Publishing,GB,United Kingdom,2019,0,111,0,1303,0,3117,4531,0.3121
+BMJ Publishing,GB,United Kingdom,2020,0,524,0,1251,0,2693,4468,0.3973
+BMJ Publishing,GB,United Kingdom,2021,204,309,0,1453,432,2029,4427,0.4441
+BMJ Publishing,GB,United Kingdom,2022,252,163,1015,367,788,1840,4425,0.4061
+BMJ Publishing,GB,United Kingdom,2023,286,120,871,322,493,1296,3388,0.472
+BMJ Publishing,GB,United Kingdom,2024,288,124,961,290,495,1193,3351,0.4963
+BMJ Publishing,GB,United Kingdom,2025,290,145,1071,501,677,1142,3826,0.5246
+BMJ Publishing,GD,Grenada,2019,0,0,0,0,0,3,3,0
+BMJ Publishing,GD,Grenada,2020,0,0,0,0,0,2,2,0
+BMJ Publishing,GD,Grenada,2021,0,1,0,0,0,3,4,0.25
+BMJ Publishing,GD,Grenada,2022,0,0,0,0,0,1,1,0
+BMJ Publishing,GD,Grenada,2023,0,0,0,0,0,1,1,0
+BMJ Publishing,GE,Georgia,2019,0,0,0,1,0,0,1,1
+BMJ Publishing,GE,Georgia,2020,0,0,0,1,0,3,4,0.25
+BMJ Publishing,GE,Georgia,2021,0,0,0,1,0,0,1,1
+BMJ Publishing,GE,Georgia,2022,0,0,0,1,0,0,1,1
+BMJ Publishing,GE,Georgia,2023,0,0,0,1,0,0,1,1
+BMJ Publishing,GE,Georgia,2024,0,1,0,1,0,0,2,1
+BMJ Publishing,GE,Georgia,2025,0,0,0,5,0,1,6,0.8333
+BMJ Publishing,GF,French Guiana,2020,0,0,0,1,0,0,1,1
+BMJ Publishing,GH,Ghana,2019,0,0,0,22,0,1,23,0.9565
+BMJ Publishing,GH,Ghana,2020,0,0,0,9,0,1,10,0.9
+BMJ Publishing,GH,Ghana,2021,0,0,0,20,0,3,23,0.8696
+BMJ Publishing,GH,Ghana,2022,0,3,0,29,0,3,35,0.9143
+BMJ Publishing,GH,Ghana,2023,0,0,0,35,0,2,37,0.9459
+BMJ Publishing,GH,Ghana,2024,0,0,0,45,0,1,46,0.9783
+BMJ Publishing,GH,Ghana,2025,0,2,0,44,0,2,48,0.9583
+BMJ Publishing,GI,Gibraltar,2021,0,0,0,3,0,0,3,1
+BMJ Publishing,GI,Gibraltar,2022,0,0,0,1,0,0,1,1
+BMJ Publishing,GL,Greenland,2020,0,0,0,1,0,0,1,1
+BMJ Publishing,GL,Greenland,2025,0,0,0,1,0,0,1,1
+BMJ Publishing,GM,Gambia,2019,0,0,0,6,0,1,7,0.8571
+BMJ Publishing,GM,Gambia,2020,0,2,0,1,0,0,3,1
+BMJ Publishing,GM,Gambia,2021,0,1,0,4,0,0,5,1
+BMJ Publishing,GM,Gambia,2022,0,1,0,2,0,1,4,0.75
+BMJ Publishing,GM,Gambia,2023,0,2,0,5,0,0,7,1
+BMJ Publishing,GM,Gambia,2024,0,0,0,4,0,0,4,1
+BMJ Publishing,GM,Gambia,2025,0,0,0,2,0,1,3,0.6667
+BMJ Publishing,GN,Guinea,2019,0,0,0,1,0,0,1,1
+BMJ Publishing,GN,Guinea,2021,0,0,0,1,0,0,1,1
+BMJ Publishing,GN,Guinea,2023,0,0,0,1,0,0,1,1
+BMJ Publishing,GN,Guinea,2024,0,0,0,2,0,0,2,1
+BMJ Publishing,GN,Guinea,2025,0,0,0,3,0,0,3,1
+BMJ Publishing,GP,Guadeloupe,2020,0,0,0,0,0,1,1,0
+BMJ Publishing,GP,Guadeloupe,2023,0,0,0,1,0,0,1,1
+BMJ Publishing,GP,Guadeloupe,2025,0,0,0,1,0,0,1,1
+BMJ Publishing,GR,Greece,2019,0,0,0,8,0,20,28,0.2857
+BMJ Publishing,GR,Greece,2020,0,1,0,15,0,28,44,0.3636
+BMJ Publishing,GR,Greece,2021,0,2,0,10,0,32,44,0.2727
+BMJ Publishing,GR,Greece,2022,0,0,0,12,0,19,31,0.3871
+BMJ Publishing,GR,Greece,2023,0,1,0,14,0,17,32,0.4688
+BMJ Publishing,GR,Greece,2024,0,0,0,9,0,11,20,0.45
+BMJ Publishing,GR,Greece,2025,0,0,0,8,0,15,23,0.3478
+BMJ Publishing,GT,Guatemala,2019,0,0,0,0,0,1,1,0
+BMJ Publishing,GT,Guatemala,2020,0,1,0,1,0,0,2,1
+BMJ Publishing,GT,Guatemala,2022,0,0,0,1,0,1,2,0.5
+BMJ Publishing,GT,Guatemala,2023,0,0,0,0,0,1,1,0
+BMJ Publishing,GT,Guatemala,2024,0,0,0,0,0,1,1,0
+BMJ Publishing,GW,Guinea-Bissau,2019,0,0,0,7,0,0,7,1
+BMJ Publishing,GW,Guinea-Bissau,2020,0,0,0,3,0,1,4,0.75
+BMJ Publishing,GW,Guinea-Bissau,2021,0,0,0,3,0,0,3,1
+BMJ Publishing,GW,Guinea-Bissau,2022,0,0,0,1,0,0,1,1
+BMJ Publishing,GW,Guinea-Bissau,2024,0,0,0,1,0,0,1,1
+BMJ Publishing,GW,Guinea-Bissau,2025,0,0,0,0,0,1,1,0
+BMJ Publishing,GY,Guyana,2025,0,0,0,1,0,0,1,1
+BMJ Publishing,HK,Hong Kong SAR China,2019,0,5,0,24,0,33,62,0.4677
+BMJ Publishing,HK,Hong Kong SAR China,2020,0,11,0,35,0,44,90,0.5111
+BMJ Publishing,HK,Hong Kong SAR China,2021,0,12,0,41,0,30,83,0.6386
+BMJ Publishing,HK,Hong Kong SAR China,2022,0,10,0,41,0,32,83,0.6145
+BMJ Publishing,HK,Hong Kong SAR China,2023,0,13,0,30,0,30,73,0.589
+BMJ Publishing,HK,Hong Kong SAR China,2024,0,17,0,45,0,31,93,0.6667
+BMJ Publishing,HK,Hong Kong SAR China,2025,0,11,0,48,0,45,104,0.5673
+BMJ Publishing,HN,Honduras,2020,0,0,0,0,0,1,1,0
+BMJ Publishing,HR,Croatia,2019,0,0,0,3,0,4,7,0.4286
+BMJ Publishing,HR,Croatia,2020,0,0,0,3,0,6,9,0.3333
+BMJ Publishing,HR,Croatia,2021,0,0,0,3,0,4,7,0.4286
+BMJ Publishing,HR,Croatia,2022,0,1,0,3,0,0,4,1
+BMJ Publishing,HR,Croatia,2023,0,0,0,2,0,0,2,1
+BMJ Publishing,HR,Croatia,2024,0,0,0,1,0,1,2,0.5
+BMJ Publishing,HR,Croatia,2025,0,0,0,4,0,6,10,0.4
+BMJ Publishing,HT,Haiti,2019,0,0,0,0,0,1,1,0
+BMJ Publishing,HT,Haiti,2020,0,0,0,1,0,0,1,1
+BMJ Publishing,HT,Haiti,2023,0,0,0,4,0,0,4,1
+BMJ Publishing,HT,Haiti,2025,0,0,0,1,0,1,2,0.5
+BMJ Publishing,HU,Hungary,2019,0,0,0,7,0,5,12,0.5833
+BMJ Publishing,HU,Hungary,2020,0,1,0,7,0,1,9,0.8889
+BMJ Publishing,HU,Hungary,2021,0,2,0,7,0,2,11,0.8182
+BMJ Publishing,HU,Hungary,2022,0,1,0,12,0,2,15,0.8667
+BMJ Publishing,HU,Hungary,2023,0,0,0,7,0,4,11,0.6364
+BMJ Publishing,HU,Hungary,2024,0,3,0,6,0,0,9,1
+BMJ Publishing,HU,Hungary,2025,3,0,0,7,1,1,12,0.8333
+BMJ Publishing,ID,Indonesia,2019,0,0,0,4,0,5,9,0.4444
+BMJ Publishing,ID,Indonesia,2020,0,0,0,12,0,8,20,0.6
+BMJ Publishing,ID,Indonesia,2021,0,8,0,12,0,7,27,0.7407
+BMJ Publishing,ID,Indonesia,2022,0,1,0,21,0,8,30,0.7333
+BMJ Publishing,ID,Indonesia,2023,0,4,0,19,0,6,29,0.7931
+BMJ Publishing,ID,Indonesia,2024,0,5,0,23,0,4,32,0.875
+BMJ Publishing,ID,Indonesia,2025,0,5,0,50,0,4,59,0.9322
+BMJ Publishing,IE,Ireland,2019,0,0,0,57,0,137,194,0.2938
+BMJ Publishing,IE,Ireland,2020,0,14,0,70,0,128,212,0.3962
+BMJ Publishing,IE,Ireland,2021,14,9,0,81,14,128,246,0.4228
+BMJ Publishing,IE,Ireland,2022,6,7,0,65,21,92,191,0.4084
+BMJ Publishing,IE,Ireland,2023,11,10,0,49,16,62,148,0.473
+BMJ Publishing,IE,Ireland,2024,23,5,0,67,13,45,153,0.6209
+BMJ Publishing,IE,Ireland,2025,14,18,0,73,20,44,169,0.6213
+BMJ Publishing,IL,Israel,2019,0,0,0,15,0,42,57,0.2632
+BMJ Publishing,IL,Israel,2020,0,4,0,15,0,50,69,0.2754
+BMJ Publishing,IL,Israel,2021,0,6,0,20,0,40,66,0.3939
+BMJ Publishing,IL,Israel,2022,0,2,0,19,0,22,43,0.4884
+BMJ Publishing,IL,Israel,2023,0,9,0,15,0,29,53,0.4528
+BMJ Publishing,IL,Israel,2024,0,4,0,22,0,29,55,0.4727
+BMJ Publishing,IL,Israel,2025,0,2,0,27,0,27,56,0.5179
+BMJ Publishing,IM,Isle of Man,2019,0,0,0,0,0,2,2,0
+BMJ Publishing,IM,Isle of Man,2021,0,1,0,0,0,0,1,1
+BMJ Publishing,IM,Isle of Man,2022,0,0,0,0,0,1,1,0
+BMJ Publishing,IM,Isle of Man,2023,0,0,0,0,0,1,1,0
+BMJ Publishing,IN,India,2019,0,0,0,48,0,487,535,0.0897
+BMJ Publishing,IN,India,2020,0,13,0,77,0,496,586,0.1536
+BMJ Publishing,IN,India,2021,0,16,0,115,0,761,892,0.1469
+BMJ Publishing,IN,India,2022,0,7,0,106,0,413,526,0.2148
+BMJ Publishing,IN,India,2023,0,9,0,77,0,361,447,0.1924
+BMJ Publishing,IN,India,2024,0,14,0,94,0,594,702,0.1538
+BMJ Publishing,IN,India,2025,2,12,0,151,1,676,842,0.196
+BMJ Publishing,IQ,Iraq,2019,0,0,0,2,0,3,5,0.4
+BMJ Publishing,IQ,Iraq,2020,0,0,0,2,0,0,2,1
+BMJ Publishing,IQ,Iraq,2021,0,0,0,1,0,0,1,1
+BMJ Publishing,IQ,Iraq,2022,0,0,0,1,0,0,1,1
+BMJ Publishing,IQ,Iraq,2023,0,0,0,3,0,0,3,1
+BMJ Publishing,IQ,Iraq,2024,0,0,0,1,0,0,1,1
+BMJ Publishing,IQ,Iraq,2025,0,0,0,2,0,3,5,0.4
+BMJ Publishing,IR,Iran,2019,0,0,0,27,0,28,55,0.4909
+BMJ Publishing,IR,Iran,2020,0,5,0,8,0,26,39,0.3333
+BMJ Publishing,IR,Iran,2021,0,1,0,11,0,23,35,0.3429
+BMJ Publishing,IR,Iran,2022,0,7,0,38,0,22,67,0.6716
+BMJ Publishing,IR,Iran,2023,0,4,0,61,0,14,79,0.8228
+BMJ Publishing,IR,Iran,2024,0,6,0,79,0,11,96,0.8854
+BMJ Publishing,IR,Iran,2025,0,6,0,95,0,18,119,0.8487
+BMJ Publishing,IS,Iceland,2019,0,0,0,2,0,2,4,0.5
+BMJ Publishing,IS,Iceland,2020,0,2,0,5,0,2,9,0.7778
+BMJ Publishing,IS,Iceland,2021,0,1,0,3,0,0,4,1
+BMJ Publishing,IS,Iceland,2022,0,0,0,3,0,0,3,1
+BMJ Publishing,IS,Iceland,2023,0,0,0,3,0,0,3,1
+BMJ Publishing,IS,Iceland,2024,0,0,0,6,0,0,6,1
+BMJ Publishing,IS,Iceland,2025,0,1,0,5,0,0,6,1
+BMJ Publishing,IT,Italy,2019,0,3,0,92,0,193,288,0.3299
+BMJ Publishing,IT,Italy,2020,0,28,0,116,0,255,399,0.3609
+BMJ Publishing,IT,Italy,2021,0,25,0,122,0,180,327,0.4495
+BMJ Publishing,IT,Italy,2022,0,28,0,112,0,187,327,0.4281
+BMJ Publishing,IT,Italy,2023,15,21,35,61,33,89,254,0.5197
+BMJ Publishing,IT,Italy,2024,21,16,46,62,38,96,279,0.5197
+BMJ Publishing,IT,Italy,2025,0,43,0,176,0,147,366,0.5984
+BMJ Publishing,JE,Jersey,2021,0,0,0,0,0,2,2,0
+BMJ Publishing,JE,Jersey,2022,0,0,0,1,0,0,1,1
+BMJ Publishing,JM,Jamaica,2019,0,0,0,1,0,2,3,0.3333
+BMJ Publishing,JM,Jamaica,2020,0,0,0,2,0,0,2,1
+BMJ Publishing,JM,Jamaica,2021,0,0,0,1,0,0,1,1
+BMJ Publishing,JM,Jamaica,2023,0,0,0,3,0,0,3,1
+BMJ Publishing,JM,Jamaica,2024,0,0,0,1,0,0,1,1
+BMJ Publishing,JM,Jamaica,2025,0,0,0,1,0,2,3,0.3333
+BMJ Publishing,JO,Jordan,2019,0,0,0,6,0,4,10,0.6
+BMJ Publishing,JO,Jordan,2020,0,0,0,3,0,3,6,0.5
+BMJ Publishing,JO,Jordan,2021,0,0,0,5,0,0,5,1
+BMJ Publishing,JO,Jordan,2022,0,0,0,8,0,3,11,0.7273
+BMJ Publishing,JO,Jordan,2023,0,3,0,14,0,4,21,0.8095
+BMJ Publishing,JO,Jordan,2024,0,0,0,16,0,4,20,0.8
+BMJ Publishing,JO,Jordan,2025,0,2,0,27,0,9,38,0.7632
+BMJ Publishing,JP,Japan,2019,0,6,0,193,0,199,398,0.5
+BMJ Publishing,JP,Japan,2020,0,47,0,198,0,165,410,0.5976
+BMJ Publishing,JP,Japan,2021,0,67,0,221,0,254,542,0.5314
+BMJ Publishing,JP,Japan,2022,0,53,0,255,0,178,486,0.6337
+BMJ Publishing,JP,Japan,2023,0,39,0,205,0,149,393,0.6209
+BMJ Publishing,JP,Japan,2024,0,34,0,202,0,152,388,0.6082
+BMJ Publishing,JP,Japan,2025,0,43,0,188,0,158,389,0.5938
+BMJ Publishing,KE,Kenya,2019,0,0,0,22,0,2,24,0.9167
+BMJ Publishing,KE,Kenya,2020,0,6,0,21,0,4,31,0.871
+BMJ Publishing,KE,Kenya,2021,0,0,0,34,0,0,34,1
+BMJ Publishing,KE,Kenya,2022,0,1,0,29,0,0,30,1
+BMJ Publishing,KE,Kenya,2023,0,3,0,29,0,2,34,0.9412
+BMJ Publishing,KE,Kenya,2024,0,1,0,35,0,2,38,0.9474
+BMJ Publishing,KE,Kenya,2025,0,3,0,34,0,3,40,0.925
+BMJ Publishing,KG,Kyrgyzstan,2022,0,0,0,2,0,0,2,1
+BMJ Publishing,KH,Cambodia,2019,0,0,0,2,0,0,2,1
+BMJ Publishing,KH,Cambodia,2020,0,0,0,1,0,0,1,1
+BMJ Publishing,KH,Cambodia,2021,0,0,0,3,0,2,5,0.6
+BMJ Publishing,KH,Cambodia,2022,0,0,0,1,0,1,2,0.5
+BMJ Publishing,KH,Cambodia,2023,0,0,0,3,0,1,4,0.75
+BMJ Publishing,KH,Cambodia,2024,0,0,0,1,0,1,2,0.5
+BMJ Publishing,KH,Cambodia,2025,0,0,0,4,0,1,5,0.8
+BMJ Publishing,KN,St. Kitts & Nevis,2020,0,1,0,0,0,0,1,1
+BMJ Publishing,KR,South Korea,2019,0,3,0,75,0,72,150,0.52
+BMJ Publishing,KR,South Korea,2020,0,12,0,82,0,78,172,0.5465
+BMJ Publishing,KR,South Korea,2021,0,13,0,65,0,75,153,0.5098
+BMJ Publishing,KR,South Korea,2022,0,6,0,77,0,50,133,0.6241
+BMJ Publishing,KR,South Korea,2023,0,6,0,60,0,53,119,0.5546
+BMJ Publishing,KR,South Korea,2024,0,16,0,88,0,44,148,0.7027
+BMJ Publishing,KR,South Korea,2025,0,6,0,94,0,64,164,0.6098
+BMJ Publishing,KW,Kuwait,2019,0,0,0,3,0,0,3,1
+BMJ Publishing,KW,Kuwait,2020,0,1,0,3,0,5,9,0.4444
+BMJ Publishing,KW,Kuwait,2021,0,0,0,2,0,5,7,0.2857
+BMJ Publishing,KW,Kuwait,2022,0,2,0,2,0,0,4,1
+BMJ Publishing,KW,Kuwait,2023,0,1,0,4,0,0,5,1
+BMJ Publishing,KW,Kuwait,2024,0,2,0,2,0,0,4,1
+BMJ Publishing,KW,Kuwait,2025,0,1,0,3,0,2,6,0.6667
+BMJ Publishing,KZ,Kazakhstan,2019,0,0,0,1,0,1,2,0.5
+BMJ Publishing,KZ,Kazakhstan,2020,0,0,0,0,0,2,2,0
+BMJ Publishing,KZ,Kazakhstan,2021,0,0,0,1,0,0,1,1
+BMJ Publishing,KZ,Kazakhstan,2022,0,0,0,2,0,1,3,0.6667
+BMJ Publishing,KZ,Kazakhstan,2023,0,0,0,2,0,1,3,0.6667
+BMJ Publishing,KZ,Kazakhstan,2024,0,0,0,1,0,3,4,0.25
+BMJ Publishing,KZ,Kazakhstan,2025,0,0,0,6,0,1,7,0.8571
+BMJ Publishing,LA,Laos,2019,0,0,0,1,0,0,1,1
+BMJ Publishing,LA,Laos,2020,0,0,0,1,0,0,1,1
+BMJ Publishing,LA,Laos,2021,0,0,0,2,0,0,2,1
+BMJ Publishing,LA,Laos,2022,0,1,0,2,0,0,3,1
+BMJ Publishing,LA,Laos,2023,0,0,0,2,0,0,2,1
+BMJ Publishing,LA,Laos,2024,0,0,0,1,0,0,1,1
+BMJ Publishing,LA,Laos,2025,0,0,0,1,0,0,1,1
+BMJ Publishing,LB,Lebanon,2019,0,1,0,5,0,8,14,0.4286
+BMJ Publishing,LB,Lebanon,2020,0,1,0,5,0,9,15,0.4
+BMJ Publishing,LB,Lebanon,2021,0,3,0,12,0,15,30,0.5
+BMJ Publishing,LB,Lebanon,2022,0,2,0,12,0,7,21,0.6667
+BMJ Publishing,LB,Lebanon,2023,0,0,0,8,0,6,14,0.5714
+BMJ Publishing,LB,Lebanon,2024,0,3,0,14,0,5,22,0.7727
+BMJ Publishing,LB,Lebanon,2025,0,1,0,13,0,7,21,0.6667
+BMJ Publishing,LI,Liechtenstein,2021,0,0,0,1,0,0,1,1
+BMJ Publishing,LK,Sri Lanka,2019,0,1,0,9,0,7,17,0.5882
+BMJ Publishing,LK,Sri Lanka,2020,0,0,0,7,0,7,14,0.5
+BMJ Publishing,LK,Sri Lanka,2021,0,2,0,5,0,9,16,0.4375
+BMJ Publishing,LK,Sri Lanka,2022,0,2,0,10,0,0,12,1
+BMJ Publishing,LK,Sri Lanka,2023,0,2,0,19,0,0,21,1
+BMJ Publishing,LK,Sri Lanka,2024,0,2,0,25,0,4,31,0.871
+BMJ Publishing,LK,Sri Lanka,2025,0,0,0,32,0,6,38,0.8421
+BMJ Publishing,LR,Liberia,2020,0,0,0,1,0,0,1,1
+BMJ Publishing,LR,Liberia,2021,0,0,0,1,0,0,1,1
+BMJ Publishing,LR,Liberia,2023,0,0,0,1,0,0,1,1
+BMJ Publishing,LR,Liberia,2024,0,0,0,2,0,0,2,1
+BMJ Publishing,LT,Lithuania,2019,0,0,0,1,0,2,3,0.3333
+BMJ Publishing,LT,Lithuania,2020,0,1,0,0,0,3,4,0.25
+BMJ Publishing,LT,Lithuania,2021,0,0,0,1,0,1,2,0.5
+BMJ Publishing,LT,Lithuania,2022,0,0,0,4,0,1,5,0.8
+BMJ Publishing,LT,Lithuania,2023,0,1,0,1,0,1,3,0.6667
+BMJ Publishing,LT,Lithuania,2024,0,1,0,2,0,4,7,0.4286
+BMJ Publishing,LT,Lithuania,2025,0,0,0,4,0,1,5,0.8
+BMJ Publishing,LU,Luxembourg,2019,0,0,0,4,0,3,7,0.5714
+BMJ Publishing,LU,Luxembourg,2020,0,2,0,1,0,1,4,0.75
+BMJ Publishing,LU,Luxembourg,2021,0,0,0,6,0,2,8,0.75
+BMJ Publishing,LU,Luxembourg,2022,0,0,0,4,0,2,6,0.6667
+BMJ Publishing,LU,Luxembourg,2023,0,1,0,5,0,1,7,0.8571
+BMJ Publishing,LU,Luxembourg,2024,0,0,0,6,0,3,9,0.6667
+BMJ Publishing,LU,Luxembourg,2025,0,1,0,8,0,2,11,0.8182
+BMJ Publishing,LV,Latvia,2019,0,0,0,1,0,1,2,0.5
+BMJ Publishing,LV,Latvia,2020,0,0,0,2,0,2,4,0.5
+BMJ Publishing,LV,Latvia,2021,0,0,0,0,0,2,2,0
+BMJ Publishing,LV,Latvia,2022,0,0,0,0,0,1,1,0
+BMJ Publishing,LV,Latvia,2023,0,0,0,0,0,3,3,0
+BMJ Publishing,LV,Latvia,2024,0,1,0,0,0,0,1,1
+BMJ Publishing,LV,Latvia,2025,0,3,0,2,0,0,5,1
+BMJ Publishing,LY,Libya,2020,0,0,0,2,0,0,2,1
+BMJ Publishing,LY,Libya,2021,0,0,0,0,0,1,1,0
+BMJ Publishing,LY,Libya,2022,0,0,0,0,0,1,1,0
+BMJ Publishing,MA,Morocco,2019,0,0,0,1,0,9,10,0.1
+BMJ Publishing,MA,Morocco,2020,0,0,0,1,0,2,3,0.3333
+BMJ Publishing,MA,Morocco,2021,0,0,0,0,0,4,4,0
+BMJ Publishing,MA,Morocco,2022,0,0,0,1,0,2,3,0.3333
+BMJ Publishing,MA,Morocco,2023,0,0,0,4,0,3,7,0.5714
+BMJ Publishing,MA,Morocco,2024,0,1,0,4,0,1,6,0.8333
+BMJ Publishing,MA,Morocco,2025,0,0,0,6,0,1,7,0.8571
+BMJ Publishing,MC,Monaco,2021,0,0,0,0,0,1,1,0
+BMJ Publishing,MC,Monaco,2025,0,0,0,0,0,1,1,0
+BMJ Publishing,MD,Moldova,2021,0,0,0,1,0,0,1,1
+BMJ Publishing,MD,Moldova,2025,0,0,0,0,0,1,1,0
+BMJ Publishing,ME,Montenegro,2020,0,0,0,0,0,1,1,0
+BMJ Publishing,ME,Montenegro,2022,0,0,0,0,0,2,2,0
+BMJ Publishing,ME,Montenegro,2023,0,1,0,0,0,0,1,1
+BMJ Publishing,ME,Montenegro,2025,0,0,0,1,0,0,1,1
+BMJ Publishing,MG,Madagascar,2019,0,0,0,3,0,0,3,1
+BMJ Publishing,MG,Madagascar,2020,0,0,0,2,0,0,2,1
+BMJ Publishing,MG,Madagascar,2021,0,0,0,1,0,0,1,1
+BMJ Publishing,MG,Madagascar,2022,0,0,0,2,0,0,2,1
+BMJ Publishing,MG,Madagascar,2023,0,1,0,3,0,0,4,1
+BMJ Publishing,MG,Madagascar,2024,0,0,0,3,0,0,3,1
+BMJ Publishing,MK,North Macedonia,2025,0,0,0,1,0,0,1,1
+BMJ Publishing,ML,Mali,2019,0,0,0,4,0,0,4,1
+BMJ Publishing,ML,Mali,2020,0,0,0,1,0,0,1,1
+BMJ Publishing,ML,Mali,2021,0,0,0,0,0,1,1,0
+BMJ Publishing,ML,Mali,2023,0,0,0,4,0,0,4,1
+BMJ Publishing,ML,Mali,2024,0,0,0,1,0,0,1,1
+BMJ Publishing,ML,Mali,2025,0,0,0,4,0,0,4,1
+BMJ Publishing,MM,Myanmar (Burma),2019,0,0,0,1,0,0,1,1
+BMJ Publishing,MM,Myanmar (Burma),2020,0,0,0,2,0,1,3,0.6667
+BMJ Publishing,MM,Myanmar (Burma),2021,0,0,0,1,0,0,1,1
+BMJ Publishing,MM,Myanmar (Burma),2022,0,0,0,0,0,1,1,0
+BMJ Publishing,MM,Myanmar (Burma),2024,0,0,0,2,0,0,2,1
+BMJ Publishing,MM,Myanmar (Burma),2025,0,0,0,1,0,0,1,1
+BMJ Publishing,MN,Mongolia,2019,0,0,0,0,0,1,1,0
+BMJ Publishing,MN,Mongolia,2023,0,0,0,1,0,0,1,1
+BMJ Publishing,MN,Mongolia,2025,0,0,0,0,0,1,1,0
+BMJ Publishing,MO,Macao SAR China,2019,0,0,0,1,0,0,1,1
+BMJ Publishing,MO,Macao SAR China,2020,0,0,0,1,0,3,4,0.25
+BMJ Publishing,MO,Macao SAR China,2021,0,2,0,0,0,0,2,1
+BMJ Publishing,MO,Macao SAR China,2022,0,0,0,3,0,0,3,1
+BMJ Publishing,MO,Macao SAR China,2023,0,0,0,1,0,1,2,0.5
+BMJ Publishing,MO,Macao SAR China,2024,0,0,0,3,0,1,4,0.75
+BMJ Publishing,MO,Macao SAR China,2025,0,0,0,5,0,0,5,1
+BMJ Publishing,MQ,Martinique,2021,0,0,0,0,0,1,1,0
+BMJ Publishing,MQ,Martinique,2023,0,0,0,1,0,0,1,1
+BMJ Publishing,MQ,Martinique,2024,0,0,0,0,0,1,1,0
+BMJ Publishing,MT,Malta,2019,0,0,0,0,0,13,13,0
+BMJ Publishing,MT,Malta,2020,0,0,0,0,0,22,22,0
+BMJ Publishing,MT,Malta,2021,0,1,0,1,0,23,25,0.08
+BMJ Publishing,MT,Malta,2022,0,0,0,0,0,11,11,0
+BMJ Publishing,MT,Malta,2023,0,1,0,0,0,8,9,0.1111
+BMJ Publishing,MT,Malta,2024,0,1,0,1,0,6,8,0.25
+BMJ Publishing,MT,Malta,2025,0,0,0,0,0,7,7,0
+BMJ Publishing,MU,Mauritius,2022,0,0,0,0,0,1,1,0
+BMJ Publishing,MV,Maldives,2025,0,0,0,1,0,0,1,1
+BMJ Publishing,MW,Malawi,2019,0,0,0,4,0,4,8,0.5
+BMJ Publishing,MW,Malawi,2020,0,4,0,9,0,0,13,1
+BMJ Publishing,MW,Malawi,2021,0,2,0,12,0,0,14,1
+BMJ Publishing,MW,Malawi,2022,0,0,0,16,0,1,17,0.9412
+BMJ Publishing,MW,Malawi,2023,0,1,0,8,0,0,9,1
+BMJ Publishing,MW,Malawi,2024,0,1,0,6,0,2,9,0.7778
+BMJ Publishing,MW,Malawi,2025,0,2,0,11,0,0,13,1
+BMJ Publishing,MX,Mexico,2019,0,2,0,7,0,11,20,0.45
+BMJ Publishing,MX,Mexico,2020,0,3,0,11,0,10,24,0.5833
+BMJ Publishing,MX,Mexico,2021,0,2,0,21,0,10,33,0.697
+BMJ Publishing,MX,Mexico,2022,0,4,0,12,0,15,31,0.5161
+BMJ Publishing,MX,Mexico,2023,0,1,0,7,0,8,16,0.5
+BMJ Publishing,MX,Mexico,2024,0,2,0,8,0,7,17,0.5882
+BMJ Publishing,MX,Mexico,2025,0,1,0,14,0,7,22,0.6818
+BMJ Publishing,MY,Malaysia,2019,0,1,0,27,0,28,56,0.5
+BMJ Publishing,MY,Malaysia,2020,0,5,0,27,0,33,65,0.4923
+BMJ Publishing,MY,Malaysia,2021,0,4,0,28,0,72,104,0.3077
+BMJ Publishing,MY,Malaysia,2022,0,2,0,28,0,29,59,0.5085
+BMJ Publishing,MY,Malaysia,2023,0,1,0,22,0,33,56,0.4107
+BMJ Publishing,MY,Malaysia,2024,0,2,0,26,0,38,66,0.4242
+BMJ Publishing,MY,Malaysia,2025,0,1,0,32,0,31,64,0.5156
+BMJ Publishing,MZ,Mozambique,2019,0,0,0,3,0,0,3,1
+BMJ Publishing,MZ,Mozambique,2020,0,0,0,5,0,0,5,1
+BMJ Publishing,MZ,Mozambique,2021,0,0,0,2,0,0,2,1
+BMJ Publishing,MZ,Mozambique,2022,0,0,0,2,0,0,2,1
+BMJ Publishing,MZ,Mozambique,2023,0,0,0,3,0,1,4,0.75
+BMJ Publishing,MZ,Mozambique,2024,0,0,0,4,0,0,4,1
+BMJ Publishing,MZ,Mozambique,2025,0,0,0,7,0,1,8,0.875
+BMJ Publishing,NA,Namibia,2021,0,0,0,3,0,0,3,1
+BMJ Publishing,NA,Namibia,2022,0,0,0,1,0,0,1,1
+BMJ Publishing,NA,Namibia,2023,0,0,0,1,0,0,1,1
+BMJ Publishing,NA,Namibia,2024,0,0,0,1,0,0,1,1
+BMJ Publishing,NE,Niger,2025,0,0,0,1,0,0,1,1
+BMJ Publishing,NG,Nigeria,2019,0,0,0,24,0,5,29,0.8276
+BMJ Publishing,NG,Nigeria,2020,0,0,0,21,0,3,24,0.875
+BMJ Publishing,NG,Nigeria,2021,0,0,0,27,0,5,32,0.8438
+BMJ Publishing,NG,Nigeria,2022,0,1,0,45,0,1,47,0.9787
+BMJ Publishing,NG,Nigeria,2023,0,1,0,40,0,3,44,0.9318
+BMJ Publishing,NG,Nigeria,2024,0,0,0,37,0,4,41,0.9024
+BMJ Publishing,NG,Nigeria,2025,0,2,0,56,0,1,59,0.9831
+BMJ Publishing,NI,Nicaragua,2019,0,0,0,1,0,0,1,1
+BMJ Publishing,NI,Nicaragua,2021,0,0,0,1,0,0,1,1
+BMJ Publishing,NI,Nicaragua,2025,0,0,0,1,0,0,1,1
+BMJ Publishing,NL,Netherlands,2019,19,15,0,266,75,182,557,0.5386
+BMJ Publishing,NL,Netherlands,2020,66,53,0,272,28,98,517,0.7563
+BMJ Publishing,NL,Netherlands,2021,74,67,0,332,27,115,615,0.7691
+BMJ Publishing,NL,Netherlands,2022,0,67,0,358,0,148,573,0.7417
+BMJ Publishing,NL,Netherlands,2023,0,50,0,272,0,121,443,0.7269
+BMJ Publishing,NL,Netherlands,2024,0,68,0,276,0,119,463,0.743
+BMJ Publishing,NL,Netherlands,2025,0,63,0,351,0,103,517,0.8008
+BMJ Publishing,NO,Norway,2019,0,9,0,125,0,52,186,0.7204
+BMJ Publishing,NO,Norway,2020,0,30,0,112,0,46,188,0.7553
+BMJ Publishing,NO,Norway,2021,0,24,0,125,0,39,188,0.7926
+BMJ Publishing,NO,Norway,2022,0,26,0,134,0,23,183,0.8743
+BMJ Publishing,NO,Norway,2023,0,23,0,95,0,33,151,0.7815
+BMJ Publishing,NO,Norway,2024,0,15,0,99,0,32,146,0.7808
+BMJ Publishing,NO,Norway,2025,0,13,0,127,0,22,162,0.8642
+BMJ Publishing,NP,Nepal,2019,0,0,0,7,0,2,9,0.7778
+BMJ Publishing,NP,Nepal,2020,0,0,0,9,0,1,10,0.9
+BMJ Publishing,NP,Nepal,2021,0,1,0,11,0,0,12,1
+BMJ Publishing,NP,Nepal,2022,0,0,0,10,0,1,11,0.9091
+BMJ Publishing,NP,Nepal,2023,0,2,0,10,0,1,13,0.9231
+BMJ Publishing,NP,Nepal,2024,0,0,0,18,0,1,19,0.9474
+BMJ Publishing,NP,Nepal,2025,0,2,0,29,0,2,33,0.9394
+BMJ Publishing,NZ,New Zealand,2019,0,1,0,52,0,88,141,0.3759
+BMJ Publishing,NZ,New Zealand,2020,0,11,0,41,0,62,114,0.4561
+BMJ Publishing,NZ,New Zealand,2021,0,8,0,57,0,73,138,0.471
+BMJ Publishing,NZ,New Zealand,2022,0,8,0,54,0,55,117,0.5299
+BMJ Publishing,NZ,New Zealand,2023,0,5,0,42,0,47,94,0.5
+BMJ Publishing,NZ,New Zealand,2024,0,3,0,34,0,47,84,0.4405
+BMJ Publishing,NZ,New Zealand,2025,0,3,0,32,0,27,62,0.5645
+BMJ Publishing,OM,Oman,2019,0,0,0,1,0,2,3,0.3333
+BMJ Publishing,OM,Oman,2020,0,0,0,2,0,1,3,0.6667
+BMJ Publishing,OM,Oman,2021,0,1,0,2,0,4,7,0.4286
+BMJ Publishing,OM,Oman,2022,0,0,0,1,0,2,3,0.3333
+BMJ Publishing,OM,Oman,2023,0,0,0,2,0,2,4,0.5
+BMJ Publishing,OM,Oman,2024,0,0,0,1,0,1,2,0.5
+BMJ Publishing,OM,Oman,2025,0,0,0,6,0,4,10,0.6
+BMJ Publishing,PA,Panama,2019,0,0,0,2,0,0,2,1
+BMJ Publishing,PA,Panama,2020,0,2,0,0,0,0,2,1
+BMJ Publishing,PA,Panama,2021,0,0,0,0,0,1,1,0
+BMJ Publishing,PE,Peru,2019,0,0,0,1,0,3,4,0.25
+BMJ Publishing,PE,Peru,2020,0,2,0,10,0,1,13,0.9231
+BMJ Publishing,PE,Peru,2021,0,1,0,5,0,4,10,0.6
+BMJ Publishing,PE,Peru,2022,0,0,0,16,0,3,19,0.8421
+BMJ Publishing,PE,Peru,2023,0,0,0,8,0,3,11,0.7273
+BMJ Publishing,PE,Peru,2024,0,0,0,7,0,4,11,0.6364
+BMJ Publishing,PE,Peru,2025,0,1,0,4,0,3,8,0.625
+BMJ Publishing,PG,Papua New Guinea,2019,0,0,0,2,0,3,5,0.4
+BMJ Publishing,PG,Papua New Guinea,2020,0,1,0,1,0,1,3,0.6667
+BMJ Publishing,PG,Papua New Guinea,2022,0,1,0,3,0,0,4,1
+BMJ Publishing,PG,Papua New Guinea,2023,0,0,0,3,0,1,4,0.75
+BMJ Publishing,PG,Papua New Guinea,2024,0,0,0,4,0,3,7,0.5714
+BMJ Publishing,PG,Papua New Guinea,2025,0,1,0,0,0,2,3,0.3333
+BMJ Publishing,PH,Philippines,2019,0,0,0,3,0,18,21,0.1429
+BMJ Publishing,PH,Philippines,2020,0,0,0,7,0,14,21,0.3333
+BMJ Publishing,PH,Philippines,2021,0,4,0,9,0,26,39,0.3333
+BMJ Publishing,PH,Philippines,2022,0,5,0,3,0,11,19,0.4211
+BMJ Publishing,PH,Philippines,2023,0,3,0,8,0,7,18,0.6111
+BMJ Publishing,PH,Philippines,2024,0,2,0,16,0,7,25,0.72
+BMJ Publishing,PH,Philippines,2025,0,7,0,15,0,22,44,0.5
+BMJ Publishing,PK,Pakistan,2019,0,0,0,15,0,39,54,0.2778
+BMJ Publishing,PK,Pakistan,2020,0,2,0,19,0,43,64,0.3281
+BMJ Publishing,PK,Pakistan,2021,0,2,0,32,0,45,79,0.4304
+BMJ Publishing,PK,Pakistan,2022,0,3,0,38,0,21,62,0.6613
+BMJ Publishing,PK,Pakistan,2023,0,3,0,40,0,17,60,0.7167
+BMJ Publishing,PK,Pakistan,2024,0,4,0,53,0,27,84,0.6786
+BMJ Publishing,PK,Pakistan,2025,0,2,0,76,0,40,118,0.661
+BMJ Publishing,PL,Poland,2019,0,0,0,15,0,14,29,0.5172
+BMJ Publishing,PL,Poland,2020,0,0,0,11,0,8,19,0.5789
+BMJ Publishing,PL,Poland,2021,0,5,0,13,0,11,29,0.6207
+BMJ Publishing,PL,Poland,2022,0,1,0,10,0,6,17,0.6471
+BMJ Publishing,PL,Poland,2023,0,1,0,5,0,6,12,0.5
+BMJ Publishing,PL,Poland,2024,0,2,0,12,0,7,21,0.6667
+BMJ Publishing,PL,Poland,2025,0,3,0,19,0,14,36,0.6111
+BMJ Publishing,PR,Puerto Rico,2020,0,0,0,2,0,2,4,0.5
+BMJ Publishing,PR,Puerto Rico,2021,0,0,0,1,0,11,12,0.0833
+BMJ Publishing,PR,Puerto Rico,2022,0,0,0,2,0,6,8,0.25
+BMJ Publishing,PR,Puerto Rico,2024,0,0,0,1,0,1,2,0.5
+BMJ Publishing,PS,Palestinian Territories,2019,0,0,0,1,0,1,2,0.5
+BMJ Publishing,PS,Palestinian Territories,2020,0,0,0,1,0,0,1,1
+BMJ Publishing,PS,Palestinian Territories,2021,0,0,0,2,0,0,2,1
+BMJ Publishing,PS,Palestinian Territories,2022,0,0,0,1,0,1,2,0.5
+BMJ Publishing,PS,Palestinian Territories,2023,0,0,0,4,0,0,4,1
+BMJ Publishing,PS,Palestinian Territories,2024,0,0,0,3,0,0,3,1
+BMJ Publishing,PS,Palestinian Territories,2025,0,0,0,8,0,1,9,0.8889
+BMJ Publishing,PT,Portugal,2019,0,0,0,33,0,141,174,0.1897
+BMJ Publishing,PT,Portugal,2020,0,12,0,12,0,100,124,0.1935
+BMJ Publishing,PT,Portugal,2021,0,6,0,28,0,189,223,0.1525
+BMJ Publishing,PT,Portugal,2022,0,4,0,36,0,102,142,0.2817
+BMJ Publishing,PT,Portugal,2023,0,5,0,31,0,73,109,0.3303
+BMJ Publishing,PT,Portugal,2024,0,2,0,26,0,80,108,0.2593
+BMJ Publishing,PT,Portugal,2025,0,1,0,35,0,74,110,0.3273
+BMJ Publishing,PY,Paraguay,2020,0,0,0,1,0,1,2,0.5
+BMJ Publishing,PY,Paraguay,2022,0,0,0,0,0,1,1,0
+BMJ Publishing,PY,Paraguay,2024,0,0,0,1,0,0,1,1
+BMJ Publishing,QA,Qatar,2019,0,2,0,18,0,15,35,0.5714
+BMJ Publishing,QA,Qatar,2020,0,8,0,13,0,27,48,0.4375
+BMJ Publishing,QA,Qatar,2021,0,5,0,19,0,15,39,0.6154
+BMJ Publishing,QA,Qatar,2022,0,9,0,11,0,10,30,0.6667
+BMJ Publishing,QA,Qatar,2023,0,4,0,16,0,7,27,0.7407
+BMJ Publishing,QA,Qatar,2024,0,2,0,14,0,6,22,0.7273
+BMJ Publishing,QA,Qatar,2025,0,5,0,24,0,11,40,0.725
+BMJ Publishing,RE,Réunion,2020,0,0,0,1,0,0,1,1
+BMJ Publishing,RE,Réunion,2022,0,0,0,2,0,0,2,1
+BMJ Publishing,RE,Réunion,2023,0,0,0,1,0,1,2,0.5
+BMJ Publishing,RE,Réunion,2024,0,0,0,1,0,0,1,1
+BMJ Publishing,RE,Réunion,2025,0,1,0,3,0,0,4,1
+BMJ Publishing,RO,Romania,2019,0,0,0,2,0,6,8,0.25
+BMJ Publishing,RO,Romania,2020,0,2,0,3,0,5,10,0.5
+BMJ Publishing,RO,Romania,2021,0,1,0,4,0,5,10,0.5
+BMJ Publishing,RO,Romania,2022,0,2,0,2,0,3,7,0.5714
+BMJ Publishing,RO,Romania,2023,0,0,0,1,0,3,4,0.25
+BMJ Publishing,RO,Romania,2024,0,1,0,3,0,1,5,0.8
+BMJ Publishing,RO,Romania,2025,0,0,0,5,0,0,5,1
+BMJ Publishing,RS,Serbia,2019,0,0,0,1,0,7,8,0.125
+BMJ Publishing,RS,Serbia,2020,0,0,0,1,0,6,7,0.1429
+BMJ Publishing,RS,Serbia,2021,0,0,0,1,0,4,5,0.2
+BMJ Publishing,RS,Serbia,2022,0,0,0,1,0,5,6,0.1667
+BMJ Publishing,RS,Serbia,2023,0,2,0,3,0,2,7,0.7143
+BMJ Publishing,RS,Serbia,2024,0,0,0,6,0,2,8,0.75
+BMJ Publishing,RS,Serbia,2025,0,0,0,0,0,4,4,0
+BMJ Publishing,RU,Russia,2019,0,1,0,6,0,3,10,0.7
+BMJ Publishing,RU,Russia,2020,0,2,0,3,0,15,20,0.25
+BMJ Publishing,RU,Russia,2021,0,0,0,5,0,9,14,0.3571
+BMJ Publishing,RU,Russia,2022,0,1,0,12,0,2,15,0.8667
+BMJ Publishing,RU,Russia,2023,0,0,0,5,0,4,9,0.5556
+BMJ Publishing,RU,Russia,2024,0,1,0,4,0,0,5,1
+BMJ Publishing,RU,Russia,2025,0,0,0,1,0,2,3,0.3333
+BMJ Publishing,RW,Rwanda,2019,0,0,0,4,0,1,5,0.8
+BMJ Publishing,RW,Rwanda,2020,0,0,0,2,0,3,5,0.4
+BMJ Publishing,RW,Rwanda,2021,0,0,0,7,0,5,12,0.5833
+BMJ Publishing,RW,Rwanda,2022,0,0,0,3,0,2,5,0.6
+BMJ Publishing,RW,Rwanda,2023,0,0,0,3,0,1,4,0.75
+BMJ Publishing,RW,Rwanda,2024,0,0,0,3,0,0,3,1
+BMJ Publishing,RW,Rwanda,2025,0,1,0,15,0,1,17,0.9412
+BMJ Publishing,SA,Saudi Arabia,2019,0,0,0,23,0,33,56,0.4107
+BMJ Publishing,SA,Saudi Arabia,2020,0,4,0,25,0,22,51,0.5686
+BMJ Publishing,SA,Saudi Arabia,2021,0,4,0,33,0,20,57,0.6491
+BMJ Publishing,SA,Saudi Arabia,2022,0,3,0,27,0,11,41,0.7317
+BMJ Publishing,SA,Saudi Arabia,2023,0,4,0,26,0,9,39,0.7692
+BMJ Publishing,SA,Saudi Arabia,2024,0,2,0,27,0,9,38,0.7632
+BMJ Publishing,SA,Saudi Arabia,2025,0,5,0,45,0,24,74,0.6757
+BMJ Publishing,SD,Sudan,2019,0,0,0,6,0,0,6,1
+BMJ Publishing,SD,Sudan,2021,0,0,0,1,0,1,2,0.5
+BMJ Publishing,SD,Sudan,2022,0,0,0,1,0,1,2,0.5
+BMJ Publishing,SD,Sudan,2023,0,0,0,3,0,2,5,0.6
+BMJ Publishing,SD,Sudan,2024,0,0,0,1,0,1,2,0.5
+BMJ Publishing,SD,Sudan,2025,0,2,0,7,0,2,11,0.8182
+BMJ Publishing,SE,Sweden,2019,0,15,0,176,0,110,301,0.6346
+BMJ Publishing,SE,Sweden,2020,0,44,0,163,0,62,269,0.7695
+BMJ Publishing,SE,Sweden,2021,30,24,0,192,10,33,289,0.8512
+BMJ Publishing,SE,Sweden,2022,31,12,170,36,19,15,283,0.8799
+BMJ Publishing,SE,Sweden,2023,51,5,158,35,24,10,283,0.8799
+BMJ Publishing,SE,Sweden,2024,56,15,156,38,34,8,307,0.8632
+BMJ Publishing,SE,Sweden,2025,45,5,221,39,35,11,356,0.8708
+BMJ Publishing,SG,Singapore,2019,0,4,0,39,0,73,116,0.3707
+BMJ Publishing,SG,Singapore,2020,0,19,0,48,0,103,170,0.3941
+BMJ Publishing,SG,Singapore,2021,0,13,0,56,0,94,163,0.4233
+BMJ Publishing,SG,Singapore,2022,0,11,0,49,0,68,128,0.4688
+BMJ Publishing,SG,Singapore,2023,0,6,0,43,0,58,107,0.4579
+BMJ Publishing,SG,Singapore,2024,0,10,0,43,0,41,94,0.5638
+BMJ Publishing,SG,Singapore,2025,0,13,0,88,0,53,154,0.6558
+BMJ Publishing,SI,Slovenia,2019,0,0,0,1,0,3,4,0.25
+BMJ Publishing,SI,Slovenia,2020,0,0,0,1,0,2,3,0.3333
+BMJ Publishing,SI,Slovenia,2021,0,0,0,1,0,3,4,0.25
+BMJ Publishing,SI,Slovenia,2022,0,0,0,5,0,2,7,0.7143
+BMJ Publishing,SI,Slovenia,2023,0,0,0,3,0,3,6,0.5
+BMJ Publishing,SI,Slovenia,2024,0,0,0,2,0,2,4,0.5
+BMJ Publishing,SI,Slovenia,2025,0,3,0,1,0,2,6,0.6667
+BMJ Publishing,SK,Slovakia,2019,0,0,0,1,0,0,1,1
+BMJ Publishing,SK,Slovakia,2021,0,0,0,1,0,2,3,0.3333
+BMJ Publishing,SK,Slovakia,2022,0,0,0,1,0,1,2,0.5
+BMJ Publishing,SK,Slovakia,2023,0,1,0,1,0,1,3,0.6667
+BMJ Publishing,SK,Slovakia,2025,0,2,0,1,0,0,3,1
+BMJ Publishing,SL,Sierra Leone,2019,0,0,0,3,0,0,3,1
+BMJ Publishing,SL,Sierra Leone,2020,0,0,0,1,0,0,1,1
+BMJ Publishing,SL,Sierra Leone,2021,0,0,0,2,0,0,2,1
+BMJ Publishing,SL,Sierra Leone,2023,0,0,0,4,0,0,4,1
+BMJ Publishing,SL,Sierra Leone,2024,0,0,0,2,0,1,3,0.6667
+BMJ Publishing,SL,Sierra Leone,2025,0,1,0,0,0,0,1,1
+BMJ Publishing,SN,Senegal,2019,0,0,0,1,0,0,1,1
+BMJ Publishing,SN,Senegal,2021,0,0,0,3,0,0,3,1
+BMJ Publishing,SN,Senegal,2022,0,0,0,4,0,0,4,1
+BMJ Publishing,SN,Senegal,2023,0,0,0,2,0,0,2,1
+BMJ Publishing,SN,Senegal,2025,0,1,0,3,0,0,4,1
+BMJ Publishing,SO,Somalia,2020,0,0,0,1,0,0,1,1
+BMJ Publishing,SO,Somalia,2022,0,0,0,1,0,0,1,1
+BMJ Publishing,SO,Somalia,2023,0,0,0,1,0,0,1,1
+BMJ Publishing,SO,Somalia,2024,0,0,0,1,0,0,1,1
+BMJ Publishing,SO,Somalia,2025,0,0,0,8,0,0,8,1
+BMJ Publishing,SR,Suriname,2020,0,0,0,1,0,0,1,1
+BMJ Publishing,SS,South Sudan,2025,0,0,0,1,0,0,1,1
+BMJ Publishing,SV,El Salvador,2020,0,0,0,0,0,1,1,0
+BMJ Publishing,SV,El Salvador,2021,0,0,0,0,0,1,1,0
+BMJ Publishing,SX,Sint Maarten,2022,0,0,0,0,0,1,1,0
+BMJ Publishing,SY,Syria,2019,0,0,0,0,0,3,3,0
+BMJ Publishing,SY,Syria,2020,0,0,0,1,0,0,1,1
+BMJ Publishing,SY,Syria,2021,0,0,0,2,0,0,2,1
+BMJ Publishing,SY,Syria,2022,0,0,0,0,0,1,1,0
+BMJ Publishing,SY,Syria,2023,0,0,0,4,0,0,4,1
+BMJ Publishing,SY,Syria,2024,0,0,0,1,0,0,1,1
+BMJ Publishing,SY,Syria,2025,0,0,0,2,0,0,2,1
+BMJ Publishing,SZ,Eswatini,2021,0,0,0,1,0,0,1,1
+BMJ Publishing,TD,Chad,2025,0,0,0,2,0,0,2,1
+BMJ Publishing,TG,Togo,2024,0,0,0,1,0,0,1,1
+BMJ Publishing,TG,Togo,2025,0,0,0,3,0,0,3,1
+BMJ Publishing,TH,Thailand,2019,0,1,0,16,0,24,41,0.4146
+BMJ Publishing,TH,Thailand,2020,0,5,0,21,0,22,48,0.5417
+BMJ Publishing,TH,Thailand,2021,0,2,0,34,0,25,61,0.5902
+BMJ Publishing,TH,Thailand,2022,0,4,0,32,0,16,52,0.6923
+BMJ Publishing,TH,Thailand,2023,0,0,0,23,0,15,38,0.6053
+BMJ Publishing,TH,Thailand,2024,0,4,0,44,0,20,68,0.7059
+BMJ Publishing,TH,Thailand,2025,0,9,0,66,0,27,102,0.7353
+BMJ Publishing,TN,Tunisia,2019,0,0,0,0,0,5,5,0
+BMJ Publishing,TN,Tunisia,2020,0,0,0,1,0,1,2,0.5
+BMJ Publishing,TN,Tunisia,2021,0,1,0,2,0,3,6,0.5
+BMJ Publishing,TN,Tunisia,2022,0,0,0,2,0,3,5,0.4
+BMJ Publishing,TN,Tunisia,2023,0,0,0,4,0,5,9,0.4444
+BMJ Publishing,TN,Tunisia,2024,0,2,0,3,0,1,6,0.8333
+BMJ Publishing,TN,Tunisia,2025,0,0,0,4,0,4,8,0.5
+BMJ Publishing,TR,Turkey,2019,0,1,0,2,0,25,28,0.1071
+BMJ Publishing,TR,Turkey,2020,0,2,0,3,0,30,35,0.1429
+BMJ Publishing,TR,Turkey,2021,0,1,0,3,0,19,23,0.1739
+BMJ Publishing,TR,Turkey,2022,0,0,0,13,0,11,24,0.5417
+BMJ Publishing,TR,Turkey,2023,0,0,0,6,0,20,26,0.2308
+BMJ Publishing,TR,Turkey,2024,1,1,3,3,1,25,34,0.2353
+BMJ Publishing,TR,Turkey,2025,4,1,27,17,6,35,90,0.5444
+BMJ Publishing,TT,Trinidad & Tobago,2019,0,0,0,3,0,8,11,0.2727
+BMJ Publishing,TT,Trinidad & Tobago,2020,0,0,0,0,0,3,3,0
+BMJ Publishing,TT,Trinidad & Tobago,2021,0,0,0,3,0,2,5,0.6
+BMJ Publishing,TT,Trinidad & Tobago,2022,0,0,0,2,0,1,3,0.6667
+BMJ Publishing,TT,Trinidad & Tobago,2023,0,0,0,1,0,0,1,1
+BMJ Publishing,TT,Trinidad & Tobago,2024,0,0,0,1,0,2,3,0.3333
+BMJ Publishing,TT,Trinidad & Tobago,2025,0,0,0,1,0,6,7,0.1429
+BMJ Publishing,TW,Taiwan,2019,0,1,0,56,0,71,128,0.4453
+BMJ Publishing,TW,Taiwan,2020,0,9,0,52,0,39,100,0.61
+BMJ Publishing,TW,Taiwan,2021,0,8,0,49,0,34,91,0.6264
+BMJ Publishing,TW,Taiwan,2022,0,6,0,39,0,32,77,0.5844
+BMJ Publishing,TW,Taiwan,2023,0,7,0,32,0,42,81,0.4815
+BMJ Publishing,TW,Taiwan,2024,0,7,0,38,0,37,82,0.5488
+BMJ Publishing,TW,Taiwan,2025,0,11,0,64,0,49,124,0.6048
+BMJ Publishing,TZ,Tanzania,2019,0,0,0,21,0,1,22,0.9545
+BMJ Publishing,TZ,Tanzania,2020,0,1,0,16,0,2,19,0.8947
+BMJ Publishing,TZ,Tanzania,2021,0,1,0,17,0,0,18,1
+BMJ Publishing,TZ,Tanzania,2022,0,0,0,14,0,2,16,0.875
+BMJ Publishing,TZ,Tanzania,2023,0,4,0,19,0,2,25,0.92
+BMJ Publishing,TZ,Tanzania,2024,0,2,0,28,0,3,33,0.9091
+BMJ Publishing,TZ,Tanzania,2025,0,2,0,42,0,2,46,0.9565
+BMJ Publishing,UA,Ukraine,2019,0,0,0,2,0,1,3,0.6667
+BMJ Publishing,UA,Ukraine,2021,0,0,0,1,0,1,2,0.5
+BMJ Publishing,UA,Ukraine,2022,0,0,0,1,0,2,3,0.3333
+BMJ Publishing,UA,Ukraine,2023,0,0,0,3,0,2,5,0.6
+BMJ Publishing,UA,Ukraine,2024,0,1,0,2,0,2,5,0.6
+BMJ Publishing,UA,Ukraine,2025,0,3,0,3,0,1,7,0.8571
+BMJ Publishing,UG,Uganda,2019,0,0,0,16,0,1,17,0.9412
+BMJ Publishing,UG,Uganda,2020,0,0,0,17,0,2,19,0.8947
+BMJ Publishing,UG,Uganda,2021,0,2,0,32,0,1,35,0.9714
+BMJ Publishing,UG,Uganda,2022,0,3,0,29,0,1,33,0.9697
+BMJ Publishing,UG,Uganda,2023,0,3,0,24,0,1,28,0.9643
+BMJ Publishing,UG,Uganda,2024,0,1,0,33,0,3,37,0.9189
+BMJ Publishing,UG,Uganda,2025,0,2,0,40,0,4,46,0.913
+BMJ Publishing,US,United States,2019,0,35,0,910,0,1825,2770,0.3412
+BMJ Publishing,US,United States,2020,0,227,0,1067,0,1751,3045,0.425
+BMJ Publishing,US,United States,2021,0,242,0,1225,0,1819,3286,0.4464
+BMJ Publishing,US,United States,2022,0,237,0,1183,0,1330,2750,0.5164
+BMJ Publishing,US,United States,2023,0,204,0,1010,0,1260,2474,0.4907
+BMJ Publishing,US,United States,2024,0,221,0,1098,0,1320,2639,0.4998
+BMJ Publishing,US,United States,2025,1,208,5,1307,2,1288,2811,0.5411
+BMJ Publishing,UY,Uruguay,2019,0,0,0,0,0,4,4,0
+BMJ Publishing,UY,Uruguay,2021,0,0,0,0,0,2,2,0
+BMJ Publishing,UY,Uruguay,2023,0,0,0,1,0,0,1,1
+BMJ Publishing,UY,Uruguay,2024,0,0,0,1,0,2,3,0.3333
+BMJ Publishing,UY,Uruguay,2025,0,0,0,1,0,0,1,1
+BMJ Publishing,UZ,Uzbekistan,2023,0,0,0,1,0,0,1,1
+BMJ Publishing,UZ,Uzbekistan,2024,0,0,0,1,0,0,1,1
+BMJ Publishing,UZ,Uzbekistan,2025,0,0,0,1,0,1,2,0.5
+BMJ Publishing,VE,Venezuela,2023,0,0,0,1,0,0,1,1
+BMJ Publishing,VN,Vietnam,2019,0,0,0,4,0,4,8,0.5
+BMJ Publishing,VN,Vietnam,2020,0,2,0,10,0,3,15,0.8
+BMJ Publishing,VN,Vietnam,2021,0,4,0,9,0,2,15,0.8667
+BMJ Publishing,VN,Vietnam,2022,0,2,0,5,0,1,8,0.875
+BMJ Publishing,VN,Vietnam,2023,0,1,0,7,0,4,12,0.6667
+BMJ Publishing,VN,Vietnam,2024,0,0,0,9,0,4,13,0.6923
+BMJ Publishing,VN,Vietnam,2025,0,3,0,22,0,6,31,0.8065
+BMJ Publishing,WS,Samoa,2025,0,0,0,1,0,0,1,1
+BMJ Publishing,XK,XK,2021,0,0,0,1,0,0,1,1
+BMJ Publishing,XK,XK,2025,0,0,0,0,0,1,1,0
+BMJ Publishing,YE,Yemen,2019,0,0,0,1,0,0,1,1
+BMJ Publishing,YE,Yemen,2021,0,0,0,1,0,0,1,1
+BMJ Publishing,YE,Yemen,2024,0,0,0,1,0,0,1,1
+BMJ Publishing,YE,Yemen,2025,0,0,0,2,0,0,2,1
+BMJ Publishing,ZA,South Africa,2019,0,1,0,76,0,41,118,0.6525
+BMJ Publishing,ZA,South Africa,2020,0,13,0,75,0,41,129,0.6822
+BMJ Publishing,ZA,South Africa,2021,0,15,0,91,0,46,152,0.6974
+BMJ Publishing,ZA,South Africa,2022,0,13,0,111,0,30,154,0.8052
+BMJ Publishing,ZA,South Africa,2023,0,6,0,84,0,30,120,0.75
+BMJ Publishing,ZA,South Africa,2024,0,15,0,103,0,31,149,0.7919
+BMJ Publishing,ZA,South Africa,2025,0,5,0,105,0,25,135,0.8148
+BMJ Publishing,ZM,Zambia,2019,0,0,0,6,0,0,6,1
+BMJ Publishing,ZM,Zambia,2020,0,0,0,1,0,0,1,1
+BMJ Publishing,ZM,Zambia,2021,0,0,0,4,0,2,6,0.6667
+BMJ Publishing,ZM,Zambia,2022,0,1,0,9,0,1,11,0.9091
+BMJ Publishing,ZM,Zambia,2023,0,0,0,11,0,0,11,1
+BMJ Publishing,ZM,Zambia,2024,0,0,0,6,0,0,6,1
+BMJ Publishing,ZM,Zambia,2025,0,1,0,7,0,0,8,1
+BMJ Publishing,ZW,Zimbabwe,2019,0,0,0,8,0,0,8,1
+BMJ Publishing,ZW,Zimbabwe,2020,0,0,0,9,0,0,9,1
+BMJ Publishing,ZW,Zimbabwe,2021,0,0,0,6,0,0,6,1
+BMJ Publishing,ZW,Zimbabwe,2022,0,1,0,5,0,1,7,0.8571
+BMJ Publishing,ZW,Zimbabwe,2023,0,0,0,8,0,1,9,0.8889
+BMJ Publishing,ZW,Zimbabwe,2024,0,1,0,6,0,0,7,1
+BMJ Publishing,ZW,Zimbabwe,2025,0,0,0,11,0,0,11,1

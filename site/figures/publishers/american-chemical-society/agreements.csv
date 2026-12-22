@@ -1,0 +1,74 @@
+agreement_id,publisher,country_code,country,consortium,start_date,end_date,dates,lists,institutions,articles,open_access
+acs2021csiro,American Chemical Society,AU,Australia,CSIRO,2021-07-01,2024-12-31,TRUE,TRUE,1,80,42
+acs2020kemoe,American Chemical Society,AT,Austria,KEMOE,2020-01-01,2022-12-31,TRUE,TRUE,10,611,353
+acs2023kemoe,American Chemical Society,AT,Austria,KEMOE,2023-01-01,2023-12-31,TRUE,TRUE,10,240,226
+acs2024kemoe,American Chemical Society,AT,Austria,KEMOE,2024-01-01,2026-12-31,TRUE,TRUE,13,524,486
+acs2023fsln,American Chemical Society,CA,Canada,Federal Science Libraries Network,2023-01-01,2025-12-31,TRUE,TRUE,8,129,116
+acs2025cas,American Chemical Society,CN,China,National Science Library of Chinese Academy of Sciences,2025-01-01,2025-12-31,TRUE,TRUE,1,9,6
+acs2023czelib,American Chemical Society,CZ,Czechia,CzechELib,2023-01-01,2025-12-31,TRUE,TRUE,21,889,785
+acs2026czelib,American Chemical Society,CZ,Czechia,CzechELib,2026-01-01,2026-12-31,FALSE,TRUE,,,
+acs2024aalto,American Chemical Society,FI,Finland,Aalto University,2024-01-01,2027-12-31,TRUE,TRUE,1,91,89
+acs2021finelib,American Chemical Society,FI,Finland,FinELib consortium,2021-01-01,2023-12-31,TRUE,TRUE,14,587,537
+acs2025tuni,American Chemical Society,FI,Finland,Tampere University Foundation sr.,2025-01-01,2025-12-31,TRUE,TRUE,1,17,17
+acs2026tuni,American Chemical Society,FI,Finland,Tampere University Foundation sr.,2026-01-01,2027-12-31,TRUE,TRUE,,,
+acs2025jyu,American Chemical Society,FI,Finland,University of Jyväskylä,2025-01-01,2026-12-31,TRUE,TRUE,1,13,13
+acs2025utu,American Chemical Society,FI,Finland,University of Turku,2025-01-01,2025-12-31,TRUE,TRUE,1,20,20
+acs2026utu,American Chemical Society,FI,Finland,University of Turku,2026-01-01,2026-12-31,TRUE,TRUE,,,
+acs2025vtt,American Chemical Society,FI,Finland,VTT Technical Research Centre of Finland,2025-01-01,2025-12-31,TRUE,TRUE,1,8,8
+acs2026vtt,American Chemical Society,FI,Finland,VTT Technical Research Centre of Finland,2026-01-01,2026-12-31,TRUE,TRUE,,,
+acs2024fak,American Chemical Society,DE,Germany,Friedrich-Althoff-Konsortium,2024-01-01,2026-12-31,TRUE,TRUE,23,959,875
+acs2023gac,American Chemical Society,DE,Germany,German Academic Consortium,2023-01-01,2024-12-31,TRUE,FALSE,,,
+acs2025gac,American Chemical Society,DE,Germany,German Academic Consortium,2025-01-01,2025-12-31,TRUE,FALSE,,,
+acs2026gac,American Chemical Society,DE,Germany,German Academic Consortium,2026-01-01,2026-12-31,TRUE,TRUE,,,
+acs2023helmholtz,American Chemical Society,DE,Germany,Helmholtz,2023-01-01,2025-12-31,TRUE,TRUE,16,751,597
+acs2019mpdl,American Chemical Society,DE,Germany,Max Planck Digital Library,2019-01-01,2022-12-31,TRUE,TRUE,1,1167,461
+acs2023mpdl,American Chemical Society,DE,Germany,Max Planck Digital Library,2023-01-01,2023-12-31,TRUE,TRUE,1,225,198
+acs2024mpdl,American Chemical Society,DE,Germany,Max Planck Digital Library,2024-01-01,2026-12-31,TRUE,TRUE,1,502,443
+acs2026sub,American Chemical Society,DE,Germany,SUB Göttingen,2026-01-01,2026-12-31,TRUE,TRUE,,,
+acs2023tib,American Chemical Society,DE,Germany,TIB,2023-01-01,2025-12-31,TRUE,TRUE,7,390,356
+acs2025hebis,American Chemical Society,DE,Germany,hebis,2025-01-01,2027-12-31,TRUE,TRUE,13,206,188
+acs2024heal,American Chemical Society,GR,Greece,HEAL-Link (Hellenic Academic Libraries Link),2024-01-01,2024-12-31,TRUE,TRUE,21,113,94
+acs2022hkbu,American Chemical Society,HK,Hong Kong SAR China,Hong Kong Baptist University,2022-01-01,2023-12-31,TRUE,TRUE,1,60,35
+acs2024hkbu,American Chemical Society,HK,Hong Kong SAR China,Hong Kong Baptist University,2024-01-01,2026-12-31,TRUE,TRUE,1,60,40
+acs2019eisz,American Chemical Society,HU,Hungary,EISZ,2019-01-01,2021-12-31,TRUE,TRUE,9,184,46
+acs2023eisz,American Chemical Society,HU,Hungary,EISZ,2023-01-01,2023-12-31,TRUE,TRUE,7,66,62
+acs2024eisz,American Chemical Society,HU,Hungary,EISZ,2024-01-01,2024-12-31,TRUE,TRUE,8,82,75
+acs2025eisz,American Chemical Society,HU,Hungary,EISZ,2025-01-01,2025-12-31,TRUE,TRUE,7,68,64
+acs2026eisz,American Chemical Society,HU,Hungary,EISZ,2026-01-01,2026-12-31,FALSE,TRUE,,,
+acs2023mahe,American Chemical Society,IN,India,MAHE,2023-01-01,2026-12-31,FALSE,TRUE,1,126,85
+acs2021ie,American Chemical Society,IE,Ireland,IReL,2021-01-01,2025-12-31,TRUE,TRUE,9,629,542
+acs2020crui,American Chemical Society,IT,Italy,CRUI-CARE,2020-01-01,2023-12-31,TRUE,TRUE,50,2816,2033
+acs2021cnr,American Chemical Society,IT,Italy,Consiglio Nazionale delle Ricerche,2021-01-01,2023-12-31,TRUE,TRUE,1,341,213
+acs2023titech,American Chemical Society,JP,Japan,Tokyo Institute of Technology,2023-01-01,2025-12-31,TRUE,TRUE,1,311,166
+acs2023lmba,American Chemical Society,LT,Lithuania,Lithuanian Research Library Consortium,2023-01-01,2025-12-31,TRUE,TRUE,5,88,76
+acs2022ukb,American Chemical Society,NL,Netherlands,UNL/UKB/SURF,2022-01-01,2025-12-31,TRUE,TRUE,12,2273,2125
+acs2017vsnu,American Chemical Society,NL,Netherlands,VSNU-UKB,2017-01-01,2021-12-31,TRUE,TRUE,13,1615,454
+acs2023sikt,American Chemical Society,NO,Norway,Sikt (previously Unit),2023-01-01,2024-12-31,TRUE,TRUE,13,292,284
+acs2025sikt,American Chemical Society,NO,Norway,Sikt (previously Unit),2025-01-01,2028-12-31,TRUE,TRUE,15,162,154
+acs2020unit,American Chemical Society,NO,Norway,Unit,2020-01-01,2022-12-31,TRUE,TRUE,13,365,227
+acs2020icm,American Chemical Society,PL,Poland,Academic consortium coordinated by ICM University of Warsaw,2020-01-01,2022-12-31,TRUE,TRUE,48,1163,671
+acs2023pl,American Chemical Society,PL,Poland,Consortium of 52 Polish academic institutions,2023-01-01,2025-12-31,TRUE,TRUE,49,1499,1263
+acs2022fct,American Chemical Society,PT,Portugal,b-on/FCT,2022-11-24,2024-12-31,TRUE,TRUE,19,377,215
+acs2020kaust,American Chemical Society,SA,Saudi Arabia,KAUST,2020-01-01,2022-12-31,TRUE,TRUE,1,373,89
+acs2023kaust,American Chemical Society,SA,Saudi Arabia,KAUST,2023-01-01,2025-12-31,TRUE,TRUE,1,348,143
+acs2026kaust,American Chemical Society,SA,Saudi Arabia,KAUST,2026-01-01,2026-12-31,FALSE,TRUE,,,
+acs2021slov,American Chemical Society,SI,Slovenia,Slovenian Consortium CTK,2021-01-01,2021-12-31,TRUE,TRUE,5,50,36
+acs2022slov,American Chemical Society,SI,Slovenia,Slovenian Consortium CTK,2022-01-01,2022-12-31,TRUE,TRUE,5,62,58
+acs2023slov,American Chemical Society,SI,Slovenia,Slovenian Consortium CTK,2023-01-01,2024-12-31,TRUE,TRUE,5,101,95
+acs2025slov,American Chemical Society,SI,Slovenia,Slovenian Consortium CTK,2025-01-01,2026-12-31,TRUE,TRUE,5,63,59
+acs2023sanlic,American Chemical Society,ZA,South Africa,SANLiC,2023-01-01,2025-12-31,TRUE,TRUE,17,277,234
+acs2025snu,American Chemical Society,KR,South Korea,Seoul National University,2025-01-01,2027-12-31,TRUE,TRUE,1,250,93
+acs2021crue,American Chemical Society,ES,Spain,CRUE-CSIC Alliance,2021-01-01,2024-12-31,TRUE,TRUE,48,3258,2653
+acs2020bibsam,American Chemical Society,SE,Sweden,Bibsam Consortium,2020-01-01,2022-12-31,TRUE,TRUE,19,1504,872
+acs2023bibsam,American Chemical Society,SE,Sweden,Bibsam Consortium,2023-01-01,2023-12-31,TRUE,TRUE,17,468,446
+acs2024bibsam,American Chemical Society,SE,Sweden,Bibsam Consortium,2024-01-01,2025-12-31,TRUE,TRUE,19,926,868
+acs2026bibsam,American Chemical Society,SE,Sweden,Bibsam Consortium,2026-01-01,2026-12-31,FALSE,TRUE,,,
+acs2023csal,American Chemical Society,CH,Switzerland,Consortium of Swiss Academic Libraries,2023-01-01,2025-12-31,TRUE,TRUE,26,1771,1203
+acs2022ankos,American Chemical Society,TR,Turkey,ANKOS (Anatolian University Libraries Consortium),2022-01-01,2024-12-31,TRUE,TRUE,44,924,761
+acs2022jisc,American Chemical Society,GB,United Kingdom,Jisc,2022-01-01,2024-12-31,TRUE,TRUE,76,4558,4196
+acs2025jisc,American Chemical Society,GB,United Kingdom,Jisc,2025-01-01,2026-12-31,TRUE,TRUE,62,1411,1264
+acs2022cdl,American Chemical Society,US,United States,"California Digital Library (University of California), Statewide California Electronic Library Consortium, California State University",2022-01-01,2025-12-31,TRUE,TRUE,18,168,94
+acs2023galileo,American Chemical Society,US,United States,GALILEO,2023-01-01,2026-12-31,TRUE,TRUE,18,881,804
+acs2024ilstu,American Chemical Society,US,United States,Illinois State University,2024-01-01,2026-12-31,TRUE,TRUE,1,16,13
+acs2025iowa,American Chemical Society,US,United States,Iowa State University,2025-01-01,2027-12-31,TRUE,TRUE,1,83,39
+acs2024vanderbilt,American Chemical Society,US,United States,Vanderbilt University,2024-01-01,2027-12-31,TRUE,TRUE,1,162,148

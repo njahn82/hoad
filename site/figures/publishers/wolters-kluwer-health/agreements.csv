@@ -1,0 +1,18 @@
+agreement_id,publisher,country_code,country,consortium,start_date,end_date,dates,lists,institutions,articles,open_access
+lww2023finelib,Wolters Kluwer Health,FI,Finland,FinELib consortium,2022-12-31,2024-12-31,TRUE,TRUE,10,235,153
+lww2025finelib,Wolters Kluwer Health,FI,Finland,FinELib consortium,2024-12-31,2026-12-31,TRUE,TRUE,10,102,74
+lww2025zbmed,Wolters Kluwer Health,DE,Germany,ZB MED,2025-01-01,2027-12-31,TRUE,TRUE,4,21,9
+lww2023eisz,Wolters Kluwer Health,HU,Hungary,EISZ,2023-01-01,2023-12-31,TRUE,TRUE,4,9,5
+lww2024eisz,Wolters Kluwer Health,HU,Hungary,EISZ,2024-01-01,2024-12-31,TRUE,TRUE,3,18,10
+lww2025eisz,Wolters Kluwer Health,HU,Hungary,EISZ,2025-01-01,2025-12-31,TRUE,TRUE,4,11,6
+lww2026eisz,Wolters Kluwer Health,HU,Hungary,EISZ,2026-01-01,2026-12-31,FALSE,TRUE,,,
+lww2024mahe,Wolters Kluwer Health,IN,India,MAHE,2024-01-01,2026-12-31,FALSE,TRUE,1,47,8
+lww2021crui,Wolters Kluwer Health,IT,Italy,CRUI-CARE,2021-01-01,2024-12-31,TRUE,TRUE,25,713,188
+lww2024ukb,Wolters Kluwer Health,NL,Netherlands,SURF/UKB,2024-01-01,2026-12-31,TRUE,TRUE,16,1047,521
+lww2021vsnu,Wolters Kluwer Health,NL,Netherlands,VSNU-UKB,2021-01-01,2023-12-31,TRUE,TRUE,17,1833,725
+lww2023pl,Wolters Kluwer Health,PL,Poland,Consortium of 26 Polish academic institutions,2023-01-01,2023-12-31,TRUE,TRUE,12,63,15
+lww2022csal,Wolters Kluwer Health,CH,Switzerland,Consortium of Swiss Academic Libraries,2022-01-01,2024-12-31,TRUE,TRUE,14,740,337
+lww2025csal,Wolters Kluwer Health,CH,Switzerland,Consortium of Swiss Academic Libraries,2025-01-01,2027-12-31,TRUE,TRUE,14,340,190
+lww2022jisc,Wolters Kluwer Health,GB,United Kingdom,Jisc,2022-01-01,2025-12-31,TRUE,TRUE,16,2164,820
+lww2026jisc,Wolters Kluwer Health,GB,United Kingdom,Jisc,2026-01-01,2028-12-31,TRUE,TRUE,,,
+lww2025vanderbilt,Wolters Kluwer Health,US,United States,Vanderbilt University,2025-06-26,2028-12-31,TRUE,TRUE,1,82,20
