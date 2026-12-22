@@ -1,5 +1,5 @@
 ---
-pagetitle: "Countries · HOAD"
+pagetitle: "Countries | HOAD"
 format:
   html:
     css: [../assets/styles.css, ../assets/components.css]

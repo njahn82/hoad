@@ -1,5 +1,5 @@
 ---
-pagetitle: "Overview · HOAD"
+pagetitle: "Overview | HOAD"
 format:
   html:
     css: [../assets/styles.css, ../assets/components.css]
@@ -151,7 +151,7 @@ tagList(
     question_card("How does open access differ by country?",
       HTML(sprintf("Median of countries: <b>%s</b> in %d.", pct(median(c1$oa / c1$total)), y1)),
       "#who", c_map("small"), hover_map, big = tagList(zoom_chart(c_map, h = 4.35, hover = hover_map),
-        key_row(`Hybrid, open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]], Subscription = pal[["closed"]]),
+        key_row(`Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]], Subscription = pal[["closed"]]),
         p(class = "oa-fig-note", sprintf("Area: number of articles in %d, by first author. %d countries with %d or more articles. Neighbouring pies are moved apart, so positions are approximate.", y1, nrow(c1), min_country)))),
     question_card("Which metadata are in Crossref?",
       HTML(sprintf("ORCID iDs <b>%s</b>, affiliations <b>%s</b> of CC-licensed articles, %d.", md_s("ORCID iDs"), md_s("Affiliations"), y1)),
@@ -187,7 +187,7 @@ tagList(
   chapter("who",
     sprintf("Open access by income group and by country, %d", y1),
     sprintf("By first author. Open access in hybrid and in fully open access journals as shares of all articles; in grey, listed in an agreement. Countries with %d or more articles, listed by number of articles. Click a row for every year, a country for its numbers in the data viewer.", min_country),
-    div(class = "oa-who-key", key_row(Subscription = pal[["closed"]], `Hybrid, open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]]), span("Mini columns: articles per year, scaled per row. Hover for the numbers.")),
+    div(class = "oa-who-key", key_row(Subscription = pal[["closed"]], `Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]]), span("Mini columns: articles per year, scaled per row. Hover for the numbers.")),
     who_data(income_years, countries, all_totals = country_all),
     oa_tabs(
       `Income groups` = who_table(income_years, country_all, "Income group", NULL, "who-income", NULL, order = income_levels),

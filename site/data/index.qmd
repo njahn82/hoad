@@ -1,5 +1,5 @@
 ---
-pagetitle: "Data viewer · HOAD"
+pagetitle: "Data viewer | HOAD"
 format:
   html:
     css: [../assets/styles.css, ../assets/components.css]
@@ -192,7 +192,7 @@ tagList(
     h3("Full release"),
     simple_table(c("Table", "Contents", "Rows", "Size"), lapply(seq_len(nrow(rel_tables)), \(i) with(rel_tables[i, ],
       tags$tr(tags$td(tags$code(table)), tags$td(grain), tags$td(class = "num", rows), tags$td(class = "num", size))))),
-    p(class = "oa-intro", a(href = tree_url, "Download from Hugging Face"), " · ", a(href = "https://njahn82.github.io/jn_analytics/articles/data-model.html", "All tables and columns"))),
+    p(class = "oa-intro", a(href = tree_url, "Download from Hugging Face"), " | ", a(href = "https://njahn82.github.io/jn_analytics/articles/data-model.html", "All tables and columns"))),
 
   chapter("rules", "Four rules for correct figures", "They apply to every table here.",
     div(class = "oa-about",

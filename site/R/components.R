@@ -367,9 +367,9 @@ agreement_chart <- function(d) {
 
 # Articles per year by journal type as stacked areas, as in V1: fully open
 # access on top, open access in hybrid journals, subscription at the bottom.
-# `d`: pub_year, full_oa, open (hybrid, open access), closed
+# `d`: pub_year, full_oa, open (hybrid open access), closed
 type_col <- c(full_oa = pal[["full_oa"]], open = pal[["hybrid"]], closed = pal[["closed"]])
-type_lab <- c(full_oa = "Fully open access", open = "Hybrid, open access", closed = "Subscription")
+type_lab <- c(full_oa = "Fully open access", open = "Hybrid open access", closed = "Subscription")
 area_chart <- function(d) {
   a <- min(d$pub_year); z <- max(d$pub_year)
   long <- d |> select(pub_year, all_of(names(type_col))) |> pivot_longer(-pub_year, names_to = "type", values_to = "n") |>
@@ -647,8 +647,8 @@ how_block <- function(release, n_pub, y0, y1, left_out) tags$section(id = "how",
     div(tags$b("Behind each figure"), p("The data viewer shows its numbers and the query that produced them. A number there leads to the articles behind it. CSV downloads the numbers. How it is counted explains the figure and links to all columns.")),
     about_block(release)$children[[4]]),
   p(class = "oa-how-links", "More detail: ",
-    a(href = "../countries/", "Countries"), " · ", a(href = "../agreements/", "Agreements"), " · ",
-    a(href = "../journals/", "Journals"), " · ", a(href = "../data/", "Data viewer")))
+    a(href = "../countries/", "Countries"), " | ", a(href = "../agreements/", "Agreements"), " | ",
+    a(href = "../journals/", "Journals"), " | ", a(href = "../data/", "Data viewer")))
 
 # ---- Names --------------------------------------------------------------------
 
@@ -680,7 +680,7 @@ who_data <- function(..., all_totals) {
     lapply(split(d, d$key), \(r) list(name = r$name[1], v = unname(as.matrix(transmute(r, total, closed, open, full_oa, agr + full_agr)))))
   }
   json_data("who-data", list(years = years, all = arrange(all_totals, pub_year)$all_total, col = as.list(type_col),
-    lab = list(closed = "Subscription", open = "Hybrid, open access", full_oa = "Fully open access"), keys = do.call(c, lapply(list(...), per))))
+    lab = list(closed = "Subscription", open = "Hybrid open access", full_oa = "Fully open access"), keys = do.call(c, lapply(list(...), per))))
 }
 who_table <- function(d, all_totals, what, link, id, search, order = NULL) {
   zero <- c("total", "closed", "open", "full_oa", "oa", "agr", "full_agr")
