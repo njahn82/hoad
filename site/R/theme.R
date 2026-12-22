@@ -47,10 +47,10 @@ ink   <- "#333333"
 track <- "#E2E2E2"
 plot_font <- "Public Sans"  # files in R/fonts/, registered in setup.R
 
-# Dots for publishers and countries: neutral charcoal
+# Dots for publishers: neutral charcoal
 dot_col   <- "#3a3a3a"
 
-# Lines over the dots: median, or share across all articles
+# Lines over the dots: share across all articles
 ref_col   <- "#111111"
 
 pal   <- c(full_oa = "#DCAA5D", hybrid = "#4B92B7", closed = "#DADADA")

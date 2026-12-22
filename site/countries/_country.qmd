@@ -43,8 +43,6 @@ own_journals <- arrow::read_parquet(file.path("site/figures", home, "open-access
 own_inst <- own("open-access-by-institution") |> filter(pub_year == y1, articles > 0)
 stopifnot(sum(own_journals$articles) == a1$total)
 named <- filter(own_inst, !is.na(ror))
-min_dot <- at_least(named$articles, c(50, 20, 10), 50)  # articles an institution needs for a dot
-has_dots <- sum(named$articles >= min_dot) >= 20  # fewer do not make a distribution: table only
 kb <- home == "DE"  # institutions and sectors as coded by the KB
 
 # 6. Metadata of CC-licensed articles, as on the overview
@@ -138,16 +136,15 @@ tagList(
   chapter("journals",
     sprintf("Open access by journal, %d", y1),
     sprintf("%s journals with articles from %s, listed by number of articles. All shares are shares of these articles. Click a row for every year, a title for the articles.", comma(nrow(own_journals)), the_country(home)),
-    lists_data(home, min_dot),
+    lists_data(home),
     country_list("Search journals"),
     use_data(file.path(home, "open-access-by-journal.parquet"), paste(by_year_text, "Repository only: subscription articles whose only free copy is in a repository, according to OpenAlex. They are not part of open access."), release, query("journal", back = "journals", year = y1), limit = limit)),
 
   chapter("institutions",
     sprintf("Open access by institution, %d", y1),
     paste0(if (kb) "Institutions and sectors as coded by the Kompetenznetzwerk Bibliometrie (KB). " else "",
-      if (has_dots) sprintf("One dot per institution with %d or more articles, sized by articles. Table: all ", min_dot) else "All ",
-      sprintf("%s institutions of first authors, listed by number of articles, with and without an agreement. ", comma(nrow(named))), if (kb) "Click a row for its university hospital or its institutes." else "Click a row for every year."),
-    country_list("Search institutions", dots = has_dots),
+      sprintf("All %s institutions of first authors, listed by number of articles, with and without an agreement. ", comma(nrow(named))), if (kb) "Click a row for its university hospital or its institutes." else "Click a row for every year."),
+    country_list("Search institutions"),
     use_data(file.path(home, "open-access-by-institution"), paste("Research articles and reviews by the first author's institutions, as assigned by OpenAlex. An article with several of them counts once for each, so the rows do not add up to the country.",
       if (kb) "A university counts with its hospital, Max Planck and Fraunhofer with their institutes; Helmholtz centres and Leibniz institutes stand on their own. An article with the hospital counts there, not as \"without university hospital\", also if the author names both. Sector NA: an institution the KB does not have. It is listed under its own ROR ID, also if it belongs to a university."
       else "University hospitals and institutes with an ID of their own are listed on their own.",

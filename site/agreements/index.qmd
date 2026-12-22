@@ -65,7 +65,7 @@ tagList(
 ```{r}
 #| label: chapters
 tagList(
-  lists_data("DE", 20, folder = "agreements", agreement = TRUE, across = across),
+  lists_data("DE", folder = "agreements", agreement = TRUE, across = across),
   div(class = "oa-chapters",
   chapter("institutions",
     sprintf("Open access by institution%s, %d", if (only_side) "" else " in the DEAL agreements", y1),

@@ -44,8 +44,6 @@ agr_rows <- agreement_rows(agr, until, "country")
 own_journals <- arrow::read_parquet("site/figures/open-access-by-journal.parquet") |> filter(publisher == pub, pub_year == y1)
 own_inst <- arrow::read_parquet(file.path("site/figures/publishers", page, "open-access-by-institution.parquet")) |> filter(pub_year == y1, !is.na(ror))
 stopifnot(sum(own_journals$articles) == a1$total)
-min_dot <- at_least(own_inst$articles, c(1000, 500, 200, 100, 50, 20, 10, 5), 50)  # articles an institution needs for a dot
-has_dots <- sum(own_inst$articles >= min_dot) >= 20  # fewer do not make a distribution: table only
 
 # 6. Metadata of CC-licensed articles: this publisher among the others, and by country
 md_vars <- c(with_orcid = "ORCID iDs", with_funder = "Funders", with_abstract = "Abstracts", with_affiliation = "Affiliations")
@@ -145,15 +143,14 @@ tagList(
   chapter("journals",
     sprintf("Open access by journal, %d", y1),
     sprintf("%s journals of %s, listed by number of articles. All shares are shares of these articles. Click a row for every year, a title for the articles.", comma(nrow(own_journals)), pub),
-    lists_data(NULL, min_dot, folder = paste0("publishers/", page), publisher = page),
+    lists_data(NULL, folder = paste0("publishers/", page), publisher = page),
     country_list("Search journals"),
     use_data("open-access-by-journal.parquet", paste(by_year_text, "Repository only: subscription articles whose only free copy is in a repository, according to OpenAlex. They are not part of open access."), release, query("journal", back = "journals", year = y1), limit = limit)),
 
   chapter("institutions",
     sprintf("Open access by institution, %d", y1),
-    paste0(if (has_dots) sprintf("One dot per institution with %s or more articles, sized by articles. Table: all ", comma(min_dot)) else "All ",
-      sprintf("%s institutions of first authors, listed by number of articles, with and without an agreement. The search also finds countries.", comma(nrow(own_inst)))),
-    country_list("Search institutions or countries", dots = has_dots),
+    sprintf("All %s institutions of first authors, listed by number of articles, with and without an agreement. The search also finds countries.", comma(nrow(own_inst))),
+    country_list("Search institutions or countries"),
     use_data(file.path("publishers", page, "open-access-by-institution.parquet"), "Research articles and reviews by the first author's institutions, as assigned by OpenAlex. An article with several of them counts once for each. University hospitals and institutes with an ID of their own are listed on their own. Eligible (est.): one of the first author's institutions and the journal were listed that year.", release,
       query("institution", back = "institutions", year = y1),
       limit = "Articles without a record in Crossref are left out here. NA: articles for which OpenAlex gives no institution of the first author. In the table of the data viewer, German universities count with their hospital.")),

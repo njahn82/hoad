@@ -4,8 +4,7 @@
 #   question_card()   small multiple: a question, a small chart, the answer, a link
 #   page_nav()        sticky links to the chapters, marks the one in view
 #   split_chart()     open above the line, closed below, per year (small or large)
-#   swarm_chart()     one dot per institution
-#   strip_chart()     rows of dots, one dot per publisher, country, ...
+#   strip_chart()     rows of dots, one dot per publisher: only for metadata in Crossref
 #   licence_chart()   licence mix per year
 #   use_data()        download and counting rule under a chart
 #   link_cards()      where to go from here
@@ -264,39 +263,6 @@ split_chart <- function(by_year, start = NULL, end = NULL, start_label = "agreem
   }
 }
 
-# Beeswarm: large dots first, each as close to the line as it fits. Radius in
-# inches of a ggplot point of size s: 0.01482 * s
-swarm <- function(d, w, size_max, size_min = 1.3) {
-  d <- arrange(d, desc(n)) |> mutate(size = pmax(size_min, size_max * sqrt(n / max(n))), r = 0.01482 * size + 0.004, x = share * w, y = NA_real_)
-  for (i in seq_len(nrow(d))) {
-    near <- which(!is.na(d$y) & abs(d$x - d$x[i]) < d$r + d$r[i])
-    if (!length(near)) { d$y[i] <- 0; next }
-    h <- sqrt((d$r[near] + d$r[i])^2 - (d$x[near] - d$x[i])^2)
-    cand <- c(0, d$y[near] + h, d$y[near] - h)
-    ok <- vapply(cand, \(y) all((d$y[near] - y)^2 >= h^2 - 1e-9), logical(1))
-    d$y[i] <- cand[ok][which.min(abs(cand[ok]))]
-  }
-  d
-}
-# `d`: id, name, n, share, tooltip
-swarm_chart <- function(d, fill = pal[["hybrid"]]) {
-  med <- median(d$share)
-  dims <- list(wide = c(8.5, 10), narrow = c(3.7, 5.5), small = c(2.3, 3.6))
-  laid <- lapply(dims, \(k) swarm(d, k[1], k[2], if (k[1] < 3) 0.7 else 1.3))
-  out <- function(size = "wide") {
-    w <- dims[[size]][1]; e <- laid[[size]]; top <- max(e$y + e$r); fs <- by_size(size, 3, 2.9, 2.6)
-    ggplot(e, aes(share * w, y)) +
-      geom_point_interactive(aes(size = size, tooltip = tooltip, data_id = id), shape = 21, stroke = by_size(size, 0.25, 0.2, 0.1), colour = "white", fill = fill) +
-      annotate("segment", x = med * w, xend = med * w, y = min(e$y - e$r), yend = top + 0.06, colour = ref_col, linewidth = 0.5) +
-      annotate("text", x = med * w, y = top + 0.1, label = paste("median", pct(med)), vjust = 0, size = fs, colour = ref_col, family = plot_font) +
-      scale_size_identity() +
-      scale_x_continuous(breaks = by_size(size, seq(0, 1, 0.25), seq(0, 1, 0.25), c(0, 0.5, 1)) * w, labels = \(x) pct(x / w), limits = c(0, w), expand = expansion(add = 0.15)) +
-      coord_fixed(clip = "off") + theme_chapter(by_size(size, 10, 9, 10.7)) +
-      theme(axis.text.y = element_blank(), panel.grid.major = element_blank(), plot.margin = margin(12, 2, 2, 2))
-  }
-  attr(out, "h") <- vapply(laid, \(e) max(e$y + e$r) - min(e$y - e$r) + 0.85, 0)
-  out
-}
 # Articles per year by journal type as stacked areas, as in V1: fully open
 # access on top, open access in hybrid journals, subscription at the bottom.
 # `d`: pub_year, full_oa, open (hybrid open access), closed
@@ -903,20 +869,18 @@ agreement_table <- function(d, until, by = "publisher") {
 
 # Journals and institutions of a country page, drawn by assets/lists.js from
 # figures/<CC>/journals.json.gz and institutions.json.gz when the reader comes near.
-# One search per section, at the right above its table; for institutions it also
-# marks the dots. `min_dot`: articles an institution needs for a dot.
+# One search per section, at the right above its table.
 # `folder`: where the files are in figures/. `agreement`: TRUE on an agreement page.
 # `publisher`: the page in publisher_pages, for the worldwide lists of a publisher page.
 # `across`: pages whose institutions the table puts side by side, each with page and name
-lists_data <- function(country, min_dot, folder = country, agreement = NULL, across = NULL, publisher = NULL) tagList(
-  json_data("lists-data", compact(list(root = site_root, country = country, folder = folder, agreement = agreement, publisher = publisher, name = if (!is.null(publisher)) publisher_pages$publisher[publisher_pages$page == publisher], across = across, year = y1, years = years, min = min_dot, col = as.list(type_col), lab = list(closed = "Subscription", open = "Hybrid open access", full_oa = "Fully open access")))),
+lists_data <- function(country, folder = country, agreement = NULL, across = NULL, publisher = NULL) tagList(
+  json_data("lists-data", compact(list(root = site_root, country = country, folder = folder, agreement = agreement, publisher = publisher, name = if (!is.null(publisher)) publisher_pages$publisher[publisher_pages$page == publisher], across = across, year = y1, years = years, col = as.list(type_col), lab = list(closed = "Subscription", open = "Hybrid open access", full_oa = "Fully open access")))),
   tags$script(src = paste0(site_root, "assets/lists.js"), defer = NA))
 list_key <- function() div(class = "oa-who-key", key_row(Subscription = pal[["closed"]], `Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]]), span("Mini columns: articles per year, scaled per row."))
-country_list <- function(search, dots = FALSE) div(class = "oa-list",
+country_list <- function(search) div(class = "oa-list",
   div(class = "oa-list-head",
-    if (dots) span(class = "oa-list-note", "Open access share. Click a dot to mark it.") else list_key(),
+    list_key(),
     tags$input(type = "search", class = "oa-list-find oa-chg-search", `aria-label` = search, placeholder = search, autocomplete = "off", spellcheck = "false", disabled = NA)),
-  if (dots) tagList(div(class = "oa-swarm"), list_key()),
   div(class = "oa-jscroll", tags$table(class = "oa-jt", tags$thead(), tags$tbody(tags$tr(tags$td("Loading \u2026"))))))
 
 # ---- Agreement pages -------------------------------------------------------------

@@ -31,12 +31,12 @@ In other countries and on the publisher pages, there is one row per ROR ID. Name
 ## Pages
 
 - Country, publisher and agreement pages have the same order: small charts, publication model, licences, countries or publishers, journals, institutions, agreements, open metadata, how it works. Change them together.
-- No chart ranks a country or publisher against others. The pages are not for benchmarking.
+- No chart compares the open access shares of countries, publishers or institutions; tables list them by number of articles. The exception is open metadata: the small chart at the top has one dot per publisher, because comparing publishers matters there.
 - Titles say what is measured, by what and for which years. They contain no results.
 - Blue is hybrid, ochre is fully open access, grey is subscription; the darker shade is eligible under an agreement (est.). Licences are terracotta, metadata in Crossref is teal.
 - A name in bold has a page of its own. Every other link leads to the data viewer.
 - Tables have pages of ten rows.
-- Small publishers and countries have few articles per row. Their pages use lower limits for listed countries and for dots, and name the limit in the text. With fewer than 20 dots there is only the table.
+- Small publishers and countries have few articles per row. Their pages use lower limits for listed countries and name the limit in the text.
 - Names on the world map are placed by hand in `R/map.R`. Look at them after a data update and for each new publisher.
 
 ## Publisher pages

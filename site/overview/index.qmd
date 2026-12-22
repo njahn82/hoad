@@ -27,7 +27,7 @@ source("site/R/map.R")
 
 ```{r}
 #| label: data
-min_country <- 100  # articles a country needs to get a dot
+min_country <- 100  # articles a country needs to be listed
 
 # 1. Open or closed
 all <- chart_data("open") |> as_parts()
@@ -54,13 +54,6 @@ countries <- country_years |> filter(country_code %in% c1$country_code) |> mutat
 country_all <- country_years |> summarise(.by = pub_year, all_total = sum(total))
 income_years <- by_income(country_years)
 n_pub <- nrow(p1)
-row_lab <- c(sprintf("%d publishers", n_pub), sprintf("%d countries", nrow(c1)))
-who <- bind_rows(mutate(p1, row = row_lab[1], id = paste0("p-", name)), mutate(c1, row = row_lab[2], id = paste0("c-", country_code))) |>
-  mutate(row = factor(row, row_lab), n = total, share = oa / total,
-         name = recode(name, `United States` = "USA", `United Kingdom` = "UK"))
-who$tooltip <- vapply(seq_len(nrow(who)), \(i) split_tip(who$name[i], who[i, ]), "")
-who$go <- c(to_number(viewer("publisher", year = y1, back = "who"), "share_open", publisher = p1$name), to_number(viewer("country", year = y1, back = "who"), "share_open", country = c1$name))
-who_mark <- who |> summarise(.by = row, share = median(share)) |> mutate(label = paste("median", pct(share)))
 top_rows <- function(d, k, rest) bind_rows(d[seq_len(k), ], d[-seq_len(k), ] |> split_sum() |> mutate(name = rest))
 top3 <- p1[1:3, ]
 
@@ -79,7 +72,7 @@ md_rows <- md |> left_join(select(missing, publisher, starts_with("hybrid_")), b
             gap = if_else(hybrid_articles > 0, round(100 * (hybrid_open_crossref - hybrid_open_openalex) / hybrid_articles) + 0, NA_real_))
 big3 <- md_long |> filter(row == "Abstracts") |> slice_max(n, n = 3)
 
-c_all <- split_chart(all, query = viewer("year", back = "open"), h_wide = 2.6); c_area <- area_chart(all); c_lic <- licence_chart(lic, query = viewer("year", "licences", back = "licences")); c_who <- strip_chart(who, who_mark, n_lab = 7); c_md <- strip_chart(md_long, md_all, n_lab = 3)
+c_all <- split_chart(all, query = viewer("year", back = "open"), h_wide = 2.6); c_area <- area_chart(all); c_lic <- licence_chart(lic, query = viewer("year", "licences", back = "licences")); c_md <- strip_chart(md_long, md_all, n_lab = 3)
 c_map <- country_map(c1)
 ```
 

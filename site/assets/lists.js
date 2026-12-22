@@ -2,7 +2,7 @@
 // loads one packed file when the reader comes near: journals.json.gz or
 // institutions.json.gz in the folder of the page in figures/, written by R/figures.R.
 // The Agreements page puts the institutions of several agreement pages side by side.
-// The search filters the table and marks the dots of the institutions above it.
+// The search filters the table.
 (() => {
   const D = JSON.parse(document.getElementById('lists-data').textContent);
   const { count: C, share: P, esc, trend, tip, tipRow, pager, load } = oaTables;
@@ -69,7 +69,7 @@
 
   function start(section) {
     const kind = section.id, K = KIND[kind];
-    const find = section.querySelector('.oa-list-find'), table = section.querySelector('.oa-jt'), scroll = section.querySelector('.oa-jscroll'), plot = section.querySelector('.oa-swarm');
+    const find = section.querySelector('.oa-list-find'), table = section.querySelector('.oa-jt'), scroll = section.querySelector('.oa-jscroll');
     // back from the data viewer: the search and the page as they were
     const q = new URLSearchParams(location.hash === `#${kind}` ? location.search : '');
     find.value = q.get('find') ?? '';
@@ -129,7 +129,7 @@
 
       function draw() {
         const w = words(), by = columns.find(([k]) => k === sort)[4], turn = up ? 1 : -1;
-        // a full name, as after a click on a dot, finds this one only
+        // a full name, as in a link from the Agreements page, finds this one only
         const same = all.filter((r) => r.name === find.value.trim());
         rows = same.length ? same : w.length ? all.filter((r) => w.every((x) => hay[r.j].includes(x))) : [...all];
         // articles without an institution always come last
@@ -138,43 +138,6 @@
         table.tHead.innerHTML = `<tr>${columns.map(([k, title, cls]) => `<th scope="col" class="${cls}" data-k="${k}" ${sort === k ? `aria-sort="${up ? 'ascending' : 'descending'}"` : ''}><button type="button" data-sort="${k}">${title}</button></th>`).join('')}<th scope="col" class="oa-jmini">${J.years[0]} to ${J.years.at(-1)}</th></tr>`;
         table.tBodies[0].innerHTML = page.map((r) => `<tr data-j="${r.j}">${columns.map(([, , cls, f]) => `<td class="${cls}">${f(r)}</td>`).join('')}<td class="oa-jmini">${spark(r.j)}</td></tr>` +
           (wide(r) ? `<tr class="oa-jmore"><td colspan="${columns.length + 1}">${perYear(r.j)}</td></tr>` : '')).join('') || `<tr><td colspan="${columns.length + 1}">No ${kind} for this search.</td></tr>`;
-        if (plot) mark(w.length ? new Set(rows.map((r) => r.j)) : null);
-      }
-
-      // ---- One dot per institution ---------------------------------------------------
-      const dots = all.filter((r) => r.n >= D.min && r.i !== '').sort((a, b) => b.n - a.n);
-      const byShare = dots.map((r) => (r.h + r.f) / r.n).sort((a, b) => a - b), mid = byShare.length >> 1;
-      const median = byShare.length % 2 ? byShare[mid] : (byShare[mid - 1] + byShare[mid]) / 2;
-      // Large dots first, each as close to the line as it fits
-      function swarm(w, max, min) {
-        const set = [];
-        for (const r of dots) {
-          const R = Math.max(min, max * Math.sqrt(r.n / dots[0].n)) + 0.5, x = ((r.h + r.f) / r.n) * w;
-          const near = set.filter((o) => Math.abs(o.x - x) < o.R + R);
-          const reach = near.map((o) => Math.sqrt((o.R + R) ** 2 - (o.x - x) ** 2));
-          const y = [0, ...near.flatMap((o, k) => [o.y + reach[k], o.y - reach[k]])].filter((v) => near.every((o, k) => Math.abs(o.y - v) >= reach[k] - 1e-6)).sort((a, b) => Math.abs(a) - Math.abs(b))[0];
-          set.push({ r, x, y, R });
-        }
-        return set;
-      }
-      let width = 0;
-      function dotPlot() {
-        if (plot.clientWidth === width) return;
-        width = plot.clientWidth;
-        const side = 20, w = width - 2 * side, wide = w > 600, set = swarm(w, wide ? 12 : 7, wide ? 2 : 1.4);
-        const top = Math.min(...set.map((o) => o.y - o.R)) - 6, bottom = Math.max(...set.map((o) => o.y + o.R)) + 8;
-        const ticks = [0, 0.25, 0.5, 0.75, 1].map((t) => `<line class="tick" x1="${t * w}" x2="${t * w}" y1="${bottom}" y2="${bottom + 4}"/><text x="${t * w}" y="${bottom + 17}">${100 * t}%</text>`).join('');
-        const circles = set.map(({ r, x, y, R }) => `<circle data-j="${r.j}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(R - 0.5).toFixed(1)}" data-tip="${tip(r.name, tipRow(`Articles, ${D.year}`, C(r.n)) + tipRow(D.lab.open, P(r.h, r.n), D.col.open) + tipRow(D.lab.full_oa, P(r.f, r.n), D.col.full_oa) + tipRow('Open access', P(r.h + r.f, r.n), null, 'total'))}"/>`).join('');
-        plot.innerHTML = `<svg viewBox="${-side} ${top - 18} ${width} ${bottom - top + 40}" width="${width}" height="${bottom - top + 40}" role="img" aria-label="Open access share of ${dots.length} institutions with ${D.min} or more articles in ${D.year}. Median ${P(median, 1)}. The table below has all values.">` +
-          `<line class="axis" x1="0" x2="${w}" y1="${bottom}" y2="${bottom}"/>${ticks}${circles}<line class="median" x1="${median * w}" x2="${median * w}" y1="${top}" y2="${bottom}"/><text class="median" x="${median * w}" y="${top - 6}">median ${P(median, 1)}</text></svg>`;
-        mark(words().length ? new Set(rows.map((r) => r.j)) : null);
-      }
-      function mark(found) {
-        plot.classList.toggle('has-pick', !!found);
-        const svg = plot.querySelector('svg');
-        for (const c of plot.querySelectorAll('circle')) c.classList.toggle('pick', !!found?.has(+c.dataset.j));
-        // the marked dots in front, below the median line
-        if (svg && found) for (const c of svg.querySelectorAll('.pick')) svg.insertBefore(c, svg.querySelector('line.median'));
       }
 
       const again = () => { pages.page = 0; unitPage.clear(); scroll.style.minHeight = ''; draw(); };
@@ -203,17 +166,6 @@
         draw();
         table.querySelector(`tr[data-j="${j}"] .oa-jopen`).focus({ preventScroll: true });
       });
-      if (plot) {
-        // a dot puts its name into the search, a second click empties it
-        plot.addEventListener('click', (e) => {
-          const c = e.target.closest('circle');
-          const to = c ? J.t[+c.dataset.j] : '';
-          find.value = find.value === to ? '' : to;
-          again();
-        });
-        new ResizeObserver(dotPlot).observe(plot);
-        dotPlot();
-      }
       draw();
       find.disabled = false;
     }).catch((e) => {
