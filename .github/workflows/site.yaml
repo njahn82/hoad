@@ -63,7 +63,14 @@ jobs:
           path: my_data
           key: data-${{ hashFiles('site/R/settings.R', 'site/R/data.R', 'data/*.parquet') }}
       - name: Data release
-        run: Rscript site/R/data.R
+        # A dropped connection leaves my_data/ as it was, so try again
+        run: |
+          for try in 1 2 3; do
+            Rscript site/R/data.R && exit 0
+            echo "::warning::Data release: attempt $try failed"
+            sleep 30
+          done
+          exit 1
 
       - uses: actions/cache@v6
         id: figures

@@ -30,7 +30,7 @@ In other countries and on the publisher pages, there is one row per ROR ID. Name
 
 "Our estimate and OpenAPC" compares eligible open access articles with those reported to OpenAPC, by DOI. Below the line are articles reported there under an agreement that the estimate does not have. Articles with an article processing charge outside an agreement are not shown below the line. The table starts with the last year most institutions have reported (`apc_year`).
 
-A country page lists publishers, a publisher page countries, an agreement page institutions. It also stands on pages where hardly anyone reports, such as those of the United Kingdom or the Netherlands, because it shows there what the estimate adds. An article with authors in two countries or institutions counts in each row of the table and once in the chart (`openapc-by-year.csv`).
+The overview and a country page list publishers, a publisher page countries, an agreement page institutions. It also stands on pages where hardly anyone reports, such as those of the United Kingdom or the Netherlands, because it shows there what the estimate adds. An article with authors in two countries or institutions counts in each row of the table and once in the chart (`openapc-by-year.csv`).
 
 ## Pages
 
