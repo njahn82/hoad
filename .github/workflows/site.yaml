@@ -26,7 +26,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       LANG: en_US.UTF-8
       LC_ALL: en_US.UTF-8
@@ -72,7 +72,7 @@ jobs:
           done
           exit 1
 
-      - uses: actions/cache@v6
+      - uses: actions/cache/restore@v6
         id: figures
         with:
           path: site/figures
@@ -84,6 +84,12 @@ jobs:
           Rscript site/R/viewer.R
           for part in 0 1; do node site/R/check-viewer.mjs $part 2 & pids="$pids $!"; done
           for pid in $pids; do wait $pid; done
+      # Kept at once, also if a page fails afterwards
+      - uses: actions/cache/save@v6
+        if: steps.figures.outputs.cache-hit != 'true'
+        with:
+          path: site/figures
+          key: ${{ steps.figures.outputs.cache-primary-key }}
 
       - name: Pages
         run: |

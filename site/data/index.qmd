@@ -58,6 +58,7 @@ chart_tables <- tribble(~file, ~grain,
   "metadata-by-publisher", "one row per publisher and year, CC-licensed articles",
   "metadata-by-year", "one row per year, all articles",
   "metadata-by-country", "one row per country of the first author and year, CC-licensed articles",
+  "openapc-by-publisher", "one row per publisher and year: open access articles eligible under an agreement (estimate) and those in OpenAPC (Open Database License 1.0)",
   "agreement-countries", "one row per agreement, with the country of its consortium",
   "kb-institutions", "one row per ROR ID in Germany, with institution, hospital or institute and sector as coded by the Kompetenznetzwerk Bibliometrie (KB)",
   "publishers-left-out", "one row per publisher not included, with the hybrid share of its articles") |>
