@@ -4,9 +4,9 @@
 # Set once in the repository: Settings, Pages, Source "GitHub Actions".
 # No secrets are needed, the data release on Hugging Face is public.
 #
-# The data release and the chart tables are cached. The tables are computed again when
-# a script that writes or checks them, a query, a list or the release changes, but not
-# after a change to the pages alone (components.R, templates, styles).
+# The data release is cached. The chart tables are computed again when a script that writes
+# or checks them, a query, a list or the release changes, but not after a change to the
+# pages alone (components.R, templates, styles). See the job keep-tables.
 name: site
 
 on:
@@ -27,6 +27,8 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
+    outputs:
+      tables: ${{ steps.tables.outputs.new }}
     env:
       LANG: en_US.UTF-8
       LC_ALL: en_US.UTF-8
@@ -72,24 +74,30 @@ jobs:
           done
           exit 1
 
-      - uses: actions/cache/restore@v6
-        id: figures
-        with:
-          path: site/figures
-          key: figures-${{ hashFiles('site/R/figures.R', 'site/R/viewer.R', 'site/R/scope.R', 'site/R/settings.R', 'site/R/*.mjs', 'site/R/*.csv', 'site/assets/viewer-sql.js', 'data/*.parquet', 'DESCRIPTION') }}
+      # The tables are kept as files of the release "chart-tables", named after everything
+      # that writes or checks them, so that main can use those of a pull request
       - name: Chart tables
-        if: steps.figures.outputs.cache-hit != 'true'
+        id: tables
+        env:
+          FILE: figures-${{ hashFiles('site/R/figures.R', 'site/R/viewer.R', 'site/R/scope.R', 'site/R/settings.R', 'site/R/data.R', 'site/R/*.mjs', 'site/R/*.csv', 'site/assets/viewer-sql.js', 'skills/**', 'data/*.parquet', 'DESCRIPTION') }}.tar.zst
         run: |
+          if curl -fsSL --retry 3 -o /tmp/tables.tar.zst "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/chart-tables/$FILE" && tar --zstd -xf /tmp/tables.tar.zst -C site; then
+            echo "Tables from $FILE"
+            exit 0
+          fi
           Rscript site/R/figures.R
           Rscript site/R/viewer.R
           for part in 0 1; do node site/R/check-viewer.mjs $part 2 & pids="$pids $!"; done
           for pid in $pids; do wait $pid; done
-      # Kept at once, also if a page fails afterwards
-      - uses: actions/cache/save@v6
-        if: steps.figures.outputs.cache-hit != 'true'
+          tar --zstd -cf "/tmp/$FILE" -C site figures
+          echo "new=$FILE" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        if: steps.tables.outputs.new != ''
         with:
-          path: site/figures
-          key: ${{ steps.figures.outputs.cache-primary-key }}
+          name: chart-tables
+          path: /tmp/${{ steps.tables.outputs.new }}
+          compression-level: 0
+          retention-days: 1
 
       - name: Pages
         run: |
@@ -100,6 +108,29 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site/_site
+
+  # Keeps new tables, also if a page failed afterwards. Only this job may write to the
+  # repository; it runs no code from it. Not for pull requests from other repositories
+  keep-tables:
+    if: always() && needs.build.outputs.tables != '' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      FILE: ${{ needs.build.outputs.tables }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: chart-tables
+      - run: |
+          gh release view chart-tables > /dev/null 2>&1 || gh release create chart-tables --prerelease --title "Chart tables" --notes "Written by the workflow \"site\", which reuses them instead of computing them again. Not a data release. CC0, except tables made from OpenAPC: Open Database License 1.0."
+          gh release upload chart-tables "$FILE" --clobber
+          # The newest five are enough
+          gh release view chart-tables --json assets --jq '.assets | sort_by(.createdAt) | reverse | .[5:][].name' |
+            while read -r old; do gh release delete-asset chart-tables "$old" --yes; done
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

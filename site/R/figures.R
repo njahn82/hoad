@@ -291,9 +291,11 @@ codes <- jn_tbl(src, "agreements") |> collect() |> left_join(agr_cc, by = "agree
 # in the estimate. Also for countries where nobody reports: it shows what the estimate adds
 reported <- openapc |> transmute(country_code, doi, how = if_else(is.na(agreement), "apc", "agreement"), reported_id = agreement, by_ror = ror) |>
   arrange(country_code, doi, how) |> distinct(country_code, doi, .keep_all = TRUE)
-only_reported <- function(reported, open_eligible) jn_tbl(src, "articles") |> filter(work_type %in% c("article", "review"), pub_year %in% !!years) |> select(doi, issn_l, pub_year) |>
+# Searched once, for all pages
+reported_articles <- jn_tbl(src, "articles") |> filter(work_type %in% c("article", "review"), pub_year %in% !!years) |> select(doi, issn_l, pub_year) |>
   semi_join(arrow::arrow_table(doi = unique(reported$doi)), by = "doi") |>
-  inner_join(journal_pub, by = "issn_l") |> distinct(doi, publisher, pub_year) |> collect() |>
+  inner_join(journal_pub, by = "issn_l") |> distinct(doi, publisher, pub_year) |> collect()
+only_reported <- function(reported, open_eligible) reported_articles |>
   inner_join(reported, by = "doi", relationship = "one-to-many") |> anti_join(open_eligible, by = c("country_code", "doi"))
 openapc_all <- local({
   open_eligible <- matched |> filter(oa_model == "full_oa" | is_oa) |> distinct(doi, publisher, pub_year) |>
