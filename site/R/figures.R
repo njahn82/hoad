@@ -453,6 +453,11 @@ agr_j <- jn_tbl(src, "agreement_journals") |> distinct(agreement_id, issn_l) |> 
 agr_i <- jn_tbl(src, "agreement_institutions") |> distinct(agreement_id, ror) |> collect()
 only_crossref <- function(d) semi_join(d, by = "doi", jn_tbl(src, "articles") |> filter(pub_year %in% !!years, is_in_crossref) |> select(doi) |>
   semi_join(arrow::arrow_table(doi = unique(d$doi)), by = "doi") |> collect())
+# What the Crossref records of the CC-licensed articles in these agreements have
+crossref_has <- jn_tbl(src, "articles") |> filter(pub_year %in% !!years, is_in_crossref, !is.na(cc_license)) |>
+  select(doi, with_affiliation = has_affiliation, with_orcid = has_orcid, with_funder = has_funder, with_abstract = has_abstract) |>
+  semi_join(matched |> filter(agreement_id %in% !!unlist(str_split(agreement_pages$agreements, fixed("|")))) |> distinct(doi), by = "doi") |>
+  collect() |> mutate(across(starts_with("with_"), ~ as.integer(coalesce(.x, FALSE))))
 for (k in seq_len(nrow(agreement_pages))) {
   pg <- agreement_pages[k, ]; dir <- file.path("agreements", pg$page)
   dir.create(file.path(out, dir), showWarnings = FALSE, recursive = TRUE)
@@ -475,6 +480,14 @@ for (k in seq_len(nrow(agreement_pages))) {
     mutate(access = case_when(oa_model == "full_oa" ~ "fully open access", is_oa ~ "hybrid open access", TRUE ~ "subscription"))
   stopifnot(!anyDuplicated(art[c("doi", "pub_year")]))
   save(art |> group_by(agreement_id, pub_year) |> three_parts() |> arrange(pub_year), file.path(dir, "articles-by-year"))
+  # Licences and metadata of these articles only, so the page shows how they change under
+  # the agreements. One row for each year of the page, also without CC-licensed articles
+  lic <- art |> filter(!is.na(cc_license), !is.na(oa_model)) |> count(agreement_id, pub_year, oa_model, cc_license, name = "articles")
+  save(licences(c("agreement_id", "pub_year", "oa_model")) |> arrange(pub_year, journal_type), file.path(dir, "licences-by-year"))
+  has <- art |> filter(!is.na(cc_license)) |> distinct(agreement_id, pub_year, doi) |> inner_join(crossref_has, by = "doi")
+  stopifnot(nrow(has) == sum(lic$articles))
+  save(distinct(art, agreement_id, pub_year) |> left_join(has |> summarise(.by = pub_year, cc_licensed = n(), across(starts_with("with_"), sum)), by = "pub_year") |>
+    mutate(across(cc_licensed:last_col(), ~ coalesce(.x, 0L))) |> arrange(pub_year), file.path(dir, "metadata-by-year"))
 
   # The agreements themselves, and others in the same country with this publisher
   same <- read_csv(file.path(out, home, "agreements.csv"), show_col_types = FALSE) |>  # also those without lists in the release
@@ -553,7 +566,7 @@ writeLines(c(
   "| `hybrid_closed_agreement`, `hybrid_closed_other` | Other articles in hybrid journals, with and without a matching agreement |",
   "| `share_open` | Open articles divided by all articles |",
   "| `cc_by` to `cc_by_nc_nd`, `cc_licensed` | Articles by CC licence in Crossref. Fully open articles without one are not included |",
-  "| `with_affiliation`, `with_orcid`, `with_funder`, `with_abstract` | Articles with this information in Crossref, for at least one author or funder. By publisher and by country: of the articles in `cc_licensed`. By year: of `articles_in_crossref`, open and closed |",
+  "| `with_affiliation`, `with_orcid`, `with_funder`, `with_abstract` | Articles with this information in Crossref, for at least one author or funder. By publisher and by country: of the articles in `cc_licensed`. By year: of `articles_in_crossref`, open and closed; in the folder of an agreement, of `cc_licensed` |",
   sprintf("| `hybrid_share` | In `publishers-left-out.csv`: share of the publisher's articles in hybrid journals, %d to %d |", y0, y1),
   "| `hybrid_open_crossref`, `hybrid_open_openalex` | Open articles in hybrid journals by CC licence in Crossref, and according to OpenAlex |",
   "| `repository_only`, `journal_type` | In `open-access-by-journal.parquet`: subscription articles whose only free copy is in a repository according to OpenAlex, also counted in `hybrid_closed_*` and not in `share_open`; type of the journal in that year |",

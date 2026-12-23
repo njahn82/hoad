@@ -59,6 +59,9 @@ for (const { page, agreements } of rows('agreement-pages')) {
   add({ by: 'year', show: 'access', agreement, year: y1 }, csv(`agreements/${page}/articles-by-year`), 'pub_year', `pub_year = ${y1}`);
   add({ by: 'journal', show: 'access', agreement, year: y1 }, csv(`agreements/${page}/open-access-by-journal`), 'issn_l', `pub_year = ${y1}`);
   add({ by: 'institution', show: 'access', agreement, year: y1 }, csv(`agreements/${page}/open-access-by-institution`), 'ror', `pub_year = ${y1}`);
+  // licences and metadata of all years, as linked from the page
+  add({ by: 'year', show: 'licences', agreement: agreements }, `(SELECT pub_year, sum(cc_licensed) AS cc_licensed, sum(cc_by) AS cc_by, sum(cc_by_nc_nd) AS cc_by_nc_nd FROM ${csv(`agreements/${page}/licences-by-year`)} GROUP BY pub_year)`, 'pub_year');
+  add({ by: 'year', show: 'metadata', agreement: agreements }, csv(`agreements/${page}/metadata-by-year`), 'pub_year', 'cc_licensed > 0');
 }
 // the agent skill has the views and queries of the viewer, see skill.mjs
 for (const [name, text] of Object.entries(skill)) if (readFileSync(folder + name, 'utf8') !== text) { console.error(`${folder}${name} is out of date: run node site/R/skill.mjs`); process.exitCode = 1; }

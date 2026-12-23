@@ -22,7 +22,8 @@ In other countries and on the publisher pages, there is one row per ROR ID. Name
 - Consecutive agreements of one consortium and publisher share a page. Each year belongs to one of them; if they change during a year, to the one with more days in it.
 - Other agreements in the country with the same publisher are named on the page in grey, but not added.
 - The Agreements page lists all agreements with a page and puts the publishers of DEAL side by side by institution.
-- Agreement pages exist for the consortia chosen by hand, with Elsevier, Springer Nature and Wiley, if an agreement with lists runs in the last complete year. The page of the California Digital Library shows all articles from the United States in its first charts; only the eligible ones are from the University of California.
+- On an agreement page, the first chapter shows the agreement within all articles from the country with this publisher. Everything else counts only the eligible articles, also licences and open metadata, so a consortium can follow them over the years.
+- Agreement pages exist for the consortia chosen by hand, with Elsevier, Springer Nature and Wiley, if an agreement with lists runs in the last complete year. The page of the California Digital Library shows all articles from the United States in its first chapter; only the eligible ones are from the University of California.
 - Where the release has only the year from the agreement ID, the tables say "not known" instead of an end date.
 
 ## OpenAPC
@@ -32,7 +33,7 @@ In other countries and on the publisher pages, there is one row per ROR ID. Name
 ## Pages
 
 - Country, publisher and agreement pages have the same order: small charts, publication model, licences, countries or publishers, journals, institutions, agreements, open metadata, methods. Change them together.
-- No chart compares the open access shares of countries, publishers or institutions; tables list them by number of articles. The exception is open metadata: the small chart at the top has one dot per publisher, because comparing publishers matters there.
+- No chart compares the open access shares of countries, publishers or institutions; tables list them by number of articles. The exception is open metadata: the small chart at the top has one dot per publisher, because comparing publishers matters there. Agreement pages show their own articles by year instead.
 - Titles say what is measured, by what and for which years. They contain no results.
 - Caveats stand once per page, in "Methods" at the end (`how_block()`). It says that the figures show trends and that exact numbers need care. No notes on gaps under charts or tables.
 - Titles of agreement pages name publisher and country, not the consortium: these are not pages of a consortium. Its name stands in the text and the tables. An agreement ID links to its entry in the OA Forward Registry.

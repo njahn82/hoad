@@ -509,7 +509,8 @@ licence_chart <- function(d, query = NULL) {
 # viewer, from viewer(). `all`: chart_data("licences"), `pubs`: licences-by-publisher.
 # Without `pubs`, as on the page of an agreement, there is no field to pick one.
 # `by`: "country" on a publisher page, where the reader picks a country
-licence_block <- function(query, all, pubs = NULL, n_pub = 1, by = "publisher") {
+# `one`: a single panel for all journals, for agreements with hardly any fully open ones
+licence_block <- function(query, all, pubs = NULL, n_pub = 1, by = "publisher", one = FALSE) {
   if (by == "country") pubs <- mutate(select(pubs, -publisher), publisher = country)
   if (!is.null(pubs)) pubs <- mutate(pubs, other_cc = cc_by_sa + cc_by_nd + cc_by_nc + cc_by_nc_sa) |> filter(.by = publisher, sum(cc_licensed) > 0)
   all <- mutate(all, journal_type = recode(journal_type, full_oa = "fully open"))
@@ -517,7 +518,7 @@ licence_block <- function(query, all, pubs = NULL, n_pub = 1, by = "publisher") 
   per <- \(d) list(hybrid = three(filter(d, journal_type == "hybrid")), full = three(filter(d, journal_type == "fully open")))
   data <- compact(list(years = sort(unique(all$pub_year)), n = n_pub, by = by, link = viewer_url(query),
     col = as.list(lic_col),
-    all = per(all), pubs = if (!is.null(pubs)) lapply(split(pubs, pubs$publisher), per)))
+    all = if (one) list(all = three(all)) else per(all), pubs = if (!is.null(pubs)) lapply(split(pubs, pubs$publisher), per)))
   panel <- \(id, name) tags$figure(class = "oa-fig", tags$figcaption(name), div(id = id, class = "oa-lic-plot", role = "img", `aria-label` = paste("CC BY share per year in", tolower(name))))
   tagList(
     div(class = "oa-lic-head",
@@ -529,7 +530,7 @@ licence_block <- function(query, all, pubs = NULL, n_pub = 1, by = "publisher") 
       # one legend for both panels
       div(class = "oa-lic-legend", lapply(c(cc_by = "CC BY", other_cc = "Other CC licence", nc_nd = "CC BY-NC-ND"),
         \(x) span(tags$i(style = sprintf("background:%s", lic_col[[names(which(c(cc_by = "CC BY", other_cc = "Other CC licence", nc_nd = "CC BY-NC-ND") == x))]])), x)))),
-    div(class = "oa-lic", panel("lic-hybrid", "Hybrid journals"), panel("lic-full", "Fully open journals")),
+    div(class = "oa-lic", if (one) panel("lic-all", "All journals") else tagList(panel("lic-hybrid", "Hybrid journals"), panel("lic-full", "Fully open journals"))),
     tags$script(type = "application/json", id = "lic-data", HTML(gsub("</", "<\\/", jsonlite::toJSON(data, auto_unbox = TRUE), fixed = TRUE))),
     tags$script(src = paste0(site_root, "assets/licences.js"), defer = NA))
 }
@@ -899,6 +900,31 @@ country_list <- function(search) div(class = "oa-list",
 # ---- Agreement pages -------------------------------------------------------------
 
 agreement_data <- function(page, name) figure_data(file.path("agreements", page, name))
+
+# Open metadata of the CC-licensed articles in the agreements of a page. `d`:
+# metadata-by-year.csv. The small chart shows the last complete year, the table all years
+metadata_vars <- c(with_orcid = "ORCID iDs", with_funder = "Funders", with_abstract = "Abstracts", with_affiliation = "Affiliations")
+metadata_bars <- function(d) {
+  r <- filter(d, pub_year == y1)
+  b <- tibble(row = unname(metadata_vars), n = unlist(r[names(metadata_vars)]), share = n / r$cc_licensed, y = rev(seq_along(metadata_vars)),
+    tooltip = tip(row, tip_row("CC-licensed articles with this information", comma(n), pct(share), colour = md_col), tip_row("CC-licensed articles", comma(r$cc_licensed), class = "total")))
+  ggplot(b) +
+    geom_rect(aes(xmin = 0, xmax = 1, ymin = y - 0.16, ymax = y + 0.16), fill = track) +
+    geom_rect(aes(xmin = 0, xmax = share, ymin = y - 0.16, ymax = y + 0.16), fill = md_col) +
+    geom_text(aes(0, y + 0.24, label = row), hjust = 0, vjust = 0, size = 3.2, colour = ink, family = plot_font) +
+    geom_text(aes(1, y + 0.24, label = pct(share)), hjust = 1, vjust = 0, size = 3.2, fontface = "bold", colour = ink, family = plot_font) +
+    geom_rect_interactive(aes(xmin = 0, xmax = 1, ymin = y - 0.3, ymax = y + 0.6, tooltip = tooltip, data_id = row), fill = "transparent") +
+    scale_x_continuous(breaks = NULL, expand = expansion(0)) + scale_y_continuous(breaks = NULL, limits = c(0.6, length(metadata_vars) + 0.7), expand = expansion(0)) +
+    theme_chapter(10.7) + theme(panel.grid.major = element_blank(), axis.line.x = element_blank(), plot.margin = margin(4, 2, 4, 2))
+}
+metadata_years <- function(d) {
+  num <- \(x) tags$td(class = "num", x)
+  div(class = "oa-jscroll", tags$table(class = "oa-jt oa-myears", style = sprintf("max-width:%dpx", 230 + 105 * nrow(d)),
+    tags$thead(tags$tr(tags$th(scope = "col", "Information"), lapply(d$pub_year, \(y) tags$th(scope = "col", class = "num", year_name(y))))),
+    tags$tbody(
+      lapply(names(metadata_vars), \(v) tags$tr(tags$th(scope = "row", metadata_vars[[v]]), lapply(seq_len(nrow(d)), \(i) num(if (d$cc_licensed[i] > 0) pct(d[[v]][i] / d$cc_licensed[i]) else "\u2013")))),
+      tags$tr(class = "other", tags$th(scope = "row", "CC-licensed articles"), lapply(d$cc_licensed, \(n) num(comma(n)))))))
+}
 
 # Table of the articles, filtered in the browser by assets/articles.js.
 # `years`: years with articles, `n_inst`: institutions in the last one
