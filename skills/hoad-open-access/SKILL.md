@@ -39,7 +39,7 @@ If you cannot run the script, or it does not find the data, do not make up figur
 | `eligible_countries` | List of the countries of these institutions |
 | `eligible_through` | List of `'agreement ID:ROR ID'`, the participating institution for each agreement |
 | `countries`, `institution_ids` | Of the first author, as lists. ROR IDs without `https://ror.org/`. In Germany a university counts with its hospital, Max Planck and Fraunhofer with their institutes |
-| `unit_ids` | In Germany, the ROR IDs before they are counted together, e.g. of a hospital or a Max Planck institute |
+| `unit_ids` | In Germany, the ROR IDs of institutions that count with a larger one, e.g. of a university hospital or a Max Planck institute. Empty for all others |
 | `has_affiliation`, `has_orcid`, `has_funder`, `has_abstract` | Whether Crossref has this information |
 | `in_crossref` | Whether the DOI has a record in Crossref |
 
@@ -52,7 +52,7 @@ To count by a column that holds a list, use a view with one row per entry. All h
 | `article_agreements` | `agreement`, `agreement_id`, `period` |
 | `article_participants` | One row per agreement and participating institution: `agreement_id`, `institution`, `institution_id`, `country` |
 
-Small tables: `institutions` (`institution_id`, `institution`, `country`), `agreement_names` (`agreement_id`, `agreement`, `period`) and `openapc` (Germany only: eligible open access articles and those reported to OpenAPC, with `eligible_open` and `reported`).
+Small tables: `institutions` (`institution_id`, `institution`, `country`, `part_of`), `agreement_names` (`agreement_id`, `agreement`, `period`) and `openapc` (Germany only: eligible open access articles and those reported to OpenAPC, with `eligible_open` and `reported`).
 
 ## Find names
 
@@ -64,6 +64,7 @@ SELECT * FROM agreement_names WHERE agreement ILIKE '%jisc%' OR agreement_id ILI
 
 - Countries have English names: `'Germany'`, `'United Kingdom'`, `'United States'`.
 - German universities have German names, most others English ones. Search for the city if a name is not found.
+- If `part_of` is filled, the institution counts with the larger one named there: a university hospital with its university, a Max Planck institute with the Max Planck Society. Its own articles are found with `list_contains(unit_ids, '...')`; with `institution_ids` the result is empty. For its articles in an agreement add `list_contains(agreements, '...')`, as `article_participants` only has the larger institution.
 - An agreement ID is made of publisher, first year and consortium: `wiley2024deal`. Consecutive agreements have an ID each, so a time series over a renewal needs all of them.
 - `period` is empty where the dates are not known. Do not read them from the ID.
 
@@ -77,6 +78,7 @@ These explain most wrong figures.
 - **`in_crossref` is true for every article** since the release of 2026-12-22. The example queries still have the condition; it changes nothing.
 - **An article is eligible in the country of the participating institution.** For one country use `list_contains(eligible_countries, 'Germany')`, not `eligible`: a German article can be eligible through a co-affiliation in Austria.
 - **An institution in an agreement: use `article_participants`.** "Göttingen at Elsevier" counts first authors at Göttingen. "Göttingen in the DEAL agreement with Elsevier" counts the articles eligible through Göttingen, which include authors at institutes that belong to it. The two differ by a few articles; say which one it is.
+- **An agreement counts from its first to its last day.** DEAL with Elsevier began in September 2023, so its figure for 2023 covers four months. Look at `period` and compare full years only.
 - **Eligible does not mean paid.** Nobody publishes which article an agreement paid for. Write "eligible (est.)". Subscription articles can be eligible too, for example because of article caps.
 - **The year in progress is incomplete.** Its counts say nothing about a decline, and its shares can still move, because licences and affiliations arrive late. The script names the last complete year.
 - **Hybrid open access needs a licence.** An article that is free to read without a Creative Commons licence counts as subscription here. Figures from OpenAlex or Unpaywall can therefore be higher.

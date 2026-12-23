@@ -151,13 +151,13 @@ columns <- c(
   "eligible_countries" = "The countries of these institutions. An Australian consortium also negotiates for New Zealand, so the country of the institution counts.",
   "eligible_through" = "The ID of the agreement and the ROR ID of the participating institution, for example 'els2023deal:01y9bpm73'.",
   "countries, institution_ids" = "Of the first author, as lists. Institutions as ROR IDs. German universities count with their hospital.",
-  "unit_ids" = "ROR IDs before they are counted together, for example of a university hospital or an institute.",
+  "unit_ids" = "In Germany, the ROR IDs of institutions that count with a larger one, for example of a university hospital or a Max Planck institute. Otherwise empty.",
   "has_affiliation, has_orcid, has_funder, has_abstract" = "Whether Crossref has this information.",
   "in_crossref" = "Whether the DOI has a record in Crossref.")
 views <- c(
   "article_countries, article_institutions, article_agreements" = "The same table with one row for each country, institution or agreement of an article. They add the columns country, institution and institution_id, or agreement, agreement_id and period.",
   "article_participants" = "One row for each agreement and participating institution through which an article is eligible.",
-  "institutions, agreement_names" = "Names of institutions and agreements.",
+  "institutions, agreement_names" = "Names of institutions and agreements. part_of: the larger institution that a hospital or institute counts with.",
   "openapc" = "Open access articles in Germany eligible under an agreement or reported to OpenAPC, by DOI. From OpenAPC, under the Open Database License (ODbL).")
 tagList(
   page_nav(list(query = "Query", columns = "Columns", tables = "Tables", rules = "Counting rules", elsewhere = "Other tools")),
