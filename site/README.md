@@ -53,6 +53,8 @@ All numbers in the data viewer are counted from one table, `articles`, with one 
 
 `R/check-viewer.mjs` compares the queries with the tables behind the charts and stops the build if a number differs. It also checks that a list has as many articles as its number says.
 
+A list of up to 1 million articles is shown and downloaded in full. Of a longer one, the viewer counts all rows and keeps the first 10,000 in the chosen order, because sorting and storing all of them needs more memory than a browser tab has (`LONG_LIST` and `FIRST_ROWS` in `assets/viewer.js`).
+
 DuckDB runs in the browser and loads only the years and columns a query needs: one year takes 2 MB for counts, 4 MB by institution and up to 16 MB for lists of articles, plus 7 MB for DuckDB. A link that needs more than 45 MB waits for "Run query".
 
 Links come from `viewer()` in `R/components.R`, for example `data/#by=publisher&show=agreements&year=2025&country=DE`.

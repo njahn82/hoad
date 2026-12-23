@@ -101,6 +101,14 @@ export function clauses(sql) {
     group: group ? split(text.slice(group.to, end(order)), outer.slice(group.to, end(order))) : [],
   };
 }
+// A query that lists articles, as { body, order }, so that a long list can be counted and
+// cut without sorting all of it. null: the query counts, so its result is short
+export function listParts(sql) {
+  const bare = sql.trim().replace(/;\s*$/, ''), { text, flat, outer } = outline(bare);
+  if (/\bgroup\s+by\b/i.test(flat)) return null;
+  const order = clauses(bare) && /\border\s+by\b/i.exec(outer);
+  return order ? { body: text.slice(0, order.index), order: text.slice(order.index) } : { body: text, order: '' };
+}
 function split(text, outer) {
   const out = []; let last = 0;
   [...outer, ','].forEach((c, i) => { if (c === ',') { out.push(text.slice(last, i).trim()); last = i + 1; } });
