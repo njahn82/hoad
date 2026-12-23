@@ -23,4 +23,4 @@ Imports:
     systemfonts,
     tidyverse
 Remotes:
-    njahn82/jn_analytics@d225cf7152d79049bee5c1b8e163a25fbc9a93e0
+    jnanalytics=njahn82/jn_analytics@d225cf7152d79049bee5c1b8e163a25fbc9a93e0
