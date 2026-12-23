@@ -27,7 +27,7 @@ python3 -m http.server 8765
 
 Then open <http://localhost:8765/site/_site/overview/>.
 
-On GitHub, `.github/workflows/site.yaml` runs the same steps on every push to `main` and publishes the result on GitHub Pages.
+On GitHub, `.github/workflows/site.yaml` runs the same steps on every push to `main` and publishes the result on GitHub Pages. It keeps the chart tables in the release `chart-tables` and computes them again only when a script, list, query or data release behind them changes. A pull request is built, but not published. Its tables are used again after the merge.
 
 ## Add a page
 
