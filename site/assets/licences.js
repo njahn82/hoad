@@ -35,10 +35,13 @@
       return `<div class='oa-lic-col'><span class='oa-lic-stack'>${n}<span class='oa-lic-bar' style='height:calc((100% - 22px) * ${(t / max).toFixed(4)})' data-tip="${esc(`<div class='oa-tip'><b>${esc(title)}</b><table>${rows}</table></div>`)}">${seg}</span></span><span class='oa-lic-year'>${oaTables.year(y).replace(' ', '<br>')}</span></div>`;
     });
     const none = D.years.every((y) => !(d && d[y] && d[y][0] + d[y][1] + d[y][2]));
-    el.innerHTML = none
+    // an agreement without fully open journals: the empty place keeps its size and says so
+    const said = none && type === 'full' && D.none;
+    el.innerHTML = said ? `<p>${esc(D.none)}</p>` : none
       ? `<p class='oa-fig-note'>No CC-licensed articles in ${label.toLowerCase()}.</p>`
       : bars.join('');
-    el.classList.toggle('oa-lic-none', none);
+    el.classList.toggle('oa-lic-none', none && !said);
+    el.classList.toggle('oa-lic-empty', !!said);
   }
 
   // the field takes a publisher's name, typed or picked from the suggestions

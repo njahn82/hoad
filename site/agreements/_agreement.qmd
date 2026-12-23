@@ -17,11 +17,9 @@ in_agreement <- function(by, back) viewer(by, "access", year = y1, agreement = n
 in_all <- function(show, back) viewer("year", show, agreement = paste(run$agreement_id, collapse = "|"), back = back, at = at)  # all years of the page
 n_pub <- nrow(chart_data("publishers"))
 
-# The agreements this page joins, and others with the same publisher
-agr <- agreement_data(page, "agreements")
-run <- filter(agr, relation != "other"); others <- filter(agr, relation == "other")
+# The agreements this page joins
+run <- agreement_data(page, "agreements") |> filter(relation != "other")
 now <- filter(run, relation == "current")
-several <- nrow(run) > 1
 
 # 1. All articles from the country in the publisher's journals, as on its page
 all <- figure_data(file.path(home, "open-access-by-publisher")) |> filter(publisher == pub) |> as_parts() |> arrange(pub_year)
@@ -33,6 +31,10 @@ by_year <- agreement_data(page, "articles-by-year"); in1 <- filter(by_year, pub_
 own_journals <- agreement_data(page, "open-access-by-journal") |> filter(pub_year == y1)
 stopifnot(in1$pub_year == y1, in1$agreement_id == now$agreement_id, sum(own_journals$articles) == in1$articles)
 own_inst <- agreement_data(page, "open-access-by-institution") |> filter(pub_year == y1)
+mixed <- sum(by_year$fully_open_agreement) > 0  # else no split by journal type in the tables
+
+# The key figures of the current agreement, and the ones before and after, for the first lines
+key_figures <- agreement_intro(run, by_year, who, pub)
 
 # 3. Licences and metadata of the articles in the agreements, so a consortium can follow them
 own_lic <- agreement_data(page, "licences-by-year") |> mutate(other_cc = cc_licensed - cc_by - cc_by_nc_nd)
@@ -41,9 +43,7 @@ by_share <- \(y) with(filter(lic, pub_year == y), sum(cc_by) / sum(cc_licensed))
 md <- agreement_data(page, "metadata-by-year"); md1 <- filter(md, pub_year == y1)
 stopifnot(md1$cc_licensed > 0, md1$cc_licensed == sum(lic$cc_licensed[lic$pub_year == y1]))
 first_lic <- min(lic$pub_year)
-one <- sum(own_lic$cc_licensed[own_lic$journal_type == "fully open"]) < 0.05 * sum(own_lic$cc_licensed)  # too few for a chart of their own
 under <- as.character(knitr::combine_words(run$agreement_id, oxford_comma = FALSE))
-covers <- sprintf("%d to %d", min(by_year$pub_year), max(by_year$pub_year))
 ```
 
 ```{r}
@@ -69,9 +69,11 @@ tables_js
 crumbs(Agreements = "../", paste0(pub, ", ", coalesce(pg$region, country_name(home))))
 ```
 
-# `r agreement_title(pub, home, nrow(run), pg$region)`: open access, `r y0` to `r y2` {.unnumbered}
+# `r agreement_title(pub, home, nrow(run), pg$region)` {.unnumbered}
 
-[Articles eligible under `r knitr::combine_words(vapply(run$agreement_id, \(id) as.character(registry_link(id)), ""), oxford_comma = FALSE)` (est.), by first author. Consortium: `r who`. Independent analysis of publisher-provided open access, based on open research information.]{.oa-lede}
+[`r key_figures`]{.oa-lede .oa-lede-key}
+
+[Independent analysis of publisher-provided open access, based on open research information.]{.oa-lede-note}
 
 ```{r}
 #| label: top
@@ -79,13 +81,13 @@ tagList(
   question_grid(cols = 3,
     question_card("How many eligible articles are open access?",
       HTML(sprintf("<b>%s</b> of %s articles eligible under the agreement (est.), %d.", pct(in1$share_open), comma(in1$articles), y1)),
-      "#articles", c_eligible("small"), big = zoom_chart(c_eligible, h = 4.2)),
+      "#eligible", c_eligible("small"), big = zoom_chart(c_eligible, h = 4.2)),
     question_card("Under which licences?",
       HTML(paste0(sprintf("CC BY: <b>%s</b> in %d", pct(by_share(y1)), y1), if (first_lic < y1) sprintf(", %s in %d", pct(by_share(first_lic)), first_lic), ".")),
       "#licences", c_lic("small"), big = zoom_chart(c_lic, h = 3.5)),
     question_card("Which metadata are in Crossref?",
       sprintf("Of %s CC-licensed articles, %d.", comma(md1$cc_licensed), y1),
-      "#metadata", metadata_bars(md))),
+      "#metadata", metadata_bars(md), big = zoom_chart(metadata_columns(md), h = 3))),
   zoom_js)
 ```
 
@@ -93,14 +95,12 @@ tagList(
 
 ```{r}
 #| label: chapters
-what <- setNames(case_when(agr$relation == "current" & "earlier" %in% agr$relation ~ "continues the agreement before", agr$relation == "current" ~ "", agr$relation == "earlier" ~ "earlier agreement", agr$relation == "later" ~ paste("starts after", y1),
-  is.na(agr$journals) ~ "no journal and institution lists on record", coalesce(agr$institutions, 0) == 1 ~ "single institution", coalesce(agr$same_journals, 0) == 0 ~ "other journals", TRUE ~ "other institutions"), agr$agreement_id)
 tagList(
-  page_nav(list(open = "Publication model", licences = "Licences", journals = "Journals", institutions = "Institutions", articles = "Articles", agreements = "Agreements", metadata = "Open metadata", how = "Methods")),
-  lists_data(home, folder = paste0("agreements/", page), agreement = TRUE),
-  div(class = "oa-chapters",
+  page_nav(list(open = "Publication model", licences = "Licences", eligible = "Journals and institutions", metadata = "Open metadata", how = "Methods")),
+  lists_data(home, folder = paste0("agreements/", page), agreement = TRUE, trend = range(by_year$pub_year), mixed = mixed),
+  div(class = "oa-chapters oa-even",
   chapter("open",
-    sprintf("Articles by publication model and agreement, %d to %d", y0, y2),
+    "Articles by publication model and agreement",
     HTML(sprintf('Research articles and reviews with a first author in %s in %s journals. Bold: open access share. Grey areas: term of each agreement. Eligible (est.): the first author\'s institution and the journal were listed that year, as for %s of the articles in %d. All publishers: <a href="%scountries/%s/">%s</a>.',
       from, htmltools::htmlEscape(pub), pct((a1$agr + a1$full_agr + a1$covered) / a1$total), y1, site_root, home, country_name(home))),
     both(c_all, h = 3.4, h_narrow = 3.2, h_medium = 3.4, alt = sprintf("Articles from %s in %s journals per year by publication model and agreement. Open access share: %s in %d, %s in %d. Agreements: %s.", from, pub, pct(a0$oa / a0$total), y0, pct(a1$oa / a1$total), y1,
@@ -109,45 +109,35 @@ tagList(
     use_data(file.path(home, "open-access-by-publisher"), release, query("year", back = "open"))),
 
   chapter("licences",
-    paste0("Creative Commons licences", if (!one) " by journal type", ", ", covers),
+    "Creative Commons licences by journal type",
     sprintf("Open access articles eligible under %s (est.) with a Creative Commons licence in Crossref. In the columns: CC BY share. Above them: CC-licensed articles.", under),
-    licence_block(in_all("licences", "licences"), own_lic, one = one),
+    licence_block(in_all("licences", "licences"), own_lic, none = if (!mixed) "No articles in fully open access journals"),
     use_data(file.path("agreements", page, "licences-by-year"), release, in_all("licences", "licences"))),
 
-  chapter("journals",
-    sprintf("Open access by journal, %d", y1),
-    sprintf("%s journals with articles eligible under %s (est.), listed by number of articles. Click a row for every year, a title for its articles.", comma(nrow(own_journals)), now$agreement_id),
-    country_list("Search journals"),
-    use_data(file.path("agreements", page, "open-access-by-journal"), release, in_agreement("journal", "journals"))),
-
-  chapter("institutions",
-    sprintf("Open access by institution, %d", y1),
-    paste0(sprintf("Articles eligible under %s (est.). ", now$agreement_id), if (kb) "Institutions and sectors as coded by the KB. ",
-      sprintf("All %s institutions with articles, listed by number of articles. Click a row for every year, a name for its articles.", comma(nrow(own_inst)))),
-    country_list("Search institutions"),
-    use_data(file.path("agreements", page, "open-access-by-institution"), release, in_agreement("institution", "institutions"))),
-
-  chapter("articles",
-    sprintf("Articles by access type and institution, %d to %d", min(by_year$pub_year), max(by_year$pub_year)),
-    sprintf("Articles eligible under %s (est.). Choose a year, an access type, an institution or a journal.", knitr::combine_words(run$agreement_id, oxford_comma = FALSE)),
-    articles_block(page, by_year$pub_year, nrow(own_inst)),
-    use_data(file.path("agreements", page, "articles.parquet"), release, in_agreement("year", "articles"))),
-
-  chapter("agreements",
-    sprintf("Agreements with %s", pub),
-    paste0(if (several) "Consecutive agreements share this page. " else "",
-      if (nrow(others)) sprintf("In grey: other agreements in %s with %s.", from, pub)),
-    related_table(agr, what),
-    use_data(file.path("agreements", page, "agreements"), release)),
+  chapter("eligible",
+    "Open access by journal and institution",
+    sprintf("Articles eligible under %s (est.). Click a row for every year, a name for its articles.", under),
+    tab_block("Tables", c(journals = "Journals", institutions = "Institutions", articles = "Articles"),
+      journals = tagList(country_list("Search journals", mixed),
+        use_data(file.path("agreements", page, "open-access-by-journal"), release, in_agreement("journal", "journals"))),
+      institutions = tagList(country_list("Search institutions", mixed),
+        use_data(file.path("agreements", page, "open-access-by-institution"), release, in_agreement("institution", "institutions"))),
+      articles = tagList(articles_block(page, by_year$pub_year, nrow(own_inst), mixed),
+        use_data(NULL, release, in_agreement("year", "articles"))))),
 
   chapter("metadata",
-    paste("Open metadata in Crossref,", covers),
+    "Open metadata in Crossref and OpenAPC",
     sprintf("Share of CC-licensed articles eligible under %s (est.) whose Crossref record has this information.", under),
     metadata_years(md),
-    use_data(file.path("agreements", page, "metadata-by-year"), release, in_all("metadata", "metadata"))),
+    use_data(file.path("agreements", page, "metadata-by-year"), release, in_all("metadata", "metadata")),
+    tagList(
+      h3(class = "oa-sub", id = "openapc", "Our estimate and OpenAPC"),
+      p(class = "oa-intro", HTML(sprintf('Open access articles eligible under %s (est.), matched by DOI with the articles that institutions in %s have reported to <a href="https://openapc.net/">OpenAPC</a>. Below the line: reported there under the agreement, but not in our estimate. Bold: share of the estimate that is in OpenAPC.', under, from))),
+      openapc_block(agreement_data(page, "openapc-by-institution"), apc_year, by = "institution", total = agreement_data(page, "openapc-by-year"), all = "All institutions"),
+      use_data(file.path("agreements", page, "openapc-by-institution"), release, more = "OpenAPC"))),
 
   how_block(release, sprintf("Research articles and reviews, %d to %d. Publication model: all articles from %s in %s journals. All other chapters: articles eligible under the agreements (est.).", y0, y2, from, pub),
-    c("Institutions", "Agreements", "Licences and metadata"), kb = kb),
+    c("Institutions", "Agreements", "Licences and metadata"), kb = kb, extra = openapc_note()),
   tip_js, page_foot()))
 ```
 

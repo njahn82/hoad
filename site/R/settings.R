@@ -14,7 +14,8 @@ hybrid_min <- 0.05  # publishers with a smaller share of articles in hybrid jour
 # Which countries, publishers and agreements have a page of their own. In the code NA
 # is Namibia, so only empty cells are missing
 page_list <- function(name) read_csv(sprintf("site/R/%s.csv", name), na = "", show_col_types = FALSE)
-country_pages <- page_list("country-pages")  # openapc: compare with OpenAPC
+country_pages <- page_list("country-pages")  # openapc: OpenAPC also in the data viewer
+apc_year <- y1 - 1  # the last year most institutions have reported to OpenAPC
 publisher_pages <- page_list("publisher-pages")
 agreement_pages <- page_list("agreement-pages")  # agreements: IDs of consecutive agreements, separated by "|"
 if (!all(agreement_pages$country_code %in% country_pages$country_code)) stop("agreement-pages.csv: each country needs a row in country-pages.csv")

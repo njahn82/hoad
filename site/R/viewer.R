@@ -97,7 +97,7 @@ COPY (SELECT DISTINCT agreement_id, coalesce(agreement, agreement_id) AS agreeme
 -- eligible open access articles of a country, and those that its institutions reported
 COPY (
   WITH o AS (SELECT doi, country, CASE WHEN agreement IS NULL THEN 'with a charge' ELSE 'under an agreement' END AS reported FROM 'my_data/openapc.parquet' JOIN names USING (country_code) WHERE country IN ({openapc})),
-  x AS (SELECT doi, year, journal, issn_l, publisher, access, eligible_countries FROM '{out}/articles-*.parquet' WHERE year <= {y1}),
+  x AS (SELECT doi, year, journal, issn_l, publisher, access, eligible_countries FROM '{out}/articles-*.parquet'),
   e AS (SELECT * EXCLUDE (eligible_countries), unnest(eligible_countries) AS country FROM x WHERE access <> 'subscription')
   SELECT coalesce(e.country, o.country) AS country, x.year, x.publisher, x.journal, x.issn_l, x.doi, x.access, e.doi IS NOT NULL AS eligible_open, o.reported
   FROM (SELECT * FROM e WHERE country IN ({openapc})) e FULL JOIN o USING (doi, country) JOIN x ON x.doi = coalesce(e.doi, o.doi)

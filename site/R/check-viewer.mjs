@@ -44,7 +44,7 @@ for (const { country_code: cc, openapc } of rows('country-pages')) {
     add({ by: 'publisher', show: 'metadata', country, year }, csv(`${cc}/metadata-by-publisher`), 'publisher', at);
   }
   add({ by: 'agreement', show: 'access' }, csv(`${cc}/agreements`), 'agreement_id', 'articles > 0', ['articles']);
-  if (openapc === 'TRUE') for (const year of some.filter((y) => y <= y1)) add({ by: 'publisher', show: 'openapc', country, year }, csv(`${cc}/openapc-by-publisher`), 'publisher', `pub_year = ${year}`);
+  if (openapc === 'TRUE') for (const year of some) add({ by: 'publisher', show: 'openapc', country, year }, csv(`${cc}/openapc-by-publisher`), 'publisher', `pub_year = ${year}`);
 }
 for (const { page, publisher } of rows('publisher-pages')) {
   const at = `pub_year = ${y1}`;
