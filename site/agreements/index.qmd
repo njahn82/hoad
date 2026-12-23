@@ -69,7 +69,7 @@ tagList(
     country_list("Search institutions"),
     use_data(setNames(file.path("agreements", side$page, "open-access-by-institution"), side$publisher), release)),
   how_block(release, sprintf("Research articles and reviews eligible under the agreements (est.), %d to %d.", y0, y2), c("Institutions", "Agreements"), kb = TRUE),
-  tip_js))
+  tip_js, page_foot()))
 ```
 
 :::

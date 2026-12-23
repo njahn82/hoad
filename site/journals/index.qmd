@@ -57,7 +57,7 @@ tagList(
 tagList(
   div(class = "oa-chapters",
     how_block(release, sprintf("Research articles and reviews in journals of %d publishers with a portfolio of hybrid journals, %d to %d.", n_pub, y0, y2), left_out = figure_data("publishers-left-out")$publisher)),
-  tip_js)
+  tip_js, page_foot())
 ```
 
 :::

@@ -21,8 +21,8 @@ import sys
 from pathlib import Path
 from urllib.parse import urlencode
 
-# Address of the dashboard, e.g. "https://example.org/hoad". Empty until it is published
-SITE = os.environ.get("HOAD_SITE", "")
+# Address of the dashboard
+SITE = os.environ.get("HOAD_SITE", "https://njahn82.github.io/hoad")
 SETUP = Path(__file__).with_name("setup.sql")
 
 

@@ -75,7 +75,7 @@ tagList(
     who_js,
     use_data("open-access-by-country", release, viewer("country", year = y1, back = "who", at = "countries/"))),
   how_block(release, sprintf("Research articles and reviews in journals of %d publishers with a portfolio of hybrid journals, %d to %d.", n_pub, y0, y2), "Countries", figure_data("publishers-left-out")$publisher),
-  tip_js))
+  tip_js, page_foot()))
 ```
 
 :::

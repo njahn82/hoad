@@ -166,7 +166,7 @@ tagList(
   how_block(release, sprintf("Research articles and reviews with a first author %s, in journals of %d publishers with a portfolio of hybrid journals, %d to %d.", in_home, n_pub, y0, y2),
     c("Countries", "Institutions", "Agreements", "Licences and metadata"), figure_data("publishers-left-out")$publisher, kb = kb,
     extra = if (with_apc) div(tags$b("OpenAPC"), p("Articles that institutions report with their costs, under an agreement or with an article processing charge. Reporting is voluntary. Data of 18 December 2026, Open Database License 1.0."))),
-  tip_js))
+  tip_js, page_foot()))
 ```
 
 :::

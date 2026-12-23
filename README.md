@@ -1,6 +1,6 @@
 # Hybrid Open Access Dashboard
 
-Source of the dashboard on publisher-provided open access in journals of publishers with a hybrid portfolio. It shows publication models, licences, agreements and open metadata for research articles and reviews since 2019, by country, publisher, agreement and journal.
+Source of the [dashboard](https://njahn82.github.io/hoad/) on publisher-provided open access in journals of publishers with a hybrid portfolio. It shows publication models, licences, agreements and open metadata for research articles and reviews since 2019, by country, publisher, agreement and journal.
 
 The numbers come from the data package [jn_analytics](https://github.com/njahn82/jn_analytics), published on [Hugging Face](https://huggingface.co/datasets/najkoja/jn_analytics). This repository counts and draws; it corrects no data. Errors in the data go to `data-raw/data_issues.md` in `jn_analytics`.
 
@@ -60,3 +60,9 @@ The years are set in the same file. `y1` is the last complete year. The numbers 
 | `data/` | two tables the data release does not have yet |
 
 Counting rules and design decisions are in [site/README.md](site/README.md).
+
+## Licence and contact
+
+The code is under the [MIT License](LICENSE). The data and chart tables are CC0, except those from OpenAPC: `data/openapc.parquet` and tables made from it are under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The font and DuckDB in `site/assets/` keep their own licences, see `OFL.txt` and `duckdb/README.md` there.
+
+Contact: Najko Jahn, <najko.jahn@sub.uni-goettingen.de>

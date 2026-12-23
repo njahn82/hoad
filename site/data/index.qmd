@@ -192,6 +192,7 @@ tagList(
     p(class = "oa-intro", sprintf("When you use the data, name the release (%s), because later releases can change earlier years.", rel$release)))),
   json_data("viewer-config", list(years = years, y1 = y1, date = rel$release, colours = colours, openapc = I(country_name(country_pages$country_code[country_pages$openapc])),
     sizes = as.list(setNames(file.size(file.path(viewer_dir, viewer_files)), viewer_files)))),
+  page_foot(),
   tags$script(type = "module", src = "../assets/viewer.js"),
   tags$script(HTML("
 addEventListener('load', function(){

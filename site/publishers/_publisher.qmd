@@ -162,7 +162,7 @@ tagList(
   how_block(release, sprintf("Research articles and reviews in journals of %s, %d to %d.", pub, y0, y2),
     c("Countries", "Income groups", "Institutions", "Agreements", "Licences and metadata"),
     countries = if (with_country < 0.9) sprintf(" OpenAlex has a country for %s of the articles in %d.", pct(with_country), y1)),
-  tip_js))
+  tip_js, page_foot()))
 ```
 
 :::

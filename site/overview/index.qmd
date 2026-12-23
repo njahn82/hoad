@@ -169,7 +169,7 @@ tagList(
     md_table(figure_data("metadata-by-publisher")),
     use_data("metadata-by-publisher", release, viewer("publisher", "metadata", year = y1, back = "metadata"))),
   how_block(release, sprintf("Research articles and reviews in journals of %d publishers with a portfolio of hybrid journals, %d to %d.", n_pub, y0, y2), c("Countries", "Income groups", "Licences and metadata"), figure_data("publishers-left-out")$publisher),
-  tip_js))
+  tip_js, page_foot()))
 ```
 
 :::

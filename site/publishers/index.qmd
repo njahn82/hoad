@@ -70,7 +70,7 @@ tagList(
     who_js,
     use_data("open-access-by-publisher", release, viewer("publisher", year = y1, back = "who", at = "publishers/"))),
   how_block(release, sprintf("Research articles and reviews in journals of %d publishers with a portfolio of hybrid journals, %d to %d.", n_pub, y0, y2), left_out = figure_data("publishers-left-out")$publisher),
-  tip_js))
+  tip_js, page_foot()))
 ```
 
 :::

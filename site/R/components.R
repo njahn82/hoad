@@ -105,6 +105,11 @@ crumbs <- function(...) {
   x <- list(...)
   div(class = "oa-crumbs", lapply(seq_along(x), \(i) if (nzchar(names(x)[i] %||% "")) tagList(a(href = x[[i]], names(x)[i]), " › ") else span(x[[i]])))
 }
+# Last line of every page: who to contact, where the code is, what may be reused
+page_foot <- function() tags$footer(class = "oa-foot",
+  "Contact: Najko Jahn, ", a(href = "mailto:najko.jahn@sub.uni-goettingen.de", "najko.jahn@sub.uni-goettingen.de"), " | ",
+  a(href = "https://github.com/njahn82/hoad", "Source code"), " (MIT) | ",
+  a(href = "https://huggingface.co/datasets/najkoja/jn_analytics", "Data"), " (CC0)")
 facts <- function(...) {
   x <- list(...)
   tags$dl(class = "oa-facts", lapply(names(x), \(n) div(tags$dt(n), tags$dd(x[[n]]))))

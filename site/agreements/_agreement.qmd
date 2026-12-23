@@ -152,7 +152,7 @@ tagList(
 
   how_block(release, sprintf("Research articles and reviews, %d to %d. Publication model, licences and metadata: all articles from %s in %s journals. All other chapters: articles eligible under the agreements (est.).", y0, y2, from, pub),
     c("Institutions", "Agreements", "Licences and metadata"), kb = kb),
-  tip_js))
+  tip_js, page_foot()))
 ```
 
 :::

@@ -361,6 +361,8 @@ a.oa-own { font-weight: 600; }
 .oa-how .oa-how-list > div { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 4px 32px; padding: 12px 0; border-top: 1px solid var(--oa-hair); }
 .oa-how .oa-how-list b { margin: 0; }
 @media (max-width: 700px) { .oa-how .oa-how-list > div { grid-template-columns: 1fr; } }
+.oa-foot { margin: 48px 0 32px; padding-top: 12px; border-top: 1px solid var(--oa-hair); font-size: 13px; color: var(--oa-muted); }
+.oa-foot a { color: inherit; }
 .oa-how-links { margin: 28px 0 0; font-size: 14px; color: var(--oa-muted); }
 
 /* Search: one look and one place, at the right on the line above its table. In
