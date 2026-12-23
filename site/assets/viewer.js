@@ -80,7 +80,7 @@ function address() {
 }
 // Links from other pages name the chapter they come from (&back=who&at=countries/DE/) and
 // what was typed or chosen there, so that the reader finds it as it was
-const CHAPTERS = ['open', 'licences', 'who', 'metadata', 'publishers', 'countries', 'agreements', 'map', 'journals', 'institutions', 'articles', 'openapc'];
+const CHAPTERS = ['open', 'licences', 'who', 'metadata', 'publishers', 'countries', 'income', 'agreements', 'map', 'journals', 'institutions', 'articles', 'openapc'];
 function wayBack(at) {
   if (!CHAPTERS.includes(at.get('back'))) {
     const from = at.size && document.referrer.startsWith(location.origin) && /\/((?:overview|journals|(?:countries|publishers|agreements)(?:\/[A-Za-z-]+)?)\/)(?:index\.html)?$/.exec(new URL(document.referrer).pathname);

@@ -72,7 +72,9 @@ crumbs(Countries = "../", home_name)
 
 # `r home_name`: open access in hybrid and fully open access journals, `r y0` to `r y2` {.unnumbered}
 
-[Articles with a first author `r in_home`, in journals of `r n_pub` publishers with a portfolio of hybrid journals. Independent analysis of publisher-provided open access, based on open research information.]{.oa-lede}
+[Articles with a first author `r in_home`, in journals of `r n_pub` publishers with a portfolio of hybrid journals.]{.oa-lede .oa-lede-key}
+
+[Independent analysis of publisher-provided open access, based on open research information.]{.oa-lede-note}
 
 ```{r}
 #| label: top
@@ -122,7 +124,7 @@ tagList(
   chapter("lists",
     sprintf("Open access by publisher, journal and institution, %d", y1),
     tagList(sprintf("Articles with a first author %s. Click a row for every year%s, a name for its articles.", in_home, if (kb) " and the hospital or institutes of an institution" else ""), own_note("Publishers")),
-    publishers_data(pub_years, repo), lists_data(home),
+    rows_data("publishers", pub_years, rename(repo, key = publisher), own = with(publisher_pages, setNames(paste0("publishers/", page, "/"), publisher))), lists_data(home),
     tab_block("Tables", c(publishers = "Publishers", journals = "Journals", institutions = "Institutions"),
       publishers = tagList(country_list("Search publishers"),
         use_data(file.path(home, "open-access-by-publisher"), release, query("publisher", back = "publishers", year = y1))),

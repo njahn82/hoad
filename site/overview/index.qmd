@@ -98,7 +98,9 @@ tables_js
 
 # Open access in hybrid and fully open access journals, `r y0` to `r y2` {.unnumbered}
 
-[Independent analysis of publisher-provided open access, based on open research information. It covers `r n_pub` publishers with a portfolio of hybrid journals in the OA Forward Registry. The figures show trends.]{.oa-lede}
+[This dashboard covers `r n_pub` publishers with a portfolio of hybrid journals in the OA Forward Registry. The figures show trends.]{.oa-lede .oa-lede-key}
+
+[Independent analysis of publisher-provided open access, based on open research information.]{.oa-lede-note}
 
 ```{r}
 #| label: top
@@ -127,7 +129,7 @@ tagList(
 #| label: chapters
 tagList(
   page_nav(list(open = "Publication model", licences = "Licences", who = "Countries and income groups", metadata = "Open metadata", how = "Methods")),
-  div(class = "oa-chapters",
+  div(class = "oa-chapters oa-even",
   chapter("open",
     sprintf("Articles by publication model and agreement, %d to %d", y0, y2),
     HTML(sprintf('Research articles and reviews in journals of %d publishers. Bold: open access share. Eligible (est.): the first author\'s institution and the journal were listed that year.', n_pub)),

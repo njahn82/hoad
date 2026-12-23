@@ -1,5 +1,6 @@
 // Journals and institutions of a country, publisher or agreement page, and the publishers of
-// a country page, which stand in the page itself (#publishers-data). Each section
+// a country page, or the countries and income groups of a publisher page, which stand in the
+// page itself (#publishers-data, #countries-data, #income-data). Each other section
 // loads one packed file when the reader comes near: journals.json.gz or
 // institutions.json.gz in the folder of the page in figures/, written by R/figures.R.
 // The Agreements page puts the institutions of several agreement pages side by side.
@@ -28,15 +29,18 @@
   const type = (y) => (full(y) ? (tabbed ? 'Fully open' : 'Fully open access') : 'Hybrid');
   const parts = () => (mixed ? [['hyb', 'Hybrid', 'num', (r) => P(r.h, r.n), (r) => r.h / r.n], ['full', tabbed ? 'Fully open' : 'Fully open access', 'num', (r) => P(r.f, r.n), (r) => r.f / r.n]] : []);
   const partYears = mixed ? [['Hybrid', 'num', (y) => P(y.h, y.n)], ['Fully open access', 'num', (y) => P(y.f, y.n)]] : [];
+  // rows that stand in the page. `a`: all articles of the page that year
+  const group = (title, field) => ({
+    field,
+    columns: (J, name) => [name(title), articles, ['all', 'Share of all', 'num', (r) => P(r.n, r.a), (r) => r.n], ...shares, ...parts(), ...last.filter(([k]) => k !== 'repo' || J.repo)],
+    years: [['Share of all', 'num', (y) => P(y.n, y.a)], ...partYears],
+    about: () => '',
+    hay: (J, j) => J.t[j],
+  });
   const KIND = {
-    publishers: {
-      field: 'publisher',
-      // `a`: articles of all publishers that year
-      columns: (J, name) => [name('Publisher'), articles, ['all', 'Share of all', 'num', (r) => P(r.n, r.a), (r) => r.n], ...shares, ...parts(), ...last],
-      years: [['Share of all', 'num', (y) => P(y.n, y.a)], ...partYears],
-      about: () => '',
-      hay: (J, j) => J.t[j],
-    },
+    publishers: group('Publisher', 'publisher'),
+    countries: group('Country', 'country'),
+    income: group('Income group'),
     journals: {
       file: 'journals', field: 'issn', param: 'issn',
       columns: (J, name) => [name('Journal'),
@@ -99,7 +103,7 @@
       const unitHay = J.t.map((_, j) => units(j).map(([t, , o]) => fold(`${t} ${o}`)));
       const hay = words1.map((x, j) => [x, ...unitHay[j]].join(' '));
       const unitPage = new Map();
-      let sort = 'n', up = false, rows = all;
+      let sort = J.fixed ? '' : 'n', up = false, rows = all; // '': in the order of the page
       const open = new Set();
       const pages = pager(scroll, () => draw());
       pages.page = Math.max(0, (parseInt(q.get('page'), 10) || 1) - 1);
@@ -111,7 +115,7 @@
       const at = D.publisher ? `publishers/${D.publisher}/` : `countries/${D.country}/`;
       const link = (j) => `${D.root}data/#by=year&show=agreements&${scope}&${K.field}=${D.publisher && kind === 'institutions' ? 'u:' : ''}${J.i[j]}&back=${kind}&at=${at}` +
         (find.value.trim() ? `&find=${encodeURIComponent(find.value.trim())}` : '') + (pages.page ? `&page=${pages.page + 1}` : '');
-      const name = (title) => ['name', title, 'oa-jname', (r) => r.i === '' ? `<button type="button" class="oa-jopen" aria-expanded="${wide(r)}" aria-label="Every year"></button><span>${esc(r.name)}</span>` : `<button type="button" class="oa-jopen" aria-expanded="${wide(r)}" aria-label="${D.across ? 'By publisher' : 'Every year'}"></button>${D.across ? '<span' : D.agreement ? here(r.j) : J.own?.[r.j] ? `<a class="oa-own" href="${D.root}${J.own[r.j]}"` : `<a href="${esc(link(r.j))}"`} title="${esc(r.name)}">${esc(r.name)}</${D.across ? 'span' : 'a'}>`, (r) => r.name];
+      const name = (title) => ['name', title, 'oa-jname', (r) => r.i === '' || J.fixed ? `<button type="button" class="oa-jopen" aria-expanded="${wide(r)}" aria-label="Every year"></button><span>${esc(r.name)}</span>` : `<button type="button" class="oa-jopen" aria-expanded="${wide(r)}" aria-label="${D.across ? 'By publisher' : 'Every year'}"></button>${D.across ? '<span' : D.agreement ? here(r.j) : J.own?.[r.j] ? `<a class="oa-own" href="${D.root}${J.own[r.j]}"` : `<a href="${esc(link(r.j))}"`} title="${esc(r.name)}">${esc(r.name)}</${D.across ? 'span' : 'a'}>`, (r) => r.name];
       const columns = K.columns(J, name);
       const words = () => fold(find.value).split(/\s+/).filter(Boolean);
       // on an agreement page only its own years
@@ -134,19 +138,19 @@
       const wide = (r) => open.has(r.j) || found(r.j).length > 0; // a part that fits the search is shown at once
       function perYear(j) {
         const cols = [...K.years, ['Articles', 'num', (y) => C(y.n)], ['Subscription', 'num', (y) => P(y.n - y.h - y.f, y.n)], ['Open access', 'num', (y) => `<b>${P(y.h + y.f, y.n)}</b>`],
-          ...(D.agreement ? [] : [['Eligible (est.)', grey, (y) => P(y.l, y.n)]]), ['Repository only', grey, (y) => P(y.r, y.n)]];
+          ...(D.agreement ? [] : [['Eligible (est.)', grey, (y) => P(y.l, y.n)]]), ...(J.repo === false ? [] : [['Repository only', grey, (y) => P(y.r, y.n)]])];
         // articles first, then the parts of open access
         if (kind !== 'journals') cols.unshift(...cols.splice(K.years.length, 3));
         // the newest year first, or one row per publisher
         const lines = D.across ? D.across.map((p, k) => [J.part(j, k), `<a href="${p.page}/?find=${encodeURIComponent(J.names[j][k] ?? '')}#institutions">${esc(p.name)}</a>`]).reverse() : yearsOf(j).map((y, i) => [y, oaTables.year(J.years[i])]);
         const body = lines.map(([y, first]) => (y.n ? `<tr><td>${first}</td>${cols.map(([, cls, f]) => `<td class="${cls}">${f(y)}</td>`).join('')}</tr>` : ''));
-        const more = J.i[j] === '' ? '' : D.across ? `Articles in ${D.year}. A publisher leads to every year.` : D.agreement ? `${here(j)}>Articles in ${D.year}</a>` : `<a href="${esc(link(j))}">Numbers and articles in the data viewer</a>`;
+        const more = J.i[j] === '' || J.fixed ? '' : D.across ? `Articles in ${D.year}. A publisher leads to every year.` : D.agreement ? `${here(j)}>Articles in ${D.year}</a>` : `<a href="${esc(link(j))}">Numbers and articles in the data viewer</a>`;
         return `<p class="oa-jissn">${K.about(J, j)}${more}</p>` + (units(j).length ? parts(j, cols) : '') +
           `<table class="oa-drill"><thead><tr><th>${D.across ? 'Publisher' : 'Year'}</th>${cols.map(([t, cls]) => `<th class="${cls.replace('num', '').trim()}">${t}</th>`).join('')}</tr></thead><tbody>${body.reverse().join('')}</tbody></table>`;
       }
 
       function draw() {
-        const w = words(), by = columns.find(([k]) => k === sort)[4], turn = up ? 1 : -1;
+        const w = words(), by = columns.find(([k]) => k === sort)?.[4] ?? ((r) => -r.j), turn = up ? 1 : -1;
         // a full name, as in a link from the Agreements page, finds this one only
         const same = all.filter((r) => r.name === find.value.trim());
         rows = same.length ? same : w.length ? all.filter((r) => w.every((x) => hay[r.j].includes(x))) : [...all];
@@ -155,7 +159,7 @@
         const page = pages.show(rows);
         table.tHead.innerHTML = `<tr>${columns.map(([k, title, cls]) => `<th scope="col" class="${cls}" data-k="${k}" ${sort === k ? `aria-sort="${up ? 'ascending' : 'descending'}"` : ''}><button type="button" data-sort="${k}">${title}</button></th>`).join('')}<th scope="col" class="oa-jmini">Trend</th></tr>`;
         table.tBodies[0].innerHTML = page.map((r) => `<tr data-j="${r.j}">${columns.map(([, , cls, f]) => `<td class="${cls}">${f(r)}</td>`).join('')}<td class="oa-jmini">${spark(r.j)}</td></tr>` +
-          (wide(r) ? `<tr class="oa-jmore"><td colspan="${columns.length + 1}">${perYear(r.j)}</td></tr>` : '')).join('') || `<tr><td colspan="${columns.length + 1}">No ${kind} for this search.</td></tr>`;
+          (wide(r) ? `<tr class="oa-jmore"><td colspan="${columns.length + 1}">${perYear(r.j)}</td></tr>` : '')).join('') || `<tr><td colspan="${columns.length + 1}">Nothing found for this search.</td></tr>`;
       }
 
       const again = () => { pages.page = 0; unitPage.clear(); scroll.style.minHeight = ''; draw(); };

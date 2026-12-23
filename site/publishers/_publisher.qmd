@@ -77,7 +77,9 @@ crumbs(Publishers = "../", pub)
 
 # `r pub`: open access in hybrid and fully open access journals, `r y0` to `r y2` {.unnumbered}
 
-[Articles in journals of `r pub`, by first authors from all countries. Independent analysis of publisher-provided open access, based on open research information.]{.oa-lede}
+[Articles in journals of `r pub`, by first authors from all countries.]{.oa-lede .oa-lede-key}
+
+[Independent analysis of publisher-provided open access, based on open research information.]{.oa-lede-note}
 
 ```{r}
 #| label: top
@@ -106,7 +108,7 @@ tagList(
 ```{r}
 #| label: chapters
 tagList(
-  page_nav(list(open = "Publication model", licences = "Licences", countries = "Countries and income groups", journals = "Journals", institutions = "Institutions", agreements = "Agreements", metadata = "Open metadata", how = "Methods")),
+  page_nav(list(open = "Publication model", licences = "Licences", lists = "Countries, journals, institutions", agreements = "Agreements", metadata = "Open metadata", how = "Methods")),
   div(class = "oa-chapters oa-even",
   chapter("open",
     sprintf("Articles by publication model and agreement, %d to %d", y0, y2),
@@ -126,29 +128,21 @@ tagList(
     licence_block(query("year", "licences", back = "licences"), lic_home, own("licences-by-country") |> filter(country_code %in% shown$country_code) |> mutate(country = country_name(country_code)), by = "country"),
     use_data(c("licences-by-publisher", file.path("publishers", page, "licences-by-country")), release, query("year", "licences", back = "licences"))),
 
-  chapter("countries",
-    sprintf("Open access by income group and by country, %d", y1),
-    tagList(sprintf("Shares of all articles in journals of %s, by the first author's country. %d countries with %d or more articles, listed by number of articles. Click a row for every year, a country for its numbers in the data viewer.", pub, nrow(p1), min_n), own_note("Countries")),
-    div(class = "oa-who-key", key_row(Subscription = pal[["closed"]], `Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]]), span("Mini columns: articles per year, scaled per row.")),
-    who_data(income_years, country_years, all_totals = totals),
-    oa_tabs(
-      `Income groups` = who_table(income_years, totals, "Income group", NULL, "who-income", NULL, order = income_levels),
-      Countries = who_table(country_years, totals, "Country", or_viewer(country_href, query("year", back = "countries"), "country"), "country-table", "Search countries")),
-    who_js,
-    use_data(file.path("publishers", page, "open-access-by-country"), release, query("country", back = "countries", year = y1))),
-
-  chapter("journals",
-    sprintf("Open access by journal, %d", y1),
-    sprintf("%s journals of %s, listed by number of articles. Click a row for every year, a title for the articles.", comma(nrow(own_journals)), pub),
+  chapter("lists",
+    sprintf("Open access by country, journal and institution, %d", y1),
+    tagList(sprintf("Articles in journals of %s, by the first author. Click a row for every year, a name for its articles.", pub), own_note("Countries")),
+    rows_data("countries", all_countries, all = rename(totals, n = all_total), own = with(country_pages, setNames(paste0("countries/", country_code, "/"), country_code))),
+    rows_data("income", income_years, all = rename(totals, n = all_total), fixed = income_levels),
     lists_data(NULL, folder = paste0("publishers/", page), publisher = page),
-    country_list("Search journals"),
-    use_data("open-access-by-journal.parquet", release, query("journal", back = "journals", year = y1))),
-
-  chapter("institutions",
-    sprintf("Open access by institution, %d", y1),
-    sprintf("All %s institutions of first authors, listed by number of articles, with and without an agreement. The search also finds countries.", comma(nrow(own_inst))),
-    country_list("Search institutions or countries"),
-    use_data(file.path("publishers", page, "open-access-by-institution.parquet"), release, query("institution", back = "institutions", year = y1))),
+    tab_block("Tables", c(countries = "Countries", income = "Income groups", journals = "Journals", institutions = "Institutions"),
+      countries = tagList(country_list("Search countries"),
+        use_data(file.path("publishers", page, "open-access-by-country"), release, query("country", back = "countries", year = y1))),
+      income = tagList(country_list(NULL),
+        use_data(file.path("publishers", page, "open-access-by-country"), release, query("country", back = "income", year = y1))),
+      journals = tagList(country_list("Search journals"),
+        use_data(NULL, release, query("journal", back = "journals", year = y1))),
+      institutions = tagList(country_list("Search institutions or countries"),
+        use_data(NULL, release, query("institution", back = "institutions", year = y1))))),
 
   chapter("agreements",
     "Agreements by end date",

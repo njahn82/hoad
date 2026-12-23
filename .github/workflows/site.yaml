@@ -5,7 +5,8 @@
 # No secrets are needed, the data release on Hugging Face is public.
 #
 # The data release and the chart tables are cached. The tables are computed again when
-# a script in site/R/, a query, a list or the release changes.
+# a script that writes or checks them, a query, a list or the release changes, but not
+# after a change to the pages alone (components.R, templates, styles).
 name: site
 
 on:
@@ -68,7 +69,7 @@ jobs:
         id: figures
         with:
           path: site/figures
-          key: figures-${{ hashFiles('site/R/**', 'site/assets/viewer-sql.js', 'data/*.parquet', 'DESCRIPTION') }}
+          key: figures-${{ hashFiles('site/R/figures.R', 'site/R/viewer.R', 'site/R/scope.R', 'site/R/settings.R', 'site/R/*.mjs', 'site/R/*.csv', 'site/assets/viewer-sql.js', 'data/*.parquet', 'DESCRIPTION') }}
       - name: Chart tables
         if: steps.figures.outputs.cache-hit != 'true'
         run: |

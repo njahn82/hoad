@@ -45,7 +45,9 @@ tables_js
 
 # Open access in hybrid and fully open access journals by publisher, `r y1` {.unnumbered}
 
-[`r n_pub` publishers with a portfolio of hybrid journals. The `r nrow(publisher_pages)` publishers in bold in the table have a page of their own: those of DEAL, those with a publish and read agreement in the <a href="https://forum13plus.de/articles/vertraege.html">list of Forum 13+</a>, and Oxford University Press.]{.oa-lede}
+[`r n_pub` publishers with a portfolio of hybrid journals. The `r nrow(publisher_pages)` publishers in bold in the table have a page of their own: those of DEAL, those with a publish and read agreement in the <a href="https://forum13plus.de/articles/vertraege.html">list of Forum 13+</a>, and Oxford University Press.]{.oa-lede .oa-lede-key}
+
+[Independent analysis of publisher-provided open access, based on open research information.]{.oa-lede-note}
 
 ```{r}
 #| label: chart
@@ -60,7 +62,7 @@ tagList(
 ```{r}
 #| label: chapters
 tagList(
-  div(class = "oa-chapters",
+  div(class = "oa-chapters oa-even",
   chapter("who",
     sprintf("Open access by publisher, %d", y1),
     tagList(sprintf("Shares of all articles. %d publishers, listed by number of articles. Click a row for every year, a publisher for its numbers in the data viewer.", n_pub), own_note("Publishers")),

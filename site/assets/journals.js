@@ -136,7 +136,7 @@
     current = rows;
     const now = pages.show(rows), cols = columns(), q = state().toString();
     history.replaceState(null, '', location.pathname + (q ? `?${q}` : '') + location.hash);
-    document.querySelector('.oa-jt thead').innerHTML = `<tr>${cols.map(([k, name, cls = '']) => `<th scope="col" class="${cls}" data-k="${k}" ${sort === k ? `aria-sort="${up ? 'ascending' : 'descending'}"` : ''}><button type="button" data-sort="${k}">${name}</button></th>`).join('')}<th scope="col" class="oa-jmini">${years[0]} to ${years.at(-1)}</th></tr>`;
+    document.querySelector('.oa-jt thead').innerHTML = `<tr>${cols.map(([k, name, cls = '']) => `<th scope="col" class="${cls}" data-k="${k}" ${sort === k ? `aria-sort="${up ? 'ascending' : 'descending'}"` : ''}><button type="button" data-sort="${k}">${name}</button></th>`).join('')}<th scope="col" class="oa-jmini">Trend</th></tr>`;
     $('jn-rows').innerHTML = now.map((r) => `<tr data-j="${r.j}">${cols.map(([k]) => cell[k](r)).join('')}<td class="oa-jmini">${spark(r.j)}</td></tr>` +
       (open.has(r.j) ? `<tr class="oa-jmore"><td colspan="${cols.length + 1}">${perYear(r.j)}</td></tr>` : '')).join('');
     summary(rows);

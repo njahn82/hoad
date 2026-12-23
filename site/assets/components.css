@@ -32,7 +32,7 @@ a.oa-wordmark { color: inherit; text-decoration: none; }
 
 .oa-overview .oa-lede { margin-bottom: 20px; }
 /* What kind of source this is, apart from what the page is about */
-.oa-overview .oa-lede-key { font-size: 15px; color: var(--oa-ink); margin-bottom: 8px; }
+.oa-lede.oa-lede-key { font-size: 15px; color: var(--oa-ink); margin-bottom: 8px; }
 .oa-lede-note { display: block; font-size: 13px; line-height: 1.45; color: var(--oa-muted); margin-bottom: 20px; }
 @media (max-width: 640px) {
   .oa-site-header-inner { padding-inline: 24px; }
@@ -457,7 +457,7 @@ a.oa-own { font-weight: 600; }
 .oa-tabbed .oa-jt > thead [data-k="n"] { min-width: 104px; }
 .oa-tabbed .oa-jfs { margin-top: 0; }
 .oa-tabbed th:is([data-k="listed"], [data-k="listed"] ~ [data-k="repo"]) { white-space: normal !important; width: 74px !important; }  /* two lines, for the names */
-:is(#publishers, #countries).oa-tabbed { margin-top: 0; } :is(#publishers, #countries).oa-tabbed .oa-who-key { margin: 0; }
+:is(#publishers, #countries, #income).oa-tabbed { margin-top: 0; } :is(#publishers, #countries, #income).oa-tabbed .oa-who-key { margin: 0; }
 .oa-jname a.oa-own { font-weight: 600; }
 
 /* One table style: the tables drawn by reactable, and those beside a chart, look like the
@@ -485,6 +485,8 @@ a.oa-own { font-weight: 600; }
 .oa-jt :is(th, td).oa-jpart.first { border-left: 1px solid #E7E7E7; }
 .oa-afs { grid-template-columns: 122px 190px minmax(0, 1.35fr) minmax(0, 1fr); }
 #articles .oa-jscroll { min-height: 345px; }
+/* The country below a publisher and the term below an agreement, on the Agreements page */
+.oa-also { display: block; font-size: 12px; line-height: 1.35; color: var(--oa-muted); }
 .oa-at { table-layout: fixed; }
 .oa-at .oa-adoi { width: 270px; font-variant-numeric: normal; } .oa-at .oa-jkind { width: 172px; } .oa-at .oa-alic { width: 116px; white-space: nowrap; }
 .oa-at td:is(.oa-adoi, .oa-acut) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

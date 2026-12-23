@@ -652,7 +652,7 @@ who_table <- function(d, all_totals, what, link, id, search, order = NULL) {
       hybrid = rc("Hybrid", 74),
       full = rc("Fully open access", 86),
       agr = rc("Eligible (est.)", 118, class = "oa-est", headerClass = "oa-est"),
-      trend = reactable::colDef(name = paste(y0, "to", y2), html = TRUE, align = "left", cell = reactable::JS("(c) => oaTables.whoTrend(c.row.key)"), sortable = FALSE, searchable = FALSE, minWidth = 220)))
+      trend = reactable::colDef(name = "Trend", html = TRUE, align = "left", cell = reactable::JS("(c) => oaTables.whoTrend(c.row.key)"), sortable = FALSE, searchable = FALSE, minWidth = 220)))
 }
 
 # Income groups as used by Elsevier (based on the World Bank), as in V1; China
@@ -926,23 +926,26 @@ agreement_table <- function(d, until, by = "publisher") {
 lists_data <- function(country, folder = country, agreement = NULL, across = NULL, publisher = NULL, trend = NULL, mixed = NULL) tagList(
   json_data("lists-data", compact(list(root = site_root, country = country, folder = folder, agreement = agreement, publisher = publisher, name = if (!is.null(publisher)) publisher_pages$publisher[publisher_pages$page == publisher], across = across, trend = trend, mixed = mixed, year = y1, years = years, col = as.list(type_col), lab = list(closed = "Subscription", open = "Hybrid open access", full_oa = "Fully open access")))),
   tags$script(src = asset("lists.js"), defer = NA))
-# The publishers of a country for the first of its tables, drawn like the journals and
-# institutions. `d`: as_parts() with key and name, `repo`: publisher, pub_year and
-# repository_only. The journals of a publisher add up to its row
-publishers_data <- function(d, repo) {
-  w <- d |> left_join(repo, by = c("key" = "publisher", "pub_year")) |>
-    transmute(key, name, pub_year, total, v = paste(total, open, full_oa, agr + full_agr + covered, coalesce(repository_only, 0L), sep = ",")) |>
-    complete(nesting(key, name), pub_year = years, fill = list(total = 0, v = "")) |> arrange(name, pub_year)
+# Rows that stand in the page, drawn like the journals and institutions: the publishers of
+# a country, or the countries and income groups of a publisher. `d`: as_parts() with key
+# and name, `id`: of the tab, `repo`: key, pub_year and repository_only, where it is known,
+# `all`: all articles per year, `own`: pages of the keys, `fixed`: keep the order, no links
+rows_data <- function(id, d, repo = NULL, all = NULL, own = NULL, fixed = NULL) {
+  if (is.null(all)) all <- summarise(d, .by = pub_year, n = sum(total))
+  d <- if (is.null(repo)) mutate(d, repository_only = 0L) else left_join(d, repo, by = c("key", "pub_year"))
+  w <- d |> transmute(key, name, pub_year, v = paste(total, open, full_oa, agr + full_agr + covered, coalesce(repository_only, 0L), sep = ",")) |>
+    complete(nesting(key, name), pub_year = years, fill = list(v = "")) |> arrange(name, pub_year)
   rows <- summarise(w, .by = c(key, name), v = paste(v, collapse = ";"))
-  page <- publisher_pages$page[match(rows$key, publisher_pages$publisher)]
-  json_data("publishers-data", list(years = years, all = summarise(w, .by = pub_year, n = sum(total)) |> arrange(pub_year) |> pull(n), t = rows$name, i = enc(rows$key),
-    own = if_else(is.na(page), "", paste0("publishers/", page, "/")), v = rows$v))
+  if (!is.null(fixed)) rows <- arrange(rows, factor(name, fixed))
+  json_data(paste0(id, "-data"), compact(list(years = years, all = all$n[match(years, all$pub_year)], t = rows$name, i = enc(rows$key),
+    own = if (!is.null(own)) coalesce(unname(own[rows$key]), ""), repo = !is.null(repo), fixed = if (!is.null(fixed)) TRUE, v = rows$v)))
 }
 list_key <- function(mixed = TRUE) div(class = "oa-who-key", do.call(key_row, c(list(Subscription = pal[["closed"]], `Hybrid open access` = pal[["hybrid"]]), if (mixed) list(`Fully open access` = pal[["full_oa"]]))), span("Trend: articles per year, scaled per row."))
+# `search` NULL: a short table without a search
 country_list <- function(search, mixed = TRUE) div(class = "oa-list",
   div(class = "oa-list-head",
     list_key(mixed),
-    tags$input(type = "search", class = "oa-list-find oa-chg-search", `aria-label` = search, placeholder = search, autocomplete = "off", spellcheck = "false", disabled = NA)),
+    tags$input(type = "search", class = "oa-list-find oa-chg-search", `aria-label` = search, placeholder = search, autocomplete = "off", spellcheck = "false", disabled = NA, hidden = if (is.null(search)) NA)),
   div(class = "oa-jscroll", tags$table(class = "oa-jt", tags$thead(), tags$tbody(tags$tr(tags$td("Loading \u2026"))))))
 
 # ---- Agreement pages -------------------------------------------------------------
@@ -1048,7 +1051,7 @@ pages_table <- function(d) {
         institutions = col("Institutions listed", 92, n), journals = col("Journals listed", 76, n), articles = col(paste("Eligible (est.),", y1), 100, n),
         oa = col("Open access", 72, style = list(fontWeight = 600)), hybrid = col("Hybrid", 66), full = col("Fully open access", 78),
         repository = col("Repository only", 88, class = "oa-est", headerClass = "oa-est"),
-        trend = reactable::colDef(name = paste(y0, "to", y2), html = TRUE, align = "left", width = 134, class = "oa-jmini", sortable = FALSE, searchable = FALSE,
+        trend = reactable::colDef(name = "Trend", html = TRUE, align = "left", width = 134, class = "oa-jmini", sortable = FALSE, searchable = FALSE,
           cell = reactable::JS("(c) => oaTables.whoTrend(c.row.page)")))))
 }
 
