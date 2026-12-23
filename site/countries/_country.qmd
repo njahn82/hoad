@@ -150,7 +150,7 @@ tagList(
       else "University hospitals and institutes with an ID of their own are listed on their own.",
       "Eligible (est.): one of the first author's institutions and the journal were listed that year."), release,
       query("institution", back = "institutions", year = y1),
-      limit = paste("Articles without a record in Crossref are left out here. Most of them are repository copies counted as articles. NA: articles for which OpenAlex gives no institution of the first author in the country.",
+      limit = paste("NA: articles for which OpenAlex gives no institution of the first author in the country.",
         if (kb) "A few hospitals and institutes missing in the KB were added by hand."))),
 
   chapter("agreements",
@@ -161,7 +161,7 @@ tagList(
     use_data(file.path(home, "agreements"), paste("Dates from the OA Forward Registry.",
       if (is.null(agr$dates)) sprintf("No later record: the latest agreement has ended or ends in %s, and the registry lists none after it.", substr(release, 1, 4))
       else "Not known: the agreement is in the Journal Checker Tool, but not yet in the registry data of this release.",
-      sprintf("Eligible (est.): articles by first authors at participating institutions, in journals listed in the agreement, %d to %d. Articles without a record in Crossref are left out. Open access: the share of these articles that is open access. Not every eligible article is published open access under the agreement, for example because of article caps.", y0, y2)), release,
+      sprintf("Eligible (est.): articles by first authors at participating institutions, in journals listed in the agreement, %d to %d. Open access: the share of these articles that is open access. Not every eligible article is published open access under the agreement, for example because of article caps.", y0, y2)), release,
       limit = paste(if (is.null(agr$dates)) "No later record" else "A past end date", "does not mean that an agreement was not renewed. Renewals can be missing in the registry."))),
 
   chapter("metadata",

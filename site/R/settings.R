@@ -1,7 +1,7 @@
 # Settings shared by all scripts and pages. Everything runs from the project root.
 # Needs the tidyverse loaded.
 
-data_release <- "2026-11-18"  # release of najkoja/jn_analytics on Hugging Face
+data_release <- "2026-12-22"  # release of najkoja/jn_analytics on Hugging Face
 # First and last complete year: rankings, changes and the numbers at the top use y1.
 # `so_far`: a year that the release covers in part, shown in the charts per year and in
 # the year menus. When it is complete, make it y1 and set so_far <- NULL

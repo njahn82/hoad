@@ -58,7 +58,7 @@ spread_out <- function(d, gap = 0.03, steps = 600) {
 }
 
 # Names in the large map, placed by hand: Europe is too crowded for a rule.
-# Set for the release of 2026-11-18; look at them again after a data update.
+# Checked with the release of 2026-12-22; look at them again after a data update.
 map_labels <- tribble(~country_code, ~side, ~dx,
   "CN", "below", 0, "US", "below", 0, "IN", "below", 0, "CA", "below", 0, "AU", "below", 0, "KR", "below", 0, "JP", "right", 0,
   "GB", "left", 0, "FR", "left", 0, "ES", "below", 0, "IT", "below", 0.2, "DE", "far", 0, "TR", "above", 0, "IR", "below", 0,

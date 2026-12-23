@@ -9,7 +9,7 @@ How to build the site and add pages is in the [README](../README.md) of the repo
 - "Eligible (est.)": the first author's institution and the journal were listed in an agreement that year. This includes subscription articles, because article caps can leave eligible articles closed. Whether an agreement paid for an article is not known.
 - "Repository only": subscription articles with the OpenAlex status green. They have a grey column of their own and are never added to open access.
 - Countries come from the first author's institutions. An article counts once for each country, so countries do not add up. An eligible article counts for the country of the participating institution, not of the consortium: Australia also negotiates for New Zealand.
-- Tables by institution and by agreement leave out articles without a record in Crossref. Most of these are repository copies counted as articles; they would lower the share of RWTH Aachen, Jülich or Bayreuth by up to 30 points. The totals of a country still include them.
+- Crossref decides which articles count and in which year. Since the release of 2026-12-22 every article has a record in Crossref, so repository copies are no longer counted. For many Elsevier articles the year is that of the issue; `year_limit()` says so at the charts per year on pages about Elsevier.
 
 ## Institutions
 

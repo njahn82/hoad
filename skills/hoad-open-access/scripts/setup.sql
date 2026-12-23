@@ -1,4 +1,4 @@
--- Data release 2026-11-18. Last complete year: 2025. 2026 is in progress
+-- Data release 2026-12-22. Last complete year: 2025. 2026 is in progress
 -- Written by site/R/skill.mjs. {data} is the folder or address of the files
 CREATE OR REPLACE VIEW articles AS SELECT * FROM read_parquet([
   '{data}/articles-2019.parquet',

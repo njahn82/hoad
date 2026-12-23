@@ -113,7 +113,7 @@ tagList(
       paste(sprintf("%s from %s to %s", run$agreement_id, format(run$start_date, "%Y"), format(run$end_date, "%Y")), collapse = ", "))),
     div(class = "oa-narrow oa-medium", part_keys()),
     use_data(file.path(home, "open-access-by-publisher"), sprintf("An article counts as open access if its journal is fully open access, or if it is in a hybrid journal and has a Creative Commons licence in Crossref. This chart shows all articles from %s in %s journals.", from, pub), release,
-      query("year", back = "open"))),
+      query("year", back = "open"), limit = year_limit(pub))),
 
   chapter("licences",
     sprintf("Creative Commons licences by journal type, %d to %d", y0, y2),

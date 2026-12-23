@@ -73,7 +73,8 @@ These explain most wrong figures.
 
 - **Add up counts, then divide.** The mean of the shares of ten journals is not the share of the ten journals.
 - **Do not add up countries, institutions or agreements.** An article counts once for each of them. For a total, count in `articles`, e.g. `list_has_any(countries, ['Austria', 'Switzerland'])` for two countries together.
-- **For institutions and agreements add `in_crossref`.** Some repository copies are counted as articles. They would lower the share of a few German institutions by up to 30 points. The tables of the dashboard leave them out in these two cases, but not in totals for countries and publishers.
+- **`year` is the publication date in Crossref.** For many Elsevier articles this is the date of the issue, so an article that was online earlier can count one year later. Mention it when a year-on-year change at Elsevier matters for the answer.
+- **`in_crossref` is true for every article** since the release of 2026-12-22. The example queries still have the condition; it changes nothing.
 - **An article is eligible in the country of the participating institution.** For one country use `list_contains(eligible_countries, 'Germany')`, not `eligible`: a German article can be eligible through a co-affiliation in Austria.
 - **An institution in an agreement: use `article_participants`.** "Göttingen at Elsevier" counts first authors at Göttingen. "Göttingen in the DEAL agreement with Elsevier" counts the articles eligible through Göttingen, which include authors at institutes that belong to it. The two differ by a few articles; say which one it is.
 - **Eligible does not mean paid.** Nobody publishes which article an agreement paid for. Write "eligible (est.)". Subscription articles can be eligible too, for example because of article caps.

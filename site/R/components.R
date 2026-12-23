@@ -557,6 +557,7 @@ how_block <- function(release, n_pub, left_out, leave_out = NULL, extra = NULL,
   div(class = "oa-about oa-how-list",
     if (!"Publishers" %in% leave_out) div(tags$b("Publishers"), p(paste0("Publishers with a portfolio of hybrid journals: at least 5% of their articles are in hybrid journals. Fully open access journals of these publishers are included. Below 5%, and not included: ", knitr::combine_words(left_out), "."))),
     about_block(release)$children[1:3],
+    div(tags$b("Publication year"), p("From the publication date in Crossref. For many Elsevier articles this is the date of the issue, so an article that was online earlier can count one year later.")),
     if (length(so_far)) div(tags$b(year_name(so_far)), p(sprintf("Articles up to the data release of %s. The numbers at the top, the rankings and the changes use %d, the last complete year.", release, y1))),
     if (!"Licences and metadata" %in% leave_out) div(tags$b("Licences and metadata"), p("From Crossref, where publishers deposit them for their articles.", if (!"OpenAlex" %in% leave_out) " OpenAlex, which also checks publisher websites, is shown for comparison.")),
     if (!"Countries" %in% leave_out) div(tags$b("Countries"), p("By the first author's institution. An article with first-author affiliations in several countries counts once for each.")),
@@ -567,6 +568,9 @@ how_block <- function(release, n_pub, left_out, leave_out = NULL, extra = NULL,
   p(class = "oa-how-links", "More detail: ",
     a(href = paste0(site_root, "countries/"), "Countries"), " | ", a(href = paste0(site_root, "publishers/"), "Publishers"), " | ", a(href = paste0(site_root, "agreements/"), "Agreements"), " | ",
     a(href = paste0(site_root, "journals/"), "Journals"), " | ", a(href = paste0(site_root, "data/"), "Data viewer")))
+
+# Right at the charts per year on pages about Elsevier
+year_limit <- function(publisher) if (publisher == "Elsevier") "The year is often that of the issue. An article that was online in one year can count in the next."
 
 # The largest of `steps` that at least `rows` values reach, else the smallest step
 at_least <- function(n, steps, rows) c(steps[vapply(steps, \(s) sum(n >= s) >= rows, NA)], min(steps))[1]

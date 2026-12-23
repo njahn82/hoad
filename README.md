@@ -10,7 +10,7 @@ You need R, [Quarto](https://quarto.org) 1.11, the [DuckDB command line tool](ht
 
 ```bash
 Rscript -e 'pak::local_install_deps()'
-Rscript site/R/data.R      # download the data release, about 700 MB
+Rscript site/R/data.R      # download the data release, about 900 MB
 Rscript site/R/figures.R   # chart tables, site/figures/
 Rscript site/R/viewer.R    # one row per article for the data viewer, site/figures/viewer/
 Rscript site/R/pages.R     # one index.qmd per country, publisher and agreement
