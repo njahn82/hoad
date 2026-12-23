@@ -3,7 +3,6 @@ a.oa-wordmark { color: inherit; text-decoration: none; }
 .oa-byline { font-size: 13px; color: var(--oa-muted); margin: 0 0 12px; }
 .oa-q-note { display: block; margin-top: 2px; font-size: 13px; color: var(--oa-muted); }
 .oa-stub { max-width: 40em; }
-.oa-draft { font-size: 13px; color: var(--oa-muted); border-left: 2px solid var(--oa-ink); padding-left: 10px; margin: 0 0 16px; max-width: 60em; }
 /* A link to a heading leaves the same space above it as a link to its chapter */
 .oa-page .oa-chapter h2[id] { scroll-margin-top: 40px; }
 .oa-page .oa-chapter h3[id] { scroll-margin-top: 20px; }
@@ -111,17 +110,12 @@ html:has(.oa-pagenav) { scroll-padding-top: 44px; }
 /* Quarto wraps output in a box that scrolls sideways, which would stop the menu from sticking */
 .cell-output-display:has(.oa-pagenav) { overflow: visible; }
 
-/* One line below each chart: limit, source, data, query, how it is counted */
+/* One line below each chart: source, data viewer, file, methods */
 .oa-use { margin: 8px 0 18px; font-size: 13px; color: var(--oa-muted); }
-.oa-limit { margin: 0 0 2px; color: var(--oa-ink); }
 .oa-source-line { display: flex; flex-wrap: wrap; gap: 2px 16px; align-items: baseline; }
 .oa-use-links { display: inline-flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; }
 .oa-wide svg [onclick] { cursor: pointer; }
 .oa-use a { color: var(--oa-ink); text-decoration-color: #BDBDBD; text-underline-offset: 3px; }
-.oa-use summary { cursor: pointer; width: fit-content; color: var(--oa-ink); text-decoration: underline; text-decoration-color: #BDBDBD; text-underline-offset: 3px; list-style: none; }
-.oa-use summary::-webkit-details-marker { display: none; }
-.oa-use details[open] { flex-basis: 100%; }
-.oa-use details p { margin: 4px 0 0; max-width: 62em; }
 .oa-split a { color: inherit; text-underline-offset: 3px; }
 
 /* ---- Data viewer ------------------------------------------------------------- */
@@ -453,6 +447,7 @@ a.oa-own { font-weight: 600; }
 .oa-related tr.other td, .oa-related tr.other b { color: var(--oa-muted); font-weight: 400; }
 .oa-page-link { font-weight: 600; color: inherit; text-decoration: underline; text-decoration-color: #BDBDBD; text-underline-offset: 3px; }
 .oa-page-link:hover { text-decoration-color: var(--oa-ink); }
+.oa-agr-page { margin-left: 10px; font-size: 13px; white-space: nowrap; }
 .oa-period { white-space: nowrap; } .oa-period + .oa-period { margin-top: 4px; }
 .oa-jt :is(th, td).oa-jpart.first { border-left: 1px solid #E7E7E7; }
 .oa-afs { grid-template-columns: 122px 190px minmax(0, 1.35fr) minmax(0, 1fr); }

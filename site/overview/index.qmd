@@ -84,7 +84,6 @@ lang <- \(x) reactable::reactableLang(searchPlaceholder = x)
 bold <- list(fontWeight = 600)
 all_table <- function(d, what, search) oa_reactable(d |> transmute(name, total, share = oa / total, closed, via = (agr + full_agr) / oa), sort = "total", searchable = TRUE, language = lang(search),
   columns = list(name = reactable::colDef(name = what, minWidth = 220), total = rcol("Articles", 110), share = rcol("Open access", 110, p0, style = bold), closed = rcol("Subscription", 110), via = rcol("Open access, eligible (est.)", 170, p0)))
-by_year_text <- "Research articles and reviews. An article counts as open access if its journal is fully open access, or if it is in a hybrid journal and has a Creative Commons licence in Crossref. Subscription: articles in hybrid journals without such a licence. Eligible (est.): the first author's institution and the journal were listed in an agreement that year."
 ```
 
 ```{r}
@@ -99,12 +98,11 @@ tables_js
 
 # Open access in hybrid and fully open access journals, `r y0` to `r y2` {.unnumbered}
 
-[Independent analysis of publisher-provided open access, based on open research information. It covers `r n_pub` publishers with a portfolio of hybrid journals in the OA Forward Registry.]{.oa-lede}
+[Independent analysis of publisher-provided open access, based on open research information. It covers `r n_pub` publishers with a portfolio of hybrid journals in the OA Forward Registry. The figures show trends.]{.oa-lede}
 
 ```{r}
 #| label: top
 tagList(
-  div(class = "oa-draft", "Draft. The figures are provisional."),
   question_grid(
     question_card("How many articles are open access?",
       HTML(sprintf("<b>%s</b> in %d, %s in %d.", pct(a1$oa / a1$total), y1, pct(a0$oa / a0$total), y0)),
@@ -127,30 +125,29 @@ tagList(
 
 ```{r}
 #| label: chapters
-limit <- "Not every eligible article is published open access under an agreement, for example because of article caps. Agreements without an open record are missing."
 tagList(
-  page_nav(list(open = "Publication model", licences = "Licences", who = "Countries and income groups", metadata = "Open metadata", how = "How it works")),
+  page_nav(list(open = "Publication model", licences = "Licences", who = "Countries and income groups", metadata = "Open metadata", how = "Methods")),
   div(class = "oa-chapters",
   chapter("open",
     sprintf("Articles by publication model and agreement, %d to %d", y0, y2),
     HTML(sprintf('Research articles and reviews in journals of %d publishers. Bold: open access share. Eligible (est.): the first author\'s institution and the journal were listed that year.', n_pub)),
     both(c_all, h = 2.6, h_narrow = 2.6, w_narrow = 3, h_medium = 3.2, alt = sprintf("Articles per year by publication model and agreement. Open access share: %s in %d, %s in %d.", pct(a0$oa / a0$total), y0, pct(a1$oa / a1$total), y1)),
     div(class = "oa-narrow oa-medium", part_keys()),
-    use_data("open-access-by-year", by_year_text, release, viewer("year", back = "open"), limit = limit),
+    use_data("open-access-by-year", release, viewer("year", back = "open")),
     h3(class = "oa-sub", sprintf("Change in articles by publisher, up to %d", y1)),
-    p(class = "oa-intro", sprintf("Change in articles by journal type between a year you choose and %d, for all publishers and for each publisher, with its open access share in %d. Click a publisher for its numbers in the data viewer.", y1, y1), own_note("Publishers")),
+    p(class = "oa-intro", sprintf("Change in articles by journal type between a year you choose and %d, for all publishers and for each publisher. Click a publisher for its numbers in the data viewer.", y1), own_note("Publishers")),
     change_block(all, pub_years, n_pub),
-    use_data(c("open-access-by-year", "open-access-by-publisher"), by_year_text, release, viewer("publisher", year = y1, back = "open"))),
+    use_data(c("open-access-by-year", "open-access-by-publisher"), release, viewer("publisher", year = y1, back = "open"))),
 
   chapter("licences",
     sprintf("Creative Commons licences by journal type, %d to %d", y0, y2),
     "Open access articles with a Creative Commons licence in Crossref. In the columns: CC BY share. Above them: CC-licensed articles, linked to the numbers.",
     licence_block(viewer("year", "licences", back = "licences"), chart_data("licences"), figure_data("licences-by-publisher"), n_pub),
-    use_data(c("licences-by-year", "licences-by-publisher"), "Only articles with a Creative Commons licence in Crossref. Articles in fully open access journals without a recorded licence are left out here, but count as open access elsewhere on this page.", release, viewer("year", "licences", back = "licences"))),
+    use_data(c("licences-by-year", "licences-by-publisher"), release, viewer("year", "licences", back = "licences"))),
 
   chapter("who",
     sprintf("Open access by income group and by country, %d", y1),
-    tagList(sprintf("By first author. Open access in hybrid and in fully open access journals as shares of all articles; in grey, eligible under an agreement (est.). Countries with %d or more articles, listed by number of articles. Click a row for every year, a country for its numbers in the data viewer.", min_country), own_note("Countries")),
+    tagList(sprintf("Shares of all articles, by first author. Countries with %d or more articles, listed by number of articles. Click a row for every year, a country for its numbers in the data viewer.", min_country), own_note("Countries")),
     div(class = "oa-who-key", key_row(Subscription = pal[["closed"]], `Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]]), span("Mini columns: articles per year, scaled per row. Hover for the numbers.")),
     who_data(income_years, countries, all_totals = country_all),
     oa_tabs(
@@ -158,20 +155,20 @@ tagList(
       Countries = who_table(countries,
         country_all, "Country", country_href, "who-countries", "Search countries")),
     who_js,
-    use_data("open-access-by-country", paste("An article counts once for each country of its first author, so countries do not add up to the total. An eligible article counts for the country of the participating institution.", income_text), release, viewer("country", year = y1, back = "who"))),
+    use_data("open-access-by-country", release, viewer("country", year = y1, back = "who"))),
 
   chapter("metadata",
     sprintf("Open metadata in Crossref by publisher, %d", y1),
-    "What publishers deposit in Crossref for their articles: open licences, and author, funder and abstract information.",
+    "What publishers deposit in Crossref: open licences, and author, funder and abstract information.",
     h3(class = "oa-sub", "Licences in Crossref and OpenAlex"),
-    p(class = "oa-intro", "Share of articles in all journals with a Creative Commons licence in Crossref, our source, and of open access articles according to OpenAlex, which also checks publisher websites. Negative: more open access in OpenAlex than CC licences in Crossref."),
+    p(class = "oa-intro", "Share of articles with a Creative Commons licence in Crossref, and of open access articles at the publisher according to OpenAlex, which also checks publisher websites."),
     gap_block(figure_data("licences-crossref-openalex"), n_pub),
-    use_data("licences-crossref-openalex", "Research articles and reviews in hybrid and fully open journals. Crossref: with a Creative Commons licence in the Crossref record. OpenAlex: open access at the publisher (gold, hybrid or diamond).", release),
+    use_data("licences-crossref-openalex", release),
     h3(class = "oa-sub", "Metadata of open access articles"),
     p(class = "oa-intro", sprintf("Share of CC-licensed articles in %d whose Crossref record has this information. Mini columns: %d to %d, on a scale from 0 to 100%%; hover for the year.", y1, y0, y2)),
     md_table(figure_data("metadata-by-publisher")),
-    use_data("metadata-by-publisher", "An article counts if the information is there for at least one author or funder. Publishers deposit these records in Crossref.", release, viewer("publisher", "metadata", year = y1, back = "metadata"))),
-  how_block(release, n_pub, figure_data("publishers-left-out")$publisher),
+    use_data("metadata-by-publisher", release, viewer("publisher", "metadata", year = y1, back = "metadata"))),
+  how_block(release, sprintf("Research articles and reviews in journals of %d publishers with a portfolio of hybrid journals, %d to %d.", n_pub, y0, y2), c("Countries", "Income groups", "Licences and metadata"), figure_data("publishers-left-out")$publisher),
   tip_js))
 ```
 

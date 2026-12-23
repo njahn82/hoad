@@ -123,4 +123,4 @@ country_map <- function(d, query = viewer("country", year = y1, back = "who"), l
       tip_row("All articles", comma(total), class = "total"))) |> map_chart(labels)
 }
 # `what`: "articles in journals of Wiley" on a publisher page
-map_note <- function(n, min_country, what = "articles") sprintf("Area: number of %s in %d, by first author. %d countries with %d or more articles. Neighbouring pies are moved apart, so positions are approximate.", what, y1, n, min_country)
+map_note <- function(n, min_country, what = "articles") sprintf("Area: number of %s in %d, by first author. %d countries with %d or more articles.", what, y1, n, min_country)

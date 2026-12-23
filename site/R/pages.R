@@ -40,4 +40,4 @@ write_pages <- function(folder, id, title, variable, template) {
 }
 write_pages("countries", country_pages$country_code, country_name(country_pages$country_code), "home", "country")
 write_pages("publishers", publisher_pages$page, publisher_pages$publisher, "page", "publisher")
-write_pages("agreements", agreement_pages$page, with(agreement_pages, paste(consortium, "and", publisher)), "page", "agreement")
+write_pages("agreements", agreement_pages$page, with(agreement_pages, sprintf("%s agreements in %s%s", publisher, if_else(is.na(region) & country_code %in% c("US", "GB", "NL"), "the ", ""), coalesce(region, country_name(country_code)))), "page", "agreement")

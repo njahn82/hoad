@@ -50,7 +50,6 @@ tables_js
 ```{r}
 #| label: chart
 tagList(
-  div(class = "oa-draft", "Draft. The figures are provisional."),
   both(c_pub, h = 3.5, h_narrow = 4.4, w_narrow = 3.6, h_medium = 4.6, alt = sprintf("Articles of the 15 largest publishers by hybrid open access, fully open access and subscription, %d. The numbers are in the table below.", y1)),
   key_row(`Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]], Subscription = pal[["closed"]]),
   p(class = "oa-fig-note", sprintf("The 15 publishers with most articles in %d. Bold: open access share.", y1)))
@@ -64,14 +63,13 @@ tagList(
   div(class = "oa-chapters",
   chapter("who",
     sprintf("Open access by publisher, %d", y1),
-    tagList(sprintf("Open access in hybrid and in fully open access journals as shares of all articles; in grey, eligible under an agreement (est.). %d publishers, listed by number of articles. Click a row for every year, a publisher for its numbers in the data viewer.", n_pub), own_note("Publishers")),
+    tagList(sprintf("Shares of all articles. %d publishers, listed by number of articles. Click a row for every year, a publisher for its numbers in the data viewer.", n_pub), own_note("Publishers")),
     div(class = "oa-who-key", key_row(Subscription = pal[["closed"]], `Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]]), span("Mini columns: articles per year, scaled per row.")),
     who_data(publisher_years, all_totals = publisher_all),
     who_table(publisher_years, publisher_all, "Publisher", publisher_href, "who-publishers", "Search publishers"),
     who_js,
-    use_data("open-access-by-publisher", "Research articles and reviews in journals of the publisher. Eligible (est.): the first author's institution and the journal were listed in an agreement that year.", release, viewer("publisher", year = y1, back = "who", at = "publishers/"),
-      limit = "Not every eligible article is published open access under an agreement, for example because of article caps. Agreements without an open record are missing.")),
-  how_block(release, n_pub, figure_data("publishers-left-out")$publisher, leave_out = c("Income groups", "OpenAlex", "Countries")),
+    use_data("open-access-by-publisher", release, viewer("publisher", year = y1, back = "who", at = "publishers/"))),
+  how_block(release, sprintf("Research articles and reviews in journals of %d publishers with a portfolio of hybrid journals, %d to %d.", n_pub, y0, y2), left_out = figure_data("publishers-left-out")$publisher),
   tip_js))
 ```
 

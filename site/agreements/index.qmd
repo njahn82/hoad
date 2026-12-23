@@ -29,9 +29,7 @@ n_pub <- nrow(chart_data("publishers"))
 # The publishers of one consortium side by side, by institution
 side <- filter(d, consortium == "DEAL")
 across <- lapply(seq_len(nrow(side)), \(i) list(page = side$page[i], name = side$publisher[i]))
-only_side <- nrow(side) == nrow(d)
 n_inst <- side$page |> lapply(\(p) filter(agreement_data(p, "open-access-by-institution"), pub_year == y1)$ror) |> unlist() |> n_distinct()
-listed <- "first author at an institution on the agreement's list, journal on its list"
 ```
 
 ```{r}
@@ -44,20 +42,18 @@ tables_js
 
 ::: {.oa-overview}
 
-# Open access in agreements by publisher, `r y1` {.unnumbered}
+# Open access in agreements by publisher and country, `r y1` {.unnumbered}
 
-[Pages so far: `r if (only_side) paste("the DEAL agreements in Germany with", knitr::combine_words(d$publisher, oxford_comma = FALSE)) else sprintf("agreements of %d consortia in %d countries", n_distinct(d$consortium), n_distinct(d$country_code))`. Independent analysis of publisher-provided open access, based on open research information.]{.oa-lede}
+[Agreements with `r knitr::combine_words(unique(d$publisher), oxford_comma = FALSE)` in `r n_distinct(d$country_code)` countries. Independent analysis of publisher-provided open access, based on open research information.]{.oa-lede}
 
 ```{r}
 #| label: publishers
 tagList(
-  div(class = "oa-draft", "Draft. The figures are provisional."),
   div(id = "publishers",
-    p(class = "oa-intro", "An agreement and the one that continues it share a page. Click a publisher for its page."),
+    p(class = "oa-intro", HTML(sprintf('Consecutive agreements share a row. Click a publisher for the page of the agreement, an ID for its entry in the OA Forward Registry. The <a href="%scountries/">country pages</a> list all other agreements.', site_root))),
     list_key(),
     pages_table(d),
-    use_data(NULL, sprintf("Eligible (est.): %s. An article on the lists of two agreements counts in both, so the rows do not add up. Institutions and journals listed: latest agreement. Lists differ in how they name institutes and hospitals, so a shorter list does not mean that fewer institutions take part.", listed), release,
-      limit = HTML(sprintf("Other agreements are listed on the country pages: %s.", knitr::combine_words(sprintf('<a href="%s#agreements">%s</a>', country_href(unique(d$country_code)), country_name(unique(d$country_code))), oxford_comma = FALSE))))))
+    use_data(NULL, release)))
 ```
 
 :::
@@ -68,15 +64,11 @@ tagList(
   lists_data("DE", folder = "agreements", agreement = TRUE, across = across),
   div(class = "oa-chapters",
   chapter("institutions",
-    sprintf("Open access by institution%s, %d", if (only_side) "" else " in the DEAL agreements", y1),
-    sprintf("All %s institutions with articles eligible under %s agreements, listed by number of articles. On the right: open access by publisher. Click a row for the publishers side by side.", comma(n_inst), if (only_side) "these" else "the DEAL"),
+    sprintf("Open access by institution in Germany, %d", y1),
+    sprintf("All %s institutions with articles eligible under the agreements with Elsevier, Springer Nature and Wiley, listed by number of articles. On the right: open access by publisher. Click a row for the publishers side by side.", comma(n_inst)),
     country_list("Search institutions"),
-    use_data(setNames(file.path("agreements", side$page, "open-access-by-institution"), side$publisher), sprintf("Eligible (est.): %s. An article on the lists of two agreements counts twice. An article with several listed institutions counts once for each. A university counts with its hospital, Max Planck and Fraunhofer with their institutes, as coded by the Kompetenznetzwerk Bibliometrie (KB). Mini columns: the years of all agreements together.", listed), release,
-      limit = "Institutions the KB does not have keep their name in OpenAlex.")),
-  how_block(release, n_pub, character(), leave_out = c("Publishers", "Income groups", "OpenAlex", "Countries", "Licences and metadata"),
-    intro = sprintf("Research articles and reviews, %d to %d.", y0, y2),
-    extra = tagList(
-      div(tags$b("Related agreements"), p("Consecutive agreements of the same consortium and publisher share a page, so the years run through. Agreements of the same consortium with other publishers stand side by side here. Agreements for other journals or by single institutions are named on the page of the publisher, but not added.")))),
+    use_data(setNames(file.path("agreements", side$page, "open-access-by-institution"), side$publisher), release)),
+  how_block(release, sprintf("Research articles and reviews eligible under the agreements (est.), %d to %d.", y0, y2), c("Institutions", "Agreements"), kb = TRUE),
   tip_js))
 ```
 

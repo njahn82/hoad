@@ -4,12 +4,12 @@ How to build the site and add pages is in the [README](../README.md) of the repo
 
 ## What counts
 
-- Articles are research articles and reviews in journals of publishers whose articles are at least 5% hybrid (`hybrid_min` in `R/settings.R`). "How it works" on the overview names those left out.
+- Articles are research articles and reviews in journals of publishers whose articles are at least 5% hybrid (`hybrid_min` in `R/settings.R`). "Methods" on the overview names those left out.
 - An article is open access if its journal is fully open access, or if it is in a hybrid journal and has a Creative Commons licence in Crossref. All other articles in hybrid journals are subscription.
 - "Eligible (est.)": the first author's institution and the journal were listed in an agreement that year. This includes subscription articles, because article caps can leave eligible articles closed. Whether an agreement paid for an article is not known.
 - "Repository only": subscription articles with the OpenAlex status green. They have a grey column of their own and are never added to open access.
 - Countries come from the first author's institutions. An article counts once for each country, so countries do not add up. An eligible article counts for the country of the participating institution, not of the consortium: Australia also negotiates for New Zealand.
-- Crossref decides which articles count and in which year. Since the release of 2026-12-22 every article has a record in Crossref, so repository copies are no longer counted. For many Elsevier articles the year is that of the issue; `year_limit()` says so at the charts per year on pages about Elsevier.
+- Crossref decides which articles count and in which year. Since the release of 2026-12-22 every article has a record in Crossref, so repository copies are no longer counted. For many Elsevier articles the year is that of the issue.
 
 ## Institutions
 
@@ -22,6 +22,7 @@ In other countries and on the publisher pages, there is one row per ROR ID. Name
 - Consecutive agreements of one consortium and publisher share a page. Each year belongs to one of them; if they change during a year, to the one with more days in it.
 - Other agreements in the country with the same publisher are named on the page in grey, but not added.
 - The Agreements page lists all agreements with a page and puts the publishers of DEAL side by side by institution.
+- Agreement pages exist for the consortia chosen by hand, with Elsevier, Springer Nature and Wiley, if an agreement with lists runs in the last complete year. The page of the California Digital Library shows all articles from the United States in its first charts; only the eligible ones are from the University of California.
 - Where the release has only the year from the agreement ID, the tables say "not known" instead of an end date.
 
 ## OpenAPC
@@ -30,9 +31,11 @@ In other countries and on the publisher pages, there is one row per ROR ID. Name
 
 ## Pages
 
-- Country, publisher and agreement pages have the same order: small charts, publication model, licences, countries or publishers, journals, institutions, agreements, open metadata, how it works. Change them together.
+- Country, publisher and agreement pages have the same order: small charts, publication model, licences, countries or publishers, journals, institutions, agreements, open metadata, methods. Change them together.
 - No chart compares the open access shares of countries, publishers or institutions; tables list them by number of articles. The exception is open metadata: the small chart at the top has one dot per publisher, because comparing publishers matters there.
 - Titles say what is measured, by what and for which years. They contain no results.
+- Caveats stand once per page, in "Methods" at the end (`how_block()`). It says that the figures show trends and that exact numbers need care. No notes on gaps under charts or tables.
+- Titles of agreement pages name publisher and country, not the consortium: these are not pages of a consortium. Its name stands in the text and the tables. An agreement ID links to its entry in the OA Forward Registry.
 - Blue is hybrid, ochre is fully open access, grey is subscription; the darker shade is eligible under an agreement (est.). Licences are terracotta, metadata in Crossref is teal.
 - A name in bold has a page of its own. Every other link leads to the data viewer.
 - Tables have pages of ten rows.

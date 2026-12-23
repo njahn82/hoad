@@ -163,7 +163,6 @@ tagList(
   page_nav(list(query = "Query", columns = "Columns", tables = "Tables", rules = "Counting rules", elsewhere = "Other tools")),
   div(class = "oa-chapters",
   chapter("columns", "Columns of the table articles", sprintf("Research articles and reviews of %d publishers with a portfolio of hybrid journals, %d to %s.", length(pubs), y0, year_name(y2)),
-    div(class = "oa-draft", "Draft for design review. The figures are provisional."),
     simple_table(c("Column", "Contents"), Map(\(name, text) tags$tr(tags$td(tags$code(name)), tags$td(text)), names(columns), columns) |> unname()),
     h3("Views and small tables"),
     simple_table(c("Name", "Contents"), Map(\(name, text) tags$tr(tags$td(tags$code(name)), tags$td(text)), names(views), views) |> unname())),

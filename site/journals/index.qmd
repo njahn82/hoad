@@ -46,10 +46,8 @@ tables_js
 ```{r}
 #| label: table
 tagList(
-  div(class = "oa-draft", "Draft. The figures are provisional."),
   journal_block(packed$pubs),
-  use_data("open-access-by-journal.parquet", "Research articles and reviews. All shares are shares of the journal's articles in the chosen year. An article counts as open access if its journal is fully open access, or if it is in a hybrid journal and has a Creative Commons licence in Crossref. Repository only: subscription articles whose only free copy is in a repository, according to OpenAlex. They are not part of open access. Eligible under this agreement (est.): by first authors at participating institutions; an article can be in several agreements.",
-    release, viewer("journal", year = y1, back = "journals", at = "journals/"), limit = "Not every eligible article is published open access under an agreement, for example because of article caps. Agreements without an open record are missing."))
+  use_data("open-access-by-journal.parquet", release, viewer("journal", year = y1, back = "journals", at = "journals/")))
 ```
 
 :::
@@ -58,10 +56,7 @@ tagList(
 #| label: how
 tagList(
   div(class = "oa-chapters",
-    how_block(release, n_pub, figure_data("publishers-left-out")$publisher, leave_out = c("Income groups", "OpenAlex", "Countries"),
-      extra = tagList(
-        div(tags$b("Repository only"), p("Subscription articles whose only free copy is in a repository, according to OpenAlex. They are shown in a column of their own and stay in subscription. A falling share does not mean that fewer articles are archived: when more articles are open access at the publisher, fewer can be repository only, and recent articles can still be under embargo.")),
-        div(tags$b("Free to read"), p("Articles that a publisher makes free to read without a Creative Commons licence count as subscription."))))),
+    how_block(release, sprintf("Research articles and reviews in journals of %d publishers with a portfolio of hybrid journals, %d to %d.", n_pub, y0, y2), left_out = figure_data("publishers-left-out")$publisher)),
   tip_js)
 ```
 

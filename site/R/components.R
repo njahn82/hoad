@@ -213,8 +213,13 @@ split_chart <- function(by_year, start = NULL, end = NULL, start_label = "agreem
       at <- \(d) as.integer(format(d, "%Y")) + (as.integer(format(d, "%j")) - 1) / 365 - 0.5
       y <- top + span * by_size(size, 0.21, 0.23, 0.02)  # room for the name above the shares
       # a white gap between two agreements in a row; to the edge if one runs on
-      run <- tibble(from = at(start) + 0.02, to = pmin(at(end) - 0.02, z + 0.42),
-                    label = sprintf("%s\n%s to %s", start_label, format(start, "%Y"), format(end, "%Y")))
+      # in a short term the ID takes both lines: "wiley2025", "justice"; on a phone only
+      # "wiley", "2025" for a single year, as the page is about one consortium
+      two_lines <- str_replace(start_label, "(\\d{4})(?=.)", "\\1\n")
+      run <- tibble(from = pmax(at(start), a - 0.5) + 0.02, to = pmin(at(end) - 0.02, z + 0.42),
+                    label = case_when(to - from < 1.6 & size == "narrow" ~ str_replace(start_label, "(\\d{4}).*$", "\n\\1"),
+                                      to - from < 1.6 | (size == "narrow" & to - from < 2.1 & nchar(start_label) > 10) ~ two_lines,
+                                      .default = sprintf("%s\n%s to %s", start_label, format(start, "%Y"), format(end, "%Y")))) |> filter(to > from)
       p <- p + geom_rect(data = run, aes(xmin = from, xmax = to), ymin = -low - span * 0.02, ymax = y, fill = "#F3F3F3")
       if (size != "small") p <- p + geom_text(data = run, aes(x = from + 0.07, label = label), y = y - span * 0.018, hjust = 0, vjust = 1, lineheight = 1, size = fs, colour = ink, family = plot_font)
     }
@@ -524,53 +529,46 @@ licence_block <- function(query, all, pubs = NULL, n_pub = 1, by = "publisher") 
     tags$script(src = paste0(site_root, "assets/licences.js"), defer = NA))
 }
 
-# One line below each chart, the same everywhere: source, release, counting,
-# then the data, the query and how it is counted (style guide p. 9 and 10).
-# `query`: the same numbers in the data viewer, from viewer()
-# `limit`: what the data cannot show, right at the chart
+# One line below each chart, the same everywhere: source, release, then the numbers in the
+# data viewer (`query`, from viewer()) and as a file. What counts and what the data cannot
+# show stands once per page, in how_block()
 source_text <- function(release, more = NULL) sprintf("Source: OA Forward Registry, Journal Checker Tool, Crossref, OpenAlex%s. Release %s. First authors.", if (is.null(more)) "" else paste0(", ", more), release)
-use_data <- function(file, text, release, query = NULL, dir = paste0(site_root, "figures"), limit = NULL, more = NULL) div(class = "oa-use",
-  if (!is.null(limit)) p(class = "oa-limit", limit),
+use_data <- function(file, release, query = NULL, dir = paste0(site_root, "figures"), more = NULL) div(class = "oa-use",
   div(class = "oa-source-line", span(class = "oa-use-rel", source_text(release, more)), " ",
     span(class = "oa-use-links",
       # "Data viewer" opens the numbers there, as in the top menu; "CSV" downloads the file
       if (!is.null(query)) a(class = "oa-open-query", href = viewer_url(query), "Data viewer"),
       lapply(file, \(f) if (endsWith(f, ".parquet")) a(href = paste0(dir, "/", f), download = NA, title = paste("Download", f), "Parquet, all years") else a(href = sprintf("%s/%s.csv", dir, f), download = NA, title = paste0("Download ", f, ".csv"), if (length(file) > 1) paste("CSV", names(file)[file == f] %||% sub("^.*-by-", "by ", f)) else "CSV")),
-      tags$details(tags$summary("How it is counted"), p(text, " ", if (!is.null(file)) a(href = paste0(site_root, "figures/README.md"), "All columns"))))))
+      a(href = "#how", "Methods"))))
 
-about_block <- function(release = "2026-11-18") div(class = "oa-about",
-  div(tags$b("Open access"), p("Publisher-provided open access: all articles in fully open access journals, and articles in hybrid journals with a Creative Commons licence in Crossref. Repository copies are not counted.")),
-  div(tags$b("Subscription"), p("Articles in hybrid journals without a Creative Commons licence in Crossref. Some may be available in a repository.")),
-  div(tags$b("Eligible under an agreement (est.)"), p("Our estimate: the first author's institution and the journal were both listed in an agreement that year. Not every eligible article is published open access under the agreement, for example because of article caps, the article type or the corresponding author. We do not know whether the agreement paid for an article. In fully open access journals, an agreement can mean a discount instead of full payment. Some agreements have no open record, so some eligible articles are missing.")),
-  div(tags$b("Sources"), p(sprintf("OA Forward Registry, Journal Checker Tool, Crossref, OpenAlex. Data release %s, CC0. An independent analysis of open data, not prepared by publishers or consortia.", release))))
-
-# End of the overview: how the page works, without a chapter number. The
-# definitions of about_block(), then how to use the figures, what is left out
-# and the other pages.
-# `leave_out`: entries a page does not need; `extra`: its own, after the countries
-# `intro`: another first line
-how_block <- function(release, n_pub, left_out, leave_out = NULL, extra = NULL,
-                      intro = sprintf("Research articles and reviews in journals of %d publishers with a portfolio of hybrid journals, %d to %d.", n_pub, y0, y2)) tags$section(id = "how", class = "oa-chapter oa-how",
-  h2("How it works"),
-  p(class = "oa-intro", intro),
-  # one list: the definitions of about_block(), then how to read the page, sources last
-  div(class = "oa-about oa-how-list",
-    if (!"Publishers" %in% leave_out) div(tags$b("Publishers"), p(paste0("Publishers with a portfolio of hybrid journals: at least 5% of their articles are in hybrid journals. Fully open access journals of these publishers are included. Below 5%, and not included: ", knitr::combine_words(left_out), "."))),
-    about_block(release)$children[1:3],
-    div(tags$b("Publication year"), p("From the publication date in Crossref. For many Elsevier articles this is the date of the issue, so an article that was online earlier can count one year later.")),
-    if (length(so_far)) div(tags$b(year_name(so_far)), p(sprintf("Articles up to the data release of %s. The numbers at the top, the rankings and the changes use %d, the last complete year.", release, y1))),
-    if (!"Licences and metadata" %in% leave_out) div(tags$b("Licences and metadata"), p("From Crossref, where publishers deposit them for their articles.", if (!"OpenAlex" %in% leave_out) " OpenAlex, which also checks publisher websites, is shown for comparison.")),
-    if (!"Countries" %in% leave_out) div(tags$b("Countries"), p("By the first author's institution. An article with first-author affiliations in several countries counts once for each.")),
-    extra,
-    if (!"Income groups" %in% leave_out) div(tags$b("Income groups"), p("As used by Elsevier, based on the World Bank classification. Elsevier splits upper-middle-income countries into three groups, 1 to 3. China has no group and is shown on its own.")),
-    div(tags$b("Behind each figure"), p("The data viewer counts its numbers from one table with one row per article and shows the query. A number there leads to its articles. CSV downloads the numbers. How it is counted explains the figure and links to all columns.")),
-    about_block(release)$children[[4]]),
-  p(class = "oa-how-links", "More detail: ",
-    a(href = paste0(site_root, "countries/"), "Countries"), " | ", a(href = paste0(site_root, "publishers/"), "Publishers"), " | ", a(href = paste0(site_root, "agreements/"), "Agreements"), " | ",
-    a(href = paste0(site_root, "journals/"), "Journals"), " | ", a(href = paste0(site_root, "data/"), "Data viewer")))
-
-# Right at the charts per year on pages about Elsevier
-year_limit <- function(publisher) if (publisher == "Elsevier") "The year is often that of the issue. An article that was online in one year can count in the next."
+# The methods note, last chapter of every page and the only place for caveats.
+# `articles`: which articles the page covers; `has`: the entries it needs;
+# `left_out`: publishers below hybrid_min; `kb`: institutions as coded by the KB;
+# `countries`: added to that entry; `extra`: entries of its own
+how_block <- function(release, articles, has = NULL, left_out = NULL, kb = FALSE, countries = NULL, extra = NULL) {
+  entry <- \(title, ...) div(tags$b(title), p(...))
+  tags$section(id = "how", class = "oa-chapter oa-how",
+    h2("Methods"),
+    p(class = "oa-intro", "Independent analysis based on open research information. The figures show trends. Treat exact numbers with care."),
+    div(class = "oa-about oa-how-list",
+      entry("Articles", articles, if (length(left_out)) sprintf(" These publishers have at least 5%% hybrid articles. Below that, and not included: %s.", knitr::combine_words(left_out))),
+      entry("Open access", "All articles in fully open access journals, and articles in hybrid journals with a Creative Commons licence in Crossref."),
+      entry("Subscription", "All other articles in hybrid journals. Repository only: with a free copy in a repository, according to OpenAlex."),
+      entry("Eligible (est.)", "The first author's institution and the journal were listed in an agreement that year. Whether the agreement paid for the article is not known."),
+      entry("Year", "Publication date in Crossref.", if (length(so_far)) sprintf(" %d covers articles up to the release of %s. Rankings and changes use %d.", so_far, release, y1)),
+      if ("Countries" %in% has) entry("Countries", "By the first author's institution, from OpenAlex. An article counts once for each country.", countries),
+      if ("Income groups" %in% has) entry("Income groups", "As used by Elsevier, based on the World Bank classification. China is shown on its own."),
+      if ("Institutions" %in% has) entry("Institutions", "By first author, from OpenAlex. An article counts once for each institution. NA: no institution in OpenAlex.",
+        if (kb) " German institutions and sectors follow the Kompetenznetzwerk Bibliometrie (KB): universities count with their hospital, Max Planck and Fraunhofer with their institutes."),
+      if ("Agreements" %in% has) entry("Agreements", "Dates from the OA Forward Registry, lists of institutions and journals from the Journal Checker Tool."),
+      if ("Licences and metadata" %in% has) entry("Licences and metadata", "As publishers deposit them in Crossref. An article counts if the information is there for at least one author or funder."),
+      extra,
+      entry("Data", sprintf("Release %s, CC0. The data viewer counts from one table with one row per article, shows the query and lists the articles behind a number. ", release),
+        a(href = paste0(site_root, "figures/README.md"), "All columns"))),
+    p(class = "oa-how-links", "More detail: ",
+      a(href = paste0(site_root, "countries/"), "Countries"), " | ", a(href = paste0(site_root, "publishers/"), "Publishers"), " | ", a(href = paste0(site_root, "agreements/"), "Agreements"), " | ",
+      a(href = paste0(site_root, "journals/"), "Journals"), " | ", a(href = paste0(site_root, "data/"), "Data viewer")))
+}
 
 # The largest of `steps` that at least `rows` values reach, else the smallest step
 at_least <- function(n, steps, rows) c(steps[vapply(steps, \(s) sum(n >= s) >= rows, NA)], min(steps))[1]
@@ -580,7 +578,7 @@ at_least <- function(n, steps, rows) c(steps[vapply(steps, \(s) sum(n >= s) >= r
 short_country <- function(cc) recode(country_name(cc), `United Kingdom` = "UK", `United States` = "USA", `South Korea` = "Korea", `Hong Kong SAR China` = "Hong Kong")
 
 # "in the United States", but "in Germany"
-the_country <- function(cc) paste0(if_else(cc %in% c("US", "GB", "NL", "AE", "CZ", "PH"), "the ", ""), country_name(cc))
+the_country <- function(cc) paste0(if_else(cc %in% c("US", "GB", "NL", "AE", "PH"), "the ", ""), country_name(cc))
 # Where a country leads: to its page if it has one, else to the data viewer
 country_href <- function(cc) if_else(cc %in% country_pages$country_code, paste0(site_root, "countries/", cc, "/"), viewer_url(paste0(viewer("year"), "&country=", cc)))
 
@@ -655,7 +653,6 @@ by_income <- function(d) d |>
   left_join(read_tsv("site/R/wb_data.tsv", na = "", show_col_types = FALSE) |> transmute(country_code = iso2c, income = trimws(income_group_els)), by = "country_code") |>
   mutate(name = case_when(country_code == "CN" ~ "China", is.na(income) | income == "" ~ "Not classified", TRUE ~ income), key = name) |>
   summarise(.by = c(pub_year, key, name), across(c(total, closed, open, full_oa, oa, agr, full_agr, covered), sum))
-income_text <- "Income groups as used by Elsevier, based on the World Bank classification; China is shown on its own."
 
 # The way to the data viewer and back keeps the tab and the search. On a publisher
 # page, the chapter is "countries" and the links name it already
@@ -840,6 +837,13 @@ agreement_rows <- function(d, until, by = "publisher") with_dates(d) |> filter(e
   arrange(desc(end), !is.na(articles), articles)
 # On a publisher page (`by` = "country") one row per country and consortium. "No later
 # record" stands only where a registry-<CC>.csv says so, not on publisher pages
+# An agreement ID leads to its entry in the OA Forward Registry (formerly ESAC). `known`:
+# FALSE if the registry data of the release do not have it
+registry_url <- "https://oaforward.org/community-resources/agreement-registry/"
+registry_link <- function(id, known = TRUE) if (known) a(href = paste0(registry_url, id, "/"), title = "Entry in the OA Forward Registry", id) else id
+# "Wiley agreements in Japan": publisher and country, as the page is not about the consortium
+# `region`: from agreement-pages.csv, where an agreement covers only a part of the country
+agreement_title <- function(publisher, country_code, n, region = NA) sprintf("%s agreement%s in %s", publisher, if_else(n > 1, "s", ""), coalesce(region, the_country(country_code)))
 # The page that has one of these agreements, if any
 agreement_page <- function(ids) agreement_pages$page[map_lgl(str_split(agreement_pages$agreements, fixed("|")), \(x) any(x %in% ids))]
 agreement_table <- function(d, until, by = "publisher") {
@@ -849,9 +853,9 @@ agreement_table <- function(d, until, by = "publisher") {
   if (!checked) rows$later <- NULL
   recs <- d |> mutate(key = paste(.data[[by]], consortium, sep = " | ")) |> filter(key %in% rows$key) |> arrange(desc(end_date), desc(start_date)) |>
     mutate(year = pmax(as.integer(format(start_date, "%Y")), pmin(as.integer(format(end_date, "%Y")), y1)))
-  data <- json_data("agr-data", list(root = site_root, years = c(y0, y2), keys = lapply(split(recs, recs$key), \(r) unname(Map(
-    \(id, s, e, lists, i, a, o, y) list(id = id, s = s, e = e, lists = lists, i = i, a = a, o = o, y = y),
-    r$agreement_id, if_else(r$dates, month_year(r$start_date), format(r$start_date, "%Y")), if_else(r$dates, month_year(r$end_date), "not known"), r$lists, coalesce(r$institutions, 0), coalesce(r$articles, 0), coalesce(r$open_access, 0), r$year)))))
+  data <- json_data("agr-data", list(root = site_root, registry = registry_url, years = c(y0, y2), keys = lapply(split(recs, recs$key), \(r) unname(Map(
+    \(id, known, s, e, lists, i, a, o, y) list(id = id, known = known, s = s, e = e, lists = lists, i = i, a = a, o = o, y = y),
+    r$agreement_id, r$dates, if_else(r$dates, month_year(r$start_date), format(r$start_date, "%Y")), if_else(r$dates, month_year(r$end_date), "not known"), r$lists, coalesce(r$institutions, 0), coalesce(r$articles, 0), coalesce(r$open_access, 0), r$year)))))
   when <- reactable::JS("(c) => oaTables.month(c.value)")
   col <- \(title, w, ...) reactable::colDef(name = title, align = "right", width = w, searchable = FALSE, ...)  # not `name`: `na` would match it
   tagList(data, oa_reactable(rows, sort = "end", searchable = TRUE, elementId = "agr-table",
@@ -863,7 +867,7 @@ agreement_table <- function(d, until, by = "publisher") {
       first = reactable::colDef(name = str_to_title(by), minWidth = if (by == "country") 130 else 190),
       consortium = reactable::colDef(name = "Consortium or institution", minWidth = 210, cell = \(value, i) {
         page <- agreement_page(d$agreement_id[paste(d[[by]], d$consortium, sep = " | ") == rows$key[i]])
-        if (length(page)) name_link(paste0(site_root, "agreements/", page, "/"), value) else short_list(value)
+        tagList(short_list(value), if (length(page)) a(class = "oa-who-link oa-own oa-agr-page", href = paste0(site_root, "agreements/", page, "/"), "Agreement page"))
       }),
       start = col("Starts", 92, cell = when), end = col("Ends", 92, cell = when, style = list(fontWeight = 600)),
       later = if (checked) reactable::colDef(name = "", width = 128, searchable = FALSE, sortable = FALSE, class = "oa-later"),
@@ -920,30 +924,42 @@ related_table <- function(d, what) {
       col(sprintf("Eligible (est.), %d to %d", y0, y2), class = "num"), col("Open access", class = "num"))),
     tags$tbody(lapply(seq_len(nrow(d)), \(i) { r <- d[i, ]
       tags$tr(class = if (r$relation == "other") "other",
-        tags$td(tags$b(r$agreement_id), span(class = "oa-also", what[[r$agreement_id]])), tags$td(r$consortium),
+        tags$td(tags$b(registry_link(r$agreement_id)), span(class = "oa-also", what[[r$agreement_id]])), tags$td(r$consortium),
         tags$td(class = "num", month_year(r$start_date)), tags$td(class = "num", month_year(r$end_date)),
         num(r$institutions), num(r$journals), num(r$articles), num(r$open_access / r$articles, \(x) tags$b(pct(x))))
     }))))
 }
 
-# Agreements with a page, one row per publisher. `d`: agreement_pages with the columns
-# run (agreements.csv of the page) and by_year (its articles-by-year)
+# Agreements with a page, one row per consortium and publisher. `d`: agreement_pages with
+# the columns run (agreements.csv of the page) and by_year (its articles-by-year)
 pages_table <- function(d) {
-  col <- \(x, ...) tags$th(scope = "col", x, ...); num <- \(...) tags$td(class = "num", ...)
-  div(class = "oa-jscroll", tags$table(class = "oa-jt oa-related",
-    tags$thead(tags$tr(col("Publisher"), col("Agreements"), col("Institutions listed", class = "num"), col("Journals listed", class = "num"), col(paste("Eligible (est.),", y1), class = "num"),
-      col("Open access", class = "num"), col("Hybrid", class = "num"), col("Fully open access", class = "num"), col("Repository only", class = "num oa-est"), col(sprintf("%d to %d", y0, y2), class = "oa-jmini"))),
-    tags$tbody(lapply(seq_len(nrow(d)), \(i) {
-      run <- filter(d$run[[i]], relation != "other"); now <- filter(run, relation == "current"); page <- d$page[i]
-      all <- d$by_year[[i]] |> complete(pub_year = years, fill = list(articles = 0, hybrid_closed_agreement = 0, hybrid_open_agreement = 0, fully_open_agreement = 0)) |> arrange(pub_year)
-      last <- filter(all, pub_year == y1)
-      tags$tr(
-        tags$td(a(class = "oa-page-link oa-own", href = paste0(site_root, "agreements/", page, "/"), title = "This agreement has its own page", d$publisher[i]), span(class = "oa-also", d$consortium[i])),
-        tags$td(lapply(seq_len(nrow(run)), \(k) div(class = "oa-period", run$agreement_id[k], span(class = "oa-also", paste(month_year(run$start_date[k]), "to", month_year(run$end_date[k])))))),
-        num(comma(now$institutions)), num(comma(now$journals)), num(comma(last$articles)), num(tags$b(pct(last$share_open))),
-        num(pct(last$hybrid_open_agreement / last$articles)), num(pct(last$fully_open_agreement / last$articles)), tags$td(class = "num oa-est", pct(last$repository_only / last$articles)),
-        tags$td(class = "oa-jmini", `data-name` = d$publisher[i], `data-trend` = jsonlite::toJSON(unname(as.matrix(select(all, articles, hybrid_closed_agreement, hybrid_open_agreement, fully_open_agreement))))))
-    }))))
+  zero <- list(articles = 0, hybrid_closed_agreement = 0, hybrid_open_agreement = 0, fully_open_agreement = 0, repository_only = 0)
+  all <- lapply(d$by_year, \(x) x |> complete(pub_year = years, fill = zero) |> arrange(pub_year))
+  last <- bind_rows(all) |> filter(pub_year == y1)
+  now <- d$run |> map(\(r) filter(r, relation == "current")) |> bind_rows()
+  term <- \(r) div(class = "oa-period", registry_link(r$agreement_id), span(class = "oa-also", paste(month_year(r$start_date), "to", month_year(r$end_date))))
+  rows <- transmute(d, page, publisher, country = if_else(is.na(region), country_name(country_code), paste0(region, ", ", country_name(country_code))), consortium, agreements = map_chr(run, \(r) paste(r$agreement_id[r$relation != "other"], collapse = " ")),
+    institutions = now$institutions, journals = now$journals, articles = last$articles, oa = last$share_open, hybrid = last$hybrid_open_agreement / articles,
+    full = last$fully_open_agreement / articles, repository = last$repository_only / articles, trend = 0)  # trend: drawn by tables.js
+  n <- reactable::colFormat(separators = TRUE, locales = "en-US"); p <- reactable::colFormat(percent = TRUE, digits = 0, locales = "en-US")
+  col <- \(title, w, format = p, ...) reactable::colDef(name = title, align = "right", width = w, searchable = FALSE, format = format, ...)
+  tagList(
+    json_data("who-data", list(years = years, col = as.list(type_col), lab = list(closed = "Subscription", open = "Hybrid open access", full_oa = "Fully open access"),
+      keys = setNames(Map(\(x, name) list(name = name, v = unname(as.matrix(select(x, articles, hybrid_closed_agreement, hybrid_open_agreement, fully_open_agreement)))), all, paste0(d$publisher, ", ", coalesce(d$region, country_name(d$country_code)))), d$page))),
+    oa_reactable(rows, elementId = "agreement-pages", sort = "articles", searchable = TRUE,
+      language = reactable::reactableLang(searchPlaceholder = "Search agreements", pageSizeOptions = "Show {rows}"),
+      showPageSizeOptions = TRUE, pageSizeOptions = c(10, 25, 100),
+      columns = list(
+        page = reactable::colDef(show = FALSE, searchable = FALSE), country = reactable::colDef(show = FALSE, searchable = TRUE),
+        publisher = reactable::colDef(name = "Publisher", minWidth = 120, cell = \(value, i) tagList(
+          a(class = "oa-who-link oa-own", href = paste0(site_root, "agreements/", rows$page[i], "/"), title = paste("Page on", agreement_title(value, d$country_code[i], 2, d$region[i])), value), span(class = "oa-also", rows$country[i]))),
+        consortium = reactable::colDef(name = "Consortium", minWidth = 110),
+        agreements = reactable::colDef(name = "Agreements", minWidth = 138, cell = \(value, i) { run <- filter(d$run[[i]], relation != "other"); lapply(seq_len(nrow(run)), \(k) term(run[k, ])) }),
+        institutions = col("Institutions listed", 92, n), journals = col("Journals listed", 76, n), articles = col(paste("Eligible (est.),", y1), 100, n),
+        oa = col("Open access", 72, style = list(fontWeight = 600)), hybrid = col("Hybrid", 66), full = col("Fully open access", 78),
+        repository = col("Repository only", 88, class = "oa-est", headerClass = "oa-est"),
+        trend = reactable::colDef(name = paste(y0, "to", y2), html = TRUE, align = "left", width = 134, class = "oa-jmini", sortable = FALSE, searchable = FALSE,
+          cell = reactable::JS("(c) => oaTables.whoTrend(c.row.page)")))))
 }
 
 # ---- Journals --------------------------------------------------------------------

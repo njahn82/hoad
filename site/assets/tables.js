@@ -59,7 +59,8 @@ const oaTables = (() => {
     const D = data('agr-data'), td = (x) => `<td class="num">${x}</td>`;
     const head = ['Agreement', 'Starts', 'Ends', 'Institutions', `Eligible (est.), ${D.years.join(' to ')}`, 'Open access'].map((x) => `<th>${x}</th>`).join('');
     const body = D.keys[key].map((r) => {
-      const start = `<tr><td>${esc(r.id)}</td>${td(r.s)}${td(r.e)}`;
+      const id = r.known ? `<a href="${D.registry}${encodeURIComponent(r.id)}/" title="Entry in the OA Forward Registry">${esc(r.id)}</a>` : esc(r.id);
+      const start = `<tr><td>${id}</td>${td(r.s)}${td(r.e)}`;
       if (!r.lists) return `${start}<td class="num oa-later" colspan="3">no journal and institution lists on record</td></tr>`;
       if (!r.a) return `${start}${td('–')}${td('–')}${td('–')}</tr>`;
       const go = `${D.root}data/#by=year&show=access&agreement=${encodeURIComponent(r.id)}&back=agreements&at=${/(?:countries\/[A-Z]{2}|publishers\/[a-z-]+)\//.exec(location.pathname)?.[0] ?? ''}`;

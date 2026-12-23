@@ -37,7 +37,7 @@ Which countries, publishers and agreements have a page is set in three lists in 
 |---|---|---|
 | `country-pages.csv` | country | `country_code`; `openapc`: TRUE to compare the country with OpenAPC |
 | `publisher-pages.csv` | publisher | `page`: folder name; `publisher`: name as in the data; `because`: why it has a page |
-| `agreement-pages.csv` | consortium and publisher | `page`: folder name; `country_code`; `consortium`: name on the page; `publisher`; `agreements`: IDs of consecutive agreements, separated by `\|` |
+| `agreement-pages.csv` | consortium and publisher | `page`: folder name; `country_code`; `consortium`: name on the page; `publisher`; `agreements`: IDs of consecutive agreements, separated by `\|`; `region`: for the title, if the agreements cover only a part of the country, else empty |
 
 Add a row, then run `figures.R`, `viewer.R`, `pages.R` and `quarto render site`. An agreement needs a page of its country, and one of its agreements must run in the last complete year. `figures.R` stops with a message if not.
 
