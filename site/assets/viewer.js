@@ -5,7 +5,7 @@
 //   &mark=articles&row.publisher=Wiley   points out a number
 //   &back=who&at=countries/DE/           the way back to a chapter, see wayBack()
 import { colour } from './sql-colours.js';
-import { columnsOf, countSql, definitions, filesFor, listSql, SHOW, snippets, tableFile } from './viewer-sql.js';
+import { columnsOf, countSql, definitions, filesFor, listParts, listSql, SHOW, snippets, tableFile } from './viewer-sql.js';
 
 const $ = (id) => document.getElementById(id);
 const config = JSON.parse($('viewer-config').textContent);
@@ -13,6 +13,9 @@ const base = new URL('../figures/viewer/', location.href).href;
 const local = (file) => new URL(`duckdb/${file}`, import.meta.url).href;
 const ROWS_AT_ONCE = 200, DUCKDB_BYTES = 7e6;
 const ASK_FIRST = 45e6; // a link that needs more waits for "Run query"
+// A list with more rows than this does not fit into the memory of a browser tab, at least
+// not on every computer. Of a longer one, only the first rows are kept
+const LONG_LIST = 1e6, FIRST_ROWS = 10000;
 const FIELDS = ['by', 'show', 'year', 'access', 'publisher', 'issn', 'country', 'institution', 'agreement'];
 const num = (x, digits = 0) => x.toLocaleString('en-US', { maximumFractionDigits: digits });
 const mb = (bytes) => (bytes < 1e6 ? 'less than 1 MB' : `${num(bytes / 1e6)} MB`);
@@ -77,7 +80,7 @@ function address() {
 }
 // Links from other pages name the chapter they come from (&back=who&at=countries/DE/) and
 // what was typed or chosen there, so that the reader finds it as it was
-const CHAPTERS = ['open', 'licences', 'who', 'metadata', 'publishers', 'countries', 'agreements', 'map', 'journals', 'institutions', 'articles', 'openapc'];
+const CHAPTERS = ['open', 'licences', 'who', 'metadata', 'publishers', 'countries', 'income', 'agreements', 'map', 'journals', 'institutions', 'articles', 'openapc'];
 function wayBack(at) {
   if (!CHAPTERS.includes(at.get('back'))) {
     const from = at.size && document.referrer.startsWith(location.origin) && /\/((?:overview|journals|(?:countries|publishers|agreements)(?:\/[A-Za-z-]+)?)\/)(?:index\.html)?$/.exec(new URL(document.referrer).pathname);
@@ -213,24 +216,31 @@ async function run() {
     querying = true;
     const began = performance.now();
     for (const x of definitions(need, (f) => f, need.names)) await conn.query(x);
-    await conn.query(`CREATE OR REPLACE TEMP TABLE result AS FROM (\n${sql}\n)`);
+    const list = need.kind === 'articles' ? listParts(sql) : null;
+    const all = list && Number((await conn.query(`SELECT count(*) AS n FROM (\n${list.body}\n)`)).toArray()[0].n), cut = all > LONG_LIST ? { ...list, all } : null;
+    if (cut) await conn.query(firstRows(cut)); else await conn.query(`CREATE OR REPLACE TEMP TABLE result AS FROM (\n${sql}\n)`);
     const columns = (await conn.query('DESCRIBE result')).toArray().map((r) => ({ name: r.column_name, type: r.column_type }));
     const total = Number((await conn.query('SELECT count(*) AS n FROM result')).toArray()[0].n);
-    const next = { sql, columns, total, sort: null, links: columnsOf(sql) };
+    const next = { sql, columns, total, cut, sort: null, links: columnsOf(sql) };
     // the number to point out has to be among the rows on screen
     next.rows = await part(next, 0, marked ? Math.min(total, 2000) : ROWS_AT_ONCE);
     if (mine !== turn) return;
     querying = false; shown = next;
     state('done'); show(); pointOut();
     say(`${num((performance.now() - began) / 1000, 1)} seconds`);
-  } catch (e) {
-    if (mine !== turn) return;
-    querying = false; progress = null;
-    const text = String(e.message ?? e), addOn = /Extension Autoloading Error[^']*'(\w+)'/.exec(text)?.[1];
-    $('error').textContent = addOn ? `This query needs the DuckDB add-on “${addOn}”, which this page does not include. Copy the query and run it in DuckDB, R or Python.` : text;
-    state('error'); say('The query did not run.'); $('guide').hidden = true;
-  }
+  } catch (e) { if (mine === turn) failed(e); }
 }
+function failed(e) {
+  progress = null;
+  const text = String(e.message ?? e), addOn = /Extension Autoloading Error[^']*'(\w+)'/.exec(text)?.[1];
+  const memory = /out of memory|allocation fail|out of bounds/i.test(text);
+  if (memory) { querying = true; stop(); } // the next query starts with a new DuckDB
+  querying = false;
+  $('error').textContent = addOn ? `This query needs the DuckDB add-on “${addOn}”, which this page does not include. Copy the query and run it in DuckDB, R or Python.`
+    : memory ? 'The result is too large for the browser. Narrow it down, or copy the query and run it in DuckDB, R or Python.' : text;
+  state('error'); say('The query did not run.'); $('guide').hidden = true;
+}
+const firstRows = ({ body, order }) => `CREATE OR REPLACE TEMP TABLE result AS FROM (\n${body}\n) ${order} LIMIT ${FIRST_ROWS}`;
 
 const quoted = (name) => `"${name.replaceAll('"', '""')}"`;
 async function part({ columns, sort }, from, n = ROWS_AT_ONCE) {
@@ -252,11 +262,21 @@ function show() {
     button.setAttribute('aria-description', known ? `${known.name}. Sortable` : 'Sortable');
     c.name.split(/(?<=_)/).forEach((x, k) => button.append(...(k ? [document.createElement('wbr')] : []), x));
     button.addEventListener('click', async () => {
-      const now = shown;
+      const now = shown, mine = turn;
+      if (now.sorting) return;
       now.sort = { name: c.name, up: now.sort?.name === c.name ? !now.sort.up : !isNumeric(c) };
-      const rows = await part(now, 0);
-      if (now !== shown || state() !== 'done') return;
-      now.rows = rows; show();
+      try {
+        // of a list that was cut, the first rows are others in every order
+        if (now.cut) {
+          now.sorting = querying = true; say('Sorting …');
+          await (await start()).conn.query(firstRows({ body: now.cut.body, order: `ORDER BY ${quoted(c.name)} ${now.sort.up ? 'ASC' : 'DESC'} NULLS LAST` }));
+        }
+        const rows = await part(now, 0);
+        if (mine !== turn) return;
+        if (now.cut) { now.sorting = querying = false; say(''); }
+        if (now !== shown || state() !== 'done') return;
+        now.rows = rows; show();
+      } catch (e) { if (mine === turn) failed(e); }
     });
     if (shown.sort?.name === c.name) th.setAttribute('aria-sort', shown.sort.up ? 'ascending' : 'descending');
     th.classList.toggle('num', isNumeric(c));
@@ -264,7 +284,8 @@ function show() {
   }
   $('rows').tHead.replaceChildren(head);
   $('rows').tBodies[0].replaceChildren(...shown.rows.map(tableRow));
-  $('count').textContent = `${num(shown.total)} ${shown.total === 1 ? 'row' : 'rows'}`;
+  $('count').textContent = shown.cut ? `${num(shown.cut.all)} rows, the first ${num(shown.total)} listed` : `${num(shown.total)} ${shown.total === 1 ? 'row' : 'rows'}`;
+  $('download').textContent = shown.cut ? `Download first ${num(shown.total)}` : 'Download CSV';
   document.querySelector('.oa-pane-body').scrollTo(0, 0);
   guide();
   near.disconnect(); near.observe($('more'));
@@ -317,15 +338,16 @@ function guide() {
   else if (backTo) line.append(link(backText(backTo), backTo));
   if (shown.links?.cols.some((x) => x.count)) line.append('Select a number to list its articles.');
   else if (own && !articles && shown.columns.some(isNumeric)) line.append('Numbers lead to their articles if the query counts with count(*) and GROUP BY, without subqueries.');
+  if (shown.cut) line.append('For all rows, copy the query and run it in DuckDB, R or Python.');
   line.hidden = !line.childNodes.length;
 }
 const near = new IntersectionObserver(async (seen) => {
   const now = shown;
-  if (!seen.some((x) => x.isIntersecting) || !now || now.more || state() !== 'done' || now.rows.length >= now.total) return;
+  if (!seen.some((x) => x.isIntersecting) || !now || now.more || now.sorting || state() !== 'done' || now.rows.length >= now.total) return;
   now.more = true;
   const { sort } = now, rows = await part(now, now.rows.length);
   now.more = false;
-  if (now !== shown || sort !== now.sort || state() !== 'done') return;
+  if (now !== shown || now.sorting || sort !== now.sort || state() !== 'done') return;
   now.rows.push(...rows); $('rows').tBodies[0].append(...rows.map(tableRow));
   near.disconnect(); near.observe($('more'));
 }, { root: document.querySelector('.oa-pane-body'), rootMargin: '0px 0px 1200px 0px' });

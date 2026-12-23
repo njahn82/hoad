@@ -95,6 +95,9 @@ tip_row <- function(label, value, note = "", class = "", colour = NA) {
 # The same menu on every page. Each page is a folder: overview/, countries/, ...
 # `crumbs`: the path above the title, e.g. c(Agreements = "../", "Elsevier")
 site_menu <- c(overview = "Overview", countries = "Countries", publishers = "Publishers", agreements = "Agreements", journals = "Journals", data = "Data viewer")
+# A script in assets/. The version in its address changes with the file, so no browser
+# draws a new page with an old script
+asset <- function(file) sprintf("%sassets/%s?v=%s", site_root, file, substr(tools::md5sum(file.path("site/assets", file)), 1, 8))
 page_head <- function(active, root = site_root) {
   item <- function(id) sprintf('<a href="%s%s/"%s>%s</a>', root, id, if (id == active) ' aria-current="page"' else "", site_menu[[id]])
   tagList(HTML(paste0('<header class="oa-site-header"><div class="oa-site-header-inner">
@@ -250,6 +253,7 @@ split_chart <- function(by_year, start = NULL, end = NULL, start_label = "agreem
       l <- filter(by_year, pub_year == z)
       grp <- tibble(label = c("Subscription", "Hybrid", "Fully open\naccess"),
                     y = c(-l$closed / 2, (l$agr + l$other) / 2, l$agr + l$other + (l$full_agr + l$full_other) / 2))
+      if (sum(by_year$full_agr, by_year$full_other) == 0) grp <- grp[1:2, ]  # an agreement without fully open journals
       return(p + geom_text(data = grp, aes(x = z + 0.55, y = y, label = label), hjust = 0, lineheight = 0.85, size = fs, colour = ink, family = plot_font) +
         scale_x_continuous(breaks = c(a, z), expand = expansion(add = c(0.4, 2.9))) + theme(axis.text.y = element_blank(), plot.margin = margin(2, 2, 2, 2)))
     }
@@ -356,7 +360,7 @@ change_block <- function(totals, pubs, n_pub = NULL, country = NULL, back = "ope
     tags$script(HTML(change_js)))
 }
 # Once per page, at the top: the tables need it, so it is not deferred
-tables_js <- tags$script(src = paste0(site_root, "assets/tables.js"), `data-last` = y1)  # the last complete year
+tables_js <- tags$script(src = asset("tables.js"), `data-last` = y1)  # the last complete year
 json_data <- function(id, x) tags$script(type = "application/json", id = id, HTML(gsub("</", "<\\/", jsonlite::toJSON(x, auto_unbox = TRUE, digits = NA), fixed = TRUE)))
 change_js <- "
 document.addEventListener('DOMContentLoaded', function(){
@@ -509,7 +513,8 @@ licence_chart <- function(d, query = NULL) {
 # viewer, from viewer(). `all`: chart_data("licences"), `pubs`: licences-by-publisher.
 # Without `pubs`, as on the page of an agreement, there is no field to pick one.
 # `by`: "country" on a publisher page, where the reader picks a country
-licence_block <- function(query, all, pubs = NULL, n_pub = 1, by = "publisher") {
+# `none`: said in place of the columns for fully open journals, if an agreement has none
+licence_block <- function(query, all, pubs = NULL, n_pub = 1, by = "publisher", none = NULL) {
   if (by == "country") pubs <- mutate(select(pubs, -publisher), publisher = country)
   if (!is.null(pubs)) pubs <- mutate(pubs, other_cc = cc_by_sa + cc_by_nd + cc_by_nc + cc_by_nc_sa) |> filter(.by = publisher, sum(cc_licensed) > 0)
   all <- mutate(all, journal_type = recode(journal_type, full_oa = "fully open"))
@@ -517,7 +522,7 @@ licence_block <- function(query, all, pubs = NULL, n_pub = 1, by = "publisher") 
   per <- \(d) list(hybrid = three(filter(d, journal_type == "hybrid")), full = three(filter(d, journal_type == "fully open")))
   data <- compact(list(years = sort(unique(all$pub_year)), n = n_pub, by = by, link = viewer_url(query),
     col = as.list(lic_col),
-    all = per(all), pubs = if (!is.null(pubs)) lapply(split(pubs, pubs$publisher), per)))
+    none = none, all = per(all), pubs = if (!is.null(pubs)) lapply(split(pubs, pubs$publisher), per)))
   panel <- \(id, name) tags$figure(class = "oa-fig", tags$figcaption(name), div(id = id, class = "oa-lic-plot", role = "img", `aria-label` = paste("CC BY share per year in", tolower(name))))
   tagList(
     div(class = "oa-lic-head",
@@ -531,7 +536,7 @@ licence_block <- function(query, all, pubs = NULL, n_pub = 1, by = "publisher") 
         \(x) span(tags$i(style = sprintf("background:%s", lic_col[[names(which(c(cc_by = "CC BY", other_cc = "Other CC licence", nc_nd = "CC BY-NC-ND") == x))]])), x)))),
     div(class = "oa-lic", panel("lic-hybrid", "Hybrid journals"), panel("lic-full", "Fully open journals")),
     tags$script(type = "application/json", id = "lic-data", HTML(gsub("</", "<\\/", jsonlite::toJSON(data, auto_unbox = TRUE), fixed = TRUE))),
-    tags$script(src = paste0(site_root, "assets/licences.js"), defer = NA))
+    tags$script(src = asset("licences.js"), defer = NA))
 }
 
 # One line below each chart, the same everywhere: source, release, then the numbers in the
@@ -559,7 +564,7 @@ how_block <- function(release, articles, has = NULL, left_out = NULL, kb = FALSE
       entry("Articles", articles, if (length(left_out)) sprintf(" These publishers have at least 5%% hybrid articles. Below that, and not included: %s.", knitr::combine_words(left_out))),
       entry("Open access", "All articles in fully open access journals, and articles in hybrid journals with a Creative Commons licence in Crossref."),
       entry("Subscription", "All other articles in hybrid journals. Repository only: with a free copy in a repository, according to OpenAlex."),
-      entry("Eligible (est.)", "The first author's institution and the journal were listed in an agreement that year. Whether the agreement paid for the article is not known."),
+      entry("Eligible (est.)", "The first author's institution and the journal were listed in an agreement that year. Whether the agreement paid for the article is not known. Journals count under their current publisher, also for years when they were in another publisher's agreement."),
       entry("Year", "Publication date in Crossref.", if (length(so_far)) sprintf(" %d covers articles up to the release of %s. Rankings and changes use %d.", so_far, release, y1)),
       if ("Countries" %in% has) entry("Countries", "By the first author's institution, from OpenAlex. An article counts once for each country.", countries),
       if ("Income groups" %in% has) entry("Income groups", "As used by Elsevier, based on the World Bank classification. China is shown on its own."),
@@ -647,7 +652,7 @@ who_table <- function(d, all_totals, what, link, id, search, order = NULL) {
       hybrid = rc("Hybrid", 74),
       full = rc("Fully open access", 86),
       agr = rc("Eligible (est.)", 118, class = "oa-est", headerClass = "oa-est"),
-      trend = reactable::colDef(name = paste(y0, "to", y2), html = TRUE, align = "left", cell = reactable::JS("(c) => oaTables.whoTrend(c.row.key)"), sortable = FALSE, searchable = FALSE, minWidth = 220)))
+      trend = reactable::colDef(name = "Trend", html = TRUE, align = "left", cell = reactable::JS("(c) => oaTables.whoTrend(c.row.key)"), sortable = FALSE, searchable = FALSE, minWidth = 220)))
 }
 
 # Income groups as used by Elsevier (based on the World Bank), as in V1; China
@@ -716,57 +721,87 @@ gap_block <- function(mdp, n_pub) {
             tags$th(class = "num", style = "width:128px", tags$button(type = "button", `data-sort` = "d", "Difference, points")))),
           tags$tbody(id = "gap-rows"))))),
     tags$script(type = "application/json", id = "gap-data", HTML(gsub("</", "<\\/", jsonlite::toJSON(data, auto_unbox = TRUE), fixed = TRUE))),
-    tags$script(src = "../assets/gap.js", defer = NA))
+    tags$script(src = asset("gap.js"), defer = NA))
 }
 
 # Country pages: the estimate next to OpenAPC, laid out like gap_block(). Left: all
 # publishers per year. Above the line the estimate, below it the articles only
 # OpenAPC has, in grey as OpenAlex there. Right: each publisher in a year you
-# choose, drawn by openapc.js. `d`: the table openapc-by-publisher, `first`: that year
+# choose, drawn by openapc.js. `d`: the table openapc-by-publisher, `first`: that year.
+# `by`: "country" on a publisher page, "institution" on the page of an agreement; `total`:
+# openapc-by-year there, as an article can count for two countries or institutions
 apc_col <- c(both = md_col, est = "#CBE0DF", only = "#A6A6A6")
 apc_lab <- c(both = "In both", est = "Only in the estimate", only = "Only in OpenAPC")
-apc_counts <- function(d) d |> transmute(publisher, pub_year, both = in_openapc_agreement + in_openapc_apc, est = not_in_openapc, only = only_in_openapc)
+apc_counts <- function(d) d |> transmute(pub_year, key = if ("key" %in% names(d)) key else NA, both = in_openapc_agreement + in_openapc_apc, est = not_in_openapc, only = only_in_openapc)
+# Empty for a year without an estimate, "0%" if nobody has reported
+apc_share <- function(both, est) if_else(both + est > 0, pct(both / (both + est)), "")
 openapc_chart <- function(d) {
   d <- apc_counts(d) |> summarise(.by = pub_year, across(c(both, est, only), sum)) |> arrange(pub_year)
-  d$tooltip <- with(d, tip(pub_year, tip_row(apc_lab[["est"]], comma(est), colour = apc_col[["est"]]), tip_row(apc_lab[["both"]], comma(both), colour = apc_col[["both"]]),
-    tip_row(apc_lab[["only"]], comma(only), colour = apc_col[["only"]]), tip_row("Share of the estimate in OpenAPC", pct(both / (both + est)), class = "total")))
+  d$tooltip <- with(d, tip(year_name(pub_year), tip_row(apc_lab[["est"]], comma(est), colour = apc_col[["est"]]), tip_row(apc_lab[["both"]], comma(both), colour = apc_col[["both"]]),
+    tip_row(apc_lab[["only"]], comma(only), colour = apc_col[["only"]]), tip_row("Share of the estimate in OpenAPC", apc_share(both, est), class = "total")))
   a <- min(d$pub_year); z <- max(d$pub_year); top <- max(d$both + d$est); low <- max(d$only); g <- (top + low) * 0.004
   grid_y <- setdiff(scales::breaks_extended(4)(c(-low, top)), 0); grid_y <- grid_y[grid_y < top & grid_y > -low]
   part <- \(k, lo, hi) geom_rect(aes(xmin = pub_year - 0.35, xmax = pub_year + 0.35, ymin = {{ lo }}, ymax = {{ hi }}), fill = apc_col[[k]])
-  ggplot(d) + part("both", 0, both - g) + part("est", both + g, both + est) + part("only", -only, -g) +
+  ggplot(d) + part("both", 0, pmax(both - g, 0)) + part("est", both + g, pmax(both + est, both + g)) + part("only", -only, -pmin(g, only)) +
     annotate("segment", x = a - 0.5, xend = z + 0.35, y = grid_y, yend = grid_y, colour = ink, alpha = 0.12, linewidth = 0.35) +
     annotate("segment", x = a - 0.5, xend = z + 0.35, y = 0, yend = 0, colour = ink, linewidth = 0.5) +
-    geom_text(aes(pub_year, both + est, label = pct(both / (both + est))), vjust = -0.5, fontface = "bold", size = 3.1, colour = ink, family = plot_font) +
+    geom_text(aes(pub_year, both + est, label = apc_share(both, est)), vjust = -0.5, fontface = "bold", size = 3.1, colour = ink, family = plot_font) +
     geom_rect_interactive(aes(xmin = pub_year - 0.45, xmax = pub_year + 0.45, ymin = -only, ymax = both + est, tooltip = tooltip, data_id = pub_year), fill = "transparent") +
-    scale_x_continuous(breaks = d$pub_year) + scale_y_continuous(breaks = c(0, grid_y), labels = \(x) fmt_axis(abs(x)), expand = expansion(mult = c(0.02, 0.09))) +
+    scale_x_continuous(breaks = d$pub_year, labels = year_axis(d$pub_year)) + scale_y_continuous(breaks = c(0, grid_y), labels = \(x) fmt_axis(abs(x)), expand = expansion(mult = c(0.02, 0.09))) +
     theme_chapter(9.5) + theme(panel.grid.major = element_blank(), axis.line.x = element_blank(), axis.ticks.x = element_blank())
 }
-openapc_block <- function(d, first) {
-  n <- apc_counts(d); yy <- sort(unique(n$pub_year)); all <- n |> summarise(.by = pub_year, across(c(both, est, only), sum)) |> arrange(pub_year)
+openapc_block <- function(d, first, by = "publisher", total = d, all = "All publishers") {
+  many <- c(publisher = "publishers", country = "countries", institution = "institutions")[[by]]
+  n <- apc_counts(mutate(d, key = .data[[by]])) |> summarise(.by = c(key, pub_year), across(c(both, est, only), sum)); yy <- sort(unique(n$pub_year)); sums <- apc_counts(total) |> summarise(.by = pub_year, across(c(both, est, only), sum)) |> arrange(pub_year)
   trio <- \(x) setNames(pmap(x[c("both", "est", "only")], \(both, est, only) c(both, est, only)), x$pub_year)
   tagList(
     div(class = "oa-fig-grid oa-change oa-lcmp",
       tags$figure(class = "oa-fig",
-        tags$figcaption(sprintf("All publishers, %d to %d", min(yy), max(yy))),
+        tags$figcaption(sprintf("%s, %d to %d", all, min(yy), max(yy))),
         div(role = "img", `aria-label` = paste0("Open access articles per year. Share of the estimate that is in OpenAPC, and articles only in OpenAPC: ",
-          paste(sprintf("%d %s and %s", all$pub_year, pct(all$both / (all$both + all$est)), comma(all$only)), collapse = ", "), "."),
-          chapter_girafe(openapc_chart(d), w = 3.5, h = 3.6, hover = hover_bar)),
+          paste(sprintf("%d %s and %s", sums$pub_year, apc_share(sums$both, sums$est), comma(sums$only)), collapse = ", "), "."),
+          chapter_girafe(openapc_chart(total), w = 3.5, h = 3.6, hover = hover_bar)),
         div(style = "padding-top:12px", do.call(key_row, setNames(as.list(apc_col[c("est", "both", "only")]), apc_lab[c("est", "both", "only")])))),
       tags$figure(class = "oa-fig",
         div(class = "oa-from", tags$label(`for` = "apc-year", "Year"),
-          tags$select(id = "apc-year", lapply(rev(yy), \(y) tags$option(value = y, selected = if (y == first) NA, y)))),
+          tags$select(id = "apc-year", year_options(yy, min(first, max(yy))))),
         tags$figcaption(class = "oa-chg-head", span(id = "apc-cap"),
-          tags$input(id = "apc-search", class = "oa-chg-search", type = "search", placeholder = "Search publishers", `aria-label` = "Search publishers")),
+          tags$input(id = "apc-search", class = "oa-chg-search", type = "search", placeholder = paste("Search", many), `aria-label` = paste("Search", many))),
         div(class = "oa-chg-scroll", tags$table(class = "oa-chg-table",
-          tags$thead(tags$tr(tags$th("Publisher"),
+          tags$thead(tags$tr(tags$th(str_to_title(by)),
             tags$th(class = "num", style = "width:84px", tags$button(type = "button", `data-sort` = "n", "Estimate")),
             tags$th(class = "num", style = "width:84px", "In OpenAPC"),
             tags$th(class = "num", style = "width:70px", tags$button(type = "button", `data-sort` = "s", "Share")),
             tags$th(class = "num", style = "width:128px", tags$button(type = "button", `data-sort` = "o", "Only in OpenAPC")))),
           tags$tbody(id = "apc-rows"))))),
-    json_data("apc-data", list(pages = own_pages("publisher"), col = as.list(apc_col), lab = as.list(apc_lab), pubs = lapply(split(n, n$publisher), trio))),
-    tags$script(src = paste0(site_root, "assets/openapc.js"), defer = NA))
+    json_data("apc-data", list(by = by, pages = if (by != "institution") own_pages(by) else setNames(list(), character()), col = as.list(apc_col), lab = as.list(apc_lab), pubs = lapply(split(n, n$key), trio))),
+    tags$script(src = asset("openapc.js"), defer = NA))
 }
+
+# The first lines of an agreement page, in whole sentences. `run`: its agreements, one of
+# them "current", `by_year`: their eligible articles
+agreement_intro <- function(run, by_year, who, pub) {
+  now <- filter(run, relation == "current"); of_now <- filter(by_year, agreement_id == now$agreement_id)
+  stopifnot(nrow(now) == 1, nrow(of_now) > 0)
+  many <- \(n, what) paste(comma(n), if (n == 1) what else paste0(what, "s"))
+  full <- \(d) paste(month.name[as.integer(format(d, "%m"))], format(d, "%Y"))
+  # "2025", "2024 and 2025", "2024 to 2028", with months unless it is whole years
+  term <- \(a, z) {
+    y <- as.integer(format(c(a, z), "%Y"))
+    if (format(a, "%m-%d") != "01-01" || format(z, "%m-%d") != "12-31") paste(full(a), "to", full(z)) else if (y[1] == y[2]) y[1] else paste(y[1], if (y[2] - y[1] == 1) "and" else "to", y[2])
+  }
+  when <- \(r) { x <- term(r$start_date, r$end_date); paste(if (str_detect(x, "^\\d")) "for" else "from", x) }
+  run <- arrange(run, start_date); ended <- now$end_date <= as.Date(release); one <- nrow(run) == 1
+  each <- map_chr(seq_len(nrow(run)), \(i) sprintf("%s (%s)", registry_link(run$agreement_id[i]), term(run$start_date[i], run$end_date[i])))
+  paste0("This dashboard presents ", if (str_detect(who, "Library$")) "the ", who, "\u2019s ", if (one) "agreement" else "agreements", " with ", pub,
+    if (one) paste0(", ", each) else paste0(" over time, starting with ", each[1], ", followed by ", knitr::combine_words(each[-1], oxford_comma = FALSE)), ". ",
+    if (one) "It" else if (ended) paste("The agreement", when(now)) else "The current agreement", " lists ", many(now$institutions, "institution"), " and ", many(now$journals, "journal"), ". ",
+    if (ended) "An" else "So far, an", " estimated ", many(sum(of_now$articles), "article"), if (ended) " were" else " have been", " eligible, and ",
+    pct(1 - sum(of_now$hybrid_closed_agreement) / sum(of_now$articles)), " of them are open access.")
+}
+
+# For the methods note of pages with this comparison
+openapc_note <- function() div(tags$b("OpenAPC"), p("Articles that institutions report with their costs, under an agreement or with an article processing charge. Reporting is voluntary. Data of 18 December 2026, Open Database License 1.0."))
 
 # Chapter 4, part 2: the V1 metadata table. One row per publisher with
 # CC-licensed articles in the end year; per element the share in that year and
@@ -775,7 +810,7 @@ openapc_block <- function(d, first) {
 # `what`: "Country" on a publisher page, with the country names in the column `publisher`
 md_table <- function(mdp, link = TRUE, what = "Publisher") {
   find <- c(Publisher = "Search publishers", Country = "Search countries")[[what]]
-  vars <- c(with_affiliation = "Affiliation", with_orcid = "ORCID iD", with_funder = "Funder", with_abstract = "Abstract")
+  vars <- metadata_vars  # the same names and order as in the small charts and on agreement pages
   d <- mdp |> complete(publisher, pub_year = years, fill = list(cc_licensed = 0)) |> arrange(publisher, pub_year)
   rows <- d |> filter(pub_year == y1, cc_licensed > 0) |>
     transmute(publisher, cc_licensed, across(all_of(names(vars)), ~ .x / cc_licensed))
@@ -866,18 +901,18 @@ agreement_table <- function(d, until, by = "publisher") {
   tagList(data, oa_reactable(rows, sort = "end", searchable = TRUE, elementId = "agr-table",
     language = reactable::reactableLang(searchPlaceholder = "Search agreements", pageSizeOptions = "Show {rows}"),
     showPageSizeOptions = TRUE, pageSizeOptions = c(10, 25, 100),
-    details = reactable::colDef(html = TRUE, details = reactable::JS("(r) => oaTables.agreements(r.values.key)")), onClick = "expand", rowStyle = list(cursor = "pointer"),
+    details = reactable::colDef(width = 30, class = "oa-open-row", html = TRUE, details = reactable::JS("(r) => oaTables.agreements(r.values.key)")), onClick = "expand", rowStyle = list(cursor = "pointer"),
     columns = compact(list(
       key = reactable::colDef(show = FALSE, searchable = FALSE),
       first = reactable::colDef(name = str_to_title(by), minWidth = if (by == "country") 130 else 190),
-      consortium = reactable::colDef(name = "Consortium or institution", minWidth = 210, cell = \(value, i) {
+      consortium = reactable::colDef(name = "Consortium or institution", minWidth = 250, cell = \(value, i) {
         page <- agreement_page(d$agreement_id[paste(d[[by]], d$consortium, sep = " | ") == rows$key[i]])
         tagList(short_list(value), if (length(page)) a(class = "oa-who-link oa-own oa-agr-page", href = paste0(site_root, "agreements/", page, "/"), "Agreement page"))
       }),
-      start = col("Starts", 92, cell = when), end = col("Ends", 92, cell = when, style = list(fontWeight = 600)),
+      start = col("Starts", 84, cell = when), end = col("Ends", 84, cell = when),
       later = if (checked) reactable::colDef(name = "", width = 128, searchable = FALSE, sortable = FALSE, class = "oa-later"),
       articles = col(sprintf("Eligible (est.), %d to %d", y0, y2), 200, format = reactable::colFormat(separators = TRUE, locales = "en-US"), na = "–"),
-      share = col("Open access", 92, format = reactable::colFormat(percent = TRUE, digits = 0, locales = "en-US"), na = "–")))))
+      share = col("Open access", 104, style = list(fontWeight = 600), format = reactable::colFormat(percent = TRUE, digits = 0, locales = "en-US"), na = "–")))))
 }
 
 # Journals and institutions of a country page, drawn by assets/lists.js from
@@ -885,54 +920,107 @@ agreement_table <- function(d, until, by = "publisher") {
 # One search per section, at the right above its table.
 # `folder`: where the files are in figures/. `agreement`: TRUE on an agreement page.
 # `publisher`: the page in publisher_pages, for the worldwide lists of a publisher page.
+# `trend`: first and last year of the mini columns, `mixed`: FALSE if an agreement page has
+# no articles in fully open journals, so the tables leave out the split by journal type.
 # `across`: pages whose institutions the table puts side by side, each with page and name
-lists_data <- function(country, folder = country, agreement = NULL, across = NULL, publisher = NULL) tagList(
-  json_data("lists-data", compact(list(root = site_root, country = country, folder = folder, agreement = agreement, publisher = publisher, name = if (!is.null(publisher)) publisher_pages$publisher[publisher_pages$page == publisher], across = across, year = y1, years = years, col = as.list(type_col), lab = list(closed = "Subscription", open = "Hybrid open access", full_oa = "Fully open access")))),
-  tags$script(src = paste0(site_root, "assets/lists.js"), defer = NA))
-list_key <- function() div(class = "oa-who-key", key_row(Subscription = pal[["closed"]], `Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]]), span("Mini columns: articles per year, scaled per row."))
-country_list <- function(search) div(class = "oa-list",
+lists_data <- function(country, folder = country, agreement = NULL, across = NULL, publisher = NULL, trend = NULL, mixed = NULL) tagList(
+  json_data("lists-data", compact(list(root = site_root, country = country, folder = folder, agreement = agreement, publisher = publisher, name = if (!is.null(publisher)) publisher_pages$publisher[publisher_pages$page == publisher], across = across, trend = trend, mixed = mixed, year = y1, years = years, col = as.list(type_col), lab = list(closed = "Subscription", open = "Hybrid open access", full_oa = "Fully open access")))),
+  tags$script(src = asset("lists.js"), defer = NA))
+# Rows that stand in the page, drawn like the journals and institutions: the publishers of
+# a country, or the countries and income groups of a publisher. `d`: as_parts() with key
+# and name, `id`: of the tab, `repo`: key, pub_year and repository_only, where it is known,
+# `all`: all articles per year, `own`: pages of the keys, `fixed`: keep the order, no links
+rows_data <- function(id, d, repo = NULL, all = NULL, own = NULL, fixed = NULL) {
+  if (is.null(all)) all <- summarise(d, .by = pub_year, n = sum(total))
+  d <- if (is.null(repo)) mutate(d, repository_only = 0L) else left_join(d, repo, by = c("key", "pub_year"))
+  w <- d |> transmute(key, name, pub_year, v = paste(total, open, full_oa, agr + full_agr + covered, coalesce(repository_only, 0L), sep = ",")) |>
+    complete(nesting(key, name), pub_year = years, fill = list(v = "")) |> arrange(name, pub_year)
+  rows <- summarise(w, .by = c(key, name), v = paste(v, collapse = ";"))
+  if (!is.null(fixed)) rows <- arrange(rows, factor(name, fixed))
+  json_data(paste0(id, "-data"), compact(list(years = years, all = all$n[match(years, all$pub_year)], t = rows$name, i = enc(rows$key),
+    own = if (!is.null(own)) coalesce(unname(own[rows$key]), ""), repo = !is.null(repo), fixed = if (!is.null(fixed)) TRUE, v = rows$v)))
+}
+list_key <- function(mixed = TRUE) div(class = "oa-who-key", do.call(key_row, c(list(Subscription = pal[["closed"]], `Hybrid open access` = pal[["hybrid"]]), if (mixed) list(`Fully open access` = pal[["full_oa"]]))), span("Trend: articles per year, scaled per row."))
+# `search` NULL: a short table without a search
+country_list <- function(search, mixed = TRUE) div(class = "oa-list",
   div(class = "oa-list-head",
-    list_key(),
-    tags$input(type = "search", class = "oa-list-find oa-chg-search", `aria-label` = search, placeholder = search, autocomplete = "off", spellcheck = "false", disabled = NA)),
+    list_key(mixed),
+    tags$input(type = "search", class = "oa-list-find oa-chg-search", `aria-label` = search, placeholder = search, autocomplete = "off", spellcheck = "false", disabled = NA, hidden = if (is.null(search)) NA)),
   div(class = "oa-jscroll", tags$table(class = "oa-jt", tags$thead(), tags$tbody(tags$tr(tags$td("Loading \u2026"))))))
 
 # ---- Agreement pages -------------------------------------------------------------
 
 agreement_data <- function(page, name) figure_data(file.path("agreements", page, name))
 
+# Open metadata of the CC-licensed articles in the agreements of a page. `d`:
+# metadata-by-year.csv. The small chart shows the last complete year, the table all years
+metadata_vars <- c(with_orcid = "ORCID iDs", with_funder = "Funders", with_abstract = "Abstracts", with_affiliation = "Affiliations")
+metadata_bars <- function(d) {
+  r <- filter(d, pub_year == y1)
+  b <- tibble(row = unname(metadata_vars), n = unlist(r[names(metadata_vars)]), share = n / r$cc_licensed, y = rev(seq_along(metadata_vars)),
+    tooltip = tip(row, tip_row("CC-licensed articles with this information", comma(n), pct(share), colour = md_col), tip_row("CC-licensed articles", comma(r$cc_licensed), class = "total")))
+  ggplot(b) +
+    geom_rect(aes(xmin = 0, xmax = 1, ymin = y - 0.16, ymax = y + 0.16), fill = track) +
+    geom_rect(aes(xmin = 0, xmax = share, ymin = y - 0.16, ymax = y + 0.16), fill = md_col) +
+    geom_text(aes(0, y + 0.24, label = row), hjust = 0, vjust = 0, size = 3.2, colour = ink, family = plot_font) +
+    geom_text(aes(1, y + 0.24, label = pct(share)), hjust = 1, vjust = 0, size = 3.2, fontface = "bold", colour = ink, family = plot_font) +
+    geom_rect_interactive(aes(xmin = 0, xmax = 1, ymin = y - 0.3, ymax = y + 0.6, tooltip = tooltip, data_id = row), fill = "transparent") +
+    scale_x_continuous(breaks = NULL, expand = expansion(0)) + scale_y_continuous(breaks = NULL, limits = c(0.6, length(metadata_vars) + 0.7), expand = expansion(0)) +
+    theme_chapter(10.7) + theme(panel.grid.major = element_blank(), axis.line.x = element_blank(), plot.margin = margin(4, 2, 4, 2))
+}
+# The same by year, for the overlay
+metadata_columns <- function(d) \(size = "wide") {
+  b <- filter(d, pub_year <= y1, cc_licensed > 0) |> pivot_longer(all_of(names(metadata_vars)), names_to = "what", values_to = "n") |>
+    mutate(what = factor(metadata_vars[what], metadata_vars), share = n / cc_licensed,
+      tooltip = tip(paste(what, pub_year), tip_row("CC-licensed articles with this information", comma(n), pct(share), colour = md_col), tip_row("CC-licensed articles", comma(cc_licensed), class = "total")))
+  ggplot(b, aes(pub_year)) + facet_wrap(~what, nrow = 1) +
+    geom_rect(aes(xmin = pub_year - 0.36, xmax = pub_year + 0.36, ymin = 0, ymax = 1), fill = track) +
+    geom_rect(aes(xmin = pub_year - 0.36, xmax = pub_year + 0.36, ymin = 0, ymax = share), fill = md_col) +
+    geom_text(aes(y = 1.03, label = pct(share)), vjust = 0, size = if (n_distinct(b$pub_year) > 5) 2.3 else 2.8, fontface = "bold", colour = ink, family = plot_font) +
+    geom_rect_interactive(aes(xmin = pub_year - 0.48, xmax = pub_year + 0.48, ymin = 0, ymax = 1.1, tooltip = tooltip, data_id = paste(what, pub_year)), fill = "transparent") +
+    scale_x_continuous(breaks = \(x) { y <- sort(unique(b$pub_year)); if (length(y) > 5) range(y) else y }, expand = expansion(add = 0.2)) +
+    scale_y_continuous(breaks = NULL, limits = c(0, 1.1), expand = expansion(0)) +
+    theme_chapter(10) + theme(panel.grid.major = element_blank(), axis.line.x = element_blank(), axis.ticks.x = element_blank(), panel.spacing.x = unit(22, "pt"),
+      strip.text = element_text(face = "bold", hjust = 0, colour = ink, margin = margin(0, 0, 8, 0)), strip.background = element_blank())
+}
+metadata_years <- function(d) {
+  num <- \(x) tags$td(class = "num", x)
+  div(class = "oa-jscroll", tags$table(class = "oa-jt oa-myears", style = sprintf("max-width:%dpx", 230 + 105 * nrow(d)),
+    tags$thead(tags$tr(tags$th(scope = "col", "Information"), lapply(d$pub_year, \(y) tags$th(scope = "col", class = "num", year_name(y))))),
+    tags$tbody(
+      lapply(names(metadata_vars), \(v) tags$tr(tags$th(scope = "row", metadata_vars[[v]]), lapply(seq_len(nrow(d)), \(i) num(if (d$cc_licensed[i] > 0) pct(d[[v]][i] / d$cc_licensed[i]) else "\u2013")))),
+      tags$tr(class = "other", tags$th(scope = "row", "CC-licensed articles"), lapply(d$cc_licensed, \(n) num(comma(n)))))))
+}
+
 # Table of the articles, filtered in the browser by assets/articles.js.
-# `years`: years with articles, `n_inst`: institutions in the last one
-articles_block <- function(page, years, n_inst) {
+# `years`: years with articles, `n_inst`: institutions in the last one, `mixed`: see lists_data()
+articles_block <- function(page, years, n_inst, mixed = TRUE) {
   f <- function(id, label, control) div(class = "oa-jf", tags$label(`for` = id, label), control)
   text <- function(id, placeholder, list = NULL) tags$input(id = id, type = "search", list = list, autocomplete = "off", spellcheck = "false", placeholder = placeholder)
   tagList(
-    json_data("ar-data", list(root = site_root, page = page, year = y1, years = I(years), col = as.list(type_col), lab = as.list(type_lab))),
+    json_data("ar-data", list(root = site_root, page = page, mixed = mixed, year = y1, years = I(years), col = as.list(type_col), lab = as.list(type_lab))),
     tags$form(class = "oa-jfs oa-afs", id = "ar-form", role = "search", `aria-label` = "Filter articles",
       f("ar-year", "Year", tags$select(id = "ar-year", year_options(years))),
-      f("ar-access", "Access type", tags$select(id = "ar-access", Map(\(v, l) tags$option(value = v, l), c("", "o", "h", "f", "s"),
-        c("All articles", "Open access", type_lab[["open"]], type_lab[["full_oa"]], type_lab[["closed"]])) |> unname())),
+      f("ar-access", "Access type", tags$select(id = "ar-access", Map(\(v, l) tags$option(value = v, l), c("", "o", if (mixed) c("h", "f"), "s"),
+        c("All articles", "Open access", if (mixed) c(type_lab[["open"]], type_lab[["full_oa"]]), type_lab[["closed"]])) |> unname())),
       f("ar-inst", "Institution", tagList(text("ar-inst", sprintf("All %s institutions", comma(n_inst)), "ar-insts"), tags$datalist(id = "ar-insts"))),
       f("ar-journal", "Journal", text("ar-journal", "Title or ISSN"))),
     div(class = "oa-jline", p(id = "ar-sum", role = "status", "Loading articles \u2026"),
       span(tags$button(type = "button", id = "ar-clear", hidden = NA, "Clear filters"), tags$button(type = "button", id = "ar-csv", disabled = NA, "Download CSV"))),
     div(class = "oa-jscroll", tags$table(class = "oa-jt oa-at", tags$thead(), tags$tbody(id = "ar-rows"))),
-    tags$script(src = paste0(site_root, "assets/articles.js"), defer = NA))
+    tags$script(src = asset("articles.js"), defer = NA))
 }
 
-# The agreements a page joins, and others in the country with the same publisher.
-# `d`: agreements.csv of the page, `what`: says how each one is connected
-related_table <- function(d, what) {
-  num <- \(n, show = comma) tags$td(class = "num", if (is.na(n)) "\u2013" else show(n))
-  col <- \(x, ...) tags$th(scope = "col", x, ...)
-  div(class = "oa-jscroll", tags$table(class = "oa-jt oa-related",
-    tags$thead(tags$tr(col("Agreement"), col("Consortium or institution"), col("Starts", class = "num"), col("Ends", class = "num"), col("Institutions listed", class = "num"), col("Journals listed", class = "num"),
-      col(sprintf("Eligible (est.), %d to %d", y0, y2), class = "num"), col("Open access", class = "num"))),
-    tags$tbody(lapply(seq_len(nrow(d)), \(i) { r <- d[i, ]
-      tags$tr(class = if (r$relation == "other") "other",
-        tags$td(tags$b(registry_link(r$agreement_id)), span(class = "oa-also", what[[r$agreement_id]])), tags$td(r$consortium),
-        tags$td(class = "num", month_year(r$start_date)), tags$td(class = "num", month_year(r$end_date)),
-        num(r$institutions), num(r$journals), num(r$articles), num(r$open_access / r$articles, \(x) tags$b(pct(x))))
-    }))))
+# Tables of one chapter behind tabs, see assets/tabs.js. An address with #<id> of a table
+# opens its tab. `...`: one element per tab, named by its ID; `labels`: the names to show
+tab_block <- function(label, labels, ...) {
+  x <- list(...); stopifnot(identical(names(x), names(labels)))
+  first <- names(x)[1]
+  tagList(
+    div(class = "oa-tablist", role = "tablist", `aria-label` = label, lapply(names(x), \(id)
+      tags$button(type = "button", role = "tab", id = paste0("tab-", id), `aria-controls` = id, `aria-selected` = if (id == first) "true" else "false", tabindex = if (id == first) "0" else "-1", labels[[id]]))),
+    lapply(names(x), \(id) div(id = id, class = "oa-tabbed", role = "tabpanel", `aria-labelledby` = paste0("tab-", id), hidden = if (id != first) NA, x[[id]])),
+    tags$script(src = asset("tabs.js"), defer = NA))
 }
 
 # Agreements with a page, one row per consortium and publisher. `d`: agreement_pages with
@@ -963,7 +1051,7 @@ pages_table <- function(d) {
         institutions = col("Institutions listed", 92, n), journals = col("Journals listed", 76, n), articles = col(paste("Eligible (est.),", y1), 100, n),
         oa = col("Open access", 72, style = list(fontWeight = 600)), hybrid = col("Hybrid", 66), full = col("Fully open access", 78),
         repository = col("Repository only", 88, class = "oa-est", headerClass = "oa-est"),
-        trend = reactable::colDef(name = paste(y0, "to", y2), html = TRUE, align = "left", width = 134, class = "oa-jmini", sortable = FALSE, searchable = FALSE,
+        trend = reactable::colDef(name = "Trend", html = TRUE, align = "left", width = 134, class = "oa-jmini", sortable = FALSE, searchable = FALSE,
           cell = reactable::JS("(c) => oaTables.whoTrend(c.row.page)")))))
 }
 
@@ -986,5 +1074,5 @@ journal_block <- function(pubs) {
     div(class = "oa-jline", p(id = "jn-sum", role = "status", "Loading journals \u2026"),
       span(tags$button(type = "button", id = "jn-clear", hidden = NA, "Clear filters"), tags$button(type = "button", id = "jn-csv", disabled = NA, "Download CSV"))),
     div(class = "oa-jscroll", tags$table(class = "oa-jt", tags$thead(), tags$tbody(id = "jn-rows"))),
-    tags$script(src = paste0(site_root, "assets/journals.js"), defer = NA))
+    tags$script(src = asset("journals.js"), defer = NA))
 }

@@ -25,7 +25,7 @@
       const title = `${label}, ${oaTables.year(y)}`;
       if (!t) return `<div class='oa-lic-col' data-tip="${esc(`<div class='oa-tip'><b>${esc(title)}</b><table>${row('No CC-licensed articles', '', '')}</table></div>`)}"><span class='oa-lic-stack'><span class='oa-lic-n'>0</span></span><span class='oa-lic-year'>${oaTables.year(y).replace(' ', '<br>')}</span></div>`;
       // the number of CC-licensed articles, linked to the row in the data viewer
-      const go = `${link(pub)}&access=${type === 'full' ? 'fully' : 'hybrid'}%20open%20access&mark=cc_licensed&row.year=${y}`;
+      const go = `${link(pub)}${type === 'all' ? '' : `&access=${type === 'full' ? 'fully' : 'hybrid'}%20open%20access`}&mark=cc_licensed&row.year=${y}`;
       const n = `<a class='oa-lic-n' href='${go}' title='${C(t)} CC-licensed articles: open the numbers'>${K(t)}</a>`;
       const rows = [2, 1, 0].map((i) => row(names[i], C(v[i]), P(v[i] / t), cols[i])).join('') + row('CC-licensed', C(t), '', '', 'total');
       const by = v[0] / t;
@@ -35,10 +35,13 @@
       return `<div class='oa-lic-col'><span class='oa-lic-stack'>${n}<span class='oa-lic-bar' style='height:calc((100% - 22px) * ${(t / max).toFixed(4)})' data-tip="${esc(`<div class='oa-tip'><b>${esc(title)}</b><table>${rows}</table></div>`)}">${seg}</span></span><span class='oa-lic-year'>${oaTables.year(y).replace(' ', '<br>')}</span></div>`;
     });
     const none = D.years.every((y) => !(d && d[y] && d[y][0] + d[y][1] + d[y][2]));
-    el.innerHTML = none
+    // an agreement without fully open journals: the empty place keeps its size and says so
+    const said = none && type === 'full' && D.none;
+    el.innerHTML = said ? `<p>${esc(D.none)}</p>` : none
       ? `<p class='oa-fig-note'>No CC-licensed articles in ${label.toLowerCase()}.</p>`
       : bars.join('');
-    el.classList.toggle('oa-lic-none', none);
+    el.classList.toggle('oa-lic-none', none && !said);
+    el.classList.toggle('oa-lic-empty', !!said);
   }
 
   // the field takes a publisher's name, typed or picked from the suggestions
@@ -57,9 +60,10 @@
     if (pub === undefined || pub === shown) return;
     shown = pub;
     const d = pub ? D.pubs[pub] : D.all;
-    const max = Math.max(1, ...D.years.flatMap((y) => [tot(d && d.hybrid && d.hybrid[y]), tot(d && d.full && d.full[y])]));
-    panel(document.getElementById('lic-hybrid'), d && d.hybrid, 'hybrid', 'Hybrid journals', pub, max);
-    panel(document.getElementById('lic-full'), d && d.full, 'full', 'Fully open journals', pub, max);
+    // one panel by journal type, or a single one on some agreement pages
+    const panels = [['hybrid', 'Hybrid journals'], ['full', 'Fully open journals'], ['all', 'All journals']].filter(([type]) => document.getElementById(`lic-${type}`));
+    const max = Math.max(1, ...D.years.flatMap((y) => panels.map(([type]) => tot(d && d[type] && d[type][y]))));
+    for (const [type, label] of panels) panel(document.getElementById(`lic-${type}`), d && d[type], type, label, pub, max);
     // the link under the chart follows the menu
     const q = document.querySelector('#licences .oa-open-query');
     if (q) q.href = link(pub);

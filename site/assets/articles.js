@@ -1,6 +1,6 @@
 // Articles of an agreement page: filters by year, access type, institution and journal.
 // Reads figures/agreements/<page>/articles-<year>.json.gz, written by R/figures.R, when
-// the reader comes near the table. Links with data-inst or data-issn in the tables above
+// the reader comes near the table. Links with data-inst or data-issn in the other tabs
 // set the filter. The choices stand in the address:
 // ?year=2025&access=s&inst=Heidelberg&journal=chirurgie#articles
 (() => {
@@ -58,7 +58,7 @@
     $('ar-rows').innerHTML = pages.show(rows).map((k) => `<tr>${cols.map(([, , cls, cell, value]) => `<td class="${cls}"${cls === 'oa-acut' ? ` title="${esc(value(k))}"` : ''}>${cell(k)}</td>`).join('')}</tr>`).join('');
     const n = rows.length, of = (x) => rows.reduce((s, k) => s + (J.a[k] === x), 0), h = of('h'), f = of('f');
     $('ar-sum').innerHTML = !n ? `No articles for this choice in ${oaTables.year(J.year)}.`
-      : `<b>${C(n)}</b> ${n === 1 ? 'article' : 'articles'} in ${oaTables.year(J.year)}` + ($('ar-access').value ? '.' : `: <b>${P(h + f, n)}</b> open access, ${P(h, n)} in hybrid and ${P(f, n)} in fully open access journals.`);
+      : `<b>${C(n)}</b> ${n === 1 ? 'article' : 'articles'} in ${oaTables.year(J.year)}` + ($('ar-access').value ? '.' : D.mixed === false ? `: <b>${P(h, n)}</b> open access.` : `: <b>${P(h + f, n)}</b> open access, ${P(h, n)} in hybrid and ${P(f, n)} in fully open access journals.`);
     $('ar-csv').disabled = !n;
     $('ar-clear').hidden = !($('ar-access').value || text('ar-inst') || text('ar-journal'));
   }
@@ -121,16 +121,17 @@
     select(); draw();
     table.querySelector(`[data-sort="${by}"]`).focus();
   });
-  // an institution or a journal in the tables above
+  // an institution or a journal in the other tabs
   document.addEventListener('click', async (e) => {
     const a = e.target.closest('a[data-inst], a[data-issn]');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     $('ar-year').value = D.year; $('ar-access').value = '';
     $('ar-inst').value = a.dataset.inst ?? ''; $('ar-journal').value = a.dataset.issn ?? '';
+    if (window.oaTab) oaTab('articles', true);
     await changed();
     address(); // now with the name
-    $('articles').scrollIntoView();
+    if (!window.oaTab) $('articles').scrollIntoView();
   });
   const near = new IntersectionObserver((seen) => { if (seen.some((x) => x.isIntersecting)) { near.disconnect(); if (!J) show(); } }, { rootMargin: '1200px 0px' });
   near.observe($('articles'));

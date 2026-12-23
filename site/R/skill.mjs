@@ -14,7 +14,7 @@ const examples = [
   ['One publisher over the years', { by: 'year', show: 'access', publisher: 'Wiley' }],
   ['A country: with and without an agreement', { by: 'publisher', show: 'agreements', country: 'Germany', year: y1 }, 'For the country, an article is eligible if the participating institution is there.'],
   ['Countries at one publisher', { by: 'country', show: 'agreements', publisher: 'Elsevier', year: y1 }],
-  ['One institution', { by: 'publisher', show: 'agreements', institution: '01y9bpm73', year: y1 }, 'The ID is that of the University of Göttingen. For a hospital or institute that counts with a larger institution, search `unit_ids` instead of `institution_ids`.'],
+  ['One institution', { by: 'publisher', show: 'agreements', institution: '01y9bpm73', year: y1 }, 'The ID is that of the University of Göttingen. If the institution has an entry in `part_of`, search `unit_ids` instead of `institution_ids`.'],
   ['Institutions in a country', { by: 'institution', show: 'access', country: 'Austria', year: y1 }],
   ['An agreement over the years', { by: 'year', show: 'access', agreement: 'wiley2019deal|wiley2024deal' }, 'Two consecutive agreements together.'],
   ['Institutions in an agreement', { by: 'institution', show: 'access', agreement: 'wiley2024deal', year: y1 }],

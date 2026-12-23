@@ -17,9 +17,10 @@ const oaTables = (() => {
   // Chapter 3. Per key and year: articles, subscription, hybrid open access,
   // fully open access, eligible under an agreement (est.)
   const whoTrend = (key) => { const D = data('who-data'); return trend(D.keys[key].name, D.keys[key].v, D); };
-  // `rows` per year as above; D: years, lab and col
+  // `rows` per year as above; D: years, lab and col. At least eight columns wide, so the
+  // columns of an agreement with few years do not grow
   function trend(name, rows, D) {
-    const h = 30, gap = 4, w = (210 - gap * (rows.length - 1)) / rows.length;
+    const h = 30, gap = 4, slots = Math.max(rows.length, 8), w = (210 - gap * (slots - 1)) / slots;
     const k = h / Math.max(1, ...rows.map((r) => r[0]));
     const cols = rows.map(([n, sub, hyb, full], i) => {
       const x = (i * (w + gap)).toFixed(2), W = w.toFixed(2);

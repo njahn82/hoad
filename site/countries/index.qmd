@@ -46,7 +46,9 @@ tables_js
 
 # Open access in hybrid and fully open access journals by country, `r y1` {.unnumbered}
 
-[Articles by the first author's country, in journals of `r n_pub` publishers with a portfolio of hybrid journals. `r if (nrow(country_pages) > 5) paste(nrow(country_pages), "countries have a page of their own, in bold in the table.") else sprintf("Country pages so far: %s.", knitr::combine_words(sprintf('<a href="%s">%s</a>', country_href(country_pages$country_code), country_name(country_pages$country_code)), oxford_comma = FALSE))`]{.oa-lede}
+[Articles by the first author's country, in journals of `r n_pub` publishers with a portfolio of hybrid journals. `r if (nrow(country_pages) > 5) paste(nrow(country_pages), "countries have a page of their own, in bold in the table.") else sprintf("Country pages so far: %s.", knitr::combine_words(sprintf('<a href="%s">%s</a>', country_href(country_pages$country_code), country_name(country_pages$country_code)), oxford_comma = FALSE))`]{.oa-lede .oa-lede-key}
+
+[Independent analysis of publisher-provided open access, based on open research information.]{.oa-lede-note}
 
 ```{r}
 #| label: map
@@ -65,11 +67,11 @@ tagList(
 ```{r}
 #| label: chapters
 tagList(
-  div(class = "oa-chapters",
+  div(class = "oa-chapters oa-even",
   chapter("who",
     sprintf("Open access by country, %d", y1),
     tagList(sprintf("Shares of all articles. Countries with %d or more articles, listed by number of articles. Click a row for every year, a country for its numbers in the data viewer.", min_country), own_note("Countries")),
-    div(class = "oa-who-key", key_row(Subscription = pal[["closed"]], `Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]]), span("Mini columns: articles per year, scaled per row.")),
+    div(class = "oa-who-key", key_row(Subscription = pal[["closed"]], `Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]]), span("Trend: articles per year, scaled per row.")),
     who_data(countries, all_totals = country_all),
     who_table(countries, country_all, "Country", country_href, "who-countries", "Search countries"),
     who_js,

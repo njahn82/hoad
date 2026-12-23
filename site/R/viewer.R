@@ -76,14 +76,17 @@ COPY (SELECT * EXCLUDE (doi, journal, issn_l) FROM t ORDER BY institution_ids, p
 ", c("\\{y\\}" = as.character(y), "\\{out\\}" = out))
 
 small <- str_replace_all("
--- the name in OpenAlex, or else on an agreement list, and the most frequent country
+-- the name in OpenAlex, or else on an agreement list, and the most frequent country.
+-- `part_of`: for the IDs in unit_ids, the institution they are counted with
 CREATE TEMP TABLE listed AS SELECT short(ror) AS id, coalesce(any_value(i.name), min(a.inst_name)) AS name
   FROM 'my_data/institutions.parquet' i FULL JOIN 'my_data/agreement_institutions.parquet' a USING (ror) GROUP BY 1;
 COPY (
   WITH used AS (SELECT DISTINCT unnest(list_concat(institution_ids, [split_part(x, ':', 2) FOR x IN eligible_through])) AS institution_id FROM '{out}/places-*.parquet'),
-  place AS (SELECT institution_id, country FROM (SELECT institution_id, country, count(*) AS n FROM first_authors GROUP BY ALL) QUALIFY row_number() OVER (PARTITION BY institution_id ORDER BY n DESC, country) = 1)
-  SELECT institution_id, coalesce(page.institution, listed.name, 'ROR ' || institution_id) AS institution, country
-  FROM used LEFT JOIN page ON short(top) = institution_id LEFT JOIN listed ON id = institution_id LEFT JOIN place USING (institution_id) ORDER BY institution, institution_id
+  place AS (SELECT institution_id, country FROM (SELECT institution_id, country, count(*) AS n FROM first_authors GROUP BY ALL) QUALIFY row_number() OVER (PARTITION BY institution_id ORDER BY n DESC, country) = 1),
+  unit AS (SELECT short(ror) AS institution_id, any_value(kb_unit) AS name, any_value(short(top)) AS part_of FROM kb
+    WHERE has_units AND ror <> top AND short(ror) IN (SELECT unnest(unit_ids) FROM '{out}/places-*.parquet') GROUP BY 1)
+  SELECT institution_id, coalesce(page.institution, unit.name, listed.name, 'ROR ' || institution_id) AS institution, CASE WHEN part_of IS NULL THEN country ELSE 'Germany' END AS country, part_of
+  FROM (FROM used UNION SELECT institution_id FROM unit) LEFT JOIN unit USING (institution_id) LEFT JOIN page ON short(top) = institution_id LEFT JOIN listed ON id = institution_id LEFT JOIN place USING (institution_id) ORDER BY institution, institution_id
 ) TO '{out}/institutions.parquet' (FORMAT parquet, COMPRESSION zstd);
 CREATE TEMP TABLE a AS
   SELECT agreement_id, coalesce(any_value(agreement_name), agreement_id) AS agreement, any_value(publisher) AS publisher,
@@ -94,7 +97,7 @@ COPY (SELECT DISTINCT agreement_id, coalesce(agreement, agreement_id) AS agreeme
 -- eligible open access articles of a country, and those that its institutions reported
 COPY (
   WITH o AS (SELECT doi, country, CASE WHEN agreement IS NULL THEN 'with a charge' ELSE 'under an agreement' END AS reported FROM 'my_data/openapc.parquet' JOIN names USING (country_code) WHERE country IN ({openapc})),
-  x AS (SELECT doi, year, journal, issn_l, publisher, access, eligible_countries FROM '{out}/articles-*.parquet' WHERE year <= {y1}),
+  x AS (SELECT doi, year, journal, issn_l, publisher, access, eligible_countries FROM '{out}/articles-*.parquet'),
   e AS (SELECT * EXCLUDE (eligible_countries), unnest(eligible_countries) AS country FROM x WHERE access <> 'subscription')
   SELECT coalesce(e.country, o.country) AS country, x.year, x.publisher, x.journal, x.issn_l, x.doi, x.access, e.doi IS NOT NULL AS eligible_open, o.reported
   FROM (SELECT * FROM e WHERE country IN ({openapc})) e FULL JOIN o USING (doi, country) JOIN x ON x.doi = coalesce(e.doi, o.doi)

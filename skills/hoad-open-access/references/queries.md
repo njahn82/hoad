@@ -102,7 +102,7 @@ ORDER BY articles DESC, country;
 
 ## One institution
 
-The ID is that of the University of Göttingen. For a hospital or institute that counts with a larger institution, search `unit_ids` instead of `institution_ids`.
+The ID is that of the University of Göttingen. If the institution has an entry in `part_of`, search `unit_ids` instead of `institution_ids`.
 
 ```sql
 -- Open access and agreements by publisher, 01y9bpm73, 2025

@@ -52,6 +52,8 @@ md_long <- figure_data("metadata-by-publisher") |> filter(pub_year == y1, cc_lic
             tooltip = tip(name, tip_row(as.character(row), pct(share)), tip_row("CC-licensed articles", comma(n), class = "total")))
 md_all <- md_long |> summarise(.by = row, share = sum(share * n) / sum(n)) |> mutate(label = paste("all articles", pct(share)), short = pct(share))
 md_s <- \(k) pct(md_long$share[md_long$name == pub & md_long$row == k])
+with_apc <- file.exists(file.path("site/figures/publishers", page, "openapc-by-country.csv"))  # not without any agreement
+if (with_apc) apc <- own("openapc-by-country")
 md <- own("metadata-by-country") |> filter(country_code %in% shown$country_code) |> mutate(publisher = country_name(country_code))
 
 c_all <- split_chart(all, query = query("year", back = "open"), h_wide = 2.6); c_area <- area_chart(all); c_lic <- licence_chart(lic)
@@ -75,7 +77,9 @@ crumbs(Publishers = "../", pub)
 
 # `r pub`: open access in hybrid and fully open access journals, `r y0` to `r y2` {.unnumbered}
 
-[Articles in journals of `r pub`, by first authors from all countries. Independent analysis of publisher-provided open access, based on open research information.]{.oa-lede}
+[Articles in journals of `r pub`, by first authors from all countries.]{.oa-lede .oa-lede-key}
+
+[Independent analysis of publisher-provided open access, based on open research information.]{.oa-lede-note}
 
 ```{r}
 #| label: top
@@ -104,8 +108,8 @@ tagList(
 ```{r}
 #| label: chapters
 tagList(
-  page_nav(list(open = "Publication model", licences = "Licences", countries = "Countries and income groups", journals = "Journals", institutions = "Institutions", agreements = "Agreements", metadata = "Open metadata", how = "Methods")),
-  div(class = "oa-chapters",
+  page_nav(list(open = "Publication model", licences = "Licences", lists = "Countries, journals, institutions", agreements = "Agreements", metadata = "Open metadata", how = "Methods")),
+  div(class = "oa-chapters oa-even",
   chapter("open",
     sprintf("Articles by publication model and agreement, %d to %d", y0, y2),
     sprintf("Research articles and reviews in journals of %s. Bold: open access share. Eligible (est.): the first author's institution and the journal were listed that year.", pub),
@@ -124,29 +128,21 @@ tagList(
     licence_block(query("year", "licences", back = "licences"), lic_home, own("licences-by-country") |> filter(country_code %in% shown$country_code) |> mutate(country = country_name(country_code)), by = "country"),
     use_data(c("licences-by-publisher", file.path("publishers", page, "licences-by-country")), release, query("year", "licences", back = "licences"))),
 
-  chapter("countries",
-    sprintf("Open access by income group and by country, %d", y1),
-    tagList(sprintf("Shares of all articles in journals of %s, by the first author's country. %d countries with %d or more articles, listed by number of articles. Click a row for every year, a country for its numbers in the data viewer.", pub, nrow(p1), min_n), own_note("Countries")),
-    div(class = "oa-who-key", key_row(Subscription = pal[["closed"]], `Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]]), span("Mini columns: articles per year, scaled per row.")),
-    who_data(income_years, country_years, all_totals = totals),
-    oa_tabs(
-      `Income groups` = who_table(income_years, totals, "Income group", NULL, "who-income", NULL, order = income_levels),
-      Countries = who_table(country_years, totals, "Country", or_viewer(country_href, query("year", back = "countries"), "country"), "country-table", "Search countries")),
-    who_js,
-    use_data(file.path("publishers", page, "open-access-by-country"), release, query("country", back = "countries", year = y1))),
-
-  chapter("journals",
-    sprintf("Open access by journal, %d", y1),
-    sprintf("%s journals of %s, listed by number of articles. Click a row for every year, a title for the articles.", comma(nrow(own_journals)), pub),
+  chapter("lists",
+    sprintf("Open access by country, journal and institution, %d", y1),
+    tagList(sprintf("Articles in journals of %s, by the first author. Click a row for every year, a name for its articles.", pub), own_note("Countries")),
+    rows_data("countries", all_countries, all = rename(totals, n = all_total), own = with(country_pages, setNames(paste0("countries/", country_code, "/"), country_code))),
+    rows_data("income", income_years, all = rename(totals, n = all_total), fixed = income_levels),
     lists_data(NULL, folder = paste0("publishers/", page), publisher = page),
-    country_list("Search journals"),
-    use_data("open-access-by-journal.parquet", release, query("journal", back = "journals", year = y1))),
-
-  chapter("institutions",
-    sprintf("Open access by institution, %d", y1),
-    sprintf("All %s institutions of first authors, listed by number of articles, with and without an agreement. The search also finds countries.", comma(nrow(own_inst))),
-    country_list("Search institutions or countries"),
-    use_data(file.path("publishers", page, "open-access-by-institution.parquet"), release, query("institution", back = "institutions", year = y1))),
+    tab_block("Tables", c(countries = "Countries", income = "Income groups", journals = "Journals", institutions = "Institutions"),
+      countries = tagList(country_list("Search countries"),
+        use_data(file.path("publishers", page, "open-access-by-country"), release, query("country", back = "countries", year = y1))),
+      income = tagList(country_list(NULL),
+        use_data(file.path("publishers", page, "open-access-by-country"), release, query("country", back = "income", year = y1))),
+      journals = tagList(country_list("Search journals"),
+        use_data(NULL, release, query("journal", back = "journals", year = y1))),
+      institutions = tagList(country_list("Search institutions or countries"),
+        use_data(NULL, release, query("institution", back = "institutions", year = y1))))),
 
   chapter("agreements",
     "Agreements by end date",
@@ -155,13 +151,19 @@ tagList(
     use_data(file.path("publishers", page, "agreements"), release)),
 
   chapter("metadata",
-    sprintf("Open metadata in Crossref by country, %d", y1),
+    if (with_apc) "Open metadata in Crossref and OpenAPC" else sprintf("Open metadata in Crossref by country, %d", y1),
     sprintf("Share of CC-licensed articles in journals of %s in %d whose Crossref record has this information, by the first author's country. Mini columns: %d to %d, on a scale from 0 to 100%%; hover for the year.", pub, y1, y0, y2),
     md_table(md, link = FALSE, what = "Country"),
-    use_data(c("metadata-by-publisher", file.path("publishers", page, "metadata-by-country")), release, query("country", "metadata", back = "metadata", year = y1))),
+    use_data(c("metadata-by-publisher", file.path("publishers", page, "metadata-by-country")), release, query("country", "metadata", back = "metadata", year = y1)),
+    if (with_apc) tagList(
+      h3(class = "oa-sub", id = "openapc", "Our estimate and OpenAPC"),
+      p(class = "oa-intro", HTML(('Open access articles eligible under an agreement (est.), matched by DOI with the articles that institutions in the same country have reported to <a href="https://openapc.net/">OpenAPC</a>. Below the line: reported there under an agreement, but not in our estimate. Bold: share of the estimate that is in OpenAPC.'))),
+      openapc_block(apc, apc_year, by = "country", total = own("openapc-by-year"), all = "All countries"),
+      use_data(file.path("publishers", page, "openapc-by-country"), release, more = "OpenAPC"))),
   how_block(release, sprintf("Research articles and reviews in journals of %s, %d to %d.", pub, y0, y2),
     c("Countries", "Income groups", "Institutions", "Agreements", "Licences and metadata"),
-    countries = if (with_country < 0.9) sprintf(" OpenAlex has a country for %s of the articles in %d.", pct(with_country), y1)),
+    countries = if (with_country < 0.9) sprintf(" OpenAlex has a country for %s of the articles in %d.", pct(with_country), y1),
+    extra = if (with_apc) openapc_note()),
   tip_js, page_foot()))
 ```
 

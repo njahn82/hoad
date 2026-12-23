@@ -5,7 +5,8 @@
 # No secrets are needed, the data release on Hugging Face is public.
 #
 # The data release and the chart tables are cached. The tables are computed again when
-# a script in site/R/, a query, a list or the release changes.
+# a script that writes or checks them, a query, a list or the release changes, but not
+# after a change to the pages alone (components.R, templates, styles).
 name: site
 
 on:
@@ -25,7 +26,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       LANG: en_US.UTF-8
       LC_ALL: en_US.UTF-8
@@ -62,13 +63,20 @@ jobs:
           path: my_data
           key: data-${{ hashFiles('site/R/settings.R', 'site/R/data.R', 'data/*.parquet') }}
       - name: Data release
-        run: Rscript site/R/data.R
+        # A dropped connection leaves my_data/ as it was, so try again
+        run: |
+          for try in 1 2 3; do
+            Rscript site/R/data.R && exit 0
+            echo "::warning::Data release: attempt $try failed"
+            sleep 30
+          done
+          exit 1
 
-      - uses: actions/cache@v6
+      - uses: actions/cache/restore@v6
         id: figures
         with:
           path: site/figures
-          key: figures-${{ hashFiles('site/R/**', 'site/assets/viewer-sql.js', 'data/*.parquet', 'DESCRIPTION') }}
+          key: figures-${{ hashFiles('site/R/figures.R', 'site/R/viewer.R', 'site/R/scope.R', 'site/R/settings.R', 'site/R/*.mjs', 'site/R/*.csv', 'site/assets/viewer-sql.js', 'data/*.parquet', 'DESCRIPTION') }}
       - name: Chart tables
         if: steps.figures.outputs.cache-hit != 'true'
         run: |
@@ -76,6 +84,12 @@ jobs:
           Rscript site/R/viewer.R
           for part in 0 1; do node site/R/check-viewer.mjs $part 2 & pids="$pids $!"; done
           for pid in $pids; do wait $pid; done
+      # Kept at once, also if a page fails afterwards
+      - uses: actions/cache/save@v6
+        if: steps.figures.outputs.cache-hit != 'true'
+        with:
+          path: site/figures
+          key: ${{ steps.figures.outputs.cache-primary-key }}
 
       - name: Pages
         run: |

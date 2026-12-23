@@ -35,7 +35,7 @@ Which countries, publishers and agreements have a page is set in three lists in 
 
 | List | One row per | Columns |
 |---|---|---|
-| `country-pages.csv` | country | `country_code`; `openapc`: TRUE to compare the country with OpenAPC |
+| `country-pages.csv` | country | `country_code`; `openapc`: TRUE to offer OpenAPC in the data viewer |
 | `publisher-pages.csv` | publisher | `page`: folder name; `publisher`: name as in the data; `because`: why it has a page |
 | `agreement-pages.csv` | consortium and publisher | `page`: folder name; `country_code`; `consortium`: name on the page; `publisher`; `agreements`: IDs of consecutive agreements, separated by `\|`; `region`: for the title, if the agreements cover only a part of the country, else empty |
 
