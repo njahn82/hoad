@@ -305,6 +305,9 @@ openapc_all <- local({
 openapc_table <- function(d, by) d |>
   summarise(.by = all_of(by), eligible_open = sum(eligible), in_openapc_agreement = sum(eligible & how %in% "agreement"), in_openapc_apc = sum(eligible & how %in% "apc"),
     not_in_openapc = sum(eligible & is.na(how)), only_in_openapc = sum(!eligible)) |> arrange(across(all_of(by)))
+# All countries together: an article with authors in two countries counts once
+openapc_once <- function(d) d |> filter(!is.na(country_code)) |> arrange(doi, !eligible, is.na(how), how) |> distinct(doi, .keep_all = TRUE)
+save(openapc_once(openapc_all) |> openapc_table(c("publisher", "pub_year")), "openapc-by-publisher")
 first_authors <- function(cc) jn_tbl(src, "article_first_authors") |> filter(country_code == cc, pub_year %in% !!years) |> distinct(doi, ror) |> compute()
 sizes <- list()  # articles per ROR ID; the largest one stands for the institution on all pages
 for (cc in country_pages$country_code) {
@@ -420,7 +423,7 @@ for (k in seq_len(nrow(publisher_pages))) {
   apc <- filter(openapc_all, publisher == pub, !is.na(country_code))
   if (any(apc$eligible)) {
     save(openapc_table(apc, keys) |> named(), file.path(dir, "openapc-by-country"))
-    save(apc |> arrange(doi, !eligible, is.na(how), how) |> distinct(doi, .keep_all = TRUE) |> openapc_table("pub_year"), file.path(dir, "openapc-by-year"))
+    save(openapc_once(apc) |> openapc_table("pub_year"), file.path(dir, "openapc-by-year"))
   }
 
   # Agreements worldwide. Countries with a page: as there
@@ -596,7 +599,7 @@ writeLines(c(
   "| `repository_only`, `journal_type` | In `open-access-by-journal.parquet`: subscription articles whose only free copy is in a repository according to OpenAlex, also counted in `hybrid_closed_*` and not in `share_open`; type of the journal in that year |",
   "| `repository_only`, `institution`, `ror`, `kb_id`, `sector`, `part` | In the tables by journal and by institution of a country: as above; institution of the first author with its ROR ID, KB ID and sector as coded by the Kompetenznetzwerk Bibliometrie (KB). A university counts with its hospital, Max Planck and Fraunhofer with their institutes; `open-access-by-institution-part.csv` has these parts, `kb-institutions.csv` the ROR IDs behind them. An article with first-author affiliations at several institutions counts once for each. Institutions without a KB code have the sector NA. The names of institutions are those of the KB in Germany and of OpenAlex elsewhere; articles without an institution in OpenAlex share one row without ROR ID. Articles without a record in Crossref are left out by institution |",
   "| `institutions`, `articles`, `open_access`, `lists` | In `agreements.csv` of a country: participating institutions with first-author articles, these articles in the years above, those of them that are open access, and whether the release has the agreement's journal and institution lists |",
-  "| `eligible_open`, `in_openapc_agreement`, `in_openapc_apc`, `not_in_openapc` | In `openapc-by-*.csv` of a country, publisher or agreement: open access articles eligible under an agreement, those that an institution in the country has reported to OpenAPC under an agreement or with an article processing charge, and the others |",
+  "| `eligible_open`, `in_openapc_agreement`, `in_openapc_apc`, `not_in_openapc` | In `openapc-by-*.csv`, for all articles and for a country, publisher or agreement: open access articles eligible under an agreement, those that an institution in the same country has reported to OpenAPC under an agreement or with an article processing charge, and the others |",
   "| `only_in_openapc` | In the same tables: articles reported to OpenAPC under an agreement, on an agreement page under one of its agreements, in the journals and years of the page, that are not in `eligible_open` |",
   "| `cc_crossref`, `open_openalex` | In `licences-crossref-openalex.csv`: articles in all journals of the publisher with a CC licence in Crossref, and open access at the publisher according to OpenAlex |",
   "| `relation` | In `agreements/*/agreements.csv`: the current agreement of the page, i.e. in the last year, an earlier or a later one, or another one in the country with the same publisher |",

@@ -71,7 +71,7 @@ tagList(
   chapter("who",
     sprintf("Open access by country, %d", y1),
     tagList(sprintf("Shares of all articles. Countries with %d or more articles, listed by number of articles. Click a row for every year, a country for its numbers in the data viewer.", min_country), own_note("Countries")),
-    div(class = "oa-who-key", key_row(Subscription = pal[["closed"]], `Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]]), span("Mini columns: articles per year, scaled per row.")),
+    div(class = "oa-who-key", key_row(Subscription = pal[["closed"]], `Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]]), span("Trend: articles per year, scaled per row.")),
     who_data(countries, all_totals = country_all),
     who_table(countries, country_all, "Country", country_href, "who-countries", "Search countries"),
     who_js,

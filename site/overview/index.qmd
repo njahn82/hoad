@@ -150,7 +150,7 @@ tagList(
   chapter("who",
     sprintf("Open access by income group and by country, %d", y1),
     tagList(sprintf("Shares of all articles, by first author. Countries with %d or more articles, listed by number of articles. Click a row for every year, a country for its numbers in the data viewer.", min_country), own_note("Countries")),
-    div(class = "oa-who-key", key_row(Subscription = pal[["closed"]], `Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]]), span("Mini columns: articles per year, scaled per row. Hover for the numbers.")),
+    div(class = "oa-who-key", key_row(Subscription = pal[["closed"]], `Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]]), span("Trend: articles per year, scaled per row. Hover for the numbers.")),
     who_data(income_years, countries, all_totals = country_all),
     oa_tabs(
       `Income groups` = who_table(income_years, country_all, "Income group", NULL, "who-income", NULL, order = income_levels),
@@ -161,7 +161,7 @@ tagList(
 
   chapter("metadata",
     sprintf("Open metadata in Crossref by publisher, %d", y1),
-    "What publishers deposit in Crossref: open licences, and author, funder and abstract information.",
+    "What publishers deposit in Crossref for their articles, and what institutions report to OpenAPC.",
     h3(class = "oa-sub", "Licences in Crossref and OpenAlex"),
     p(class = "oa-intro", "Share of articles with a Creative Commons licence in Crossref, and of open access articles at the publisher according to OpenAlex, which also checks publisher websites."),
     gap_block(figure_data("licences-crossref-openalex"), n_pub),
@@ -169,8 +169,13 @@ tagList(
     h3(class = "oa-sub", "Metadata of open access articles"),
     p(class = "oa-intro", sprintf("Share of CC-licensed articles in %d whose Crossref record has this information. Mini columns: %d to %d, on a scale from 0 to 100%%; hover for the year.", y1, y0, y2)),
     md_table(figure_data("metadata-by-publisher")),
-    use_data("metadata-by-publisher", release, viewer("publisher", "metadata", year = y1, back = "metadata"))),
-  how_block(release, sprintf("Research articles and reviews in journals of %d publishers with a portfolio of hybrid journals, %d to %d.", n_pub, y0, y2), c("Countries", "Income groups", "Licences and metadata"), figure_data("publishers-left-out")$publisher),
+    use_data("metadata-by-publisher", release, viewer("publisher", "metadata", year = y1, back = "metadata")),
+    h3(class = "oa-sub", id = "openapc", "Our estimate and OpenAPC"),
+    p(class = "oa-intro", HTML('Open access articles eligible under an agreement (est.), matched by DOI with the articles that institutions in the same country have reported to <a href="https://openapc.net/">OpenAPC</a>. Below the line: reported there under an agreement, but not in our estimate. Bold: share of the estimate that is in OpenAPC.')),
+    openapc_block(figure_data("openapc-by-publisher"), apc_year),
+    use_data("openapc-by-publisher", release, more = "OpenAPC")),
+  how_block(release, sprintf("Research articles and reviews in journals of %d publishers with a portfolio of hybrid journals, %d to %d.", n_pub, y0, y2), c("Countries", "Income groups", "Licences and metadata"), figure_data("publishers-left-out")$publisher,
+    extra = openapc_note()),
   tip_js, page_foot()))
 ```
 

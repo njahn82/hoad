@@ -66,7 +66,7 @@ tagList(
   chapter("who",
     sprintf("Open access by publisher, %d", y1),
     tagList(sprintf("Shares of all articles. %d publishers, listed by number of articles. Click a row for every year, a publisher for its numbers in the data viewer.", n_pub), own_note("Publishers")),
-    div(class = "oa-who-key", key_row(Subscription = pal[["closed"]], `Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]]), span("Mini columns: articles per year, scaled per row.")),
+    div(class = "oa-who-key", key_row(Subscription = pal[["closed"]], `Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]]), span("Trend: articles per year, scaled per row.")),
     who_data(publisher_years, all_totals = publisher_all),
     who_table(publisher_years, publisher_all, "Publisher", publisher_href, "who-publishers", "Search publishers"),
     who_js,
