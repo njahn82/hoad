@@ -1,4 +1,4 @@
-// "PNG" and "SVG" in the line below a chart and in its enlarged view: the picture is made
+// "PNG" and "SVG" in the menu "Download" below a chart and in its enlarged view: the picture is made
 // from the page as it stands, with its heading, key and source, so no image files are
 // needed and it follows the year or publisher the reader has picked. A PNG is at least
 // 3,000 pixels wide.
@@ -171,17 +171,32 @@
     b.addEventListener('click', () => save(b));
     return b;
   });
+  const group = (name) => {
+    const g = Object.assign(document.createElement('div'), { className: 'oa-dl-group' });
+    g.append(Object.assign(document.createElement('span'), { textContent: name }), ...buttons());
+    return g;
+  };
   for (const use of document.querySelectorAll('.oa-use')) {
-    if (!chartsOf(use).length) continue;
-    const links = use.querySelector('.oa-use-links');
-    links.insertBefore(document.createElement('span'), links.querySelector('[download], [href="#how"]')).replaceWith(...buttons());
+    const menu = use.querySelector('.oa-dl-menu'), files = menu?.querySelectorAll('a') ?? [];
+    if (menu && chartsOf(use).length) menu.prepend(group('Chart'));
+    else if (files.length === 1) { // one file and no chart: no menu
+      files[0].textContent = `Download ${files[0].textContent}`;
+      menu.parentElement.replaceWith(files[0]);
+    }
   }
+  // A menu closes after a choice, on Escape and with a click elsewhere
+  const close = (except) => { for (const d of document.querySelectorAll('.oa-dl[open]')) if (d !== except) d.open = false; };
+  addEventListener('click', (e) => close(e.target.closest('.oa-dl-menu :is(a, button)') ? null : e.target.closest('.oa-dl')));
+  addEventListener('keydown', (e) => {
+    const open = e.key === 'Escape' && document.querySelector('.oa-dl[open]');
+    if (open) { close(); open.firstElementChild.focus(); }
+  });
   for (const box of document.querySelectorAll('.oa-zoom-box')) {
     if (!box.querySelector('.oa-zoom-chart')) continue;
     const line = Object.assign(document.createElement('div'), { className: 'oa-zoom-save' });
     const more = box.querySelector(':scope > .oa-q-more');
     if (more) line.append(more);
-    line.append(...buttons());
+    line.append(Object.assign(document.createElement('span'), { textContent: 'Download' }), ...buttons());
     box.append(line);
   }
 })();

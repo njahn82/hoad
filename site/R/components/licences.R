@@ -26,9 +26,9 @@ licence_chart <- function(d, query = NULL, run = NULL) {
     tips <- b |> summarise(.by = c(pub_year, group), tooltip = tip(paste(first(group), first(pub_year)),
       paste0(rev(tip_row(lic_name[part], comma(n), pct(share), colour = fill)[n > 0 | part != "none"]),
         collapse = ""), tip_row("Open access articles", comma(sum(n)), class = "total")))
-    lab <- filter(b, part == "cc_by"); if (size == "small") lab <- filter(lab, pub_year %in% c(a, z),
-      share >= 0.12)  # else the share has no room
-    half <- by_size(size, 0.36, 0.42, 0.46)  # wide enough for the share
+    # the columns of the small chart are too narrow for a share: it stands beside the last one
+    lab <- filter(b, part == "cc_by", size != "small")
+    half <- by_size(size, 0.36, 0.42, 0.46)
     # grey areas: the terms of the agreements `run`, a little higher than the columns
     area <- if (!is.null(run)) transmute(run, from = pmax(on_axis(start_date), a - 0.5) + 0.02,
       to = pmin(on_axis(end_date) - 0.02, z + 0.5)) |> filter(to > from)
@@ -36,8 +36,7 @@ licence_chart <- function(d, query = NULL, run = NULL) {
       (if (!is.null(run)) geom_rect(data = area, aes(xmin = from, xmax = to), ymin = -0.04, ymax = 1.1, fill = "#F3F3F3")) +
       geom_rect(aes(xmin = pub_year - half, xmax = pub_year + half, ymin = lo + 0.004, ymax = hi - 0.004, fill = fill)) +
       geom_text(data = lab, aes(pub_year, hi - 0.03, label = pct(share)), vjust = 1, colour = "white",
-        fontface = "bold", size = by_size(size, 3, 2.7, 2.8) * if_else(size == "small" &
-          pct(lab$share) == "100%", 0.78, 1), family = plot_font) +
+        fontface = "bold", size = by_size(size, 3, 2.7), family = plot_font) +
       geom_rect_interactive(data = tips, aes(xmin = pub_year - 0.48, xmax = pub_year + 0.48, ymin = 0,
         ymax = 1, tooltip = tooltip, data_id = paste(group, pub_year)), fill = "transparent") +
       (if (!is.null(query) && size == "wide") geom_rect_interactive(
@@ -57,8 +56,9 @@ licence_chart <- function(d, query = NULL, run = NULL) {
     # articles without a licence have a label if they were ever more than a thin line
     if (size == "small") return(p +
       geom_text(data = filter(last, part != "none" | max(b$share[b$part == "none"]) > 0.05),
-        aes(z + 0.65, at, label = c(cc_by = "CC BY", other_cc = "Other", nc_nd = "NC-ND",
-          none = "No licence")[part]), hjust = 0, size = fs, colour = ink, family = plot_font) +
+        aes(z + 0.65, at, label = if_else(part == "cc_by", paste("CC BY", pct(share)),
+          c(other_cc = "Other", nc_nd = "NC-ND", none = "No licence")[part]),
+          fontface = if_else(part == "cc_by", "bold", "plain")), hjust = 0, size = fs, colour = ink, family = plot_font) +
       scale_x_continuous(breaks = c(a, z), expand = expansion(add = c(0.1, 2.75))) + theme(plot.margin = margin(2, 2, 2, 2)))
     # panel titles in the colour of the journal type
     p <- p + facet_wrap(~group, nrow = by_size(size, 1, 2)) +

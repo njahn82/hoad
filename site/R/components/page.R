@@ -122,12 +122,15 @@ source_text <- function(release,
 use_data <- function(file, release, query = NULL, dir = paste0(site_root, "figures"), more = NULL) div(class = "oa-use",
   div(class = "oa-source-line", span(class = "oa-use-rel", source_text(release, more)), " ",
     span(class = "oa-use-links",
-      # "Data viewer" opens the numbers there, as in the top menu; "CSV" downloads the file
+      # "Data viewer" opens the numbers there, as in the top menu. "Download" has the files,
+      # and download.js adds the chart as a picture
       if (!is.null(query)) a(class = "oa-open-query", href = viewer_url(query), "Data viewer"),
-      lapply(file, \(f) if (endsWith(f, ".parquet")) a(href = paste0(dir, "/", f), download = NA,
-        title = paste("Download", f), "Parquet, all years") else a(href = sprintf("%s/%s.csv", dir, f),
-        download = NA, title = paste0("Download ", f, ".csv"),
-        if (length(file) > 1) paste("CSV", names(file)[file == f] %||% sub("^.*-by-", "by ", f)) else "CSV")),
+      if (length(file)) tags$details(class = "oa-dl", tags$summary("Download"),
+        div(class = "oa-dl-menu", div(class = "oa-dl-group", span("Data"),
+          lapply(file, \(f) if (endsWith(f, ".parquet")) a(href = paste0(dir, "/", f), download = NA,
+            title = paste("Download", f), "Parquet, all years") else a(href = sprintf("%s/%s.csv", dir, f),
+            download = NA, title = paste0("Download ", f, ".csv"),
+            if (length(file) > 1) paste("CSV", names(file)[file == f] %||% sub("^.*-by-", "by ", f)) else "CSV"))))),
       a(href = "#how", "Methods"))))
 
 # The methods note, last chapter of every page and the only place for caveats.
