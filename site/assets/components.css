@@ -347,12 +347,20 @@ a.oa-own { font-weight: 600; }
 .oa-chg-table td:first-child { max-width: 210px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .oa-chg-table th { white-space: nowrap; }
 
-/* Chapter 4: licences in Crossref and OpenAlex (left: two bars) and the metadata table */
-.oa-gap-bars { display: grid; gap: 18px; padding: 14px 0 6px; }
-.oa-gap-row { display: grid; grid-template-columns: 82px minmax(0, 1fr); align-items: center; gap: 10px; font-size: 14px; }
-.oa-gap-track { position: relative; height: 40px; border-left: 1px solid var(--oa-ink); }
-.oa-gap-track i { position: absolute; left: 0; top: 0; bottom: 0; }
-.oa-gap-track b { position: absolute; top: 50%; transform: translateY(-50%); font-size: 14px; }
+/* Chapter 4: licence metadata gaps, one table with a small bar for each share */
+.oa-jfs.oa-gap-fields { grid-template-columns: minmax(0, 260px) 150px; margin: 4px 0 14px; }
+.oa-gaps .oa-chg-table td:first-child { max-width: none; }
+.oa-gaps [aria-sort="ascending"] button[aria-pressed="true"]::before { content: "↑ "; }
+.oa-gap-share { display: inline-flex; align-items: center; justify-content: flex-end; gap: 10px; width: 100%; }
+.oa-gap-share > span { flex: 0 1 130px; height: 13px; }
+.oa-gap-share i { display: block; height: 100%; }
+@media (max-width: 600px) {
+  .oa-gaps .oa-chg-table { min-width: 0; }
+  .oa-gaps .oa-chg-table th { white-space: normal; vertical-align: bottom; }
+  .oa-gaps.oa-chg-scroll .oa-chg-table :is(th, td) { padding-left: 0; padding-right: 4px; }
+  .oa-gaps .oa-chg-table td:first-child { max-width: 120px; }
+  .oa-gap-share > span { display: none; }
+}
 .oa-lcmp .oa-chg-table td:nth-child(3) b { font-weight: 600; }
 .oa-md-cell { display: inline-flex; align-items: center; gap: 8px; justify-content: flex-end; }
 .oa-md-cell span { min-width: 36px; text-align: right; }
@@ -429,6 +437,7 @@ a.oa-own { font-weight: 600; }
 .oa-jopen[aria-expanded="true"]::before { transform: rotate(90deg); }
 .oa-jpub { max-width: 170px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .oa-jkind { white-space: nowrap; }
+.oa-jkind small { font-size: 13px; color: var(--oa-muted); }
 .oa-jkind i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; }
 .oa-jmini { width: 126px; }
 .oa-jmini svg { display: block; width: 110px; height: 16px; }

@@ -4,6 +4,7 @@ suppressPackageStartupMessages({ library(tidyverse); library(ggiraph); library(h
 systemfonts::add_fonts(list.files("site/R/fonts", "ttf$", full.names = TRUE))
 if (!exists("site_root")) site_root <- "../"
 source("site/R/settings.R")
+source("site/R/indicators.R")
 source("site/R/theme.R")
 source("site/R/components.R")
 release <- jsonlite::fromJSON("my_data/jn_release.json")$release

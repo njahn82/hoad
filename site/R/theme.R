@@ -57,10 +57,6 @@ pal   <- c(full_oa = "#DCAA5D", hybrid = "#4B92B7", closed = "#DADADA")
 
 open_light <- "#79ACCD"
 
-# Licences are terracotta, from CC BY (dark) to CC BY-NC-ND (light)
-oc_col <- c(closed = pal[["closed"]], cc_by = "#BF5A48", other_cc = "#D9887A",
-            nc_nd = "#E9B1A6")
-
 fmt_axis <- scales::label_number(scale_cut = scales::cut_short_scale())
 pct      <- scales::label_percent(accuracy = 1)
 comma    <- scales::label_comma()

@@ -20,10 +20,8 @@ a0 <- all[1, ]; a1 <- filter(all, pub_year == y1)
 stopifnot(a0$pub_year == y0, a1$pub_year == y1)
 
 # 2. Licences
-lic_home <- figure_data("licences-by-publisher") |> filter(publisher == pub) |> mutate(other_cc = cc_licensed - cc_by - cc_by_nc_nd)
-lic <- lic_home |> transmute(pub_year, group = factor(journal_type, c("hybrid", "fully open"), c("Hybrid journals", "Fully open journals")),
-                             cc_by, nc_nd = cc_by_nc_nd, other_cc, cc_licensed)
-by_share <- \(y) with(filter(lic, pub_year == y), sum(cc_by) / sum(cc_licensed))
+lic_home <- figure_data("licences-by-publisher") |> filter(publisher == pub); lic <- licence_rows(lic_home)
+by_share <- \(y) cc_by_share(filter(lic, pub_year == y))
 
 # 3. Countries
 all_countries <- own("open-access-by-country") |> as_parts() |> mutate(key = country_code, name = country_name(country_code))
@@ -86,13 +84,13 @@ crumbs(Publishers = "../", pub)
 tagList(
   question_grid(
     question_card("How many articles are open access?",
-      HTML(sprintf("<b>%s</b> in %d, %s in %d.", pct(a1$oa / a1$total), y1, pct(a0$oa / a0$total), y0)),
+      HTML(sprintf("Publisher-provided OA: <b>%s</b> in %d, %s in %d.", pct(a1$oa / a1$total), y1, pct(a0$oa / a0$total), y0)),
       "#open", c_area("small"), hover_guide, big = zoom_chart(c_area, h = 4.2, hover = hover_guide)),
     question_card("Under which licences?",
       HTML(sprintf("CC BY: <b>%s</b> in %d, %s in %d.", pct(by_share(y1)), y1, pct(by_share(y0)), y0)),
       "#licences", c_lic("small"), big = zoom_chart(c_lic, h = 3.5)),
     question_card("How do countries differ?",
-      HTML(sprintf("Open access: %s <b>%s</b>, %s <b>%s</b>, %d.", top2$name[1], pct(top2$oa[1] / top2$total[1]), top2$name[2], pct(top2$oa[2] / top2$total[2]), y1)),
+      HTML(sprintf("Publisher-provided OA: %s <b>%s</b>, %s <b>%s</b>, %d.", top2$name[1], pct(top2$oa[1] / top2$total[1]), top2$name[2], pct(top2$oa[2] / top2$total[2]), y1)),
       "#countries", c_map("small"), hover_map, big = tagList(zoom_chart(c_map, h = 4.35, hover = hover_map),
         key_row(`Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]], Subscription = pal[["closed"]]),
         p(class = "oa-fig-note", map_note(nrow(p1), min_n, paste("articles in journals of", pub))))),
@@ -124,7 +122,7 @@ tagList(
 
   chapter("licences",
     sprintf("Creative Commons licences by journal type, %d to %d", y0, y2),
-    sprintf("Open access articles in journals of %s with a Creative Commons licence in Crossref. In the columns: CC BY share. Above them: CC-licensed articles.", pub),
+    sprintf("Open access articles in journals of %s by licence in Crossref. In the columns: CC BY share. Above them: open access articles.", pub),
     licence_block(query("year", "licences", back = "licences"), lic_home, own("licences-by-country") |> filter(country_code %in% shown$country_code) |> mutate(country = country_name(country_code)), by = "country"),
     use_data(c("licences-by-publisher", file.path("publishers", page, "licences-by-country")), release, query("year", "licences", back = "licences"))),
 

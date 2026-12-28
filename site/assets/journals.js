@@ -88,10 +88,10 @@
     ...(agr >= 0 ? [['an', 'Eligible under this agreement (est.)', 'num oa-cut'], ['aoa', 'Of these, open access', 'num']] : []),
   ];
   const typeName = (full) => (full ? 'Fully open access' : 'Hybrid');
-  const typeCell = (full) => `<td class="oa-jkind"><i style="background:${full ? D.col.full_oa : D.col.open}"></i>${typeName(full)}</td>`;
+  const typeCell = (full, since) => `<td class="oa-jkind"><i style="background:${full ? D.col.full_oa : D.col.open}"></i>${typeName(full)}${full && since ? ` <small>since ${since}</small>` : ''}</td>`;
   const cell = {
     name: (r) => `<td class="oa-jname"><button type="button" class="oa-jopen" aria-expanded="${open.has(r.j)}" aria-label="Every year"></button><a href="${esc(link(r.j))}" title="${esc(r.name)}">${esc(r.name)}</a></td>`,
-    pub: (r) => `<td class="oa-jpub" title="${esc(J.pubs[J.p[r.j]])}">${esc(J.pubs[J.p[r.j]])}</td>`, type: (r) => typeCell(r.full),
+    pub: (r) => `<td class="oa-jpub" title="${esc(J.pubs[J.p[r.j]])}">${esc(J.pubs[J.p[r.j]])}</td>`, type: (r) => typeCell(r.full, J.since[r.j]),
     n: (r) => `<td class="num">${C(r.n)}</td>`, oa: (r) => `<td class="num"><b>${P(r.o, r.n)}</b></td>`,
     listed: (r) => `<td class="num oa-est">${P(r.lo + r.lc, r.n)}</td>`, repo: (r) => `<td class="num oa-est">${P(r.r, r.n)}</td>`,
     an: (r) => `<td class="num oa-cut">${C(r.an)}</td>`, aoa: (r) => `<td class="num"><b>${P(r.ao, r.an)}</b></td>`,
@@ -105,7 +105,7 @@
       (own ? '<th>Eligible under this agreement (est.)</th><th>Of these, open access</th>' : '');
     const body = yearsOf(j).map((y, i) => (y.n ? `<tr><td>${oaTables.year(years[i])}</td>${td(typeName(y.full), '')}${td(C(y.n))}${td(P(y.n - y.o, y.n))}${td(`<b>${P(y.o, y.n)}</b>`)}${td(P(y.lo + y.lc, y.n), 'num oa-est')}${td(P(y.r, y.n), 'num oa-est')}${own ? td(own[i][0] ? C(own[i][0]) : '–') + td(P(own[i][1], own[i][0])) : ''}</tr>` : ''));
     const issns = [J.i[j], ...(J.o[j] ? J.o[j].split(' ') : [])].join(', ');
-    return `<p class="oa-jissn">${esc(J.pubs[J.p[j]])} | ISSN ${issns} | <a href="${esc(link(j))}">Numbers and articles in the data viewer</a></p><table class="oa-drill"><thead><tr>${head}</tr></thead><tbody>${body.reverse().join('')}</tbody></table>`;
+    return `<p class="oa-jissn">${esc(J.pubs[J.p[j]])} | ISSN ${issns} | ${J.since[j] ? `Hybrid before ${J.since[j]}, fully open access since | ` : ''}<a href="${esc(link(j))}">Numbers and articles in the data viewer</a></p><table class="oa-drill"><thead><tr>${head}</tr></thead><tbody>${body.reverse().join('')}</tbody></table>`;
   }
 
   // by articles, or by those in the chosen agreement
@@ -161,8 +161,8 @@
   // ---- CSV of the selection -----------------------------------------------------------
   function csv() {
     const q = (x) => (/[",\n]/.test(x) ? `"${String(x).replaceAll('"', '""')}"` : x), y = $('jn-year').value;
-    const head = ['title', 'issn_l', 'publisher', 'pub_year', 'journal_type', 'articles', 'open_access', 'subscription', 'listed_in_agreement', 'repository_only', ...(agr >= 0 ? ['agreement_id', 'agreement_articles', 'agreement_open_access'] : [])];
-    const lines = current.map((r) => [r.name, J.i[r.j], J.pubs[J.p[r.j]], y, r.full ? 'fully open' : 'hybrid', r.n, r.o, r.n - r.o, r.lo + r.lc, r.r, ...(agr >= 0 ? [A.id[agr], r.an, r.ao] : [])].map(q).join(','));
+    const head = ['title', 'issn_l', 'publisher', 'pub_year', 'journal_type', 'fully_open_since', 'articles', 'open_access', 'subscription', 'listed_in_agreement', 'repository_only', ...(agr >= 0 ? ['agreement_id', 'agreement_articles', 'agreement_open_access'] : [])];
+    const lines = current.map((r) => [r.name, J.i[r.j], J.pubs[J.p[r.j]], y, r.full ? 'fully open' : 'hybrid', J.since[r.j] || '', r.n, r.o, r.n - r.o, r.lo + r.lc, r.r, ...(agr >= 0 ? [A.id[agr], r.an, r.ao] : [])].map(q).join(','));
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([[head.join(','), ...lines].join('\n') + '\n'], { type: 'text/csv' }));
     a.download = ['journals', y, agr >= 0 ? A.id[agr] : pub >= 0 ? J.pubs[pub].toLowerCase().replace(/[^a-z0-9]+/g, '-') : ''].filter(Boolean).join('-') + '.csv';

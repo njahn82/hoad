@@ -1,5 +1,7 @@
 # Counting rules and design
 
+Every indicator is defined and calculated in one place, `R/indicators.R`: its name, what it counts and relative to what. The tables, the charts and "Methods" on the pages take it from there. `R/check-totals.R` compares the tables with each other and stops the build if the same number differs.
+
 How to build the site and add pages is in the [README](../README.md) of the repository. What the columns of the tables mean is in `figures/README.md`, written by `R/figures.R`.
 
 ## What counts
@@ -7,6 +9,8 @@ How to build the site and add pages is in the [README](../README.md) of the repo
 - Articles are research articles and reviews in journals of publishers whose articles are at least 5% hybrid (`hybrid_min` in `R/settings.R`). "Methods" on the overview names those left out.
 - An article is open access if its journal is fully open access, or if it is in a hybrid journal and has a Creative Commons licence in Crossref. All other articles in hybrid journals are subscription.
 - "Eligible (est.)": the first author's institution and the journal were listed in an agreement that year. This includes subscription articles, because article caps can leave eligible articles closed. Whether an agreement paid for an article is not known.
+- Licences are shares of all open access articles. Articles in fully open access journals without a Creative Commons licence in Crossref are open access, but have a part of their own in the chart: "No CC licence in Crossref". Hybrid journals cannot have this part, because there the licence makes the article open access. Open metadata refers to CC-licensed articles.
+- "Licence metadata gaps" on the overview follows the table of the same name in [hoaddash](https://subugoe.github.io/hoaddash/#license-metadata-gaps) and its query in hoaddata (`inst/sql/cc_upw_cr.sql`): shares of all articles in hybrid journals, by a Creative Commons licence for the version of record in Crossref and by the status `hybrid` in OpenAlex. Differences: articles are research articles and reviews by the work type in OpenAlex, where hoaddata leaves out titles such as "Editorial Board" and supplements; the journals are those of the publishers on this site; and there is no choice between all countries and Germany. The status `hybrid` includes licences of the publisher's own; the release has no licence from OpenAlex.
 - "Repository only": subscription articles with the OpenAlex status green. They have a grey column of their own and are never added to open access.
 - Countries come from the first author's institutions. An article counts once for each country, so countries do not add up. An eligible article counts for the country of the participating institution, not of the consortium: Australia also negotiates for New Zealand.
 - Crossref decides which articles count and in which year. Since the release of 2026-12-22 every article has a record in Crossref, so repository copies are no longer counted. For many Elsevier articles the year is that of the issue.
@@ -17,13 +21,17 @@ In Germany, institutions and sectors follow the Kompetenznetzwerk Bibliometrie (
 
 In other countries and on the publisher pages, there is one row per ROR ID. Names come from OpenAlex (table `institutions` of jn_analytics). The tables list all institutions of first authors, also those without an agreement. Articles for which OpenAlex gives no institution share one row, "NA". The agreement lists of ended agreements date from March 2024, those of current ones from November 2026, and they name institutes and hospitals differently. The number of listed institutions therefore says little about who takes part.
 
+## Journals that changed
+
+A journal counts by its type in each year. If it changed from hybrid to fully open access, the tables say "since 2024" (`fully_open_since` in `open-access-by-journal.parquet`). The indicators do not change: before that year its articles count as in any hybrid journal.
+
 ## Agreements
 
 - Consecutive agreements of one consortium and publisher share a page. Each year belongs to one of them; if they change during a year, to the one with more days in it.
 - The first lines of the page give, in whole sentences (`agreement_intro()`), the key figures of the current agreement and the terms of those before and after. Other agreements in the country with the same publisher stand on the country page only. What kind of source this is stands apart below, smaller and in grey (`.oa-lede-note`).
 - The Agreements page lists all agreements with a page and puts the publishers of DEAL side by side by institution.
-- On an agreement page, the first chapter shows the agreement within all articles from the country with this publisher. Everything else counts only the eligible articles, also licences and open metadata, so a consortium can follow them over the years.
-- Agreement pages exist for the consortia chosen by hand, with Elsevier, Springer Nature and Wiley, if an agreement with lists runs in the last complete year. The page of the California Digital Library shows all articles from the United States in its first chapter; only the eligible ones are from the University of California.
+- On an agreement page, the first chapter shows all articles from the country with this publisher, at participating and at other institutions side by side. Participating means listed in the agreement of that year, or part of a listed institution. If the participating institutions have less than 25% of the articles, as the University of California in the United States, they stand alone. Everything else counts only the eligible articles, also licences and open metadata, so a consortium can follow them over the years.
+- Agreement pages exist for the consortia chosen by hand, with Elsevier, Springer Nature and Wiley, if an agreement with lists runs in the last complete year.
 - Where the release has only the year from the agreement ID, the tables say "not known" instead of an end date.
 
 ## OpenAPC

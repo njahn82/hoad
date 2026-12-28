@@ -1,0 +1,104 @@
+# Compares the chart tables with each other and stops the build if the same number differs
+# between two of them, or if parts do not add up to their whole. The definitions are in
+# indicators.R; check-viewer.mjs compares the tables with the data viewer.
+# Run from the project root after figures.R: Rscript site/R/check-totals.R
+
+suppressPackageStartupMessages(library(tidyverse))
+source("site/R/settings.R")
+source("site/R/indicators.R")
+read <- function(name) read_csv(file.path("site/figures", paste0(name, ".csv")), na = "", show_col_types = FALSE)
+problems <- character(); compared <- 0
+
+# `a` and `b`: tables with the columns `by`; `cols` must be equal, a missing row counts as 0
+same <- function(what, a, b, by, cols) {
+  add_up <- \(d) d |> summarise(.by = all_of(by), across(all_of(cols), ~ sum(as.numeric(.x))))
+  d <- full_join(add_up(a), add_up(b), by = by, suffix = c(".a", ".b")) |> mutate(across(where(is.numeric), ~ coalesce(.x, 0)))
+  compared <<- compared + nrow(d) * length(cols)
+  for (x in cols) {
+    bad <- d[d[[paste0(x, ".a")]] != d[[paste0(x, ".b")]], ]
+    if (nrow(bad)) problems <<- c(problems, sprintf("%s, %s: %d of %d rows differ, e.g. %s: %s and %s", what, x, nrow(bad), nrow(d),
+      paste(unlist(lapply(bad[1, by], as.character)), collapse = ", "), bad[[paste0(x, ".a")]][1], bad[[paste0(x, ".b")]][1]))
+  }
+}
+# The parts of each row add up to `whole`
+adds_up <- function(what, d, parts, whole) {
+  compared <<- compared + nrow(d)
+  bad <- sum(rowSums(d[parts]) != d[[whole]])
+  if (bad) problems <<- c(problems, sprintf("%s: in %d of %d rows the parts do not add up to %s", what, bad, nrow(d), whole))
+}
+six <- c(part_names, "articles")
+open_of <- function(d) d |> mutate(open_access = hybrid_open_agreement + hybrid_open_other + fully_open_agreement + fully_open_other,
+                                   eligible = hybrid_open_agreement + fully_open_agreement + hybrid_closed_agreement, eligible_open = hybrid_open_agreement + fully_open_agreement)
+
+# ---- All articles: years, publishers and journals ----------------------------------
+by_year <- read("open-access-by-year"); by_pub <- read("open-access-by-publisher"); by_cc <- read("open-access-by-country")
+journals <- arrow::read_parquet("site/figures/open-access-by-journal.parquet")
+for (d in list(by_year, by_pub, by_cc, journals)) adds_up("Publication model", d, part_names, "articles")
+same("Years and publishers", by_year, by_pub, "pub_year", six)
+same("Publishers and journals", by_pub, journals, c("publisher", "pub_year"), six)
+
+# ---- Licences: parts of all open access articles --------------------------------------
+lic_year <- read("licences-by-year"); lic_pub <- read("licences-by-publisher"); lic_cc <- read("licences-by-country")
+lic_all <- c(unname(lic_cols), "open_access")
+for (d in list(lic_year, lic_pub, lic_cc)) adds_up("Licences", d, unname(lic_cols), "open_access")
+same("Licences of years and publishers", lic_year, lic_pub, c("pub_year", "journal_type"), lic_all)
+same("Licences and open access by year", lic_year, open_of(by_year), "pub_year", "open_access")
+same("Licences and open access by publisher", lic_pub, open_of(by_pub), c("publisher", "pub_year"), "open_access")
+same("Licences and open access by country", lic_cc, open_of(by_cc), c("country_code", "pub_year"), "open_access")
+if (any(lic_year$no_licence[lic_year$journal_type == "hybrid"] > 0)) problems <- c(problems, "Hybrid open access without a licence")
+
+# ---- Open metadata, and Crossref and OpenAlex ------------------------------------------
+md_pub <- read("metadata-by-publisher"); sources <- read("licences-crossref-openalex")
+same("CC-licensed articles in licences and metadata", lic_pub, md_pub, c("publisher", "pub_year"), "cc_licensed")
+hybrid <- filter(journals, journal_type == "hybrid")
+same("Articles in hybrid journals", sources, hybrid, c("publisher", "pub_year"), "articles")
+same("CC licences in hybrid journals", sources, mutate(hybrid, open_crossref = hybrid_open_agreement + hybrid_open_other), c("publisher", "pub_year"), "open_crossref")
+
+# ---- OpenAPC: the base is the eligible open access articles -----------------------------
+apc <- read("openapc-by-publisher")
+apc_parts <- c("in_openapc_agreement", "in_openapc_apc", "not_in_openapc")
+adds_up("OpenAPC", apc, apc_parts, "eligible_open")
+same("OpenAPC and eligible open access", apc, open_of(by_pub), c("publisher", "pub_year"), "eligible_open")
+
+# ---- Country pages ----------------------------------------------------------------------
+in_countries <- map(set_names(country_pages$country_code), \(cc) read(file.path(cc, "open-access-by-publisher")))
+for (cc in country_pages$country_code) {
+  own <- in_countries[[cc]]; home <- filter(by_cc, country_code == cc)
+  same(paste(cc, "country and publishers"), home, own, "pub_year", six)
+  same(paste(cc, "publishers and journals"), own, arrow::read_parquet(file.path("site/figures", cc, "open-access-by-journal.parquet")), c("publisher", "pub_year"), six)
+  same(paste(cc, "licences"), filter(lic_cc, country_code == cc), read(file.path(cc, "licences-by-publisher")), c("pub_year", "journal_type"), lic_all)
+}
+
+# ---- Publisher pages ---------------------------------------------------------------------
+for (k in seq_len(nrow(publisher_pages))) {
+  pub <- publisher_pages$publisher[k]; at <- \(name) file.path("publishers", publisher_pages$page[k], name)
+  own <- read(at("open-access-by-country"))
+  for (cc in intersect(country_pages$country_code, own$country_code))
+    same(paste(pub, "and", cc), filter(own, country_code == cc), filter(in_countries[[cc]], publisher == pub), "pub_year", six)
+  if (file.exists(file.path("site/figures", paste0(at("openapc-by-year"), ".csv")))) {
+    once <- read(at("openapc-by-year"))
+    adds_up(paste(pub, "OpenAPC"), once, apc_parts, "eligible_open")
+    same(paste(pub, "OpenAPC"), once, filter(apc, publisher == pub), "pub_year", c("eligible_open", apc_parts, "only_in_openapc"))
+  }
+}
+
+# ---- Agreement pages ----------------------------------------------------------------------
+for (k in seq_len(nrow(agreement_pages))) {
+  pg <- agreement_pages[k, ]; at <- \(name) file.path("agreements", pg$page, name)
+  country <- in_countries[[pg$country_code]] |> filter(publisher == pg$publisher) |>
+    transmute(pub_year, articles, hybrid_open = hybrid_open_agreement + hybrid_open_other, fully_open = fully_open_agreement + fully_open_other, subscription = hybrid_closed_agreement + hybrid_closed_other)
+  groups <- read(at("participation-by-year"))
+  adds_up(paste(pg$page, "institutions"), groups, c("hybrid_open", "fully_open", "subscription"), "articles")
+  same(paste(pg$page, "participating and other institutions"), groups, country, "pub_year", c("hybrid_open", "fully_open", "subscription", "articles"))
+  eligible <- read(at("articles-by-year")) |> mutate(open_access = hybrid_open_agreement + fully_open_agreement)
+  same(paste(pg$page, "licences"), read(at("licences-by-year")), eligible, "pub_year", "open_access")
+  same(paste(pg$page, "metadata"), read(at("metadata-by-year")), read(at("licences-by-year")), "pub_year", "cc_licensed")
+  same(paste(pg$page, "journals"), read(at("open-access-by-journal")), eligible, "pub_year", "articles")
+  # the agreement itself, as in the tables of its country
+  mine <- read(at("agreements")) |> filter(relation != "other") |> select(agreement_id, institutions)
+  there <- read(file.path(pg$country_code, "agreements")) |> filter(agreement_id %in% mine$agreement_id) |> select(agreement_id, institutions)
+  same(paste(pg$page, "listed institutions"), filter(mine, agreement_id %in% there$agreement_id), there, "agreement_id", "institutions")
+}
+
+message(scales::comma(compared), " numbers compared between the tables")
+if (length(problems)) stop(length(problems), " problems:\n", paste(head(problems, 40), collapse = "\n"), call. = FALSE)

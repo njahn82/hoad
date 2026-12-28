@@ -248,17 +248,18 @@ ORDER BY articles DESC, journal;
 -- Licences by publisher, hybrid open access, 2025
 SELECT
   publisher,
-  count(*) AS cc_licensed,
+  count(*) AS open_access,
   count(*) FILTER (licence = 'CC BY') AS cc_by,
   count(*) FILTER (licence NOT IN ('CC BY', 'CC BY-NC-ND')) AS other_cc,
   count(*) FILTER (licence = 'CC BY-NC-ND') AS cc_by_nc_nd,
-  round(avg((licence = 'CC BY')::INT), 4) AS share_cc_by
+  count(*) FILTER (licence IS NULL) AS no_licence,
+  round(avg((coalesce(licence = 'CC BY', false))::INT), 4) AS share_cc_by
 FROM articles
 WHERE year = 2025
   AND access = 'hybrid open access'
-  AND licence IS NOT NULL
+  AND access <> 'subscription'
 GROUP BY publisher
-ORDER BY cc_licensed DESC, publisher;
+ORDER BY open_access DESC, publisher;
 ```
 
 ## Metadata in Crossref
