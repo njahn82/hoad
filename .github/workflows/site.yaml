@@ -79,13 +79,14 @@ jobs:
       - name: Chart tables
         id: tables
         env:
-          FILE: figures-${{ hashFiles('site/R/figures.R', 'site/R/viewer.R', 'site/R/scope.R', 'site/R/settings.R', 'site/R/data.R', 'site/R/*.mjs', 'site/R/*.csv', 'site/assets/viewer-sql.js', 'skills/**', 'data/*.parquet', 'DESCRIPTION') }}.tar.zst
+          FILE: figures-${{ hashFiles('site/R/figures.R', 'site/R/indicators.R', 'site/R/check-totals.R', 'site/R/viewer.R', 'site/R/scope.R', 'site/R/settings.R', 'site/R/data.R', 'site/R/*.mjs', 'site/R/*.csv', 'site/assets/viewer-sql.js', 'skills/**', 'data/*.parquet', 'DESCRIPTION') }}.tar.zst
         run: |
           if curl -fsSL --retry 3 -o /tmp/tables.tar.zst "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/chart-tables/$FILE" && tar --zstd -xf /tmp/tables.tar.zst -C site; then
             echo "Tables from $FILE"
             exit 0
           fi
           Rscript site/R/figures.R
+          Rscript site/R/check-totals.R
           Rscript site/R/viewer.R
           for part in 0 1; do node site/R/check-viewer.mjs $part 2 & pids="$pids $!"; done
           for pid in $pids; do wait $pid; done

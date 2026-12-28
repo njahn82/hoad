@@ -38,7 +38,7 @@ viewer_files <- list.files(viewer_dir, "parquet$")
 # Colours and names of the chart parts, for the column headings
 colours <- c(
   setNames(Map(\(k) list(colour = part_col[[k]], name = part_lab[[k]]), names(part_column)), part_column),
-  setNames(Map(\(k) list(colour = oc_col[[k]], name = lic_name[[k]]), names(lic_name)), recode(names(lic_name), nc_nd = "cc_by_nc_nd")))
+  setNames(Map(\(k) list(colour = lic_col[[k]], name = lic_name[[k]]), names(lic_name)), recode(names(lic_name), nc_nd = "cc_by_nc_nd", none = "no_licence")))
 
 figs <- list.files(fig_dir, "(csv|parquet)$")
 
@@ -54,7 +54,7 @@ chart_tables <- tribble(~file, ~grain,
   "licences-by-year", "one row per year and journal type",
   "licences-by-publisher", "one row per publisher, year and journal type",
   "licences-by-country", "one row per country of the first author, year and journal type",
-  "licences-crossref-openalex", "one row per publisher and year, all journals: CC licence in Crossref and open access in OpenAlex",
+  "licences-crossref-openalex", "one row per publisher and year: articles in hybrid journals, with a CC licence in Crossref and with the status hybrid in OpenAlex",
   "metadata-by-publisher", "one row per publisher and year, CC-licensed articles",
   "metadata-by-year", "one row per year, all articles",
   "metadata-by-country", "one row per country of the first author and year, CC-licensed articles",

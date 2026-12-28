@@ -35,16 +35,8 @@ a0 <- all[1, ]; a1 <- filter(all, pub_year == y1)
 pub_years <- figure_data("open-access-by-publisher") |> as_parts()
 
 # 2. Licences
-lic <- chart_data("licences") |>
-  transmute(pub_year, group = factor(journal_type, c("hybrid", "full_oa"), c("Hybrid journals", "Fully open journals")),
-            cc_by, nc_nd = cc_by_nc_nd, other_cc, cc_licensed)
-full_nolic <- a1$full_oa - sum(lic$cc_licensed[lic$pub_year == y1 & lic$group == "Fully open journals"])  # fully open articles without a licence in Crossref
-by_share <- \(y, g = levels(lic$group)) with(filter(lic, pub_year == y, group %in% g), sum(cc_by) / sum(cc_licensed))
-lic_pub <- figure_data("licences-by-publisher") |> filter(pub_year %in% c(y0, y1)) |>
-  summarise(.by = publisher, n = sum(cc_licensed[pub_year == y1]), before = sum(cc_by[pub_year == y0]) / sum(cc_licensed[pub_year == y0]),
-            now = sum(cc_by[pub_year == y1]) / n, hybrid = sum(cc_by[pub_year == y1 & journal_type == "hybrid"]) / sum(cc_licensed[pub_year == y1 & journal_type == "hybrid"]),
-            full = sum(cc_by[pub_year == y1 & journal_type == "fully open"]) / sum(cc_licensed[pub_year == y1 & journal_type == "fully open"])) |>
-  mutate(across(where(is.double), ~ if_else(is.finite(.x), .x, NA_real_))) |> filter(n > 0)
+lic_all <- figure_data("licences-by-year"); lic <- licence_rows(lic_all)
+by_share <- \(y) cc_by_share(filter(lic, pub_year == y))
 
 # 3. Publishers and countries
 p1 <- chart_data("publishers") |> as_parts() |> rename(name = publisher)
@@ -54,36 +46,18 @@ countries <- country_years |> filter(country_code %in% c1$country_code) |> mutat
 country_all <- country_years |> summarise(.by = pub_year, all_total = sum(total))
 income_years <- by_income(country_years)
 n_pub <- nrow(p1)
-top_rows <- function(d, k, rest) bind_rows(d[seq_len(k), ], d[-seq_len(k), ] |> split_sum() |> mutate(name = rest))
-top3 <- p1[1:3, ]
 
 # 4. Open metadata
 md_vars <- c(with_orcid = "ORCID iDs", with_funder = "Funders", with_abstract = "Abstracts", with_affiliation = "Affiliations")
 md <- chart_data("metadata")
-missing <- figure_data("metadata-by-publisher") |> filter(pub_year == y1)  # licences missing in Crossref
 md_long <- md |> pivot_longer(all_of(names(md_vars)), names_to = "var", values_to = "k") |>
   transmute(row = factor(md_vars[var], md_vars), go = to_number(viewer("publisher", "metadata", year = y1, back = "metadata"), var, publisher = publisher), id = paste0("m-", publisher), name = publisher, n = cc_licensed, share = k / n,
             tooltip = tip(name, tip_row(as.character(row), pct(share)), tip_row("Articles with a CC licence", comma(n), class = "total")))
 md_all <- md_long |> summarise(.by = row, share = sum(share * n) / sum(n)) |> mutate(label = paste("all articles", pct(share)), short = pct(share))
 md_s <- \(k) pct(md_all$share[md_all$row == k])
-gap <- missing |> summarise(cr = sum(hybrid_open_crossref) / sum(hybrid_articles), ox = sum(hybrid_open_openalex) / sum(hybrid_articles))
-md_rows <- md |> left_join(select(missing, publisher, starts_with("hybrid_")), by = "publisher") |>
-  transmute(publisher, cc_licensed, across(all_of(names(md_vars)), ~ .x / cc_licensed),
-            gap = if_else(hybrid_articles > 0, round(100 * (hybrid_open_crossref - hybrid_open_openalex) / hybrid_articles) + 0, NA_real_))
-big3 <- md_long |> filter(row == "Abstracts") |> slice_max(n, n = 3)
 
 c_all <- split_chart(all, query = viewer("year", back = "open"), h_wide = 2.6); c_area <- area_chart(all); c_lic <- licence_chart(lic, query = viewer("year", "licences", back = "licences")); c_md <- strip_chart(md_long, md_all, n_lab = 3)
 c_map <- country_map(c1)
-```
-
-```{r}
-#| label: table-helpers
-num <- reactable::colFormat(separators = TRUE, locales = "en-US"); p0 <- reactable::colFormat(percent = TRUE, digits = 0, locales = "en-US")
-rcol <- function(name, width, format = num, ...) reactable::colDef(name = name, align = "right", width = width, searchable = FALSE, format = format, na = "–", ...)
-lang <- \(x) reactable::reactableLang(searchPlaceholder = x)
-bold <- list(fontWeight = 600)
-all_table <- function(d, what, search) oa_reactable(d |> transmute(name, total, share = oa / total, closed, via = (agr + full_agr) / oa), sort = "total", searchable = TRUE, language = lang(search),
-  columns = list(name = reactable::colDef(name = what, minWidth = 220), total = rcol("Articles", 110), share = rcol("Open access", 110, p0, style = bold), closed = rcol("Subscription", 110), via = rcol("Open access, eligible (est.)", 170, p0)))
 ```
 
 ```{r}
@@ -107,13 +81,13 @@ tables_js
 tagList(
   question_grid(
     question_card("How many articles are open access?",
-      HTML(sprintf("<b>%s</b> in %d, %s in %d.", pct(a1$oa / a1$total), y1, pct(a0$oa / a0$total), y0)),
+      HTML(sprintf("Publisher-provided OA: <b>%s</b> in %d, %s in %d.", pct(a1$oa / a1$total), y1, pct(a0$oa / a0$total), y0)),
       "#open", c_area("small"), hover_guide, big = zoom_chart(c_area, h = 4.2, hover = hover_guide)),
     question_card("Under which licences?",
       HTML(sprintf("CC BY: <b>%s</b> in %d, %s in %d.", pct(by_share(y1)), y1, pct(by_share(y0)), y0)),
       "#licences", c_lic("small"), big = zoom_chart(c_lic, h = 3.5)),
     question_card("How does open access differ by country?",
-      HTML(sprintf("Median of countries: <b>%s</b> in %d.", pct(median(c1$oa / c1$total)), y1)),
+      HTML(sprintf("Publisher-provided OA: %s <b>%s</b>, %s <b>%s</b>, %d.", c1$name[1], pct(c1$oa[1] / c1$total[1]), c1$name[2], pct(c1$oa[2] / c1$total[2]), y1)),
       "#who", c_map("small"), hover_map, big = tagList(zoom_chart(c_map, h = 4.35, hover = hover_map),
         key_row(`Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]], Subscription = pal[["closed"]]),
         p(class = "oa-fig-note", map_note(nrow(c1), min_country)))),
@@ -143,8 +117,8 @@ tagList(
 
   chapter("licences",
     sprintf("Creative Commons licences by journal type, %d to %d", y0, y2),
-    "Open access articles with a Creative Commons licence in Crossref. In the columns: CC BY share. Above them: CC-licensed articles, linked to the numbers.",
-    licence_block(viewer("year", "licences", back = "licences"), chart_data("licences"), figure_data("licences-by-publisher"), n_pub),
+    "Open access articles by licence in Crossref. In the columns: CC BY share. Above them: open access articles, linked to the numbers.",
+    licence_block(viewer("year", "licences", back = "licences"), lic_all, figure_data("licences-by-publisher"), n_pub),
     use_data(c("licences-by-year", "licences-by-publisher"), release, viewer("year", "licences", back = "licences"))),
 
   chapter("who",
@@ -162,9 +136,9 @@ tagList(
   chapter("metadata",
     sprintf("Open metadata in Crossref by publisher, %d", y1),
     "What publishers deposit in Crossref for their articles, and what institutions report to OpenAPC.",
-    h3(class = "oa-sub", "Licences in Crossref and OpenAlex"),
-    p(class = "oa-intro", "Share of articles with a Creative Commons licence in Crossref, and of open access articles at the publisher according to OpenAlex, which also checks publisher websites."),
-    gap_block(figure_data("licences-crossref-openalex"), n_pub),
+    h3(class = "oa-sub", "Licence metadata gaps"),
+    p(class = "oa-intro", "Open access share of all articles in hybrid journals, calculated in two ways: with the Creative Commons licences in Crossref, and with the category hybrid in OpenAlex, which also analyses publisher websites. A higher share in OpenAlex suggests that publishers have not deposited licences in Crossref for all articles, a higher share in Crossref may indicate a delay in OpenAlex."),
+    gap_block(figure_data("licences-crossref-openalex")),
     use_data("licences-crossref-openalex", release),
     h3(class = "oa-sub", "Metadata of open access articles"),
     p(class = "oa-intro", sprintf("Share of CC-licensed articles in %d whose Crossref record has this information. Mini columns: %d to %d, on a scale from 0 to 100%%; hover for the year.", y1, y0, y2)),

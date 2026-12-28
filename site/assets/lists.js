@@ -45,10 +45,10 @@
       file: 'journals', field: 'issn', param: 'issn',
       columns: (J, name) => [name('Journal'),
         ...(D.agreement || D.publisher ? [] : [['pub', 'Publisher', 'oa-jpub', (r) => esc(J.pubs[J.p[r.j]]), (r) => J.pubs[J.p[r.j]]]]),
-        ...(mixed ? [['type', 'Journal type', 'oa-jkind', (r) => `<i style="background:${full(r) ? D.col.full_oa : D.col.open}"></i>${type(r)}`, (r) => type(r)]] : []),
+        ...(mixed ? [['type', 'Journal type', 'oa-jkind', (r) => `<i style="background:${full(r) ? D.col.full_oa : D.col.open}"></i>${type(r)}${full(r) && J.since[r.j] ? ` <small>since ${J.since[r.j]}</small>` : ''}`, (r) => type(r)]] : []),
         articles, ...shares, ...last],
       years: mixed ? [['Journal type', '', type]] : [],
-      about: (J, j) => `${esc(J.pubs[J.p[j]])} | ISSN ${[J.i[j], ...(J.o[j] ? J.o[j].split(' ') : [])].join(', ')} | `,
+      about: (J, j) => `${esc(J.pubs[J.p[j]])} | ISSN ${[J.i[j], ...(J.o[j] ? J.o[j].split(' ') : [])].join(', ')} | ${J.since[j] ? `Hybrid before ${J.since[j]}, fully open access since | ` : ''}`,
       hay: (J, j) => `${J.t[j]} ${J.pubs[J.p[j]]} ${J.i[j]} ${J.o[j]}`,
     },
     institutions: {
