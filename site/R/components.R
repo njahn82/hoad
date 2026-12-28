@@ -20,8 +20,8 @@ chart_data <- function(name) switch(name,
   countries = figure_data("open-access-by-country") |> filter(pub_year == y1, articles >= 100) |> arrange(desc(articles), country_code),
   metadata = figure_data("metadata-by-publisher") |> filter(pub_year == y1, cc_licensed > 0) |> select(publisher, cc_licensed, starts_with("with_")) |> arrange(desc(cc_licensed), publisher))
 as_parts <- function(d) d |> mutate(
-  agr = hybrid_open_agreement, other = hybrid_open_other, full_agr = fully_open_agreement, full_other = fully_open_other,
-  covered = hybrid_closed_agreement, uncovered = hybrid_closed_other, total = articles,
+  agr = hybrid_open_eligible, other = hybrid_open_not_eligible, full_agr = fully_open_eligible, full_other = fully_open_not_eligible,
+  covered = hybrid_closed_eligible, uncovered = hybrid_closed_not_eligible, total = articles,
   open = agr + other, full_oa = full_agr + full_other, closed = covered + uncovered, oa = open + full_oa)
 
 # ---- The colour rule: hue = journal type, dark = eligible under an agreement (est.) -------
@@ -48,8 +48,8 @@ part_lab2 <- c(agr = "Hybrid, eligible (est.)", other = "Hybrid, other",
 open_parts   <- c("agr", "other", "full_agr", "full_other")
 closed_parts <- c("covered", "uncovered")
 # The same parts as columns of the chart tables and in the data viewer
-part_column <- c(agr = "hybrid_open_agreement", full_agr = "fully_open_agreement", full_other = "fully_open_other", other = "hybrid_open_other",
-                 covered = "hybrid_closed_agreement", uncovered = "hybrid_closed_other")
+part_column <- c(agr = "hybrid_open_eligible", full_agr = "fully_open_eligible", full_other = "fully_open_not_eligible", other = "hybrid_open_not_eligible",
+                 covered = "hybrid_closed_eligible", uncovered = "hybrid_closed_not_eligible")
 
 # What the data viewer counts, as in its form: `by` year, publisher, journal, country,
 # institution or agreement; `show` agreements, access, licences, metadata or openapc.
@@ -794,7 +794,7 @@ agreement_intro <- function(run, by_year, who, pub) {
     if (one) paste0(", ", each) else paste0(" over time, starting with ", each[1], ", followed by ", knitr::combine_words(each[-1], oxford_comma = FALSE)), ". ",
     if (one) "It" else if (ended) paste("The agreement", when(now)) else "The current agreement", " lists ", many(now$institutions, "institution"), " and ", many(now$journals, "journal"), ". ",
     if (ended) "An" else "So far, an", " estimated ", many(sum(of_now$articles), "article"), if (ended) " were" else " have been", " eligible, and ",
-    pct(1 - sum(of_now$hybrid_closed_agreement) / sum(of_now$articles)), " of them are open access.")
+    pct(1 - sum(of_now$hybrid_closed_eligible) / sum(of_now$articles)), " of them are open access.")
 }
 
 # For the methods note of pages with this comparison
@@ -1047,19 +1047,19 @@ tab_block <- function(label, labels, ...) {
 # Agreements with a page, one row per consortium and publisher. `d`: agreement_pages with
 # the columns run (agreements.csv of the page) and by_year (its articles-by-year)
 pages_table <- function(d) {
-  zero <- list(articles = 0, hybrid_closed_agreement = 0, hybrid_open_agreement = 0, fully_open_agreement = 0, repository_only = 0)
+  zero <- list(articles = 0, hybrid_closed_eligible = 0, hybrid_open_eligible = 0, fully_open_eligible = 0, repository_only = 0)
   all <- lapply(d$by_year, \(x) x |> complete(pub_year = years, fill = zero) |> arrange(pub_year))
   last <- bind_rows(all) |> filter(pub_year == y1)
   now <- d$run |> map(\(r) filter(r, relation == "current")) |> bind_rows()
   term <- \(r) div(class = "oa-period", registry_link(r$agreement_id), span(class = "oa-also", paste(month_year(r$start_date), "to", month_year(r$end_date))))
   rows <- transmute(d, page, publisher, country = if_else(is.na(region), country_name(country_code), paste0(region, ", ", country_name(country_code))), consortium, agreements = map_chr(run, \(r) paste(r$agreement_id[r$relation != "other"], collapse = " ")),
-    institutions = now$institutions, journals = now$journals, articles = last$articles, oa = last$share_open, hybrid = last$hybrid_open_agreement / articles,
-    full = last$fully_open_agreement / articles, repository = last$repository_only / articles, trend = 0)  # trend: drawn by tables.js
+    institutions = now$institutions, journals = now$journals, articles = last$articles, oa = last$share_open, hybrid = last$hybrid_open_eligible / articles,
+    full = last$fully_open_eligible / articles, repository = last$repository_only / articles, trend = 0)  # trend: drawn by tables.js
   n <- reactable::colFormat(separators = TRUE, locales = "en-US"); p <- reactable::colFormat(percent = TRUE, digits = 0, locales = "en-US")
   col <- \(title, w, format = p, ...) reactable::colDef(name = title, align = "right", width = w, searchable = FALSE, format = format, ...)
   tagList(
     json_data("who-data", list(years = years, col = as.list(type_col), lab = list(closed = "Subscription", open = "Hybrid open access", full_oa = "Fully open access"),
-      keys = setNames(Map(\(x, name) list(name = name, v = unname(as.matrix(select(x, articles, hybrid_closed_agreement, hybrid_open_agreement, fully_open_agreement)))), all, paste0(d$publisher, ", ", coalesce(d$region, country_name(d$country_code)))), d$page))),
+      keys = setNames(Map(\(x, name) list(name = name, v = unname(as.matrix(select(x, articles, hybrid_closed_eligible, hybrid_open_eligible, fully_open_eligible)))), all, paste0(d$publisher, ", ", coalesce(d$region, country_name(d$country_code)))), d$page))),
     oa_reactable(rows, elementId = "agreement-pages", sort = "articles", searchable = TRUE,
       language = reactable::reactableLang(searchPlaceholder = "Search agreements", pageSizeOptions = "Show {rows}"),
       showPageSizeOptions = TRUE, pageSizeOptions = c(10, 25, 100),

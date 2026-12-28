@@ -7,6 +7,8 @@
 import { colour } from './sql-colours.js';
 import { startFields } from './fields.js';
 import { columnsOf, countSql, definitions, filesFor, listParts, listSql, SHOW, snippets, tableFile } from './viewer-sql.js';
+// Links from before 2026-12-28 name the columns "…_agreement" and "…_other"
+const newName = (column) => column.replace(/^(hybrid_open|fully_open|hybrid_closed)_(agreement|other)$/, (_, part, end) => `${part}_${end === 'other' ? 'not_' : ''}eligible`);
 
 const $ = (id) => document.getElementById(id);
 const config = JSON.parse($('viewer-config').textContent);
@@ -108,7 +110,7 @@ const backText = (to) => (/^\.\.\/(?:[?#]|$)/.test(to) ? '← Back to the overvi
 async function arrive() {
   const at = new URLSearchParams(location.hash.slice(1));
   backTo = wayBack(at) ?? history.state?.back ?? null;
-  marked = at.get('mark') ? { column: at.get('mark'), row: Object.fromEntries([...at].filter(([k]) => k.startsWith('row.')).map(([k, v]) => [k.slice(4), v])) } : null;
+  marked = at.get('mark') ? { column: newName(at.get('mark')), row: Object.fromEntries([...at].filter(([k]) => k.startsWith('row.')).map(([k, v]) => [k.slice(4), v])) } : null;
   if ([...at.keys()].length) for (const f of FIELDS) {
     const field = $(`f-${f}`), v = at.get(f) ?? '';
     if (f === 'country') field.value = country(v)?.value ?? '';

@@ -64,12 +64,12 @@ For the country, an article is eligible if the participating institution is ther
 SELECT
   publisher,
   count(*) AS articles,
-  count(*) FILTER (access = 'hybrid open access' AND list_contains(eligible_countries, 'Germany')) AS hybrid_open_agreement,
-  count(*) FILTER (access = 'hybrid open access' AND NOT list_contains(eligible_countries, 'Germany')) AS hybrid_open_other,
-  count(*) FILTER (access = 'fully open access' AND list_contains(eligible_countries, 'Germany')) AS fully_open_agreement,
-  count(*) FILTER (access = 'fully open access' AND NOT list_contains(eligible_countries, 'Germany')) AS fully_open_other,
-  count(*) FILTER (access = 'subscription' AND list_contains(eligible_countries, 'Germany')) AS hybrid_closed_agreement,
-  count(*) FILTER (access = 'subscription' AND NOT list_contains(eligible_countries, 'Germany')) AS hybrid_closed_other,
+  count(*) FILTER (access = 'hybrid open access' AND list_contains(eligible_countries, 'Germany')) AS hybrid_open_eligible,
+  count(*) FILTER (access = 'hybrid open access' AND NOT list_contains(eligible_countries, 'Germany')) AS hybrid_open_not_eligible,
+  count(*) FILTER (access = 'fully open access' AND list_contains(eligible_countries, 'Germany')) AS fully_open_eligible,
+  count(*) FILTER (access = 'fully open access' AND NOT list_contains(eligible_countries, 'Germany')) AS fully_open_not_eligible,
+  count(*) FILTER (access = 'subscription' AND list_contains(eligible_countries, 'Germany')) AS hybrid_closed_eligible,
+  count(*) FILTER (access = 'subscription' AND NOT list_contains(eligible_countries, 'Germany')) AS hybrid_closed_not_eligible,
   round(avg((access <> 'subscription')::INT), 4) AS share_open
 FROM articles
 WHERE year = 2025
@@ -86,12 +86,12 @@ ORDER BY articles DESC, publisher;
 SELECT
   country,
   count(*) AS articles,
-  count(*) FILTER (access = 'hybrid open access' AND list_contains(eligible_countries, country)) AS hybrid_open_agreement,
-  count(*) FILTER (access = 'hybrid open access' AND NOT list_contains(eligible_countries, country)) AS hybrid_open_other,
-  count(*) FILTER (access = 'fully open access' AND list_contains(eligible_countries, country)) AS fully_open_agreement,
-  count(*) FILTER (access = 'fully open access' AND NOT list_contains(eligible_countries, country)) AS fully_open_other,
-  count(*) FILTER (access = 'subscription' AND list_contains(eligible_countries, country)) AS hybrid_closed_agreement,
-  count(*) FILTER (access = 'subscription' AND NOT list_contains(eligible_countries, country)) AS hybrid_closed_other,
+  count(*) FILTER (access = 'hybrid open access' AND list_contains(eligible_countries, country)) AS hybrid_open_eligible,
+  count(*) FILTER (access = 'hybrid open access' AND NOT list_contains(eligible_countries, country)) AS hybrid_open_not_eligible,
+  count(*) FILTER (access = 'fully open access' AND list_contains(eligible_countries, country)) AS fully_open_eligible,
+  count(*) FILTER (access = 'fully open access' AND NOT list_contains(eligible_countries, country)) AS fully_open_not_eligible,
+  count(*) FILTER (access = 'subscription' AND list_contains(eligible_countries, country)) AS hybrid_closed_eligible,
+  count(*) FILTER (access = 'subscription' AND NOT list_contains(eligible_countries, country)) AS hybrid_closed_not_eligible,
   round(avg((access <> 'subscription')::INT), 4) AS share_open
 FROM article_countries
 WHERE year = 2025
@@ -110,12 +110,12 @@ The ID is that of the University of Göttingen. If the institution has an entry 
 SELECT
   publisher,
   count(*) AS articles,
-  count(*) FILTER (access = 'hybrid open access' AND eligible) AS hybrid_open_agreement,
-  count(*) FILTER (access = 'hybrid open access' AND NOT eligible) AS hybrid_open_other,
-  count(*) FILTER (access = 'fully open access' AND eligible) AS fully_open_agreement,
-  count(*) FILTER (access = 'fully open access' AND NOT eligible) AS fully_open_other,
-  count(*) FILTER (access = 'subscription' AND eligible) AS hybrid_closed_agreement,
-  count(*) FILTER (access = 'subscription' AND NOT eligible) AS hybrid_closed_other,
+  count(*) FILTER (access = 'hybrid open access' AND eligible) AS hybrid_open_eligible,
+  count(*) FILTER (access = 'hybrid open access' AND NOT eligible) AS hybrid_open_not_eligible,
+  count(*) FILTER (access = 'fully open access' AND eligible) AS fully_open_eligible,
+  count(*) FILTER (access = 'fully open access' AND NOT eligible) AS fully_open_not_eligible,
+  count(*) FILTER (access = 'subscription' AND eligible) AS hybrid_closed_eligible,
+  count(*) FILTER (access = 'subscription' AND NOT eligible) AS hybrid_closed_not_eligible,
   round(avg((access <> 'subscription')::INT), 4) AS share_open
 FROM articles
 WHERE year = 2025
@@ -302,10 +302,10 @@ ORDER BY eligible_open DESC, publisher;
 
 ## The articles behind a number
 
-Keep the conditions of the count, add those of the row and of the column, and select the articles. Here: the number in `hybrid_closed_agreement` for Wiley in "A country: with and without an agreement".
+Keep the conditions of the count, add those of the row and of the column, and select the articles. Here: the number in `hybrid_closed_eligible` for Wiley in "A country: with and without an agreement".
 
 ```sql
--- The articles behind the number: hybrid_closed_agreement, Wiley
+-- The articles behind the number: hybrid_closed_eligible, Wiley
 SELECT
   doi,
   journal,

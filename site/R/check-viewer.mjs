@@ -66,7 +66,7 @@ for (const { page, agreements } of rows('agreement-pages')) {
 // the agent skill has the views and queries of the viewer, see skill.mjs
 for (const [name, text] of Object.entries(skill)) if (readFileSync(folder + name, 'utf8') !== text) { console.error(`${folder}${name} is out of date: run node site/R/skill.mjs`); process.exitCode = 1; }
 // names of the columns in the tables, where they differ
-const SAME = { hybrid_open: 'hybrid_open_agreement + hybrid_open_other', fully_open: 'fully_open_agreement + fully_open_other', subscription: 'hybrid_closed_agreement + hybrid_closed_other', eligible_est: 'hybrid_open_agreement + fully_open_agreement + hybrid_closed_agreement' };
+const SAME = { hybrid_open: 'hybrid_open_eligible + hybrid_open_not_eligible', fully_open: 'fully_open_eligible + fully_open_not_eligible', subscription: 'hybrid_closed_eligible + hybrid_closed_not_eligible', eligible_est: 'hybrid_open_eligible + fully_open_eligible + hybrid_closed_eligible' };
 const KEY = { pub_year: 'year', ror: "'https://ror.org/' || institution_id" };
 
 const setup = `SET memory_limit = '3GB'; SET threads = ${parts > 1 ? 2 : 4};
@@ -78,7 +78,7 @@ function run(sql) {
 }
 const mine = checks.filter((_, i) => i % parts === part), queries = mine.map((c) => countSql(c.p));
 const compare = mine.map(({ p, table, key, where, only }, i) => {
-  const cols = columnsOf(queries[i]).cols.filter((c) => c.count).map((c) => c.name), fixed = p.agreement ? { hybrid_open: 'hybrid_open_agreement', fully_open: 'fully_open_agreement', subscription: 'hybrid_closed_agreement', eligible_est: 'articles' } : SAME;
+  const cols = columnsOf(queries[i]).cols.filter((c) => c.count).map((c) => c.name), fixed = p.agreement ? { hybrid_open: 'hybrid_open_eligible', fully_open: 'fully_open_eligible', subscription: 'hybrid_closed_eligible', eligible_est: 'articles' } : SAME;
   const has = p.show === 'licences' ? cols.filter((c) => c !== 'other_cc') : p.by === 'publisher' || p.show !== 'access' || p.agreement || /by-(journal|institution)/.test(table) ? cols : cols.filter((c) => c !== 'repository_only');
   const some = only ?? has;
   return `CREATE TEMP TABLE r${i} AS ${queries[i].replace(/;$/, '')};

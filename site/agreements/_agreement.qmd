@@ -37,7 +37,7 @@ by_year <- agreement_data(page, "articles-by-year"); in1 <- filter(by_year, pub_
 own_journals <- agreement_data(page, "open-access-by-journal") |> filter(pub_year == y1)
 stopifnot(in1$pub_year == y1, in1$agreement_id == now$agreement_id, sum(own_journals$articles) == in1$articles)
 own_inst <- agreement_data(page, "open-access-by-institution") |> filter(pub_year == y1)
-mixed <- sum(by_year$fully_open_agreement) > 0  # else no split by journal type in the tables
+mixed <- sum(by_year$fully_open_eligible) > 0  # else no split by journal type in the tables
 
 # The key figures of the current agreement, and the ones before and after, for the first lines
 key_figures <- agreement_intro(run, by_year, who, pub)
@@ -55,7 +55,7 @@ c_all <- participation_chart(if (side_by_side) takes_part else filter(takes_part
 # The small charts: all articles of the participating institutions, also before the first
 # agreement, so a change is visible. Grey areas as in the large chart
 c_part <- takes_part |> filter(institutions == "participating", pub_year <= y1) |>
-  transmute(pub_year, articles, hybrid_open_agreement = hybrid_open, fully_open_agreement = fully_open, hybrid_closed_agreement = subscription, share_open, hybrid_open_other = 0, fully_open_other = 0, hybrid_closed_other = 0) |>
+  transmute(pub_year, articles, hybrid_open_eligible = hybrid_open, fully_open_eligible = fully_open, hybrid_closed_eligible = subscription, share_open, hybrid_open_not_eligible = 0, fully_open_not_eligible = 0, hybrid_closed_not_eligible = 0) |>
   as_parts() |> split_chart(start = run$start_date, end = run$end_date, start_label = run$agreement_id, by_type = TRUE)
 part_lic <- licence_rows(agreement_data(page, "participation-licences-by-year")); part_by <- \(y) cc_by_share(filter(part_lic, pub_year == y))
 c_lic <- licence_chart(part_lic, run = run); lic0 <- min(part_lic$pub_year)
@@ -158,7 +158,7 @@ tagList(
 
 ```{r}
 #| label: llms
-in_run <- by_year |> mutate(hybrid_open_other = 0, fully_open_other = 0, hybrid_closed_other = 0) |> as_parts() |> arrange(desc(pub_year), agreement_id)
+in_run <- by_year |> mutate(hybrid_open_not_eligible = 0, fully_open_not_eligible = 0, hybrid_closed_not_eligible = 0) |> as_parts() |> arrange(desc(pub_year), agreement_id)
 llms_page(paste0(agreement_title(pub, home, nrow(run), pg$region), " (", who, ")"),
   str_replace_all(key_figures, "<a href=\"([^\"]+)\"[^>]*>([^<]+)</a>", "[\\2](\\1)"),
   c(sprintf("Under the agreement of %s and %s, %s of %s eligible articles (est.) published in %d are open access.", pub, who, pct(in1$share_open), comma(in1$articles), y1),
@@ -170,7 +170,7 @@ llms_page(paste0(agreement_title(pub, home, nrow(run), pg$region), " (", who, ")
   llms_years(all, sprintf("All articles from %s in journals of %s", from, pub), "With and without an agreement, by the first author's country. Eligible (est.): under any agreement."),
   llms_table("Agreements", "Consecutive agreements on this page.", with(arrange(run, desc(start_date)), tibble(Agreement = map_chr(agreement_id, \(x) sprintf("[%s](%s%s/)", x, registry_url, x)), Start = as.character(start_date), End = as.character(end_date), Institutions = comma(institutions), Journals = comma(journals), `Eligible articles (est.)` = comma(articles)))),
   llms_licences(own_lic),
-  llms_top(own_inst |> mutate(hybrid_open_other = 0, fully_open_other = 0, hybrid_closed_other = 0) |> as_parts() |> mutate(name = llms_text(institution)), "Institution", sprintf("Eligible articles by institution, %d", y1), "Articles eligible under the agreement (est.), by the first author's institution."),
+  llms_top(own_inst |> mutate(hybrid_open_not_eligible = 0, fully_open_not_eligible = 0, hybrid_closed_not_eligible = 0) |> as_parts() |> mutate(name = llms_text(institution)), "Institution", sprintf("Eligible articles by institution, %d", y1), "Articles eligible under the agreement (est.), by the first author's institution."),
   llms_metadata(md |> summarise(.by = pub_year, across(c(cc_licensed, all_of(names(metadata_vars))), sum)) |> arrange(desc(pub_year)), "Open metadata in Crossref by year", "Share of CC-licensed articles eligible under the agreements whose Crossref record has this information."),
   llms_openapc(agreement_data(page, "openapc-by-year")),
   path = at, csv = file.path("agreements", page, c("articles-by-year", "open-access-by-institution", "open-access-by-journal", "licences-by-year", "metadata-by-year", "openapc-by-year")))
