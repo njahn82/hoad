@@ -15,7 +15,7 @@ indicators <- list(
   openapc = list(name = "In OpenAPC", text = "Share of eligible open access articles that institutions in the same country have reported to OpenAPC."))
 
 # ---- Open access and agreements: six parts of all articles ------------------------
-part_names <- c("hybrid_open_agreement", "hybrid_open_other", "fully_open_agreement", "fully_open_other", "hybrid_closed_agreement", "hybrid_closed_other")
+part_names <- c("hybrid_open_eligible", "hybrid_open_not_eligible", "fully_open_eligible", "fully_open_not_eligible", "hybrid_closed_eligible", "hybrid_closed_not_eligible")
 # Publisher-provided OA, from the six parts or, for the articles of one agreement, from three
 add_share_open <- function(d) mutate(d, share_open = round(rowSums(pick(any_of(part_names[1:4]))) / articles, 4))
 
@@ -36,23 +36,23 @@ parts <- function(counts, cover, by) counts |>
   left_join(cover, by = by) |>
   mutate(across(c(full_agr, agr, cov), ~ coalesce(.x, 0L))) |>
   (\(d) { stopifnot(d$agr <= d$open, d$cov <= d$closed, d$full_agr <= d$full); d })() |>
-  transmute(across(all_of(by)), hybrid_open_agreement = agr, hybrid_open_other = open - agr,
-            fully_open_agreement = full_agr, fully_open_other = full - full_agr,
-            hybrid_closed_agreement = cov, hybrid_closed_other = closed - cov,
+  transmute(across(all_of(by)), hybrid_open_eligible = agr, hybrid_open_not_eligible = open - agr,
+            fully_open_eligible = full_agr, fully_open_not_eligible = full - full_agr,
+            hybrid_closed_eligible = cov, hybrid_closed_not_eligible = closed - cov,
             articles = full + open + closed) |>
   add_share_open() |> arrange(across(all_of(by)))
 
 # Article by article, from one_by_one() in figures.R
 six <- function(d, by) d |> group_by(across(all_of(by))) |>
-  summarise(hybrid_open_agreement = sum(hybrid * cc * listed), hybrid_open_other = sum(hybrid * cc * (1L - listed)),
-            fully_open_agreement = sum((1L - hybrid) * listed), fully_open_other = sum((1L - hybrid) * (1L - listed)),
-            hybrid_closed_agreement = sum(hybrid * (1L - cc) * listed), hybrid_closed_other = sum(hybrid * (1L - cc) * (1L - listed)),
+  summarise(hybrid_open_eligible = sum(hybrid * cc * listed), hybrid_open_not_eligible = sum(hybrid * cc * (1L - listed)),
+            fully_open_eligible = sum((1L - hybrid) * listed), fully_open_not_eligible = sum((1L - hybrid) * (1L - listed)),
+            hybrid_closed_eligible = sum(hybrid * (1L - cc) * listed), hybrid_closed_not_eligible = sum(hybrid * (1L - cc) * (1L - listed)),
             articles = n(), repository_only = sum(hybrid * (1L - cc) * green), .groups = "drop") |>
   collect() |> mutate(across(!any_of(c("publisher", "issn_l", "ror", "id", "part")), as.integer)) |> add_share_open()
 
 # The articles of one agreement, all of them eligible. `d`: grouped, with access and oa_status
-three_parts <- function(d) summarise(d, articles = n(), hybrid_open_agreement = sum(access == "hybrid open access"), fully_open_agreement = sum(access == "fully open access"),
-  hybrid_closed_agreement = sum(access == "subscription"), repository_only = sum(access == "subscription" & oa_status %in% "green"), .groups = "drop") |>
+three_parts <- function(d) summarise(d, articles = n(), hybrid_open_eligible = sum(access == "hybrid open access"), fully_open_eligible = sum(access == "fully open access"),
+  hybrid_closed_eligible = sum(access == "subscription"), repository_only = sum(access == "subscription" & oa_status %in% "green"), .groups = "drop") |>
   add_share_open() |> relocate(share_open, .before = repository_only)
 
 # ---- Licences: parts of all open access articles ----------------------------------

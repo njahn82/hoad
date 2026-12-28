@@ -7,6 +7,7 @@ project:
   type: website
   output-dir: _site
   lib-dir: libs
+  post-render: Rscript --vanilla R/version-styles.R
   render:
     - index.qmd
     - "*/index.qmd"

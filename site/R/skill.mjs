@@ -40,9 +40,9 @@ ${examples.map(([title, p, note]) => `## ${title}\n${note ? `\n${note}\n` : ''}\
 
 ## The articles behind a number
 
-Keep the conditions of the count, add those of the row and of the column, and select the articles. Here: the number in \`hybrid_closed_agreement\` for Wiley in "A country: with and without an agreement".
+Keep the conditions of the count, add those of the row and of the column, and select the articles. Here: the number in \`hybrid_closed_eligible\` for Wiley in "A country: with and without an agreement".
 
-${block(listSql(countSql(some), { publisher: 'Wiley' }, 'hybrid_closed_agreement'))}
+${block(listSql(countSql(some), { publisher: 'Wiley' }, 'hybrid_closed_eligible'))}
 `,
 };
 export const folder = 'skills/hoad-open-access/';

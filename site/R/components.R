@@ -20,8 +20,8 @@ chart_data <- function(name) switch(name,
   countries = figure_data("open-access-by-country") |> filter(pub_year == y1, articles >= 100) |> arrange(desc(articles), country_code),
   metadata = figure_data("metadata-by-publisher") |> filter(pub_year == y1, cc_licensed > 0) |> select(publisher, cc_licensed, starts_with("with_")) |> arrange(desc(cc_licensed), publisher))
 as_parts <- function(d) d |> mutate(
-  agr = hybrid_open_agreement, other = hybrid_open_other, full_agr = fully_open_agreement, full_other = fully_open_other,
-  covered = hybrid_closed_agreement, uncovered = hybrid_closed_other, total = articles,
+  agr = hybrid_open_eligible, other = hybrid_open_not_eligible, full_agr = fully_open_eligible, full_other = fully_open_not_eligible,
+  covered = hybrid_closed_eligible, uncovered = hybrid_closed_not_eligible, total = articles,
   open = agr + other, full_oa = full_agr + full_other, closed = covered + uncovered, oa = open + full_oa)
 
 # ---- The colour rule: hue = journal type, dark = eligible under an agreement (est.) -------
@@ -48,8 +48,8 @@ part_lab2 <- c(agr = "Hybrid, eligible (est.)", other = "Hybrid, other",
 open_parts   <- c("agr", "other", "full_agr", "full_other")
 closed_parts <- c("covered", "uncovered")
 # The same parts as columns of the chart tables and in the data viewer
-part_column <- c(agr = "hybrid_open_agreement", full_agr = "fully_open_agreement", full_other = "fully_open_other", other = "hybrid_open_other",
-                 covered = "hybrid_closed_agreement", uncovered = "hybrid_closed_other")
+part_column <- c(agr = "hybrid_open_eligible", full_agr = "fully_open_eligible", full_other = "fully_open_not_eligible", other = "hybrid_open_not_eligible",
+                 covered = "hybrid_closed_eligible", uncovered = "hybrid_closed_not_eligible")
 
 # What the data viewer counts, as in its form: `by` year, publisher, journal, country,
 # institution or agreement; `show` agreements, access, licences, metadata or openapc.
@@ -74,7 +74,6 @@ click_hint <- '<div style="margin-top:4px;font-size:11px;color:#6A6A6A">Click fo
 
 part_keys <- function(k = c(rev(closed_parts), open_parts)) do.call(key_row, setNames(as.list(part_col[k]), part_lab[k]))
 
-split_sum <- function(d) summarise(d, across(where(is.numeric) & !any_of("pub_year"), sum))
 # For charts that show the parts with and without an agreement
 split_tip <- function(title, r) {
   order <- c(rev(open_parts), closed_parts)
@@ -165,6 +164,11 @@ question_card <- function(question, answer, href, chart, hover = hover_bar, big 
 }
 # The large chart for the overlay
 zoom_chart <- function(f, h, hover = hover_bar, w = 9) chapter_girafe(f("wide"), w = w, h = h, hover = hover)
+# The line below the small map: Germany alone, no comparison of countries
+germany_line <- function(d) {
+  de <- filter(d, country_code == "DE", total > 0); share <- \(y) with(filter(de, pub_year == y), oa / total)
+  HTML(paste0(sprintf("Publisher-provided OA in Germany: <b>%s</b> in %d", pct(share(y1)), y1), if (length(share(y0))) sprintf(", %s in %d", pct(share(y0)), y0), "."))
+}
 expand_icon <- HTML('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"/></svg>')
 # Opens one overlay, closes it with ×, Escape or a click beside it, and gives
 # the focus back to the icon. `go`: leaving for the chapter, so no focus back.
@@ -205,12 +209,44 @@ by_size <- function(size, wide, narrow, small = narrow) switch(size, wide = wide
 year_axis <- function(y) sub(" ", "\n", year_name(y))
 year_options <- function(yy, selected = y1) lapply(sort(yy, decreasing = TRUE), \(y) tags$option(value = y, selected = if (y == selected) NA, year_name(y)))
 
+# A date on an axis of years, where the column of a year reaches from -0.5 to 0.5
+on_axis <- function(date) as.integer(format(date, "%Y")) + (as.integer(format(date, "%j")) - 1) / 365 - 0.5
+
+# The name of an agreement at the top of its grey area, from `xmin` to `xmax`. The width is
+# known only when the chart is drawn: the first of these that fits stands there, else nothing.
+# `years`: also with the term, "tf2021jisc", "2021 to 2023"
+term_labels <- function(id, years = NULL) {
+  p <- str_match(id, "^(.*?)(\\d{4})(.*)$")
+  paste(if (!is.null(years)) paste0(id, "\n", years, "|") else "", p[, 2], p[, 3], if_else(p[, 4] == "", "", paste0("\n", p[, 4])), "|", p[, 2], "\n", p[, 3], p[, 4], "|", p[, 2], "\n", p[, 3], "|", p[, 3], sep = "")
+}
+GeomTerm <- ggproto("GeomTerm", Geom, required_aes = c("xmin", "xmax", "y", "label"), default_aes = aes(size = 3, colour = "black", family = ""), draw_key = draw_key_blank,
+  draw_panel = function(data, panel_params, coord) {
+    d <- coord$transform(data, panel_params)
+    grid::gTree(d = d, cl = "term_labels")
+  })
+makeContent.term_labels <- function(x) {
+  d <- x$d; pad <- grid::unit(3, "pt")
+  grid::setChildren(x, do.call(grid::gList, lapply(seq_len(nrow(d)), function(i) {
+    gp <- grid::gpar(fontsize = d$size[i] * .pt, fontfamily = d$family[i], col = d$colour[i], lineheight = 1)
+    room <- grid::convertWidth(grid::unit(d$xmax[i] - d$xmin[i], "npc") - 2 * pad, "pt", valueOnly = TRUE)
+    ways <- strsplit(d$label[i], "|", fixed = TRUE)[[1]]
+    wide <- vapply(ways, \(w) grid::convertWidth(grid::grobWidth(grid::textGrob(w, gp = gp)), "pt", valueOnly = TRUE), 0)
+    if (any(wide <= room)) return(grid::textGrob(ways[wide <= room][1], x = grid::unit(d$xmin[i], "npc") + pad, y = d$y[i], hjust = 0, vjust = 1, gp = gp))
+    # the year alone may come close to the edges, then it stands in the middle
+    if (tail(wide, 1) <= room + 5) grid::textGrob(tail(ways, 1), x = (d$xmin[i] + d$xmax[i]) / 2, y = d$y[i], hjust = 0.5, vjust = 1, gp = gp) else grid::nullGrob()
+  })))
+}
+registerS3method("makeContent", "term_labels", makeContent.term_labels, envir = asNamespace("grid"))
+geom_term <- function(data, mapping, y, ...) layer(geom = GeomTerm, stat = "identity", position = "identity", data = data, mapping = mapping, inherit.aes = FALSE, show.legend = FALSE, params = list(y = y, ...))
+
 # Open above the line, closed below, per year. `start`, `end`: dates of the
 # agreements on the page, as vectors, with one label each. A light grey area behind
 # the columns shows the time of each, with its name and years at the top.
 # `query`: makes each part clickable, see to_number()
 # `h_wide`: height of the wide chart in inches, so the labels keep their spacing
-split_chart <- function(by_year, start = NULL, end = NULL, start_label = "agreement", query = NULL, h_wide = 4.2) {
+# `by_type`: only by type of access, not by eligible articles; all of them are then in the
+# columns agr, full_agr and covered
+split_chart <- function(by_year, start = NULL, end = NULL, start_label = "agreement", query = NULL, h_wide = 4.2, by_type = FALSE) {
   yy <- sort(by_year$pub_year); a <- min(yy); z <- max(yy)
   long <- by_year |> select(pub_year, all_of(names(part_col))) |> pivot_longer(-pub_year, names_to = "part", values_to = "n")
   up <- long |> filter(part %in% open_parts) |> arrange(pub_year, match(part, open_parts)) |>
@@ -218,7 +254,8 @@ split_chart <- function(by_year, start = NULL, end = NULL, start_label = "agreem
   down <- long |> filter(part %in% closed_parts) |> arrange(pub_year, match(part, closed_parts)) |>
     mutate(.by = pub_year, lo = -cumsum(n), hi = lo + n)
   b <- bind_rows(up, down)
-  by_year$tooltip <- vapply(seq_len(nrow(by_year)), \(i) split_tip(year_name(by_year$pub_year[i]), by_year[i, ]), "")
+  by_year$tooltip <- if (by_type) type_tip(vapply(by_year$pub_year, year_name, ""), select(by_year, open, full_oa, closed), stack_order) else
+    vapply(seq_len(nrow(by_year)), \(i) split_tip(year_name(by_year$pub_year[i]), by_year[i, ]), "")
   top <- max(by_year$oa); low <- max(by_year$closed); span <- top + low
   step <- scales::breaks_extended(4)(c(0, span))[2]
   grid_y <- setdiff(seq(-step * 20, step * 20, step), 0)
@@ -228,18 +265,12 @@ split_chart <- function(by_year, start = NULL, end = NULL, start_label = "agreem
     shown <- if (size == "small") filter(by_year, pub_year %in% c(a, z)) else by_year
     p <- ggplot(b)
     if (!is.null(start)) {
-      at <- \(d) as.integer(format(d, "%Y")) + (as.integer(format(d, "%j")) - 1) / 365 - 0.5
-      y <- top + span * by_size(size, 0.21, 0.23, 0.02)  # room for the name above the shares
+      y <- top + span * by_size(size, 0.21, 0.23, 0.12)  # room for the name above the shares
       # a white gap between two agreements in a row; to the edge if one runs on
-      # in a short term the ID takes both lines: "wiley2025", "justice"; on a phone only
-      # "wiley", "2025" for a single year, as the page is about one consortium
-      two_lines <- str_replace(start_label, "(\\d{4})(?=.)", "\\1\n")
-      run <- tibble(from = pmax(at(start), a - 0.5) + 0.02, to = pmin(at(end) - 0.02, z + 0.42),
-                    label = case_when(to - from < 1.6 & size == "narrow" ~ str_replace(start_label, "(\\d{4}).*$", "\n\\1"),
-                                      to - from < 1.6 | (size == "narrow" & to - from < 2.1 & nchar(start_label) > 10) ~ two_lines,
-                                      .default = sprintf("%s\n%s to %s", start_label, format(start, "%Y"), format(end, "%Y")))) |> filter(to > from)
-      p <- p + geom_rect(data = run, aes(xmin = from, xmax = to), ymin = -low - span * 0.02, ymax = y, fill = "#F3F3F3")
-      if (size != "small") p <- p + geom_text(data = run, aes(x = from + 0.07, label = label), y = y - span * 0.018, hjust = 0, vjust = 1, lineheight = 1, size = fs, colour = ink, family = plot_font)
+      run <- tibble(from = pmax(on_axis(start), a - 0.5) + 0.02, to = pmin(on_axis(end) - 0.02, z + 0.42),
+                    label = term_labels(start_label, if_else(format(start, "%Y") == format(end, "%Y"), format(start, "%Y"), paste(format(start, "%Y"), "to", format(end, "%Y"))))) |> filter(to > from)
+      p <- p + geom_rect(data = run, aes(xmin = from, xmax = to, ymin = -low - span * 0.02, ymax = y), fill = "#F3F3F3")
+      if (size != "small") p <- p + geom_term(run, aes(xmin = from, xmax = to, label = label), y = y - span * 0.018, size = fs, colour = ink, family = plot_font)
     }
     p <- p +
       geom_rect(data = filter(b, n > span * 0.004), aes(xmin = pub_year - 0.33, xmax = pub_year + 0.33, ymin = lo + g, ymax = hi - g, fill = part)) +
@@ -264,11 +295,16 @@ split_chart <- function(by_year, start = NULL, end = NULL, start_label = "agreem
       grp <- tibble(label = c("Subscription", "Hybrid", "Fully open\naccess"),
                     y = c(-l$closed / 2, (l$agr + l$other) / 2, l$agr + l$other + (l$full_agr + l$full_other) / 2))
       if (sum(by_year$full_agr, by_year$full_other) == 0) grp <- grp[1:2, ]  # an agreement without fully open journals
+      need <- span * c(0, 0.12, 0.17)[seq_len(nrow(grp))]  # room to the name below, more for two lines
+      for (i in seq_len(nrow(grp))[-1]) grp$y[i] <- max(grp$y[i], grp$y[i - 1] + need[i])
+      # not above the top of the chart: then down again, with the same room
+      grp$y[nrow(grp)] <- min(grp$y[nrow(grp)], top + span * if (nrow(grp) == 3) 0.01 else 0.06)
+      for (i in rev(seq_len(nrow(grp) - 1))) grp$y[i] <- min(grp$y[i], grp$y[i + 1] - need[i + 1])
       return(p + geom_text(data = grp, aes(x = z + 0.55, y = y, label = label), hjust = 0, lineheight = 0.85, size = fs, colour = ink, family = plot_font) +
         scale_x_continuous(breaks = c(a, z), expand = expansion(add = c(0.4, 3.6))) + theme(axis.text.y = element_blank(), plot.margin = margin(2, 2, 2, 2)))
     }
     if (size == "narrow") return(p + scale_x_continuous(breaks = yy, labels = year_axis))
-    lab <- filter(b, pub_year == z, n > 0) |> mutate(y = (lo + hi) / 2, label = part_lab2[part], lines = 1 + str_count(label, "\n")) |> arrange(y)
+    lab <- filter(b, pub_year == z, n > 0) |> mutate(y = (lo + hi) / 2, label = if (by_type) c(agr = "Hybrid open access", full_agr = "Fully open access", covered = "Subscription")[part] else part_lab2[part], lines = 1 + str_count(label, "\n")) |> arrange(y)
     # keep labels of thin parts apart, with room between them; a colour mark
     # before each label, as in the tooltips, says which part it names
     line <- span * 4.2 / h_wide * fs / 3.5 * 0.052
@@ -332,24 +368,23 @@ area_chart <- function(d) {
 # Articles at institutions that take part in an agreement and at the others in the country,
 # side by side on one scale, below each other on a phone. `d`: participation-by-year,
 # `run`: the agreements of the page, whose terms are grey areas, `place`: country or region
-participation_chart <- function(d, run, place, from) {
+participation_chart <- function(d, run, from) {
   groups <- c(participating = "Participating institutions", other = paste("Other institutions in", from))
   d <- mutate(d, group = factor(groups[institutions], groups)) |> arrange(group, pub_year)
   yy <- sort(unique(d$pub_year)); a <- min(yy); z <- max(yy); top <- max(d$articles)
   d$tooltip <- type_tip(paste(d$group, vapply(d$pub_year, year_name, ""), sep = ", "), select(d, open = hybrid_open, full_oa = fully_open, closed = subscription), stack_order)
   b <- d |> select(group, pub_year, open = hybrid_open, full_oa = fully_open, closed = subscription) |> pivot_longer(c(open, full_oa, closed), names_to = "part", values_to = "n") |>
     mutate(.by = c(group, pub_year), hi = cumsum(n), lo = hi - n)
-  at <- \(x) as.integer(format(x, "%Y")) + (as.integer(format(x, "%j")) - 1) / 365 - 0.5
   # the terms stand behind the participating institutions only
-  area <- run |> transmute(group = factor(groups[["participating"]], groups), from = pmax(at(start_date), a - 0.5) + 0.02, to = pmin(at(end_date) - 0.02, z + 0.46),
-    label = str_replace(agreement_id, "(\\d{4})(?=.)", "\\1\n")) |> filter(to > from)
+  area <- run |> transmute(group = factor(groups[["participating"]], groups), from = pmax(on_axis(start_date), a - 0.5) + 0.02, to = pmin(on_axis(end_date) - 0.02, z + 0.46),
+    label = term_labels(agreement_id)) |> filter(to > from)
   grid_y <- scales::breaks_extended(4)(c(0, top)); grid_y <- grid_y[grid_y > 0 & grid_y <= top]
   one <- n_distinct(d$group) == 1
   function(size = "wide") {
     fs <- by_size(size, 3, 2.9)
     ggplot(b) +
       geom_rect(data = area, aes(xmin = from, xmax = to), ymin = 0, ymax = top * 1.3, fill = "#F3F3F3") +
-      geom_text(data = area, aes(x = from + 0.07, label = label), y = top * 1.28, hjust = 0, vjust = 1, lineheight = 1, size = fs, colour = ink, family = plot_font) +
+      geom_term(area, aes(xmin = from, xmax = to, label = label), y = top * 1.28, size = fs, colour = ink, family = plot_font) +
       annotate("segment", x = a - 0.5, xend = z + 0.36, y = grid_y, yend = grid_y, colour = goe_grid, linewidth = 0.35) +
       geom_rect(data = filter(b, n > 0), aes(xmin = pub_year - 0.36, xmax = pub_year + 0.36, ymin = lo, ymax = hi, fill = part), colour = "white", linewidth = 0.2) +
       annotate("segment", x = a - 0.5, xend = z + 0.36, y = 0, yend = 0, colour = ink, linewidth = 0.5) +
@@ -508,6 +543,7 @@ strip_chart <- function(d, marks, n_lab = 6, mark = NULL) {
 
 # Licence mix per year as 100% columns. `d`: pub_year, group, cc_by, other_cc,
 # nc_nd, none, from licence_rows(). The small chart adds the groups up. `query`: as in split_chart()
+# `run`: the agreements of the page; grey areas show their terms
 lic_name <- c(cc_by = "CC BY", other_cc = "Other CC licence", nc_nd = "CC BY-NC-ND", none = "No CC licence in Crossref")
 lic_parts <- names(lic_name)
 # `d`: a table from licences() in indicators.R
@@ -518,28 +554,31 @@ licence_rows <- function(d) d |> transmute(pub_year, group = factor(journal_type
 # Panel titles in ink, so CC BY stays the only colour in the chart. Without a licence: dark grey
 lic_col <- c(cc_by = "#BF5A48", other_cc = "#E6E6E6", nc_nd = "#BDBDBD", none = "#7A7A7A")
 type_text <- c(`Hybrid journals` = ink, `Fully open journals` = ink)
-lic_fill <- function(part, group) unname(lic_col[part])
-licence_chart <- function(d, query = NULL) {
+lic_fill <- function(part) unname(lic_col[part])
+licence_chart <- function(d, query = NULL, run = NULL) {
   d <- filter(d, pub_year <= y1)
   shape <- function(d) d |> pivot_longer(all_of(lic_parts), names_to = "part", values_to = "n") |>
     mutate(.by = c(pub_year, group), share = n / sum(n), hi = cumsum(share), lo = hi - share)
   a <- min(d$pub_year); z <- max(d$pub_year)
   function(size = "wide") {
     if (size == "small") d <- summarise(d, .by = pub_year, group = "All", across(all_of(lic_parts), sum))
-    b <- shape(d) |> mutate(fill = lic_fill(part, group)); fs <- by_size(size, 3, 2.7, 3.2); last <- filter(b, pub_year == z)
+    b <- shape(d) |> mutate(fill = lic_fill(part)); fs <- by_size(size, 3, 2.7, 3.2); last <- filter(b, pub_year == z)
     tips <- b |> summarise(.by = c(pub_year, group), tooltip = tip(paste(first(group), first(pub_year)),
       paste0(rev(tip_row(lic_name[part], comma(n), pct(share), colour = fill)[n > 0 | part != "none"]), collapse = ""), tip_row("Open access articles", comma(sum(n)), class = "total")))
-    lab <- filter(b, part == "cc_by"); if (size == "small") lab <- filter(lab, pub_year %in% c(a, z))
+    lab <- filter(b, part == "cc_by"); if (size == "small") lab <- filter(lab, pub_year %in% c(a, z), share >= 0.12)  # else the share has no room
     half <- by_size(size, 0.36, 0.42, 0.46)  # wide enough for the share
+    # grey areas: the terms of the agreements `run`, a little higher than the columns
+    area <- if (!is.null(run)) transmute(run, from = pmax(on_axis(start_date), a - 0.5) + 0.02, to = pmin(on_axis(end_date) - 0.02, z + 0.5)) |> filter(to > from)
     p <- ggplot(b) +
+      (if (!is.null(run)) geom_rect(data = area, aes(xmin = from, xmax = to), ymin = -0.04, ymax = 1.1, fill = "#F3F3F3")) +
       geom_rect(aes(xmin = pub_year - half, xmax = pub_year + half, ymin = lo + 0.004, ymax = hi - 0.004, fill = fill)) +
-      geom_text(data = lab, aes(pub_year, hi - 0.03, label = pct(share)), vjust = 1, colour = "white", fontface = "bold", size = by_size(size, 3, 2.7, 2.8), family = plot_font) +
+      geom_text(data = lab, aes(pub_year, hi - 0.03, label = pct(share)), vjust = 1, colour = "white", fontface = "bold", size = by_size(size, 3, 2.7, 2.8) * if_else(size == "small" & pct(lab$share) == "100%", 0.78, 1), family = plot_font) +
       geom_rect_interactive(data = tips, aes(xmin = pub_year - 0.48, xmax = pub_year + 0.48, ymin = 0, ymax = 1, tooltip = tooltip, data_id = paste(group, pub_year)), fill = "transparent") +
       (if (!is.null(query) && size == "wide") geom_rect_interactive(
         data = filter(b, n > 0) |> left_join(tips, by = c("pub_year", "group")) |>
           mutate(tooltip = paste0(tooltip, click_hint), go = to_number(paste0(query, "&access=", if_else(group == "Hybrid journals", "hybrid", "fully"), "%20open%20access"), recode(part, nc_nd = "cc_by_nc_nd", none = "no_licence"), year = pub_year)),
         aes(xmin = pub_year - 0.36, xmax = pub_year + 0.36, ymin = lo, ymax = hi, tooltip = tooltip, data_id = paste(group, pub_year, part), onclick = go), fill = "transparent")) +
-      scale_fill_identity() + scale_y_continuous(breaks = NULL, expand = expansion(0.01)) +
+      scale_fill_identity() + scale_y_continuous(breaks = NULL, expand = if (is.null(run)) expansion(0.01) else expansion(add = c(0.04, 0.1))) +
       coord_cartesian(clip = "off") + theme_chapter(by_size(size, 10, 10, 10.7)) + theme(panel.grid.major = element_blank(), axis.line.x = element_blank(), axis.ticks.x = element_blank())
     # labels at the last year, from the top down, each at least `gap` below the one above
     apart <- \(x, gap) { o <- order(-x); y <- x[o]; for (i in seq_along(y)[-1]) y[i] <- min(y[i], y[i - 1] - gap); x[o] <- y; x }
@@ -644,9 +683,6 @@ publisher_href <- function(pub) {
   page <- publisher_pages$page[match(pub, publisher_pages$publisher)]
   if_else(is.na(page), viewer_url(paste0(viewer("year"), "&publisher=", enc(pub))), paste0(site_root, "publishers/", page, "/"))
 }
-# On a country or publisher page: to the page if there is one, else to the numbers of
-# this pair. `query`: from viewer(), `what`: "publisher" or "country"
-or_viewer <- function(href, query, what) \(x) { h <- href(x); if_else(str_detect(h, fixed("/data/#")), viewer_url(paste0(query, "&", what, "=", enc(x))), h) }
 # A name in a table. Same rule everywhere: a name with a page leads to it and is
 # set in bold (.oa-own in components.css); any other link leads to the data viewer
 name_link <- function(href, name) {
@@ -758,7 +794,7 @@ agreement_intro <- function(run, by_year, who, pub) {
     if (one) paste0(", ", each) else paste0(" over time, starting with ", each[1], ", followed by ", knitr::combine_words(each[-1], oxford_comma = FALSE)), ". ",
     if (one) "It" else if (ended) paste("The agreement", when(now)) else "The current agreement", " lists ", many(now$institutions, "institution"), " and ", many(now$journals, "journal"), ". ",
     if (ended) "An" else "So far, an", " estimated ", many(sum(of_now$articles), "article"), if (ended) " were" else " have been", " eligible, and ",
-    pct(1 - sum(of_now$hybrid_closed_agreement) / sum(of_now$articles)), " of them are open access.")
+    pct(1 - sum(of_now$hybrid_closed_eligible) / sum(of_now$articles)), " of them are open access.")
 }
 
 # For the methods note of pages with this comparison
@@ -1011,19 +1047,19 @@ tab_block <- function(label, labels, ...) {
 # Agreements with a page, one row per consortium and publisher. `d`: agreement_pages with
 # the columns run (agreements.csv of the page) and by_year (its articles-by-year)
 pages_table <- function(d) {
-  zero <- list(articles = 0, hybrid_closed_agreement = 0, hybrid_open_agreement = 0, fully_open_agreement = 0, repository_only = 0)
+  zero <- list(articles = 0, hybrid_closed_eligible = 0, hybrid_open_eligible = 0, fully_open_eligible = 0, repository_only = 0)
   all <- lapply(d$by_year, \(x) x |> complete(pub_year = years, fill = zero) |> arrange(pub_year))
   last <- bind_rows(all) |> filter(pub_year == y1)
   now <- d$run |> map(\(r) filter(r, relation == "current")) |> bind_rows()
   term <- \(r) div(class = "oa-period", registry_link(r$agreement_id), span(class = "oa-also", paste(month_year(r$start_date), "to", month_year(r$end_date))))
   rows <- transmute(d, page, publisher, country = if_else(is.na(region), country_name(country_code), paste0(region, ", ", country_name(country_code))), consortium, agreements = map_chr(run, \(r) paste(r$agreement_id[r$relation != "other"], collapse = " ")),
-    institutions = now$institutions, journals = now$journals, articles = last$articles, oa = last$share_open, hybrid = last$hybrid_open_agreement / articles,
-    full = last$fully_open_agreement / articles, repository = last$repository_only / articles, trend = 0)  # trend: drawn by tables.js
+    institutions = now$institutions, journals = now$journals, articles = last$articles, oa = last$share_open, hybrid = last$hybrid_open_eligible / articles,
+    full = last$fully_open_eligible / articles, repository = last$repository_only / articles, trend = 0)  # trend: drawn by tables.js
   n <- reactable::colFormat(separators = TRUE, locales = "en-US"); p <- reactable::colFormat(percent = TRUE, digits = 0, locales = "en-US")
   col <- \(title, w, format = p, ...) reactable::colDef(name = title, align = "right", width = w, searchable = FALSE, format = format, ...)
   tagList(
     json_data("who-data", list(years = years, col = as.list(type_col), lab = list(closed = "Subscription", open = "Hybrid open access", full_oa = "Fully open access"),
-      keys = setNames(Map(\(x, name) list(name = name, v = unname(as.matrix(select(x, articles, hybrid_closed_agreement, hybrid_open_agreement, fully_open_agreement)))), all, paste0(d$publisher, ", ", coalesce(d$region, country_name(d$country_code)))), d$page))),
+      keys = setNames(Map(\(x, name) list(name = name, v = unname(as.matrix(select(x, articles, hybrid_closed_eligible, hybrid_open_eligible, fully_open_eligible)))), all, paste0(d$publisher, ", ", coalesce(d$region, country_name(d$country_code)))), d$page))),
     oa_reactable(rows, elementId = "agreement-pages", sort = "articles", searchable = TRUE,
       language = reactable::reactableLang(searchPlaceholder = "Search agreements", pageSizeOptions = "Show {rows}"),
       showPageSizeOptions = TRUE, pageSizeOptions = c(10, 25, 100),

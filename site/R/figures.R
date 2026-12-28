@@ -106,10 +106,10 @@ flips <- by_journal |> arrange(issn_l, pub_year) |> mutate(.by = issn_l, was_hyb
 journals <- parts(by_journal, covered(jy), jy) |>
   left_join(select(by_journal, all_of(jy), journal_type = oa_model), by = jy) |> left_join(green, by = jy) |> inner_join(titles, by = "issn_l") |>
   mutate(repository_only = as.integer(if_else(journal_type == "hybrid", coalesce(repository_only, 0L), 0L)),
-         journal_type = recode(journal_type, full_oa = "fully open"), across(hybrid_open_agreement:articles, as.integer), pub_year = as.integer(pub_year)) |>
+         journal_type = recode(journal_type, full_oa = "fully open"), across(hybrid_open_eligible:articles, as.integer), pub_year = as.integer(pub_year)) |>
   left_join(flips, by = "issn_l") |>
-  select(title, issn_l, publisher, pub_year, journal_type, hybrid_open_agreement:articles, share_open, repository_only, fully_open_since) |> arrange(issn_l, pub_year)
-stopifnot(nrow(journals) == nrow(by_journal), journals$repository_only <= journals$hybrid_closed_agreement + journals$hybrid_closed_other)
+  select(title, issn_l, publisher, pub_year, journal_type, hybrid_open_eligible:articles, share_open, repository_only, fully_open_since) |> arrange(issn_l, pub_year)
+stopifnot(nrow(journals) == nrow(by_journal), journals$repository_only <= journals$hybrid_closed_eligible + journals$hybrid_closed_not_eligible)
 arrow::write_parquet(journals, file.path(out, "open-access-by-journal.parquet"), compression = "zstd")
 message("open-access-by-journal: ", nrow(journals), " rows")
 
@@ -119,8 +119,8 @@ message("open-access-by-journal: ", nrow(journals), " rows")
 since <- function(issn) coalesce(flips$fully_open_since[match(issn, flips$issn_l)], 0L)  # 0: did not change
 pack <- function(x, name) { con <- gzfile(file.path(out, name), "wb", compression = 9); writeLines(jsonlite::toJSON(x, auto_unbox = TRUE), con, sep = ""); close(con); message(name, ": ", round(file.size(file.path(out, name)) / 1e6, 2), " MB") }
 packed <- journals |> transmute(issn_l, pub_year, v = if_else(journal_type == "hybrid",
-    paste(articles, hybrid_open_agreement + hybrid_open_other, hybrid_open_agreement, hybrid_closed_agreement, repository_only, sep = ","),
-    paste0("f", articles, ",", fully_open_agreement))) |>
+    paste(articles, hybrid_open_eligible + hybrid_open_not_eligible, hybrid_open_eligible, hybrid_closed_eligible, repository_only, sep = ","),
+    paste0("f", articles, ",", fully_open_eligible))) |>
   complete(issn_l, pub_year = years, fill = list(v = "")) |> arrange(issn_l, pub_year) |> summarise(.by = issn_l, v = paste(v, collapse = ";")) |>
   inner_join(titles, by = "issn_l")
 other_issns <- jn_tbl(src, "journal_issns") |> collect() |> filter(issn != issn_l) |> summarise(.by = issn_l, issns = paste(sort(issn), collapse = " "))
@@ -245,8 +245,8 @@ one_by_one <- function(d, only = NULL, in_years = years) jn_tbl(src, "articles")
 # One string per row of the page's table, years separated by ";":
 # articles, hybrid open access, fully open access, listed, repository only
 by_row <- function(d, id) d |>
-  transmute(id = .data[[id]], pub_year, v = paste(articles, hybrid_open_agreement + hybrid_open_other, fully_open_agreement + fully_open_other,
-    hybrid_open_agreement + fully_open_agreement + hybrid_closed_agreement, repository_only, sep = ",")) |>
+  transmute(id = .data[[id]], pub_year, v = paste(articles, hybrid_open_eligible + hybrid_open_not_eligible, fully_open_eligible + fully_open_not_eligible,
+    hybrid_open_eligible + fully_open_eligible + hybrid_closed_eligible, repository_only, sep = ",")) |>
   mutate(v = str_remove(v, "(,0)+$")) |> complete(id, pub_year = years, fill = list(v = "")) |> arrange(id, pub_year) |> summarise(.by = id, v = paste(v, collapse = ";"))
 openapc <- arrow::read_parquet("my_data/openapc.parquet")
 # An agreement ID ends with a code of the consortium, e.g. els2026caul. New entries have
@@ -325,10 +325,10 @@ for (cc in country_pages$country_code) {
   first_here <- first_authors(cc)
   own_articles <- one_by_one(eligible_here, first_here) |> compute()
   own_journals <- six(own_articles, c("issn_l", "pub_year")) |> mutate(country_code = cc) |> inner_join(titles, by = "issn_l") |>
-    mutate(journal_type = if_else(fully_open_agreement + fully_open_other > 0, "fully open", "hybrid")) |>
-    select(country_code, title, issn_l, publisher, pub_year, journal_type, hybrid_open_agreement:articles, share_open, repository_only) |> arrange(issn_l, pub_year)
+    mutate(journal_type = if_else(fully_open_eligible + fully_open_not_eligible > 0, "fully open", "hybrid")) |>
+    select(country_code, title, issn_l, publisher, pub_year, journal_type, hybrid_open_eligible:articles, share_open, repository_only) |> arrange(issn_l, pub_year)
   stopifnot(!anyDuplicated(own_journals[c("issn_l", "pub_year")]), sum(own_journals$articles) == sum(oa$articles),
-    sum(own_journals$hybrid_open_agreement) == sum(by_publisher$hybrid_open_agreement), sum(own_journals$hybrid_closed_agreement) == sum(by_publisher$hybrid_closed_agreement))
+    sum(own_journals$hybrid_open_eligible) == sum(by_publisher$hybrid_open_eligible), sum(own_journals$hybrid_closed_eligible) == sum(by_publisher$hybrid_closed_eligible))
   arrow::write_parquet(own_journals, file.path(out, cc, "open-access-by-journal.parquet"), compression = "zstd")
   message(cc, "/open-access-by-journal: ", nrow(own_journals), " rows")
   p <- by_row(own_journals, "issn_l") |> inner_join(titles, by = c(id = "issn_l")) |> left_join(rename(other_issns, id = issn_l), by = "id")
@@ -348,11 +348,11 @@ for (cc in country_pages$country_code) {
   counted <- bind_rows(distinct(at_place, doi, id), tibble(doi = setdiff(one$doi, at_place$doi), id = ""))
   own_inst <- inner_join(one, counted, by = "doi", relationship = "one-to-many") |> six(c("id", "pub_year")) |>
     left_join(tops, by = "id") |> mutate(country_code = cc, institution = coalesce(institution, no_name), sector = coalesce(sector, "NA")) |>
-    select(country_code, institution, sector, kb_id, ror = id, pub_year, hybrid_open_agreement:articles, share_open, repository_only) |> arrange(institution, ror, pub_year)
+    select(country_code, institution, sector, kb_id, ror = id, pub_year, hybrid_open_eligible:articles, share_open, repository_only) |> arrange(institution, ror, pub_year)
   save(own_inst, file.path(cc, "open-access-by-institution"))
   own_parts <- inner_join(one, filter(at_place, !is.na(part)), by = "doi", relationship = "one-to-many") |> six(c("id", "part", "pub_year"))
   save(own_parts |> left_join(tops, by = "id") |> mutate(country_code = cc) |>
-    select(country_code, institution, part, sector, kb_id, ror = id, pub_year, hybrid_open_agreement:articles, share_open, repository_only) |> arrange(institution, part, pub_year), file.path(cc, "open-access-by-institution-part"))
+    select(country_code, institution, part, sector, kb_id, ror = id, pub_year, hybrid_open_eligible:articles, share_open, repository_only) |> arrange(institution, part, pub_year), file.path(cc, "open-access-by-institution-part"))
   p <- by_row(own_inst, "ror") |> left_join(tops, by = "id") |> mutate(institution = coalesce(institution, no_name), sector = coalesce(sector, "NA"), words = coalesce(words, "")) |> arrange(institution)
   pack_institutions(cc, p, by_row(mutate(own_parts, key = paste(id, part, sep = "\t")), "key"), places, file.path(cc, "institutions.json.gz"))
 }
@@ -421,7 +421,7 @@ for (k in seq_len(nrow(publisher_pages))) {
   own_inst <- filter(inst_pages, publisher == pub)
   inst <- institution_names(own_inst$ror) |> left_join(where_pages, by = "ror") |> bind_rows(tibble(ror = NA, institution = no_name, other_words = "")) |> mutate(country = coalesce(country, "NA"))
   own_inst <- left_join(own_inst, inst, by = "ror") |>
-    select(publisher, institution, ror, country, pub_year, hybrid_open_agreement:articles, share_open, repository_only) |> arrange(institution, ror, pub_year)
+    select(publisher, institution, ror, country, pub_year, hybrid_open_eligible:articles, share_open, repository_only) |> arrange(institution, ror, pub_year)
   arrow::write_parquet(own_inst, file.path(out, dir, "open-access-by-institution.parquet"), compression = "zstd")
   message(dir, "/open-access-by-institution: ", nrow(own_inst), " rows")
   blank <- \(d) mutate(d, ror = coalesce(ror, ""))
@@ -449,7 +449,7 @@ for (k in seq_len(nrow(agreement_pages))) {
   pg <- agreement_pages[k, ]; dir <- file.path("agreements", pg$page)
   dir.create(file.path(out, dir), showWarnings = FALSE, recursive = TRUE)
   home <- pg$country_code
-  if (home != oa_home_of) { oa_home <- one_by_one(filter(matched, is.na(doi)), first_authors(home)) |> filter(publisher %in% !!unique(agreement_pages$publisher)) |> select(doi, pub_year, publisher, hybrid, cc) |> collect()
+  if (home != oa_home_of) { oa_home <- one_by_one(filter(matched, is.na(doi)), first_authors(home)) |> filter(publisher %in% !!unique(agreement_pages$publisher)) |> select(doi, pub_year, publisher, oa_model, cc_license, hybrid, cc) |> collect()
     first_all <- collect(first_authors(home)); oa_home_of <- home }
   ids <- str_split_1(pg$agreements, fixed("|"))
   run <- agr_all |> filter(agreement_id %in% ids) |> arrange(start_date)
@@ -494,6 +494,9 @@ for (k in seq_len(nrow(agreement_pages))) {
     summarise(.by = c(institutions, pub_year), hybrid_open = sum(hybrid * cc), fully_open = sum(1L - hybrid), subscription = sum(hybrid * (1L - cc)), articles = n()) |>
     complete(institutions = c("participating", "other"), pub_year = years, fill = list(hybrid_open = 0, fully_open = 0, subscription = 0, articles = 0)) |>
     mutate(share_open = if_else(articles > 0, round((hybrid_open + fully_open) / articles, 4), NA)) |> arrange(desc(institutions), pub_year), file.path(dir, "participation-by-year"))
+  # The licences of the participating institutions, also before the first agreement
+  save(own_pub |> filter(doi %in% takes_part) |> open_only() |> count(pub_year, oa_model, cc_license, name = "articles") |> licences("pub_year") |>
+    arrange(pub_year, journal_type), file.path(dir, "participation-licences-by-year"))
 
   # The agreements themselves, and others in the same country with this publisher
   same <- read_csv(file.path(out, home, "agreements.csv"), show_col_types = FALSE) |>  # also those without lists in the release
@@ -507,10 +510,10 @@ for (k in seq_len(nrow(agreement_pages))) {
 
   # By journal and by institution. Packed as for a country, see by_row(), with 0 for "listed"
   packed_row <- function(d, id) d |>
-    transmute(id = .data[[id]], pub_year, v = paste(articles, hybrid_open_agreement, fully_open_agreement, 0, repository_only, sep = ",") |> str_remove("(,0)+$")) |>
+    transmute(id = .data[[id]], pub_year, v = paste(articles, hybrid_open_eligible, fully_open_eligible, 0, repository_only, sep = ",") |> str_remove("(,0)+$")) |>
     complete(id, pub_year = years, fill = list(v = "")) |> arrange(id, pub_year) |> summarise(.by = id, v = paste(v, collapse = ";"))
   j <- art |> group_by(issn_l, pub_year) |> three_parts() |> inner_join(titles, by = "issn_l") |>
-    mutate(journal_type = if_else(fully_open_agreement > 0, "fully open", "hybrid")) |> left_join(when, by = "pub_year") |>
+    mutate(journal_type = if_else(fully_open_eligible > 0, "fully open", "hybrid")) |> left_join(when, by = "pub_year") |>
     select(agreement_id, title, issn_l, publisher, pub_year, journal_type, articles:repository_only) |> arrange(issn_l, pub_year)
   stopifnot(sum(j$articles) == nrow(art))
   save(j, file.path(dir, "open-access-by-journal"))
@@ -579,9 +582,9 @@ writeLines(c(
   sprintf("Data release %s, CC0. Research articles and reviews, %d to %d, at the %d publishers whose hybrid journals account for at least %d%% of their articles.",
           data_release, y0, y2, length(in_scope), round(hybrid_min * 100)), "",
   "| Column | Meaning |", "|---|---|",
-  "| `hybrid_open_agreement`, `hybrid_open_other` | Articles in hybrid journals with a CC licence in Crossref, with and without a matching agreement |",
-  "| `fully_open_agreement`, `fully_open_other` | Articles in fully open journals, with and without a matching agreement |",
-  "| `hybrid_closed_agreement`, `hybrid_closed_other` | Other articles in hybrid journals, with and without a matching agreement |",
+  "| `hybrid_open_eligible`, `hybrid_open_not_eligible` | Articles in hybrid journals with a CC licence in Crossref, eligible under an agreement (est.) or not |",
+  "| `fully_open_eligible`, `fully_open_not_eligible` | Articles in fully open journals, eligible under an agreement (est.) or not |",
+  "| `hybrid_closed_eligible`, `hybrid_closed_not_eligible` | Other articles in hybrid journals, eligible under an agreement (est.) or not |",
   "| `share_open` | Open articles divided by all articles |",
   "| `cc_by` to `cc_by_nc_nd`, `cc_licensed`, `no_licence`, `open_access` | Open access articles by CC licence in Crossref, all with one, those in fully open access journals without one there, and all together. `share_cc_by` is the share of `open_access` |",
   "| `with_affiliation`, `with_orcid`, `with_funder`, `with_abstract` | Articles with this information in Crossref, for at least one author or funder. By publisher and by country: of the articles in `cc_licensed`. By year: of `articles_in_crossref`, open and closed; in the folder of an agreement, of `cc_licensed` |",

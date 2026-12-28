@@ -26,7 +26,7 @@ export const SHOW = {
   access: { label: 'Open access', select: (eligible) => ['count(*) AS articles', n(hybrid, 'hybrid_open'), n(full, 'fully_open'), n(closed, 'subscription'),
     share("access <> 'subscription'", 'share_open'), n(eligible, 'eligible_est'), n(`${closed} AND in_repository`, 'repository_only')] },
   agreements: { label: 'Open access and agreements', select: (eligible) => ['count(*) AS articles',
-    ...[[hybrid, 'hybrid_open'], [full, 'fully_open'], [closed, 'hybrid_closed']].flatMap(([x, name]) => [n(`${x} AND ${eligible}`, `${name}_agreement`), n(`${x} AND NOT ${eligible}`, `${name}_other`)]),
+    ...[[hybrid, 'hybrid_open'], [full, 'fully_open'], [closed, 'hybrid_closed']].flatMap(([x, name]) => [n(`${x} AND ${eligible}`, `${name}_eligible`), n(`${x} AND NOT ${eligible}`, `${name}_not_eligible`)]),
     share("access <> 'subscription'", 'share_open')] },
   licences: { label: 'Licences', where: "access <> 'subscription'", select: () => ['count(*) AS open_access', n("licence = 'CC BY'", 'cc_by'), n("licence NOT IN ('CC BY', 'CC BY-NC-ND')", 'other_cc'), n("licence = 'CC BY-NC-ND'", 'cc_by_nc_nd'),
     n('licence IS NULL', 'no_licence'), share("coalesce(licence = 'CC BY', false)", 'share_cc_by')] },

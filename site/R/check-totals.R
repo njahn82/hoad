@@ -27,8 +27,8 @@ adds_up <- function(what, d, parts, whole) {
   if (bad) problems <<- c(problems, sprintf("%s: in %d of %d rows the parts do not add up to %s", what, bad, nrow(d), whole))
 }
 six <- c(part_names, "articles")
-open_of <- function(d) d |> mutate(open_access = hybrid_open_agreement + hybrid_open_other + fully_open_agreement + fully_open_other,
-                                   eligible = hybrid_open_agreement + fully_open_agreement + hybrid_closed_agreement, eligible_open = hybrid_open_agreement + fully_open_agreement)
+open_of <- function(d) d |> mutate(open_access = hybrid_open_eligible + hybrid_open_not_eligible + fully_open_eligible + fully_open_not_eligible,
+                                   eligible = hybrid_open_eligible + fully_open_eligible + hybrid_closed_eligible, eligible_open = hybrid_open_eligible + fully_open_eligible)
 
 # ---- All articles: years, publishers and journals ----------------------------------
 by_year <- read("open-access-by-year"); by_pub <- read("open-access-by-publisher"); by_cc <- read("open-access-by-country")
@@ -52,7 +52,7 @@ md_pub <- read("metadata-by-publisher"); sources <- read("licences-crossref-open
 same("CC-licensed articles in licences and metadata", lic_pub, md_pub, c("publisher", "pub_year"), "cc_licensed")
 hybrid <- filter(journals, journal_type == "hybrid")
 same("Articles in hybrid journals", sources, hybrid, c("publisher", "pub_year"), "articles")
-same("CC licences in hybrid journals", sources, mutate(hybrid, open_crossref = hybrid_open_agreement + hybrid_open_other), c("publisher", "pub_year"), "open_crossref")
+same("CC licences in hybrid journals", sources, mutate(hybrid, open_crossref = hybrid_open_eligible + hybrid_open_not_eligible), c("publisher", "pub_year"), "open_crossref")
 
 # ---- OpenAPC: the base is the eligible open access articles -----------------------------
 apc <- read("openapc-by-publisher")
@@ -86,11 +86,13 @@ for (k in seq_len(nrow(publisher_pages))) {
 for (k in seq_len(nrow(agreement_pages))) {
   pg <- agreement_pages[k, ]; at <- \(name) file.path("agreements", pg$page, name)
   country <- in_countries[[pg$country_code]] |> filter(publisher == pg$publisher) |>
-    transmute(pub_year, articles, hybrid_open = hybrid_open_agreement + hybrid_open_other, fully_open = fully_open_agreement + fully_open_other, subscription = hybrid_closed_agreement + hybrid_closed_other)
+    transmute(pub_year, articles, hybrid_open = hybrid_open_eligible + hybrid_open_not_eligible, fully_open = fully_open_eligible + fully_open_not_eligible, subscription = hybrid_closed_eligible + hybrid_closed_not_eligible)
   groups <- read(at("participation-by-year"))
   adds_up(paste(pg$page, "institutions"), groups, c("hybrid_open", "fully_open", "subscription"), "articles")
   same(paste(pg$page, "participating and other institutions"), groups, country, "pub_year", c("hybrid_open", "fully_open", "subscription", "articles"))
-  eligible <- read(at("articles-by-year")) |> mutate(open_access = hybrid_open_agreement + fully_open_agreement)
+  same(paste(pg$page, "licences of participating institutions"), read(at("participation-licences-by-year")),
+    filter(groups, institutions == "participating") |> mutate(open_access = hybrid_open + fully_open), "pub_year", "open_access")
+  eligible <- read(at("articles-by-year")) |> mutate(open_access = hybrid_open_eligible + fully_open_eligible)
   same(paste(pg$page, "licences"), read(at("licences-by-year")), eligible, "pub_year", "open_access")
   same(paste(pg$page, "metadata"), read(at("metadata-by-year")), read(at("licences-by-year")), "pub_year", "cc_licensed")
   same(paste(pg$page, "journals"), read(at("open-access-by-journal")), eligible, "pub_year", "articles")

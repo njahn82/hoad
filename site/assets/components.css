@@ -300,13 +300,11 @@ a.oa-own { font-weight: 600; }
 .oa-foot a { color: inherit; }
 .oa-how-links { margin: 28px 0 0; font-size: var(--t-text); color: var(--oa-muted); }
 
-/* Search: one look and one place, at the right on the line above its table. In
-   the tabs it stands on the line of the tabs, so both tables start level */
+/* Search: one look and one place, at the right on the line above its table */
 .oa-chg-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; }
 @media (min-width: 1000px) {
   .oa-chapter .reactable { position: relative; }
   .oa-chapter .rt-search { position: absolute; right: 0; top: -51px; margin: 0 !important; }
-  .oa-tabs .rt-search { top: -40px; }
 }
 
 /* Country pages */
