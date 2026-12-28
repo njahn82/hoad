@@ -6,7 +6,9 @@ if (!exists("site_root")) site_root <- "../"
 source("site/R/settings.R")
 source("site/R/indicators.R")
 source("site/R/theme.R")
-source("site/R/components.R")
+for (part in c("common", "links", "page", "charts", "change", "licences", "metadata", "openapc", "agreements", "lists")) {
+  source(sprintf("site/R/components/%s.R", part))
+}
 source("site/R/llms.R")
 release <- jsonlite::fromJSON("my_data/jn_release.json")$release
 stopifnot(release == data_release)

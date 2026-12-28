@@ -6,16 +6,24 @@
 
 # `name` as on the pages, `text`: what is counted, relative to what
 indicators <- list(
-  articles = list(name = "Articles", text = "Research articles and reviews in journals of publishers with a portfolio of hybrid journals."),
-  open = list(name = "Publisher-provided OA", text = "Open access share of all articles: articles in fully open access journals, and articles in hybrid journals with a Creative Commons licence in Crossref."),
-  closed = list(name = "Subscription", text = "All other articles in hybrid journals. Repository only: with a free copy in a repository, according to OpenAlex."),
-  eligible = list(name = "Eligible (est.)", text = "Share of all articles whose first author's institution and journal were listed in an agreement that year. Whether the agreement paid for the article is not known. On the page of an agreement only this agreement counts, elsewhere any agreement. Journals count under their current publisher, also for years when they were in another publisher's agreement."),
-  licence = list(name = "Licences", text = "CC BY share of all open access articles, as publishers deposit licences in Crossref. No CC licence in Crossref: articles in fully open access journals without one there."),
-  metadata = list(name = "Open metadata", text = "Share of CC-licensed articles whose Crossref record has the information, for at least one author or funder."),
-  openapc = list(name = "In OpenAPC", text = "Share of eligible open access articles that institutions in the same country have reported to OpenAPC."))
+  articles = list(name = "Articles",
+    text = "Research articles and reviews in journals of publishers with a portfolio of hybrid journals."),
+  open = list(name = "Publisher-provided OA",
+    text = "Open access share of all articles: articles in fully open access journals, and articles in hybrid journals with a Creative Commons licence in Crossref."),
+  closed = list(name = "Subscription",
+    text = "All other articles in hybrid journals. Repository only: with a free copy in a repository, according to OpenAlex."),
+  eligible = list(name = "Eligible (est.)",
+    text = "Share of all articles whose first author's institution and journal were listed in an agreement that year. Whether the agreement paid for the article is not known. On the page of an agreement only this agreement counts, elsewhere any agreement. Journals count under their current publisher, also for years when they were in another publisher's agreement."),
+  licence = list(name = "Licences",
+    text = "CC BY share of all open access articles, as publishers deposit licences in Crossref. No CC licence in Crossref: articles in fully open access journals without one there."),
+  metadata = list(name = "Open metadata",
+    text = "Share of CC-licensed articles whose Crossref record has the information, for at least one author or funder."),
+  openapc = list(name = "In OpenAPC",
+    text = "Share of eligible open access articles that institutions in the same country have reported to OpenAPC."))
 
 # ---- Open access and agreements: six parts of all articles ------------------------
-part_names <- c("hybrid_open_eligible", "hybrid_open_not_eligible", "fully_open_eligible", "fully_open_not_eligible", "hybrid_closed_eligible", "hybrid_closed_not_eligible")
+part_names <- c("hybrid_open_eligible", "hybrid_open_not_eligible", "fully_open_eligible",
+  "fully_open_not_eligible", "hybrid_closed_eligible", "hybrid_closed_not_eligible")
 # Publisher-provided OA, from the six parts or, for the articles of one agreement, from three
 add_share_open <- function(d) mutate(d, share_open = round(rowSums(pick(any_of(part_names[1:4]))) / articles, 4))
 
@@ -46,19 +54,23 @@ parts <- function(counts, cover, by) counts |>
 six <- function(d, by) d |> group_by(across(all_of(by))) |>
   summarise(hybrid_open_eligible = sum(hybrid * cc * listed), hybrid_open_not_eligible = sum(hybrid * cc * (1L - listed)),
             fully_open_eligible = sum((1L - hybrid) * listed), fully_open_not_eligible = sum((1L - hybrid) * (1L - listed)),
-            hybrid_closed_eligible = sum(hybrid * (1L - cc) * listed), hybrid_closed_not_eligible = sum(hybrid * (1L - cc) * (1L - listed)),
+            hybrid_closed_eligible = sum(hybrid * (1L - cc) * listed),
+            hybrid_closed_not_eligible = sum(hybrid * (1L - cc) * (1L - listed)),
             articles = n(), repository_only = sum(hybrid * (1L - cc) * green), .groups = "drop") |>
   collect() |> mutate(across(!any_of(c("publisher", "issn_l", "ror", "id", "part")), as.integer)) |> add_share_open()
 
 # The articles of one agreement, all of them eligible. `d`: grouped, with access and oa_status
-three_parts <- function(d) summarise(d, articles = n(), hybrid_open_eligible = sum(access == "hybrid open access"), fully_open_eligible = sum(access == "fully open access"),
-  hybrid_closed_eligible = sum(access == "subscription"), repository_only = sum(access == "subscription" & oa_status %in% "green"), .groups = "drop") |>
+three_parts <- function(d) summarise(d, articles = n(),
+  hybrid_open_eligible = sum(access == "hybrid open access"), fully_open_eligible = sum(access == "fully open access"),
+  hybrid_closed_eligible = sum(access == "subscription"),
+  repository_only = sum(access == "subscription" & oa_status %in% "green"), .groups = "drop") |>
   add_share_open() |> relocate(share_open, .before = repository_only)
 
 # ---- Licences: parts of all open access articles ----------------------------------
 # In fully open access journals every article is open access, also without a licence in
 # Crossref: `no_licence`. In hybrid journals it is the licence that makes it open access
-lic_cols <- c(`CC BY` = "cc_by", `CC BY-SA` = "cc_by_sa", `CC BY-ND` = "cc_by_nd", `CC BY-NC` = "cc_by_nc", `CC BY-NC-SA` = "cc_by_nc_sa", `CC BY-NC-ND` = "cc_by_nc_nd", none = "no_licence")
+lic_cols <- c(`CC BY` = "cc_by", `CC BY-SA` = "cc_by_sa", `CC BY-ND` = "cc_by_nd", `CC BY-NC` = "cc_by_nc",
+  `CC BY-NC-SA` = "cc_by_nc_sa", `CC BY-NC-ND` = "cc_by_nc_nd", none = "no_licence")
 open_only <- function(d) d |> filter(!is.na(oa_model), !is.na(cc_license) | oa_model == "full_oa")
 # `d`: articles by oa_model, cc_license and `by`, from open_only()
 licences <- function(d, by) {
@@ -66,8 +78,10 @@ licences <- function(d, by) {
   stopifnot(all(d$cc_license %in% names(lic_cols)), !any(d$cc_license == "none" & d$oa_model == "hybrid"))
   d |> summarise(.by = all_of(c(by, "oa_model", "cc_license")), n = sum(articles)) |>
     mutate(cc_license = factor(lic_cols[cc_license], lic_cols)) |>
-    pivot_wider(names_from = cc_license, values_from = n, values_fill = 0, names_sort = TRUE, names_expand = TRUE) |>  # all licences, also those with no article
-    mutate(cc_licensed = rowSums(pick(all_of(setdiff(unname(lic_cols), "no_licence")))), open_access = cc_licensed + no_licence, share_cc_by = round(cc_by / open_access, 4)) |>
+    pivot_wider(names_from = cc_license, values_from = n, values_fill = 0, names_sort = TRUE,
+      names_expand = TRUE) |>  # all licences, also those with no article
+    mutate(cc_licensed = rowSums(pick(all_of(setdiff(unname(lic_cols), "no_licence")))),
+      open_access = cc_licensed + no_licence, share_cc_by = round(cc_by / open_access, 4)) |>
     filter(open_access > 0) |>
     rename(journal_type = oa_model) |> mutate(journal_type = recode(journal_type, full_oa = "fully open")) |>
     arrange(across(any_of(c("publisher", "pub_year", "journal_type"))))

@@ -22,7 +22,8 @@ fig <- function(name) read_csv(file.path("site/figures", name), na = "", show_co
 
 countries <- tibble(country_code = c(na.omit(countrycode::codelist$iso2c), "XK")) |> mutate(country = country_name(country_code))
 # One period per agreement, as on the country pages where they have a better one
-known <- map(country_pages$country_code, \(cc) { d <- fig(file.path(cc, "agreements.csv")); if (!"dates" %in% names(d)) d$dates <- TRUE; filter(d, lists, dates) }) |> bind_rows() |>
+known <- map(country_pages$country_code, \(cc) { d <- fig(file.path(cc, "agreements.csv"))
+  if (!"dates" %in% names(d)) d$dates <- TRUE; filter(d, lists, dates) }) |> bind_rows() |>
   distinct(agreement_id, .keep_all = TRUE) |> transmute(agreement_id, known_period = paste(start_date, "to", end_date))
 
 setup <- function(from, to, threads) sprintf("
@@ -118,12 +119,17 @@ COPY (
 ", c("\\{out\\}" = out, "\\{y1\\}" = as.character(y1), "\\{lists\\}" = tempdir(),
      "\\{openapc\\}" = paste0("'", country_name(country_pages$country_code[country_pages$openapc]), "'", collapse = ", ")))
 
-run <- function(...) { sql <- tempfile(fileext = ".sql"); write_lines(c(...), sql); system2("duckdb", c("-no-agent", "-bail"), stdin = sql) }
+run <- function(...) { sql <- tempfile(fileext = ".sql"); write_lines(c(...), sql)
+  system2("duckdb", c("-no-agent", "-bail"), stdin = sql) }
 # four years at a time, as the strong compression uses one core per file
-done <- if (names_only) 0 else parallel::mclapply(years, \(y) run(setup(y, y, 2), per_year(y)), mc.cores = 4, mc.preschedule = FALSE)
+done <- if (names_only) 0 else parallel::mclapply(years, \(y) run(setup(y, y, 2), per_year(y)), mc.cores = 4,
+  mc.preschedule = FALSE)
 if (any(done != 0) || run(setup(y0, y2, 4), small) != 0) stop("The tables of the data viewer were not written")
 # Consecutive agreements that share a page can be picked together
 read_list <- \(name) jsonlite::fromJSON(file.path(tempdir(), paste0(name, ".json")))
-together <- agreement_pages |> filter(str_detect(agreements, fixed("|"))) |> transmute(id = agreements, label = sprintf("%s and %s, %s", consortium, publisher, str_replace_all(agreements, fixed("|"), " and ")))
-write_lines(jsonlite::toJSON(list(institutions = select(read_list("institutions"), id, label), agreements = bind_rows(together, read_list("agreements")))), file.path(out, "lists.json"))
+together <- agreement_pages |> filter(str_detect(agreements, fixed("|"))) |>
+  transmute(id = agreements, label = sprintf("%s and %s, %s", consortium, publisher,
+    str_replace_all(agreements, fixed("|"), " and ")))
+write_lines(jsonlite::toJSON(list(institutions = select(read_list("institutions"), id, label),
+  agreements = bind_rows(together, read_list("agreements")))), file.path(out, "lists.json"))
 walk(list.files(out, full.names = TRUE), \(f) message(basename(f), ": ", round(file.size(f) / 1e6, 2), " MB"))

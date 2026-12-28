@@ -1,5 +1,5 @@
 # World map for the overview, one pie per country: hybrid open access, fully open access, subscription. The area of a pie stands
-# for the number of articles. Needs sf, maps, countrycode, and components.R.
+# for the number of articles. Needs sf, maps, countrycode, and components/.
 #
 # Land is drawn without national borders, so the map takes no side in border
 # questions. Pies start at the middle of a country's largest land area and are
@@ -11,7 +11,8 @@ map_crs <- "+proj=eqearth +lon_0=11"
 country_places <- function(codes) {
   w <- maps::map("world", plot = FALSE, fill = TRUE)
   p <- suppressWarnings(sf::st_as_sf(w, group = FALSE)) |> sf::st_make_valid()
-  p$iso <- suppressWarnings(countrycode::countrycode(sub(":.*", "", p$ID), "country.name", "iso2c", custom_match = c(Kosovo = "XK")))
+  p$iso <- suppressWarnings(countrycode::countrycode(sub(":.*", "", p$ID), "country.name", "iso2c",
+    custom_match = c(Kosovo = "XK")))
   p <- p[!is.na(p$iso) & p$iso %in% codes, ]
   p$area <- as.numeric(sf::st_area(p))
   p <- p |> group_by(iso) |> slice_max(area, n = 1, with_ties = FALSE) |> ungroup()
@@ -92,18 +93,28 @@ map_chart <- function(d, labels = map_labels, r_max = c(wide = 1.45, small = 2.1
     small <- size == "small"; e <- laid[[if (small) "small" else "wide"]]; b <- wedges(e)
     p <- ggplot() +
       geom_polygon(data = land, aes(x, y, group = paste(part, ring), subgroup = ring), fill = "#F1F1F1") +
-      (if (!small) geom_segment(data = filter(e, country_code == "DE"), aes(x = x, y = y, xend = x + 2.1, yend = y - 0.04), colour = "#9A9A9A", linewidth = 0.3)) +
-      geom_polygon(data = circles(mutate(e, r = r + if (small) 0.05 else 0.03)), aes(px, py, group = country_code), fill = "white") +
+      (if (!small) geom_segment(data = filter(e, country_code == "DE"),
+        aes(x = x, y = y, xend = x + 2.1, yend = y - 0.04), colour = "#9A9A9A", linewidth = 0.3)) +
+      geom_polygon(data = circles(mutate(e, r = r + if (small) 0.05 else 0.03)),
+        aes(px, py, group = country_code), fill = "white") +
       geom_polygon(data = b, aes(px, py, group = id, fill = part)) +
-      (if (small) geom_polygon_interactive(data = circles(e), aes(px, py, group = country_code, tooltip = tooltip, data_id = country_code), fill = "transparent")
-       else geom_polygon_interactive(data = circles(e), aes(px, py, group = country_code, tooltip = paste0(tooltip, if_else(country_code %in% country_pages$country_code, sub("Click for the numbers", "Click for the country page", click_hint, fixed = TRUE), click_hint)), data_id = country_code, onclick = go), fill = "transparent")) +
+      (if (small) geom_polygon_interactive(data = circles(e),
+        aes(px, py, group = country_code, tooltip = tooltip, data_id = country_code), fill = "transparent")
+       else geom_polygon_interactive(data = circles(e),
+         aes(px, py, group = country_code, tooltip = paste0(tooltip,
+           if_else(country_code %in% country_pages$country_code,
+             sub("Click for the numbers", "Click for the country page", click_hint, fixed = TRUE),
+             click_hint)), data_id = country_code, onclick = go), fill = "transparent")) +
       scale_fill_manual(values = type_col, guide = "none") +
-      coord_equal(xlim = if (small) c(-12.6, 15) else c(-13.4, 16), ylim = if (small) c(-6, 8.2) else c(-5.9, 8.2), expand = FALSE, clip = "off") +
+      coord_equal(xlim = if (small) c(-12.6, 15) else c(-13.4, 16),
+        ylim = if (small) c(-6, 8.2) else c(-5.9, 8.2), expand = FALSE, clip = "off") +
       theme_void(base_family = plot_font)
     if (small) return(p)
     lab <- e |> inner_join(labels, by = "country_code") |>
-      mutate(lx = case_when(side == "left" ~ x - r - 0.08 + dx, side == "right" ~ x + r + 0.08, side == "far" ~ x + 2.18, TRUE ~ x + dx),
-             ly = case_when(side %in% c("left", "right") ~ y, side == "far" ~ y - 0.04, side == "above" ~ y + r + 0.24, TRUE ~ y - r - 0.24),
+      mutate(lx = case_when(side == "left" ~ x - r - 0.08 + dx, side == "right" ~ x + r + 0.08,
+        side == "far" ~ x + 2.18, TRUE ~ x + dx),
+             ly = case_when(side %in% c("left", "right") ~ y, side == "far" ~ y - 0.04, side == "above" ~ y +
+               r + 0.24, TRUE ~ y - r - 0.24),
              hj = case_when(side == "left" ~ 1, side %in% c("right", "far") ~ 0, TRUE ~ 0.5))
     p + geom_text(data = lab, aes(lx, ly, label = name, hjust = hj), size = 3, colour = ink, family = plot_font)
   }
@@ -117,7 +128,11 @@ hover_map <- "stroke:#1E1E1E;stroke-width:0.8px;"
 country_map <- function(d, query = viewer("country", year = y1, back = "who"), labels = map_labels) {
   d$tooltip <- type_tip(short_country(d$country_code), d)
   d |> mutate(name = short_country(country_code),
-    go = if_else(country_code %in% country_pages$country_code, sprintf("location.href=`%s`", country_href(country_code)), to_number(query, "share_open", country = country_name(country_code)))) |> map_chart(labels)
+    go = if_else(country_code %in% country_pages$country_code,
+      sprintf("location.href=`%s`", country_href(country_code)),
+      to_number(query, "share_open", country = country_name(country_code)))) |> map_chart(labels)
 }
 # `what`: "articles in journals of Wiley" on a publisher page
-map_note <- function(n, min_country, what = "articles") sprintf("Area: number of %s in %d, by first author. %d countries with %d or more articles.", what, y1, n, min_country)
+map_note <- function(n, min_country,
+  what = "articles") sprintf("Area: number of %s in %d, by first author. %d countries with %d or more articles.", what, y1, n,
+  min_country)

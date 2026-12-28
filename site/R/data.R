@@ -6,7 +6,8 @@ source("site/R/settings.R")
 jnanalytics::jn_download("my_data", release = data_release)
 jnanalytics::jn_download("my_data", release = data_release, tables = c("articles", "article_first_authors"))
 # Tables that are not in the release yet, see data/README.md
-for (file in list.files("data", "parquet$")) if (!file.exists(file.path("my_data", file))) file.copy(file.path("data", file), "my_data")
+for (file in list.files("data", "parquet$")) if (!file.exists(file.path("my_data",
+  file))) file.copy(file.path("data", file), "my_data")
 
 # Eligible articles by country: the country of the participating institution counts, not
 # that of the consortium, as New Zealand takes part in agreements of the Australian CAUL.
@@ -30,6 +31,7 @@ COPY (
   WHERE f.ror = m.ror OR f.country_code = home.home
   ORDER BY m.pub_year, f.country_code, doi
 ) TO 'my_data/eligible_countries.parquet' (FORMAT parquet, COMPRESSION zstd);", y0, y2), sql)
-  if (system2("duckdb", c("-no-agent", "-bail"), stdin = sql) != 0) { unlink("my_data/eligible_countries.parquet"); stop("Eligible articles by country were not counted") }
+  if (system2("duckdb", c("-no-agent", "-bail"), stdin = sql) != 0) {
+    unlink("my_data/eligible_countries.parquet"); stop("Eligible articles by country were not counted") }
   message("eligible_countries: ", round(file.size("my_data/eligible_countries.parquet") / 1e6), " MB")
 }

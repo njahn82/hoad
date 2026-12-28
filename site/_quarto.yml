@@ -16,9 +16,19 @@ project:
     - assets/**
     - figures/**
     - overview/index.html
+    - 404.html
 website:
   title: "HOAD"
   description: "Hybrid Open Access Dashboard: publisher-provided open access in hybrid and fully open access journals by publisher, country, institution and agreement. Data CC0."
   site-url: https://njahn82.github.io/hoad
   llms-txt: true
+  open-graph: true
   search: false
+# How a language model finds the Markdown version of a page and the list of all pages, as
+# recommended at https://llmstxt.org. Readers do not see these links
+format:
+  html:
+    include-in-header:
+      - text: |
+          <link rel="alternate" type="text/markdown" href="index.llms.md">
+          <link rel="describedby" type="text/plain" href="https://njahn82.github.io/hoad/llms.txt">
