@@ -44,19 +44,21 @@ key_figures <- agreement_intro(run, by_year, who, pub)
 
 # 3. Licences and metadata of the articles in the agreements, so a consortium can follow them
 own_lic <- agreement_data(page, "licences-by-year"); lic <- licence_rows(own_lic)
-by_share <- \(y) cc_by_share(filter(lic, pub_year == y))
 md <- agreement_data(page, "metadata-by-year"); md1 <- filter(md, pub_year == y1)
 stopifnot(md1$cc_licensed > 0, md1$cc_licensed == sum(lic$cc_licensed[lic$pub_year == y1]))
-first_lic <- min(lic$pub_year)
 under <- as.character(knitr::combine_words(run$agreement_id, oxford_comma = FALSE))
 ```
 
 ```{r}
 #| label: charts
-c_all <- participation_chart(if (side_by_side) takes_part else filter(takes_part, institutions == "participating"), run, coalesce(pg$region, country_name(home)), from)
-# The eligible articles alone; columns, because an agreement can have a single year
-c_eligible <- by_year |> filter(pub_year <= y1) |> mutate(hybrid_open_other = 0, fully_open_other = 0, hybrid_closed_other = 0) |> as_parts() |> split_chart()
-c_lic <- licence_chart(lic)
+c_all <- participation_chart(if (side_by_side) takes_part else filter(takes_part, institutions == "participating"), run, from)
+# The small charts: all articles of the participating institutions, also before the first
+# agreement, so a change is visible. Grey areas as in the large chart
+c_part <- takes_part |> filter(institutions == "participating", pub_year <= y1) |>
+  transmute(pub_year, articles, hybrid_open_agreement = hybrid_open, fully_open_agreement = fully_open, hybrid_closed_agreement = subscription, share_open, hybrid_open_other = 0, fully_open_other = 0, hybrid_closed_other = 0) |>
+  as_parts() |> split_chart(start = run$start_date, end = run$end_date, start_label = run$agreement_id, by_type = TRUE)
+part_lic <- licence_rows(agreement_data(page, "participation-licences-by-year")); part_by <- \(y) cc_by_share(filter(part_lic, pub_year == y))
+c_lic <- licence_chart(part_lic, run = run); lic0 <- min(part_lic$pub_year)
 ```
 
 ::::: {.content-hidden when-format="llms-txt"}
@@ -86,11 +88,11 @@ crumbs(Agreements = "../", paste0(pub, ", ", coalesce(pg$region, country_name(ho
 #| label: top
 tagList(
   question_grid(cols = 3,
-    question_card("How many eligible articles are open access?",
-      HTML(sprintf("<b>%s</b> of %s articles eligible under the agreement (est.), %d.", pct(in1$share_open), comma(in1$articles), y1)),
-      "#eligible", c_eligible("small"), big = zoom_chart(c_eligible, h = 4.2)),
+    question_card("How many articles are open access?",
+      HTML(sprintf("<b>%s</b> of %s articles by participating institutions, %d. Grey: term of the agreement%s.", pct(in_p$share_open), comma(in_p$articles), y1, if (nrow(run) > 1) "s" else "")),
+      "#open", c_part("small"), big = zoom_chart(c_part, h = 4.2)),
     question_card("Under which licences?",
-      HTML(paste0(sprintf("CC BY: <b>%s</b> in %d", pct(by_share(y1)), y1), if (first_lic < y1) sprintf(", %s in %d", pct(by_share(first_lic)), first_lic), ".")),
+      HTML(paste0(sprintf("CC BY: <b>%s</b> in %d", pct(part_by(y1)), y1), if (lic0 < y1) sprintf(", %s in %d", pct(part_by(lic0)), lic0), ". Open access articles by participating institutions.")),
       "#licences", c_lic("small"), big = zoom_chart(c_lic, h = 3.5)),
     question_card("Which metadata are in Crossref?",
       sprintf("Of %s CC-licensed articles, %d.", comma(md1$cc_licensed), y1),
@@ -163,6 +165,8 @@ llms_page(paste0(agreement_title(pub, home, nrow(run), pg$region), " (", who, ")
     llms_facts(sprintf("For first authors in %s in journals of %s", from, pub), all)),
   llms_table("Articles eligible under the agreements by year", "Estimate: the first author's institution and the journal are listed in the agreement.",
     with(in_run, tibble(Year = year_name(pub_year), Agreement = agreement_id, Articles = comma(total), `Open access` = llms_part(oa, total), `Hybrid open access` = llms_part(open, total), `Fully open access` = llms_part(full_oa, total), Subscription = llms_part(closed, total)))),
+  llms_table("Articles by participating institutions by year", "Listed in the agreement of that year, before the first agreement in that one. All their articles in journals of the publisher.",
+    with(takes_part |> filter(institutions == "participating") |> arrange(desc(pub_year)), tibble(Year = year_name(pub_year), Articles = comma(articles), `Open access` = llms_part(hybrid_open + fully_open, articles), `Hybrid open access` = llms_part(hybrid_open, articles), `Fully open access` = llms_part(fully_open, articles), Subscription = llms_part(subscription, articles)))),
   llms_years(all, sprintf("All articles from %s in journals of %s", from, pub), "With and without an agreement, by the first author's country. Eligible (est.): under any agreement."),
   llms_table("Agreements", "Consecutive agreements on this page.", with(arrange(run, desc(start_date)), tibble(Agreement = map_chr(agreement_id, \(x) sprintf("[%s](%s%s/)", x, registry_url, x)), Start = as.character(start_date), End = as.character(end_date), Institutions = comma(institutions), Journals = comma(journals), `Eligible articles (est.)` = comma(articles)))),
   llms_licences(own_lic),

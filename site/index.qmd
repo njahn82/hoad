@@ -91,7 +91,7 @@ tagList(
       HTML(sprintf("CC BY: <b>%s</b> in %d, %s in %d.", pct(by_share(y1)), y1, pct(by_share(y0)), y0)),
       "#licences", c_lic("small"), big = zoom_chart(c_lic, h = 3.5)),
     question_card("How does open access differ by country?",
-      HTML(sprintf("Publisher-provided OA: %s <b>%s</b>, %s <b>%s</b>, %d.", c1$name[1], pct(c1$oa[1] / c1$total[1]), c1$name[2], pct(c1$oa[2] / c1$total[2]), y1)),
+      germany_line(country_years),
       "#who", c_map("small"), hover_map, big = tagList(zoom_chart(c_map, h = 4.35, hover = hover_map),
         key_row(`Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]], Subscription = pal[["closed"]]),
         p(class = "oa-fig-note", map_note(nrow(c1), min_country)))),

@@ -29,7 +29,6 @@ min_n <- at_least(all_countries$total[all_countries$pub_year == y1], c(100, 50, 
 country_years <- all_countries |> filter(country_code %in% country_code[pub_year == y1 & total >= min_n])
 p1 <- filter(country_years, pub_year == y1) |> arrange(desc(total))
 shown <- distinct(country_years, country_code, name)
-top2 <- p1[1:2, ]
 income_years <- by_income(all_countries); totals <- transmute(all, pub_year, all_total = total)
 with_country <- sum(income_years$total[income_years$pub_year == y1]) / a1$total  # below 1 where OpenAlex has no country
 
@@ -89,7 +88,7 @@ tagList(
       HTML(sprintf("CC BY: <b>%s</b> in %d, %s in %d.", pct(by_share(y1)), y1, pct(by_share(y0)), y0)),
       "#licences", c_lic("small"), big = zoom_chart(c_lic, h = 3.5)),
     question_card("How do countries differ?",
-      HTML(sprintf("Publisher-provided OA: %s <b>%s</b>, %s <b>%s</b>, %d.", top2$name[1], pct(top2$oa[1] / top2$total[1]), top2$name[2], pct(top2$oa[2] / top2$total[2]), y1)),
+      germany_line(all_countries),
       "#countries", c_map("small"), hover_map, big = tagList(zoom_chart(c_map, h = 4.35, hover = hover_map),
         key_row(`Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]], Subscription = pal[["closed"]]),
         p(class = "oa-fig-note", map_note(nrow(p1), min_n, paste("articles in journals of", pub))))),

@@ -90,6 +90,8 @@ for (k in seq_len(nrow(agreement_pages))) {
   groups <- read(at("participation-by-year"))
   adds_up(paste(pg$page, "institutions"), groups, c("hybrid_open", "fully_open", "subscription"), "articles")
   same(paste(pg$page, "participating and other institutions"), groups, country, "pub_year", c("hybrid_open", "fully_open", "subscription", "articles"))
+  same(paste(pg$page, "licences of participating institutions"), read(at("participation-licences-by-year")),
+    filter(groups, institutions == "participating") |> mutate(open_access = hybrid_open + fully_open), "pub_year", "open_access")
   eligible <- read(at("articles-by-year")) |> mutate(open_access = hybrid_open_agreement + fully_open_agreement)
   same(paste(pg$page, "licences"), read(at("licences-by-year")), eligible, "pub_year", "open_access")
   same(paste(pg$page, "metadata"), read(at("metadata-by-year")), read(at("licences-by-year")), "pub_year", "cc_licensed")

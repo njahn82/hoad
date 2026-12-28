@@ -449,7 +449,7 @@ for (k in seq_len(nrow(agreement_pages))) {
   pg <- agreement_pages[k, ]; dir <- file.path("agreements", pg$page)
   dir.create(file.path(out, dir), showWarnings = FALSE, recursive = TRUE)
   home <- pg$country_code
-  if (home != oa_home_of) { oa_home <- one_by_one(filter(matched, is.na(doi)), first_authors(home)) |> filter(publisher %in% !!unique(agreement_pages$publisher)) |> select(doi, pub_year, publisher, hybrid, cc) |> collect()
+  if (home != oa_home_of) { oa_home <- one_by_one(filter(matched, is.na(doi)), first_authors(home)) |> filter(publisher %in% !!unique(agreement_pages$publisher)) |> select(doi, pub_year, publisher, oa_model, cc_license, hybrid, cc) |> collect()
     first_all <- collect(first_authors(home)); oa_home_of <- home }
   ids <- str_split_1(pg$agreements, fixed("|"))
   run <- agr_all |> filter(agreement_id %in% ids) |> arrange(start_date)
@@ -494,6 +494,9 @@ for (k in seq_len(nrow(agreement_pages))) {
     summarise(.by = c(institutions, pub_year), hybrid_open = sum(hybrid * cc), fully_open = sum(1L - hybrid), subscription = sum(hybrid * (1L - cc)), articles = n()) |>
     complete(institutions = c("participating", "other"), pub_year = years, fill = list(hybrid_open = 0, fully_open = 0, subscription = 0, articles = 0)) |>
     mutate(share_open = if_else(articles > 0, round((hybrid_open + fully_open) / articles, 4), NA)) |> arrange(desc(institutions), pub_year), file.path(dir, "participation-by-year"))
+  # The licences of the participating institutions, also before the first agreement
+  save(own_pub |> filter(doi %in% takes_part) |> open_only() |> count(pub_year, oa_model, cc_license, name = "articles") |> licences("pub_year") |>
+    arrange(pub_year, journal_type), file.path(dir, "participation-licences-by-year"))
 
   # The agreements themselves, and others in the same country with this publisher
   same <- read_csv(file.path(out, home, "agreements.csv"), show_col_types = FALSE) |>  # also those without lists in the release
