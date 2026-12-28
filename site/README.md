@@ -31,7 +31,7 @@ A journal counts by its type in each year. If it changed from hybrid to fully op
 - The first lines of the page give, in whole sentences (`agreement_intro()`), the key figures of the current agreement and the terms of those before and after. Other agreements in the country with the same publisher stand on the country page only. What kind of source this is stands apart below, smaller and in grey (`.oa-lede-note`).
 - The Agreements page lists all agreements with a page and puts the publishers of DEAL side by side by institution.
 - On an agreement page, the first chapter shows all articles from the country with this publisher, at participating and at other institutions side by side. Participating means listed in the agreement of that year, or part of a listed institution. If the participating institutions have less than 25% of the articles, as the University of California in the United States, they stand alone. Everything else counts only the eligible articles, also licences and open metadata, so a consortium can follow them over the years.
-- Agreement pages exist for the consortia chosen by hand, with Elsevier, Springer Nature and Wiley, if an agreement with lists runs in the last complete year.
+- Agreement pages exist for the publishers and countries with a page, if an agreement with lists runs in the last complete year. Elsevier, Springer Nature and Wiley: consortia chosen by hand. The other publishers (chosen on 28 December 2026 for 2025): one page per publisher and country, for the consortium with most eligible articles and at least five listed institutions, from 500 eligible articles on, in Germany from 100. A publisher without such an agreement has its largest one from 50 articles on. Lists of SHEDL stand beside those of Jisc and are left out, because each year of a page belongs to one agreement. For the same reason, `sage2026ukb` is left out until its overlap with `sage2025ukb` is clear.
 - Where the release has only the year from the agreement ID, the tables say "not known" instead of an end date.
 
 ## OpenAPC
@@ -44,23 +44,32 @@ The overview and a country page list publishers, a publisher page countries, an 
 
 - Country, publisher and agreement pages have the same order: small charts, publication model, licences, countries or publishers, journals, institutions, agreements, open metadata, methods. Change them together. Tables of the same articles are tabs of one chapter (`tab_block()`): publishers, journals and institutions on a country page, countries, income groups, journals and institutions on a publisher page, journals, institutions and articles on an agreement page. Agreement pages have no table of agreements, and a name there opens its articles in the third tab.
 - The tables of an agreement without articles in fully open journals leave out the split by journal type. The licence chart keeps both panels and says that there are none.
-- No chart compares the open access shares of countries, publishers or institutions; tables list them by number of articles. The exception is open metadata: the small chart at the top has one dot per publisher, because comparing publishers matters there. Agreement pages show their own articles by year instead.
+- No chart compares the open access shares of countries, publishers or institutions; tables list them by number of articles. The exception is open metadata, because comparing publishers matters there: the small chart of the overview and the country pages has one dot per publisher, that of a publisher page a bar with a line for all publishers. Agreement pages show their own articles by year instead.
 - Titles say what is measured, by what and for which years. Agreement pages leave out the years, because the term of an agreement and the years of a chart can differ. They contain no results.
 - Caveats stand once per page, in "Methods" at the end (`how_block()`). It says that the figures show trends and that exact numbers need care. No notes on gaps under charts or tables.
 - Titles of agreement pages name publisher and country, not the consortium: these are not pages of a consortium. Its name stands in the text and the tables. An agreement ID links to its entry in the OA Forward Registry.
 - Blue is hybrid, ochre is fully open access, grey is subscription; the darker shade is eligible under an agreement (est.). Licences are terracotta, metadata in Crossref is teal.
 - A name in bold has a page of its own. Every other link leads to the data viewer.
-- Tables have pages of ten rows.
+- Tables have pages of ten rows. Tables of publishers, countries, income groups, journals and institutions are drawn by one script on all pages (`rows_data()`, `country_list()` and `assets/lists.js`).
+- Text sizes and greys are set once, at the top of `assets/styles.css`; no other file has sizes of its own. Labels in charts come out at 12 px.
+- A tooltip has the same parts as the chart: `type_tip()` for charts by journal type, `split_tip()` for those that also show agreements.
+- The overview is the start page (`index.qmd`). `overview/` forwards there, so links to the former address still work.
 - Small publishers and countries have few articles per row. Their pages use lower limits for listed countries and name the limit in the text.
 - Names on the world map are placed by hand in `R/map.R`. Look at them after a data update and for each new publisher.
 
 ## Publisher pages
 
-They cover the publishers of DEAL, those with a publish and read agreement in the [list of Forum 13+](https://forum13plus.de/articles/vertraege.html) (`R/forum13plus.csv`, copied on 16 April 2026 with registry IDs), and Oxford University Press. Framework agreements for fully open access journals, subscribe to open, crowdfunding and books do not count. Brill counts with De Gruyter Brill. The Electrochemical Society is on the list, but has less than 5% hybrid articles.
+The 25 publishers in `R/publisher-pages.csv` have a page: those of DEAL, most of those with a publish and read agreement in the [list of Forum 13+](https://forum13plus.de/articles/vertraege.html) (`R/forum13plus.csv`, copied on 16 April 2026 with registry IDs), and Oxford University Press. Chosen on 28 December 2026: publishers with a German agreement and at least 5,000 articles in 2025 at the publisher, or at least 50 articles under a German agreement (Hogrefe, The Company of Biologists, The Royal Society). Framework agreements for fully open access journals, subscribe to open, crowdfunding and books do not count. Brill counts with De Gruyter Brill. The Electrochemical Society is on the list, but has less than 5% hybrid articles.
+
+The table of the page Publishers lists all publishers. The chart above it shows the 15 largest and adds up the others.
+
+## Markdown for language models and search
+
+Quarto writes [`llms.txt`](https://quarto.org/docs/websites/website-llms.html) with a list of all pages, and beside each `index.html` an `index.llms.md`. Charts and the tables drawn in the browser would be missing there. So the Markdown version has a block of its own at the end of each page (`llms_page()` in `R/llms.R`): key figures in sentences, and tables from the same data as the charts. `content-hidden` and `content-visible` keep the two versions apart. `title` at the top of a page is its name in `llms.txt`, `pagetitle` that in the browser tab. The list is complete only after `quarto render site`, not after rendering a single page. `R/check.R` stops the build if a page is missing.
 
 ## Data viewer
 
-All numbers in the data viewer are counted from one table, `articles`, with one row per article (`R/viewer.R`, in `figures/viewer/`). Views of it give one row per country, institution or agreement of an article. The form writes the query (`assets/viewer-sql.js`), and the reader can change it. The list of articles behind a number is derived from the query on screen, so it also works for a changed query that counts with `count(*)` and `GROUP BY`.
+All numbers in the data viewer are counted from one table, `articles`, with one row per article (`R/viewer.R`, in `figures/viewer/`). Views of it give one row per country, institution or agreement of an article. The form writes the query (`assets/viewer-sql.js`), and the reader can change it. The list beside the query shows the fields of the table it reads, with a meaning and examples (`fields` in `data/index.qmd`); a click on a name or an example adds it to the query (`assets/fields.js`). The build stops if the list and the columns of the files differ. The list of articles behind a number is derived from the query on screen, so it also works for a changed query that counts with `count(*)` and `GROUP BY`.
 
 `R/check-viewer.mjs` compares the queries with the tables behind the charts and stops the build if a number differs. It also checks that a list has as many articles as its number says.
 

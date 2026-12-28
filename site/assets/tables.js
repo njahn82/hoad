@@ -1,6 +1,5 @@
-// Tables of the overview: cells, tooltips and the rows per year are drawn here
-// from plain numbers (#who-data, #md-data), which keeps the page small. Also the
-// pager of the two publisher tables. Loaded before the tables, so not deferred.
+// Parts of the tables, drawn from plain numbers, which keeps the pages small: mini columns,
+// metadata cells, agreements per row, tooltips and the pager. Loaded before the tables, so not deferred.
 const oaTables = (() => {
   const last = +document.currentScript.dataset.last; // the last complete year
   const year = (y) => (+y > last ? `${y} so far` : `${y}`);
@@ -14,8 +13,7 @@ const oaTables = (() => {
   const cache = {};
   const data = (id) => (cache[id] ??= JSON.parse(document.getElementById(id).textContent));
 
-  // Chapter 3. Per key and year: articles, subscription, hybrid open access,
-  // fully open access, eligible under an agreement (est.)
+  // Agreements page. Per key and year: articles, subscription, hybrid and fully open access
   const whoTrend = (key) => { const D = data('who-data'); return trend(D.keys[key].name, D.keys[key].v, D); };
   // `rows` per year as above; D: years, lab and col. At least eight columns wide, so the
   // columns of an agreement with few years do not grow
@@ -32,13 +30,6 @@ const oaTables = (() => {
     });
     return `<svg class="oa-spark" viewBox="0 0 210 ${h}" width="210" height="${h}" role="img" aria-label="Subscription, hybrid and fully open access by year, ${D.years[0]} to ${D.years.at(-1)}">${cols.join('')}</svg>`;
   }
-  function whoYears(key) {
-    const D = data('who-data'), { v, all } = D.keys[key], td = (x, cls = 'num') => `<td class="${cls}">${x}</td>`;
-    const head = ['Year', 'Articles', 'Share of all', D.lab.closed, D.lab.open, D.lab.full_oa, 'Open access'].map((x) => `<th>${x}</th>`).join('');
-    const body = v.map(([n, sub, hyb, full, agr], i) => `<tr><td>${year(D.years[i])}</td>${td(C(n))}${td(P(n, D.all[i]))}${td(P(sub, n))}${td(P(hyb, n))}${td(P(full, n))}${td(`<b>${P(hyb + full, n)}</b>`)}${td(P(agr, n), 'num oa-est')}</tr>`);
-    return `<table class="oa-drill"><thead><tr>${head}<th class="oa-est">Eligible (est.)</th></tr></thead><tbody>${body.reverse().join('')}</tbody></table>`;
-  }
-
   // Chapter 4. Per publisher and year: CC-licensed articles, then those with
   // each kind of information, in the order of D.vars
   function metadata(publisher, variable) {
@@ -111,5 +102,5 @@ const oaTables = (() => {
     const plain = a === 0x1f && b === 0x8b ? blob.stream().pipeThrough(new DecompressionStream('gzip')) : blob.stream();
     return new Response(plain).json();
   }
-  return { year, whoTrend, whoYears, metadata, month, agreements, pager, trend, tip, tipRow: row, load, count: C, share: P, esc };
+  return { year, whoTrend, metadata, month, agreements, pager, trend, tip, tipRow: row, load, count: C, share: P, esc };
 })();

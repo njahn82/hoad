@@ -1,7 +1,10 @@
-# One folder per page, so overview/index.html is served as .../overview/.
+# index.qmd is the overview. Every other page has a folder, so countries/index.html is
+# served as .../countries/. overview/ only forwards from the former address.
 # Build with `quarto render site` from the project root, see README.md
+# A website for Quarto, because only this type writes sitemap.xml, llms.txt and a Markdown
+# version of each page (index.llms.md, see R/llms.R). Menu and search are our own
 project:
-  type: default
+  type: website
   output-dir: _site
   lib-dir: libs
   render:
@@ -11,3 +14,10 @@ project:
   resources:
     - assets/**
     - figures/**
+    - overview/index.html
+website:
+  title: "HOAD"
+  description: "Hybrid Open Access Dashboard: publisher-provided open access in hybrid and fully open access journals by publisher, country, institution and agreement. Data CC0."
+  site-url: https://njahn82.github.io/hoad
+  llms-txt: true
+  search: false

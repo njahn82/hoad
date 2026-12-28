@@ -5,6 +5,7 @@
 //   &mark=articles&row.publisher=Wiley   points out a number
 //   &back=who&at=countries/DE/           the way back to a chapter, see wayBack()
 import { colour } from './sql-colours.js';
+import { startFields } from './fields.js';
 import { columnsOf, countSql, definitions, filesFor, listParts, listSql, SHOW, snippets, tableFile } from './viewer-sql.js';
 
 const $ = (id) => document.getElementById(id);
@@ -64,7 +65,8 @@ function limits() {
   if (openapc && !config.openapc.includes($('f-country').value)) [$('f-country').value] = config.openapc;
   for (const f of ['institution', 'agreement']) { $(`f-${f}`).disabled = openapc; if (openapc) $(`f-${f}`).value = ''; }
 }
-function setSql(sql) { $('sql').value = sql; colour(sql, $('sql-colours')); }
+const fields = startFields();
+function setSql(sql) { $('sql').value = sql; colour(sql, $('sql-colours')); fields(); }
 const written = () => countSql(picks());
 
 // ---- Address ------------------------------------------------------------------------
@@ -83,20 +85,22 @@ function address() {
 const CHAPTERS = ['open', 'licences', 'who', 'metadata', 'publishers', 'countries', 'income', 'agreements', 'map', 'journals', 'institutions', 'articles', 'openapc'];
 function wayBack(at) {
   if (!CHAPTERS.includes(at.get('back'))) {
-    const from = at.size && document.referrer.startsWith(location.origin) && /\/((?:overview|journals|(?:countries|publishers|agreements)(?:\/[A-Za-z-]+)?)\/)(?:index\.html)?$/.exec(new URL(document.referrer).pathname);
-    return from ? `../${from[1]}` : null;
+    const from = at.size && document.referrer.startsWith(location.origin) && new URL(document.referrer).pathname.replace(/index\.html$/, '');
+    if (!from) return null;
+    if (from === new URL('../', location.href).pathname) return '../';
+    const page = /\/((?:journals|(?:countries|publishers|agreements)(?:\/[A-Za-z-]+)?)\/)$/.exec(from);
+    return page ? `../${page[1]}` : null;
   }
   const keep = new URLSearchParams();
   if (/^\d{4}$/.test(at.get('since') ?? '')) keep.set('since', at.get('since'));
   if (at.get('sort') === 'change') keep.set('sort', 'change');
   if (/^\d{1,3}$/.test(at.get('page') ?? '')) keep.set('page', at.get('page'));
-  if (['income', 'countries'].includes(at.get('tab'))) keep.set('tab', at.get('tab'));
-  for (const [k, n] of [['find', 80], ['pub', 120], ['wfind', 80]]) if (at.get(k)) keep.set(k, at.get(k).slice(0, n));
-  const page = /^(?:countries\/(?:[A-Z]{2}\/)?|publishers\/(?:[a-z-]+\/)?|journals\/|agreements\/(?:[a-z-]+\/)?)$/.test(at.get('at') ?? '') ? at.get('at') : 'overview/';
+  for (const [k, n] of [['find', 80], ['pub', 120]]) if (at.get(k)) keep.set(k, at.get(k).slice(0, n));
+  const page = /^(?:countries\/(?:[A-Z]{2}\/)?|publishers\/(?:[a-z-]+\/)?|journals\/|agreements\/(?:[a-z-]+\/)?)$/.test(at.get('at') ?? '') ? at.get('at') : ''; // the overview is the start page
   if (page === 'journals/') for (const [k, v] of at) if (/^j\.\w+$/.test(k)) keep.set(k.slice(2), v.slice(0, 120));
   return `../${page}${keep.size ? `?${keep}` : ''}#${at.get('back')}`;
 }
-const backText = (to) => (to.startsWith('../overview/') ? '← Back to the overview' : to.startsWith('../journals/') ? '← Back to the journals'
+const backText = (to) => (/^\.\.\/(?:[?#]|$)/.test(to) ? '← Back to the overview' : to.startsWith('../journals/') ? '← Back to the journals'
   : /^\.\.\/countries\/[A-Z]/.test(to) ? '← Back to the country page' : to.startsWith('../countries/') ? '← Back to all countries'
   : /^\.\.\/publishers\/[a-z]/.test(to) ? '← Back to the publisher page' : to.startsWith('../publishers/') ? '← Back to all publishers'
   : /^\.\.\/agreements\/[a-z]/.test(to) ? '← Back to the agreement page' : '← Back to the agreements');

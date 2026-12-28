@@ -25,7 +25,7 @@ After a change to one page, render only that page, for example `quarto render si
 python3 -m http.server 8765
 ```
 
-Then open <http://localhost:8765/site/_site/overview/>.
+Then open <http://localhost:8765/site/_site/>.
 
 On GitHub, `.github/workflows/site.yaml` runs the same steps on every push to `main` and publishes the result on GitHub Pages. It keeps the chart tables in the release `chart-tables` and computes them again only when a script, list, query or data release behind them changes. A pull request is built, but not published. Its tables are used again after the merge.
 
@@ -53,7 +53,7 @@ The years are set in the same file. `y1` is the last complete year. The numbers 
 
 | Folder | Content |
 |---|---|
-| `site/overview/`, `countries/`, `publishers/`, `agreements/`, `journals/`, `data/` | the pages; `_country.qmd`, `_publisher.qmd` and `_agreement.qmd` are shared by all pages of their kind |
+| `site/index.qmd`, `countries/`, `publishers/`, `agreements/`, `journals/`, `data/` | the pages, `index.qmd` is the overview; `_country.qmd`, `_publisher.qmd` and `_agreement.qmd` are shared by all pages of their kind |
 | `site/R/` | settings, lists, scripts, charts and page elements |
 | `skills/hoad-open-access/` | agent skill: lets a language model answer questions with queries on the article table |
 | `site/assets/` | styles, fonts, scripts of the tables and the data viewer, DuckDB |

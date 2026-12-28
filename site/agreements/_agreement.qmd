@@ -59,6 +59,8 @@ c_eligible <- by_year |> filter(pub_year <= y1) |> mutate(hybrid_open_other = 0,
 c_lic <- licence_chart(lic)
 ```
 
+::::: {.content-hidden when-format="llms-txt"}
+
 ```{r}
 #| label: page
 page_head("agreements")
@@ -147,3 +149,27 @@ tagList(
 ```
 
 :::
+
+:::::
+
+::::: {.content-visible when-format="llms-txt"}
+
+```{r}
+#| label: llms
+in_run <- by_year |> mutate(hybrid_open_other = 0, fully_open_other = 0, hybrid_closed_other = 0) |> as_parts() |> arrange(desc(pub_year), agreement_id)
+llms_page(paste0(agreement_title(pub, home, nrow(run), pg$region), " (", who, ")"),
+  str_replace_all(key_figures, "<a href=\"([^\"]+)\"[^>]*>([^<]+)</a>", "[\\2](\\1)"),
+  c(sprintf("Under the agreement of %s and %s, %s of %s eligible articles (est.) published in %d are open access.", pub, who, pct(in1$share_open), comma(in1$articles), y1),
+    llms_facts(sprintf("For first authors in %s in journals of %s", from, pub), all)),
+  llms_table("Articles eligible under the agreements by year", "Estimate: the first author's institution and the journal are listed in the agreement.",
+    with(in_run, tibble(Year = year_name(pub_year), Agreement = agreement_id, Articles = comma(total), `Open access` = llms_part(oa, total), `Hybrid open access` = llms_part(open, total), `Fully open access` = llms_part(full_oa, total), Subscription = llms_part(closed, total)))),
+  llms_years(all, sprintf("All articles from %s in journals of %s", from, pub), "With and without an agreement, by the first author's country. Eligible (est.): under any agreement."),
+  llms_table("Agreements", "Consecutive agreements on this page.", with(arrange(run, desc(start_date)), tibble(Agreement = map_chr(agreement_id, \(x) sprintf("[%s](%s%s/)", x, registry_url, x)), Start = as.character(start_date), End = as.character(end_date), Institutions = comma(institutions), Journals = comma(journals), `Eligible articles (est.)` = comma(articles)))),
+  llms_licences(own_lic),
+  llms_top(own_inst |> mutate(hybrid_open_other = 0, fully_open_other = 0, hybrid_closed_other = 0) |> as_parts() |> mutate(name = llms_text(institution)), "Institution", sprintf("Eligible articles by institution, %d", y1), "Articles eligible under the agreement (est.), by the first author's institution."),
+  llms_metadata(md |> summarise(.by = pub_year, across(c(cc_licensed, all_of(names(metadata_vars))), sum)) |> arrange(desc(pub_year)), "Open metadata in Crossref by year", "Share of CC-licensed articles eligible under the agreements whose Crossref record has this information."),
+  llms_openapc(agreement_data(page, "openapc-by-year")),
+  path = at, csv = file.path("agreements", page, c("articles-by-year", "open-access-by-institution", "open-access-by-journal", "licences-by-year", "metadata-by-year", "openapc-by-year")))
+```
+
+:::::

@@ -24,7 +24,6 @@ by_share <- \(y) cc_by_share(filter(lic, pub_year == y))
 # 3. Publishers
 pub_years <- own("open-access-by-publisher") |> as_parts() |> mutate(key = publisher, name = publisher)
 p1 <- filter(pub_years, pub_year == y1, total > 0) |> arrange(desc(total))
-p1$tooltip <- vapply(seq_len(nrow(p1)), \(i) split_tip(p1$name[i], p1[i, ]), "")
 stopifnot(sum(p1$total) == a1$total)
 top3 <- p1[1:3, ]
 
@@ -52,6 +51,8 @@ md_s <- \(k) pct(md_all$share[md_all$row == k])
 c_all <- split_chart(all, query = query("year", back = "open"), h_wide = 2.6); c_area <- area_chart(all); c_lic <- licence_chart(lic)
 c_pub <- publisher_chart(p1); c_md <- strip_chart(md_long, md_all, n_lab = 3)
 ```
+
+::::: {.content-hidden when-format="llms-txt"}
 
 ```{r}
 #| label: page
@@ -122,7 +123,7 @@ tagList(
   chapter("lists",
     sprintf("Open access by publisher, journal and institution, %d", y1),
     tagList(sprintf("Articles with a first author %s. Click a row for every year%s, a name for its articles.", in_home, if (kb) " and the hospital or institutes of an institution" else ""), own_note("Publishers")),
-    rows_data("publishers", pub_years, rename(repo, key = publisher), own = with(publisher_pages, setNames(paste0("publishers/", page, "/"), publisher))), lists_data(home),
+    rows_data("publishers", pub_years, rename(repo, key = publisher), own = row_pages("publisher")), lists_data(home),
     tab_block("Tables", c(publishers = "Publishers", journals = "Journals", institutions = "Institutions"),
       publishers = tagList(country_list("Search publishers"),
         use_data(file.path(home, "open-access-by-publisher"), release, query("publisher", back = "publishers", year = y1))),
@@ -134,7 +135,7 @@ tagList(
   chapter("agreements",
     "Agreements by end date",
     tagList(sprintf("Agreements of consortia and institutions %s with these publishers, running in %d or later. One row per publisher and consortium, with the latest agreement on record. Click a row for its agreements, an ID for the entry in the registry.", in_home, y0)),
-    if (home == "DE") p(class = "oa-intro", HTML('DEAL negotiates with Elsevier, Springer Nature and Wiley. For small and medium-sized publishers and societies, library consortia negotiate; they coordinate in <a href="https://forum13plus.de/">Forum 13+</a>, a working group of consortia, university libraries and open access infrastructure projects. Publishers with a publish and read agreement in its <a href="https://forum13plus.de/articles/vertraege.html">list</a> have a page of their own here.')),
+    if (home == "DE") p(class = "oa-intro", HTML('DEAL negotiates with Elsevier, Springer Nature and Wiley. For small and medium-sized publishers and societies, library consortia negotiate; they coordinate in <a href="https://forum13plus.de/">Forum 13+</a>, a working group of consortia, university libraries and open access infrastructure projects. Most publishers with a publish and read agreement in its <a href="https://forum13plus.de/articles/vertraege.html">list</a> have a page of their own here.')),
     agreement_table(agr, until),
     use_data(file.path(home, "agreements"), release)),
 
@@ -157,3 +158,23 @@ tagList(
 ```
 
 :::
+
+:::::
+
+::::: {.content-visible when-format="llms-txt"}
+
+```{r}
+#| label: llms
+llms_page(sprintf("%s: open access in hybrid and fully open access journals, %d to %d", home_name, y0, y2),
+  sprintf("Articles with a first author %s, in journals of %d publishers with a portfolio of hybrid journals.", in_home, n_pub),
+  llms_facts(paste0("I", substring(in_home, 2)), all, lic_home),
+  llms_years(all), llms_licences(lic_home),
+  llms_top(mutate(pub_years, name = publisher_llms(publisher)), "Publisher", sprintf("Open access by publisher, %d", y1), sprintf("Articles with a first author %s. Shares of all articles of the publisher.", in_home)),
+  llms_top(own("open-access-by-institution") |> filter(!is.na(ror)) |> as_parts() |> mutate(name = llms_text(institution)), "Institution", sprintf("Open access by institution, %d", y1), "By the first author. Shares of all articles of the institution."),
+  llms_agreements(agr, "Publisher", in_home),
+  llms_metadata(md |> summarise(.by = pub_year, across(c(cc_licensed, all_of(names(metadata_vars))), sum)) |> arrange(desc(pub_year)), "Open metadata in Crossref by year", "Share of CC-licensed articles whose Crossref record has this information."),
+  llms_openapc(apc),
+  path = at, csv = paste0(home, "/", c("open-access-by-publisher", "open-access-by-institution", "agreements", "licences-by-publisher", "metadata-by-publisher", "openapc-by-publisher")))
+```
+
+:::::
