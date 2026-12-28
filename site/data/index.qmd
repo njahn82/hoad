@@ -203,10 +203,10 @@ views <- c(
   "institutions, agreement_names" = "Names of institutions and agreements. part_of: the larger institution that a hospital or institute counts with.",
   "openapc" = "Open access articles in Germany eligible under an agreement or reported to OpenAPC, by DOI. From OpenAPC, under the Open Database License (ODbL).")
 tagList(
-  page_nav(list(query = "Query", columns = "Fields", tables = "Tables", rules = "Counting rules", elsewhere = "Other tools")),
+  page_nav(list(query = "Query", columns = "Fields", tables = "Tables", rules = "Counting rules", elsewhere = "Other tools"), print = FALSE),
   div(class = "oa-chapters",
   chapter("columns", "Fields of the table articles", sprintf("Research articles and reviews of %d publishers with a portfolio of hybrid journals, %d to %s.", length(pubs), y0, year_name(y2)),
-    simple_table(c("Field", "Contents", "Example"), with(fields[match(of_article, fields$name), ], Map(\(name, text, x) tags$tr(tags$td(tags$code(name)), tags$td(text, "."), tags$td(tags$code(x[1]))), name, about, examples)) |> unname()),
+    simple_table(c("Field", "Contents", "Example"), with(fields[match(of_article, fields$name), ], Map(\(name, text, x) tags$tr(tags$td(tags$code(name)), tags$td(text), tags$td(tags$code(x[1]))), name, about, examples)) |> unname()),
     h3("Views and small tables"),
     simple_table(c("Name", "Contents"), Map(\(name, text) tags$tr(tags$td(tags$code(name)), tags$td(text)), names(views), views) |> unname())),
 

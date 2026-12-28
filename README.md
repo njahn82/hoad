@@ -27,7 +27,7 @@ python3 -m http.server 8765
 
 Then open <http://localhost:8765/site/_site/>.
 
-On GitHub, `.github/workflows/site.yaml` runs the same steps on every push to `main` and publishes the result on GitHub Pages. It keeps the chart tables in the release `chart-tables` and computes them again only when a script, list, query or data release behind them changes. A pull request is built, but not published. Its tables are used again after the merge.
+On GitHub, `.github/workflows/site.yaml` runs the same steps on every push to `main` and publishes the result on GitHub Pages. R and its packages have fixed versions, set in the same file. It keeps the chart tables in the release `chart-tables` and computes them again only when a script, list, query or data release behind them changes. A pull request is built, but not published. Its tables are used again after the merge.
 
 ## Add a page
 
@@ -45,7 +45,7 @@ For a country, compare the agreements with the [OA Forward Registry](https://oaf
 
 ## New data release
 
-Change `data_release` in `site/R/settings.R`, then run all steps and `node site/R/skill.mjs`.
+Change `data_release` in `site/R/settings.R`, then run all steps and `node site/R/skill.mjs`. Right after `data.R`, run `Rscript site/R/release.R` once: it keeps the totals of the release in `data/releases/`, and the page "Changes since the last release" compares the two latest ones. Write what is counted differently into `notes.md` there.
 
 The years are set in the same file. `y1` is the last complete year. The numbers at the top of a page, the rankings and the changes use it. `so_far` is a year the release covers in part; the charts per year and the year menus show it as "2026 so far". With the first release of 2027, set `y1 <- 2026` and `so_far <- NULL`.
 
@@ -53,11 +53,11 @@ The years are set in the same file. `y1` is the last complete year. The numbers 
 
 | Folder | Content |
 |---|---|
-| `site/index.qmd`, `countries/`, `publishers/`, `agreements/`, `journals/`, `data/` | the pages, `index.qmd` is the overview; `_country.qmd`, `_publisher.qmd` and `_agreement.qmd` are shared by all pages of their kind |
-| `site/R/` | settings, lists, scripts, charts and page elements |
+| `site/index.qmd`, `countries/`, `publishers/`, `agreements/`, `journals/`, `data/`, `releases/` | the pages, `index.qmd` is the overview; `_country.qmd`, `_publisher.qmd` and `_agreement.qmd` are shared by all pages of their kind |
+| `site/R/` | settings, lists and scripts; `components/` has the charts, tables and page elements by topic |
 | `skills/hoad-open-access/` | agent skill: lets a language model answer questions with queries on the article table |
 | `site/assets/` | styles, fonts, scripts of the tables and the data viewer, DuckDB |
-| `data/` | two tables the data release does not have yet |
+| `data/` | two tables the data release does not have yet, and the totals of each release in `releases/` |
 
 Counting rules and design decisions are in [site/README.md](site/README.md).
 

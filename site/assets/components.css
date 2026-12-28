@@ -70,7 +70,11 @@ html:has(.oa-pagenav) { scroll-padding-top: 48px; }
 .oa-source-line { display: flex; flex-wrap: wrap; gap: 2px 16px; align-items: baseline; }
 .oa-use-links { display: inline-flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; }
 .oa-wide svg [onclick] { cursor: pointer; }
-.oa-use a { color: var(--oa-ink); text-decoration-color: var(--oa-line); text-underline-offset: 3px; }
+.oa-use a, :is(.oa-use, .oa-zoom-save) button { color: var(--oa-ink); text-decoration: underline; text-decoration-color: var(--oa-line); text-underline-offset: 3px; }
+/* The chart as a picture, see download.js */
+:is(.oa-use, .oa-zoom-save) button { font: inherit; padding: 0; background: none; border: 0; cursor: pointer; }
+:is(.oa-use, .oa-zoom-save) button:disabled { color: var(--oa-off); cursor: default; }
+.oa-zoom-save { display: flex; gap: 14px; align-items: baseline; font-size: var(--t-small); }
 
 /* ---- Data viewer ------------------------------------------------------------- */
 /* Workbench: wider than the text, and as high as the window allows. 290px is
@@ -303,8 +307,8 @@ a.oa-own { font-weight: 600; }
 /* Search: one look and one place, at the right on the line above its table */
 .oa-chg-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; }
 @media (min-width: 1000px) {
-  .oa-chapter .reactable { position: relative; }
-  .oa-chapter .rt-search { position: absolute; right: 0; top: -51px; margin: 0 !important; }
+  :is(.oa-chapter, #publishers) .reactable { position: relative; }
+  :is(.oa-chapter, #publishers) .rt-search { position: absolute; right: 0; top: -51px; margin: 0 !important; }
 }
 
 /* Country pages */
@@ -352,9 +356,9 @@ a.oa-own { font-weight: 600; }
 /* Country pages: journals and institutions, drawn by lists.js. The heights keep the
    place of ten rows, so nothing moves when they arrive */
 .oa-list-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; margin: 0 0 8px; }
-.oa-list .oa-who-key { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; }
-.oa-list .oa-who-key .oa-keys { margin: 0; }
-.oa-list .oa-who-key > span { font-size: var(--t-small); color: var(--oa-muted); }
+.oa-who-key { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; }
+.oa-who-key .oa-keys { margin: 0; }
+.oa-who-key > span { font-size: var(--t-small); color: var(--oa-muted); }
 .oa-list { min-height: 420px; }
 .oa-list .oa-jscroll { min-height: 345px; }
 
@@ -400,3 +404,36 @@ a.oa-own { font-weight: 600; }
 .oa-units { margin-bottom: 14px; width: auto; }
 .oa-units td:first-child { max-width: 330px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .oa-jmore .oa-pager { margin: 0 0 14px 40px; }
+
+/* The button at the end of the chapter menu, see print.js. A phone prints from its own menu */
+.oa-print { margin-left: auto; padding: 6px 12px; font: inherit; color: var(--oa-muted); white-space: nowrap; background: none; border: 0; border-radius: 3px; cursor: pointer; }
+.oa-print:hover:not(:disabled) { color: var(--oa-ink); background: var(--oa-hover); }
+@media (max-width: 960px) { .oa-print { display: none; } }
+
+/* A printed page: text, charts and the first ten rows of each table, without anything to
+   click. The tables behind tabs follow each other, except the list of articles */
+@media print {
+  @page { size: A4; margin: 15mm 14mm; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .oa-nav, .oa-pagenav, .oa-q-foot, .oa-zoom, .oa-tablist, .oa-pager, .oa-from, .oa-lic-head > .oa-from, .oa-use-links, .oa-how-links, .oa-list-find, .rt-search, .rt-pagination,
+  .oa-chg-search, .oa-tabbed:has(.oa-at), .oa-tabbed:has(.oa-list .oa-jt > thead:empty) { display: none !important; }
+  .oa-tabbed[hidden]:not(:has(.oa-at)) { display: block !important; }
+  .oa-tabbed[data-title]::before { content: attr(data-title); display: block; margin: 0 0 10px; font-weight: 600; }
+  body { zoom: 0.8; }
+  .oa-page, .oa-site-header-inner { max-width: none; padding-inline: 0; }
+  .oa-qgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .oa-qgrid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; }
+  .oa-chapters { padding: 0; }
+  .oa-chapter { padding-block: 14px; }
+  .oa-lic { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+  .oa-lic-plot { height: 180px; }
+  .oa-lcmp .oa-fig [role="img"] { max-width: 380px; }
+  .oa-list .oa-jt { min-width: 0; }
+  .oa-list .oa-jt > thead th { white-space: normal; }
+  .oa-list .oa-jname { width: auto; min-width: 180px; max-width: none; white-space: normal; }
+  .reactable { zoom: 0.78; }
+  .oa-list, .oa-list .oa-jscroll { min-height: 0 !important; }
+  .oa-jscroll, .oa-chg-scroll { overflow: visible; }
+  h2, h3, .oa-intro, .oa-list-head { break-after: avoid; }
+  .oa-q, [role="img"], tr, .oa-about > div, .oa-lic, .oa-tabbed, .oa-fig { break-inside: avoid; }
+}

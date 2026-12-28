@@ -16,7 +16,8 @@ same <- function(what, a, b, by, cols) {
   compared <<- compared + nrow(d) * length(cols)
   for (x in cols) {
     bad <- d[d[[paste0(x, ".a")]] != d[[paste0(x, ".b")]], ]
-    if (nrow(bad)) problems <<- c(problems, sprintf("%s, %s: %d of %d rows differ, e.g. %s: %s and %s", what, x, nrow(bad), nrow(d),
+    if (nrow(bad)) problems <<- c(problems, sprintf("%s, %s: %d of %d rows differ, e.g. %s: %s and %s", what,
+      x, nrow(bad), nrow(d),
       paste(unlist(lapply(bad[1, by], as.character)), collapse = ", "), bad[[paste0(x, ".a")]][1], bad[[paste0(x, ".b")]][1]))
   }
 }
@@ -27,8 +28,10 @@ adds_up <- function(what, d, parts, whole) {
   if (bad) problems <<- c(problems, sprintf("%s: in %d of %d rows the parts do not add up to %s", what, bad, nrow(d), whole))
 }
 six <- c(part_names, "articles")
-open_of <- function(d) d |> mutate(open_access = hybrid_open_eligible + hybrid_open_not_eligible + fully_open_eligible + fully_open_not_eligible,
-                                   eligible = hybrid_open_eligible + fully_open_eligible + hybrid_closed_eligible, eligible_open = hybrid_open_eligible + fully_open_eligible)
+open_of <- function(d) d |> mutate(open_access = hybrid_open_eligible + hybrid_open_not_eligible +
+  fully_open_eligible + fully_open_not_eligible,
+                                   eligible = hybrid_open_eligible + fully_open_eligible +
+                                   hybrid_closed_eligible, eligible_open = hybrid_open_eligible + fully_open_eligible)
 
 # ---- All articles: years, publishers and journals ----------------------------------
 by_year <- read("open-access-by-year"); by_pub <- read("open-access-by-publisher"); by_cc <- read("open-access-by-country")
@@ -45,14 +48,16 @@ same("Licences of years and publishers", lic_year, lic_pub, c("pub_year", "journ
 same("Licences and open access by year", lic_year, open_of(by_year), "pub_year", "open_access")
 same("Licences and open access by publisher", lic_pub, open_of(by_pub), c("publisher", "pub_year"), "open_access")
 same("Licences and open access by country", lic_cc, open_of(by_cc), c("country_code", "pub_year"), "open_access")
-if (any(lic_year$no_licence[lic_year$journal_type == "hybrid"] > 0)) problems <- c(problems, "Hybrid open access without a licence")
+if (any(lic_year$no_licence[lic_year$journal_type == "hybrid"] > 0)) problems <- c(problems,
+  "Hybrid open access without a licence")
 
 # ---- Open metadata, and Crossref and OpenAlex ------------------------------------------
 md_pub <- read("metadata-by-publisher"); sources <- read("licences-crossref-openalex")
 same("CC-licensed articles in licences and metadata", lic_pub, md_pub, c("publisher", "pub_year"), "cc_licensed")
 hybrid <- filter(journals, journal_type == "hybrid")
 same("Articles in hybrid journals", sources, hybrid, c("publisher", "pub_year"), "articles")
-same("CC licences in hybrid journals", sources, mutate(hybrid, open_crossref = hybrid_open_eligible + hybrid_open_not_eligible), c("publisher", "pub_year"), "open_crossref")
+same("CC licences in hybrid journals", sources,
+  mutate(hybrid, open_crossref = hybrid_open_eligible + hybrid_open_not_eligible), c("publisher", "pub_year"), "open_crossref")
 
 # ---- OpenAPC: the base is the eligible open access articles -----------------------------
 apc <- read("openapc-by-publisher")
@@ -65,8 +70,10 @@ in_countries <- map(set_names(country_pages$country_code), \(cc) read(file.path(
 for (cc in country_pages$country_code) {
   own <- in_countries[[cc]]; home <- filter(by_cc, country_code == cc)
   same(paste(cc, "country and publishers"), home, own, "pub_year", six)
-  same(paste(cc, "publishers and journals"), own, arrow::read_parquet(file.path("site/figures", cc, "open-access-by-journal.parquet")), c("publisher", "pub_year"), six)
-  same(paste(cc, "licences"), filter(lic_cc, country_code == cc), read(file.path(cc, "licences-by-publisher")), c("pub_year", "journal_type"), lic_all)
+  same(paste(cc, "publishers and journals"), own,
+    arrow::read_parquet(file.path("site/figures", cc, "open-access-by-journal.parquet")), c("publisher", "pub_year"), six)
+  same(paste(cc, "licences"), filter(lic_cc, country_code == cc),
+    read(file.path(cc, "licences-by-publisher")), c("pub_year", "journal_type"), lic_all)
 }
 
 # ---- Publisher pages ---------------------------------------------------------------------
@@ -86,10 +93,15 @@ for (k in seq_len(nrow(publisher_pages))) {
 for (k in seq_len(nrow(agreement_pages))) {
   pg <- agreement_pages[k, ]; at <- \(name) file.path("agreements", pg$page, name)
   country <- in_countries[[pg$country_code]] |> filter(publisher == pg$publisher) |>
-    transmute(pub_year, articles, hybrid_open = hybrid_open_eligible + hybrid_open_not_eligible, fully_open = fully_open_eligible + fully_open_not_eligible, subscription = hybrid_closed_eligible + hybrid_closed_not_eligible)
+    transmute(pub_year, articles, hybrid_open = hybrid_open_eligible + hybrid_open_not_eligible,
+      fully_open = fully_open_eligible + fully_open_not_eligible, subscription = hybrid_closed_eligible +
+      hybrid_closed_not_eligible)
   groups <- read(at("participation-by-year"))
   adds_up(paste(pg$page, "institutions"), groups, c("hybrid_open", "fully_open", "subscription"), "articles")
-  same(paste(pg$page, "participating and other institutions"), groups, country, "pub_year", c("hybrid_open", "fully_open", "subscription", "articles"))
+  same(paste(pg$page, "participating and other institutions"), groups, country, "pub_year",
+    c("hybrid_open", "fully_open", "subscription", "articles"))
+  same(paste(pg$page, "metadata of participating institutions"), read(at("participation-metadata-by-year")),
+    read(at("participation-licences-by-year")), "pub_year", "cc_licensed")
   same(paste(pg$page, "licences of participating institutions"), read(at("participation-licences-by-year")),
     filter(groups, institutions == "participating") |> mutate(open_access = hybrid_open + fully_open), "pub_year", "open_access")
   eligible <- read(at("articles-by-year")) |> mutate(open_access = hybrid_open_eligible + fully_open_eligible)
@@ -98,8 +110,10 @@ for (k in seq_len(nrow(agreement_pages))) {
   same(paste(pg$page, "journals"), read(at("open-access-by-journal")), eligible, "pub_year", "articles")
   # the agreement itself, as in the tables of its country
   mine <- read(at("agreements")) |> filter(relation != "other") |> select(agreement_id, institutions)
-  there <- read(file.path(pg$country_code, "agreements")) |> filter(agreement_id %in% mine$agreement_id) |> select(agreement_id, institutions)
-  same(paste(pg$page, "listed institutions"), filter(mine, agreement_id %in% there$agreement_id), there, "agreement_id", "institutions")
+  there <- read(file.path(pg$country_code, "agreements")) |> filter(agreement_id %in% mine$agreement_id) |>
+    select(agreement_id, institutions)
+  same(paste(pg$page, "listed institutions"), filter(mine, agreement_id %in% there$agreement_id), there,
+    "agreement_id", "institutions")
 }
 
 message(scales::comma(compared), " numbers compared between the tables")

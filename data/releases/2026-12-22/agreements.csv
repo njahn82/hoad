@@ -1,0 +1,1483 @@
+agreement_id,publisher,country,consortium,start_date,end_date,institutions,journals
+acm2020delft,Association for Computing Machinery,NL,TU Delft,2020-11-01,2023-12-31,1,66
+acm2020ie,Association for Computing Machinery,IE,IReL,2020-01-01,2022-12-31,7,65
+acm2020iowa,Association for Computing Machinery,US,Iowa State University,2020-01-01,2022-12-31,1,58
+acm2020jisc,Association for Computing Machinery,GB,Jisc,2020-01-01,2022-12-31,3,98
+acm2020kaust,Association for Computing Machinery,SA,KAUST,2020-01-01,2022-12-31,1,68
+acm2020mpdl,Association for Computing Machinery,DE,Max Planck Digital Library,2020-05-01,2023-12-31,1,61
+acm2020tue,Association for Computing Machinery,NL,Eindhoven University of Technology,2020-11-01,2025-12-31,1,68
+acm2021cas,Association for Computing Machinery,CN,Consortia of Chinese Academy of Sciences,2021-01-01,2025-12-31,120,68
+acm2021hebis,Association for Computing Machinery,DE,hebis-Konsortium (German Academic Consortium),2021-01-01,2028-12-31,131,70
+acm2021hva,Association for Computing Machinery,NL,Amsterdam University of Applied Sciences,2021-02-01,2023-12-31,1,65
+acm2021leiden,Association for Computing Machinery,NL,Universiteit Leiden,2021-01-21,2023-12-31,1,56
+acm2021lu,Association for Computing Machinery,LU,Consortium Luxembourg,2021-01-01,2023-12-31,3,69
+acm2021ru,Association for Computing Machinery,NL,Radboud University,2021-01-01,2023-12-31,1,66
+acm2021sanlic,Association for Computing Machinery,ZA,SANLiC,2021-01-01,2023-12-31,15,72
+acm2021tilburg,Association for Computing Machinery,NL,Tilburg University,2021-01-01,2024-12-31,1,77
+acm2021uta,Association for Computing Machinery,US,University of Texas at Arlington,2021-01-01,2023-12-31,1,68
+acm2021utwente,Association for Computing Machinery,NL,University of Twente,2021-01-01,2025-12-31,1,69
+acm2022bibsam,Association for Computing Machinery,SE,Bibsam Consortium,2022-01-01,2026-12-31,24,86
+acm2022crui,Association for Computing Machinery,IT,CRUI-CARE,2022-05-01,2025-12-31,42,70
+acm2022csal,Association for Computing Machinery,CH,Consortium of Swiss Academic Libraries,2022-06-01,2025-12-31,28,68
+acm2022fg,Association for Computing Machinery,DE,Fraunhofer-Gesellschaft e. V.,2022-01-01,2024-12-31,1,76
+acm2022finelib,Association for Computing Machinery,FI,FinELib consortium,2022-01-01,2024-12-31,25,75
+acm2022heal,Association for Computing Machinery,GR,HEAL-Link (Hellenic Academic Libraries Link),2022-01-01,2024-12-31,41,75
+acm2022kemoe,Association for Computing Machinery,AT,KEMOE,2022-01-01,2024-12-31,17,67
+acm2022sikt,Association for Computing Machinery,NO,Sikt (previously Unit),2022-01-01,2024-12-31,15,66
+acm2023aubg,Association for Computing Machinery,BG,American University in Bulgaria,2023-12-08,2026-12-31,1,69
+acm2023cdl,Association for Computing Machinery,US,California Digital Library (University of California),2023-01-01,2025-12-31,12,68
+acm2023czelib,Association for Computing Machinery,CZ,CzechELib,2023-01-01,2025-12-31,9,75
+acm2023fcr,Association for Computing Machinery,,,2023-01-01,2026-12-31,56,69
+acm2023fct,Association for Computing Machinery,PT,b-on / FCT,2023-02-27,2024-12-31,57,71
+acm2023ie,Association for Computing Machinery,IE,IReL,2023-01-01,2025-12-31,8,94
+acm2023jisc,Association for Computing Machinery,GB,Jisc,2023-01-01,2025-12-31,117,81
+acm2023julac,Association for Computing Machinery,HK,JULAC,2023-12-01,2026-12-31,14,112
+acm2023kaust,Association for Computing Machinery,SA,KAUST,2023-01-01,2025-12-31,1,69
+acm2023lyrasis,Association for Computing Machinery,US,Lyrasis,2023-07-01,2029-06-30,212,67
+acm2023malmad,Association for Computing Machinery,IL,MALMAD,2023-01-01,2028-12-31,19,67
+acm2023nerl,Association for Computing Machinery,US,NorthEast Research Libraries,2023-01-01,2028-12-31,12,68
+acm2023uva,Association for Computing Machinery,NL,University of Amsterdam,2023-01-01,2025-12-31,1,68
+acm2024ankos,Association for Computing Machinery,TR,ANKOS (Anatolian University Libraries Consortium),2024-02-01,2025-12-31,24,69
+acm2024caul,Association for Computing Machinery,AU,CAUL,2024-01-01,2028-12-31,45,70
+acm2024coup,Association for Computing Machinery,FR,Couperin,2024-01-01,2026-12-31,31,68
+acm2024delft,Association for Computing Machinery,NL,TU Delft,2024-01-01,2026-12-31,1,69
+acm2024ilstu,Association for Computing Machinery,US,Illinois State University,2024-01-01,2026-12-31,1,70
+acm2024kb,Association for Computing Machinery,DK,Royal Danish Library,2024-01-01,2026-12-31,13,69
+acm2024leiden,Association for Computing Machinery,NL,Universiteit Leiden,2024-01-21,2026-12-31,1,66
+acm2024mpdl,Association for Computing Machinery,DE,Max Planck Digital Library,2024-01-01,2026-12-31,1,61
+acm2024ru,Association for Computing Machinery,NL,Radboud University,2024-01-01,2026-12-31,1,68
+acm2024rug,Association for Computing Machinery,NL,University of Groningen,2024-01-01,2026-12-31,1,74
+acm2025cas,Association for Computing Machinery,CN,National Science Library of Chinese Academy of Sciences,2025-01-01,2025-12-31,120,68
+acm2025eifl,Association for Computing Machinery,,EIFL,2025-01-01,2027-12-31,185,75
+acm2025fg,Association for Computing Machinery,DE,Fraunhofer-Gesellschaft e. V.,2025-01-01,2025-12-31,1,69
+acm2025finelib,Association for Computing Machinery,FI,FinELib consortium,2025-01-01,2027-12-31,25,68
+acm2025kemoe,Association for Computing Machinery,AT,KEMOE,2025-01-01,2029-12-31,18,75
+acm2025slov,Association for Computing Machinery,SI,Slovenian Consortium CTK,2025-01-01,2027-12-31,1,74
+acm2026csal,Association for Computing Machinery,CH,Consortium of Swiss Academic Libraries,2026-01-01,2028-12-31,13,69
+acm2026ie,Association for Computing Machinery,IE,IReL,2026-01-01,2028-12-31,14,75
+acm2026jisc,Association for Computing Machinery,GB,Jisc,2026-01-01,2028-12-31,114,69
+acm2026kaust,Association for Computing Machinery,SA,KAUST,2026-01-01,2030-12-31,1,66
+acm2026tue,Association for Computing Machinery,NL,Eindhoven University of Technology,2026-11-01,2026-12-31,1,68
+acm2026uv,Association for Computing Machinery,ES,University of Valencia,2026-01-01,2028-12-31,1,69
+acm2026uva,Association for Computing Machinery,NL,University of Amsterdam,2026-01-01,2030-12-31,1,66
+acs2017vsnu,American Chemical Society,NL,UKB/SURF,2017-01-01,2021-12-31,13,66
+acs2019eisz,American Chemical Society,HU,Electronic Information Service National Programme,2019-01-01,2021-12-31,8,66
+acs2019mpdl,American Chemical Society,DE,Max Planck Digital Library,2019-01-01,2022-12-31,1,76
+acs2020bibsam,American Chemical Society,SE,Bibsam Consortium,2020-01-01,2022-12-31,22,79
+acs2020crui,American Chemical Society,IT,CRUI-CARE,2020-01-01,2023-12-31,52,69
+acs2020icm,American Chemical Society,PL,Academic consortium coordinated by ICM University of Warsaw,2020-01-01,2022-12-31,53,78
+acs2020kaust,American Chemical Society,SA,KAUST,2020-01-01,2022-12-31,1,70
+acs2020kemoe,American Chemical Society,AT,KEMOE,2020-01-01,2022-12-31,12,76
+acs2020unit,American Chemical Society,NO,Unit,2020-01-01,2022-12-31,13,78
+acs2021cnr,American Chemical Society,IT,Consiglio Nazionale delle Ricerche,2021-01-01,2023-12-31,1,68
+acs2021crue,American Chemical Society,ES,CRUE-CSIC Alliance,2021-01-01,2024-12-31,49,81
+acs2021csiro,American Chemical Society,AU,Commonwealth Scientific and Industrial Research Organisation (CSIRO),2021-07-01,2024-12-31,1,84
+acs2021finelib,American Chemical Society,FI,FinELib consortium,2021-01-01,2023-12-31,20,82
+acs2021ie,American Chemical Society,IE,IReL,2021-01-01,2025-12-31,9,84
+acs2021slov,American Chemical Society,SI,Slovenian Consortium CTK,2021-01-01,2021-12-31,5,68
+acs2022ankos,American Chemical Society,TR,ANKOS (Anatolian University Libraries Consortium),2022-01-01,2024-12-31,49,80
+acs2022cdl,American Chemical Society,US,"California Digital Library (University of California), Statewide California Electronic Library Consortium, California State University",2022-01-01,2025-12-31,20,89
+acs2022fct,American Chemical Society,PT,b-on / FCT,2022-11-24,2024-12-31,43,70
+acs2022hkbu,American Chemical Society,HK,Hong Kong Baptist University,2022-01-01,2023-12-31,1,65
+acs2022jisc,American Chemical Society,GB,Jisc,2022-01-01,2024-12-31,89,84
+acs2022slov,American Chemical Society,SI,Slovenian Consortium CTK,2022-01-01,2022-12-31,5,76
+acs2022ukb,American Chemical Society,NL,UKB/SURF,2022-01-01,2025-12-31,12,79
+acs2023bibsam,American Chemical Society,SE,Bibsam Consortium,2023-01-01,2023-12-31,22,85
+acs2023csal,American Chemical Society,CH,Consortium of Swiss Academic Libraries,2023-01-01,2025-12-31,32,90
+acs2023czelib,American Chemical Society,CZ,CzechELib,2023-01-01,2025-12-31,23,98
+acs2023eisz,American Chemical Society,HU,Electronic Information Service National Programme,2023-01-01,2023-12-31,7,79
+acs2023fsln,American Chemical Society,CA,Federal Science Libraries Network (FSLN),2023-01-01,2025-12-31,8,86
+acs2023galileo,American Chemical Society,US,GALILEO,2023-01-01,2026-12-31,76,91
+acs2023helmholtz,American Chemical Society,DE,Helmholtz,2023-01-01,2025-12-31,16,88
+acs2023kaust,American Chemical Society,SA,KAUST,2023-01-01,2025-12-31,1,87
+acs2023kemoe,American Chemical Society,AT,KEMOE,2023-01-01,2023-12-31,12,80
+acs2023lmba,American Chemical Society,LT,Lithuanian Research Library Consortium,2023-01-01,2025-12-31,5,89
+acs2023mahe,American Chemical Society,IN,Manipal Academy of Higher Education,2023-01-01,2030-12-31,1,91
+acs2023mpdl,American Chemical Society,DE,Max Planck Digital Library,2023-01-01,2023-12-31,1,80
+acs2023pl,American Chemical Society,PL,Consortium of 52 Polish academic institutions,2023-01-01,2025-12-31,49,91
+acs2023sanlic,American Chemical Society,ZA,SANLiC,2023-01-01,2025-12-31,18,81
+acs2023sikt,American Chemical Society,NO,Sikt (previously Unit),2023-01-01,2024-12-31,15,86
+acs2023slov,American Chemical Society,SI,Slovenian Consortium CTK,2023-01-01,2024-12-31,5,81
+acs2023tib,American Chemical Society,DE,TIB Consortium,2023-01-01,2025-12-31,11,88
+acs2023titech,American Chemical Society,JP,Tokyo Institute of Technology,2023-01-01,2025-12-31,1,90
+acs2024aalto,American Chemical Society,FI,Aalto University,2024-01-01,2027-12-31,1,91
+acs2024bibsam,American Chemical Society,SE,Bibsam Consortium,2024-01-01,2025-12-31,22,89
+acs2024eisz,American Chemical Society,HU,Electronic Information Service National Programme,2024-01-01,2024-12-31,7,84
+acs2024fak,American Chemical Society,DE,Friedrich-Althoff-Konsortium e.V.,2024-01-01,2026-12-31,24,92
+acs2024heal,American Chemical Society,GR,HEAL-Link (Hellenic Academic Libraries Link),2024-01-01,2024-12-31,40,79
+acs2024hkbu,American Chemical Society,HK,Hong Kong Baptist University,2024-01-01,2026-12-31,1,92
+acs2024ilstu,American Chemical Society,US,Illinois State University,2024-01-01,2026-12-31,1,92
+acs2024kemoe,American Chemical Society,AT,KEMOE,2024-01-01,2026-12-31,16,92
+acs2024mpdl,American Chemical Society,DE,Max Planck Digital Library,2024-01-01,2026-12-31,1,86
+acs2024vanderbilt,American Chemical Society,US,Vanderbilt University,2024-01-01,2027-12-31,1,93
+acs2025cas,American Chemical Society,CN,National Science Library of Chinese Academy of Sciences,2025-01-01,2025-12-31,1,90
+acs2025eisz,American Chemical Society,HU,Electronic Information Service National Programme,2025-01-01,2025-12-31,7,91
+acs2025hebis,American Chemical Society,DE,hebis-Konsortium,2025-01-01,2027-12-31,16,89
+acs2025iowa,American Chemical Society,US,Iowa State University,2025-01-01,2027-12-31,1,74
+acs2025jisc,American Chemical Society,GB,Jisc,2025-01-01,2026-12-31,71,92
+acs2025jyu,American Chemical Society,FI,University of Jyväskylä,2025-01-01,2026-12-31,1,89
+acs2025sikt,American Chemical Society,NO,Sikt (previously Unit),2025-01-01,2028-12-31,23,92
+acs2025slov,American Chemical Society,SI,Slovenian Consortium CTK,2025-01-01,2026-12-31,5,92
+acs2025snu,American Chemical Society,KR,Seoul National University,2025-01-01,2027-12-31,1,93
+acs2025tuni,American Chemical Society,FI,Tampere University Foundation sr.,2025-01-01,2025-12-31,1,88
+acs2025utu,American Chemical Society,FI,University of Turku,2025-01-01,2025-12-31,1,90
+acs2025vtt,American Chemical Society,FI,VTT Technical Research Centre of Finland,2025-01-01,2025-12-31,1,87
+acs2026bibsam,American Chemical Society,SE,Bibsam Consortium,2026-01-01,2029-12-31,22,91
+acs2026czelib,American Chemical Society,CZ,CzechELib,2026-01-01,2029-12-31,22,98
+acs2026eisz,American Chemical Society,HU,Electronic Information Service National Programme,2026-01-01,2026-12-31,8,91
+acs2026gac,American Chemical Society,DE,"German Academic Consortium administered by Bayerische Staatsbibliothek (participants from Bavaria, Baden-Württemberg and Saxony)",2026-01-01,2026-12-31,12,94
+acs2026kaust,American Chemical Society,SA,KAUST,2026-01-01,2028-12-31,1,71
+acs2026sub,American Chemical Society,DE,SUB Göttingen,2026-01-01,2026-12-31,2,92
+acs2026tuni,American Chemical Society,FI,Tampere University Foundation sr.,2026-01-01,2027-12-31,1,94
+acs2026utu,American Chemical Society,FI,University of Turku,2026-01-01,2026-12-31,1,93
+acs2026vtt,American Chemical Society,FI,VTT Technical Research Centre of Finland,2026-01-01,2026-12-31,1,94
+aims2026kaust,American Institute of Mathematical Sciences,SA,KAUST,2026-01-01,2026-12-31,1,17
+aip2020ie,AIP Publishing,IE,IReL,2020-01-01,2022-12-31,8,23
+aip2020kaust,AIP Publishing,SA,KAUST,2020-01-01,2022-12-31,1,26
+aip2020mpdl,AIP Publishing,DE,Max Planck Digital Library,2020-01-01,2022-12-31,1,28
+aip2020univie,AIP Publishing,AT,University of Vienna,2020-01-01,2022-12-31,1,18
+aip2021jisc,AIP Publishing,GB,Jisc,2021-01-01,2023-12-31,44,25
+aip2021tib,AIP Publishing,DE,TIB Consortium,2021-01-01,2023-12-31,53,30
+aip2021tuwien,AIP Publishing,AT,TU Wien,2021-01-01,2023-12-31,1,26
+aip2022bibsam,AIP Publishing,SE,Bibsam Consortium,2022-01-01,2025-12-31,16,26
+aip2022csal,AIP Publishing,CH,Consortium of Swiss Academic Libraries,2022-01-01,2024-12-31,18,27
+aip2022csic,AIP Publishing,ES,CSIC Spanish National Research Council,2022-01-01,2024-12-31,104,16
+aip2022fct,AIP Publishing,PT,b-on / FCT,2022-11-24,2024-12-31,53,13
+aip2022malmad,AIP Publishing,IL,MALMAD,2022-01-01,2024-12-31,8,30
+aip2022uit,AIP Publishing,NO,UiT the Arctic University of Norway,2022-01-01,2023-12-31,1,11
+aip2022ukb,AIP Publishing,NL,UKB/SURF,2022-01-01,2024-12-31,17,26
+aip2023caul,AIP Publishing,AU,CAUL,2023-01-01,2025-12-31,32,39
+aip2023crui,AIP Publishing,IT,CRUI-CARE,2023-01-01,2026-12-31,27,30
+aip2023czelib,AIP Publishing,CZ,CzechELib,2023-01-01,2025-12-31,11,16
+aip2023ie,AIP Publishing,IE,IReL,2023-01-01,2025-12-31,8,14
+aip2023kaust,AIP Publishing,SA,KAUST,2023-01-01,2025-12-31,1,29
+aip2023mpdl,AIP Publishing,DE,Max Planck Digital Library,2023-01-01,2025-12-31,1,39
+aip2023univie,AIP Publishing,AT,University of Vienna,2023-01-01,2025-12-31,1,28
+aip2024fg,AIP Publishing,DE,Fraunhofer-Gesellschaft e. V.,2024-04-01,2026-12-31,1,28
+aip2024jisc,AIP Publishing,GB,Jisc,2024-01-01,2025-12-31,42,30
+aip2024leiden,AIP Publishing,NL,Universiteit Leiden,2024-01-01,2026-12-31,1,28
+aip2024tib,AIP Publishing,DE,TIB Consortium,2024-01-01,2026-12-31,80,28
+aip2024tuwien,AIP Publishing,AT,TU Wien,2024-01-01,2026-12-31,1,28
+aip2024uit,AIP Publishing,NO,UiT the Arctic University of Norway,2024-01-01,2024-12-31,1,29
+aip2024vanderbilt,AIP Publishing,US,Vanderbilt University,2024-01-01,2026-12-31,1,29
+aip2025csal,AIP Publishing,CH,Consortium of Swiss Academic Libraries,2025-01-01,2025-12-31,23,27
+aip2025malmad,AIP Publishing,IL,MALMAD,2025-01-01,2027-12-31,8,29
+aip2025ukb,AIP Publishing,NL,UKB/SURF,2025-01-01,2025-12-31,15,26
+aip2026caul,AIP Publishing,,CAUL,2026-01-01,2026-12-31,29,39
+aip2026ie,AIP Publishing,IE,IReL,2026-01-01,2028-12-31,8,39
+aip2026jisc,AIP Publishing,GB,Jisc,2026-01-01,2026-12-31,10,29
+aip2026jisc2,AIP Publishing,GB,Jisc,2026-01-01,2028-12-31,27,36
+aip2026kaust,AIP Publishing,SA,KAUST,2026-01-01,2027-12-31,1,27
+aip2026mpdl,AIP Publishing,DE,Max Planck Digital Library,2026-01-01,2028-12-31,1,39
+aip2026ukb,AIP Publishing,NL,UKB/SURF,2026-01-01,2028-12-31,11,45
+ams2023jisc,American Meteorological Society,GB,Jisc,2023-01-01,2024-12-31,17,12
+ams2025jisc,American Meteorological Society,GB,Jisc,2025-01-01,2026-12-31,14,12
+apa2022ie,American Psychological Association,IE,IReL,2022-08-01,2024-12-31,9,87
+apa2022jisc,American Psychological Association,GB,Jisc,2022-08-01,2023-07-31,30,87
+apa2023jisc,American Psychological Association,GB,Jisc,2023-08-01,2024-07-31,32,102
+apa2024caul,American Psychological Association,,CAUL,2024-01-01,2026-12-31,45,87
+apa2024jisc,American Psychological Association,GB,Jisc,2024-08-01,2026-07-31,25,90
+apa2025caul,American Psychological Association,AU,CAUL,2025-01-01,2025-12-31,45,89
+aphs2020iowa,American Physiological Society,US,Iowa State University,2020-01-01,2021-12-31,1,11
+aphs2021jisc,American Physiological Society,GB,Jisc,2021-01-01,2022-12-31,27,12
+aphys2023jisc,American Physiological Society,GB,Jisc,2023-01-01,2024-12-31,30,12
+aphys2025jisc,American Physiological Society,GB,Jisc,2025-01-01,2025-12-31,27,38
+aphys2026jisc,American Physiological Society,GB,Jisc,2026-01-01,2028-12-31,30,14
+aps2021cern,American Physical Society,CH,CERN,2021-01-01,2023-12-31,1,10
+aps2021mpdl,American Physical Society,DE,Max Planck Digital Library,2021-01-01,2025-12-31,1,13
+aps2022kaust,American Physical Society,SA,KAUST,2022-01-01,2024-12-31,1,9
+aps2023bibsam,American Physical Society,SE,Bibsam Consortium,2023-01-01,2026-12-31,18,15
+aps2023jisc,American Physical Society,GB,Jisc,2023-01-01,2025-12-31,43,9
+aps2024cern,American Physical Society,CH,CERN,2024-01-01,2026-12-31,1,9
+aps2025ie,American Physical Society,IE,IReL,2025-01-01,2027-12-31,9,9
+aps2025kaust,American Physical Society,SA,KAUST,2025-01-01,2027-12-31,1,9
+aps2025kemoe,American Physical Society,AT,KEMOE,2025-01-01,2027-12-31,9,9
+aps2025tib,American Physical Society,DE,TIB Consortium,2025-01-01,2028-12-31,90,9
+aps2026czelib,American Physical Society,CZ,CzechELib,2026-01-01,2028-12-31,6,9
+aps2026delft,American Physical Society,NL,TU Delft,2026-01-01,2028-12-31,1,9
+aps2026jisc,American Physical Society,GB,Jisc,2026-01-01,2028-12-31,41,9
+aps2026mpdl,American Physical Society,DE,Max Planck Digital Library,2026-01-01,2030-12-31,1,15
+aps2026tue,American Physical Society,NL,Eindhoven University of Technology,2026-01-01,2028-12-31,1,9
+asce2026vanderbilt,American Society of Civil Engineers,US,Vanderbilt University,2026-01-01,2026-12-31,1,36
+asha2025vanderbilt,American Speech Language Association,US,Vanderbilt University,2025-01-01,2027-12-31,1,5
+asm2026kemoe,American Society for Microbiology,AT,KEMOE,2026-01-01,2028-12-31,11,6
+asme2025caul,American Society of Mechanical Engineers,AU,CAUL,2025-01-01,2025-12-31,25,36
+asme2025delft,American Society of Mechanical Engineers,NL,TU Delft,2025-07-01,2027-12-31,1,35
+asme2025ie,American Society of Mechanical Engineers,IE,IReL,2025-04-01,2027-12-31,8,38
+asme2025justice,American Society of Mechanical Engineers,JP,Japan Alliance of University Library Consortia for E-Resources (JUSTICE),2025-01-01,2027-12-31,3,36
+asme2025vanderbilt,American Society of Mechanical Engineers,US,Vanderbilt University,2025-01-01,2025-12-31,1,35
+asme2026caul,American Society of Mechanical Engineers,,CAUL,2026-01-01,2026-12-31,24,36
+biosci2021jisc,Bioscientifica,GB,Jisc,2021-01-01,2022-12-31,16,7
+biosci2023jisc,Bioscientifica,GB,Jisc,2023-01-01,2024-12-31,17,4
+biosci2024unige,Bioscientifica,CH,Université de Genève,2024-01-01,2024-12-31,1,4
+biosci2025jisc,Bioscientifica,GB,Jisc,2025-01-01,2026-12-31,15,13
+biosci2025unige,Bioscientifica,CH,Université de Genève,2025-01-01,2025-12-31,1,13
+biosci2025uu,Bioscientifica,NL,Utrecht University,2025-01-01,2025-12-31,1,13
+biosci2025uva,Bioscientifica,NL,University of Amsterdam,2025-01-01,2025-12-31,1,13
+biosci2026uva,Bioscientifica,NL,University of Amsterdam,2026-01-01,2026-12-31,1,12
+bmj2019ukb,BMJ Publishing,NL,UKB/SURF,2019-01-01,2021-12-31,8,40
+bmj2021bibsam,BMJ Publishing,SE,Bibsam Consortium,2021-01-01,2021-12-31,41,23
+bmj2021ie,BMJ Publishing,IE,IReL,2021-01-01,2023-12-31,9,28
+bmj2021jisc,BMJ Publishing,GB,Jisc,2021-01-01,2021-12-31,61,28
+bmj2022bibsam,BMJ Publishing,SE,Bibsam Consortium,2022-01-01,2022-12-31,21,48
+bmj2022jisc,BMJ Publishing,GB,Jisc,2022-01-01,2022-12-31,63,59
+bmj2023bibsam,BMJ Publishing,SE,Bibsam Consortium,2023-01-01,2025-12-31,23,66
+bmj2023crui,BMJ Publishing,IT,CRUI-CARE,2023-01-01,2024-12-31,24,50
+bmj2023jisc,BMJ Publishing,GB,Jisc,2023-01-01,2024-12-31,69,56
+bmj2024ankos,BMJ Publishing,TR,ANKOS (Anatolian University Libraries Consortium),2024-01-01,2024-12-31,10,49
+bmj2024csal,BMJ Publishing,CH,Consortium of Swiss Academic Libraries,2024-01-01,2024-12-31,17,50
+bmj2024ie,BMJ Publishing,IE,IReL,2024-01-01,2026-12-31,10,36
+bmj2024utu,BMJ Publishing,FI,"University of Turku, including Turku University Hospital",2024-01-01,2024-12-31,2,35
+bmj2025ankos,BMJ Publishing,TR,ANKOS (Anatolian University Libraries Consortium),2025-01-01,2025-12-31,12,54
+bmj2025csal,BMJ Publishing,CH,Consortium of Swiss Academic Libraries,2025-01-01,2026-12-31,14,59
+bmj2025eisz,BMJ Publishing,HU,Electronic Information Service National Programme,2025-01-01,2025-12-31,4,34
+bmj2025jisc,BMJ Publishing,GB,Jisc,2025-01-01,2025-12-31,65,63
+bmj2025kemoe,BMJ Publishing,AT,KEMOE,2025-01-01,2027-12-31,5,72
+bmj2025mahe,BMJ Publishing,IN,Manipal Academy of Higher Education,2025-01-01,2026-12-31,1,36
+bmj2025rmit,BMJ Publishing,AU,RMIT University,2025-01-01,2025-12-31,1,54
+bmj2025utu,BMJ Publishing,FI,University of Turku,2025-01-01,2026-12-31,1,36
+bmj2025vanderbilt,BMJ Publishing,US,Vanderbilt University,2025-01-01,2026-12-31,1,69
+bmj2026eisz,BMJ Publishing,HU,Electronic Information Service National Programme,2026-01-01,2026-12-31,4,36
+bmj2026jisc,BMJ Publishing,GB,Jisc,2026-01-01,2026-12-31,66,68
+bmj2026uv,BMJ Publishing,ES,University of Valencia,2026-01-01,2026-12-31,1,25
+brill2020ukb,Brill,NL,UKB/SURF,2020-01-01,2021-12-31,9,283
+brill2021bibsam,Brill,SE,Bibsam Consortium,2021-01-01,2028-12-31,16,381
+brill2021jisc,Brill,GB,Jisc,2021-01-01,2022-12-31,41,315
+brill2021shedl,Brill,GB,Jisc,2021-01-01,2022-12-31,20,315
+brill2021univie,Brill,AT,University of Vienna,2021-01-01,2023-12-31,1,350
+brill2022caul,Brill,AU,CAUL,2022-01-01,2022-12-31,16,330
+brill2022ukb,Brill,NL,UKB/SURF,2022-01-01,2024-12-31,18,366
+brill2023caul,Brill,AU,CAUL,2023-01-01,2023-12-31,18,346
+brill2023csic,Brill,ES,CSIC Spanish National Research Council,2023-01-01,2024-12-31,132,346
+brill2023jisc,Brill,GB,Jisc,2023-01-01,2026-12-31,43,407
+brill2023shedl,Brill,GB,Jisc,2023-01-01,2026-12-31,42,367
+brill2024eisz,Brill,HU,Electronic Information Service National Programme,2024-01-01,2024-12-31,3,360
+brill2024fub,Brill,DE,Freie Universität Berlin,2024-01-01,2025-12-31,1,369
+brill2024malmad,Brill,IL,MALMAD,2024-01-01,2024-12-31,9,346
+brill2024sbg,Brill,AT,University of Salzburg,2024-01-01,2024-12-31,1,360
+brill2024univie,Brill,AT,University of Vienna,2024-01-31,2025-12-31,1,373
+brill2025caul,Brill,AU,CAUL,2025-01-01,2025-12-31,20,363
+brill2025eisz,Brill,HU,Electronic Information Service National Programme,2025-01-01,2025-12-31,2,370
+brill2025malmad,Brill,IL,MALMAD,2025-01-01,2025-12-31,9,370
+brill2025vanderbilt,Brill,US,Vanderbilt University,2025-01-01,2027-12-31,1,367
+brill2026caul,Brill,,CAUL,2026-01-01,2026-12-31,20,366
+brill2026eisz,Brill,HU,Electronic Information Service National Programme,2026-01-01,2026-12-31,4,366
+bsp2022jisc,Bentham Science Publishers,GB,Jisc,2022-01-01,2023-12-31,4,165
+bsp2024csic,Bentham Science Publishers,ES,CSIC Spanish National Research Council,2024-01-01,2026-12-31,133,173
+bsp2024jisc,Bentham Science Publishers,GB,Jisc,2024-01-01,2025-12-31,3,117
+bsp2024sanlic,Bentham Science Publishers,ZA,SANLiC,2024-01-01,2026-12-31,1,163
+bsp2025cas,Bentham Science Publishers,CN,National Science Library of Chinese Academy of Sciences,2025-01-01,2025-12-31,13,160
+bup2022jisc,Bristol University Press,GB,Jisc,2022-01-01,2023-12-31,18,18
+bup2024bibsam,Bristol University Press,SE,Bibsam Consortium,2024-01-01,2026-12-31,9,24
+bup2024jisc,Bristol University Press,GB,Jisc,2024-01-01,2024-12-31,17,20
+bup2025jisc,Bristol University Press,GB,Jisc,2025-01-01,2026-12-31,20,24
+bup2025sub,Bristol University Press,DE,SUB Göttingen,2025-01-01,2026-12-31,1,22
+cam2019bibsam,Cambridge University Press,SE,Bibsam Consortium,2019-01-01,2021-12-31,29,294
+cam2019cdl,Cambridge University Press,US,California Digital Library (University of California),2019-01-01,2021-12-31,10,296
+cam2019gac,Cambridge University Press,DE,"German Academic Consortium, 95 participants, administered by Bayerische Staatsbibliothek",2019-01-01,2021-12-31,94,295
+cam2019heal,Cambridge University Press,GR,HEAL-Link (Hellenic Academic Libraries Link),2019-01-01,2021-12-31,42,296
+cam2019mpdl,Cambridge University Press,DE,Max Planck Digital Library,2019-01-01,2021-12-31,1,296
+cam2020carligh,Cambridge University Press,GH,CARLIGH (Consortium of Academic and Research Libraries in Ghana),2020-01-01,2022-12-31,41,380
+cam2020crui,Cambridge University Press,IT,CRUI-CARE,2020-01-01,2022-12-31,35,380
+cam2020csic,Cambridge University Press,ES,CSIC Spanish National Research Council,2020-01-01,2022-12-31,125,380
+cam2020elnet,Cambridge University Press,EE,ELNET Consortium,2020-01-01,2022-12-31,5,380
+cam2020iowa,Cambridge University Press,US,Iowa State University,2020-01-01,2022-12-31,1,380
+cam2020justice,Cambridge University Press,JP,Japan Alliance of University Library Consortia for E-Resources (JUSTICE),2020-01-01,2022-12-31,17,372
+cam2020kemoe,Cambridge University Press,AT,KEMOE,2020-01-01,2022-12-31,11,372
+cam2020lanl,Cambridge University Press,US,Los Alamos National Laboratory,2020-01-01,2022-12-31,1,380
+cam2020palico,Cambridge University Press,PS,PALICO,2020-01-01,2022-12-31,3,382
+cam2020rem,Cambridge University Press,MD,Consortium REM (Electronic Resources for Moldova),2020-01-01,2021-12-31,17,296
+cam2020unit,Cambridge University Press,NO,Unit,2020-01-01,2022-12-31,14,380
+cam2021btaa,Cambridge University Press,US,Big Ten Academic Alliance,2021-01-01,2023-12-31,20,391
+cam2021cisug,Cambridge University Press,ES,CISUG (Interuniversitary Consortium of the Galician University System),2021-01-01,2021-12-31,3,296
+cam2021csal,Cambridge University Press,CH,Consortium of Swiss Academic Libraries,2021-01-01,2023-12-31,35,398
+cam2021czelib,Cambridge University Press,CZ,CzechELib,2021-01-01,2022-12-31,7,372
+cam2021ie,Cambridge University Press,IE,IReL,2021-01-01,2025-12-31,17,400
+cam2021ilstu,Cambridge University Press,US,Illinois State University,2021-01-01,2026-12-31,1,410
+cam2021jisc,Cambridge University Press,GB,Jisc,2021-01-01,2024-12-31,144,405
+cam2021julac,Cambridge University Press,HK,JULAC,2021-01-01,2023-12-31,6,400
+cam2021kaust,Cambridge University Press,SA,KAUST,2021-01-01,2023-12-31,1,402
+cam2021kis,Cambridge University Press,LV,Culture Information Systems Centre,2021-01-01,2021-12-31,3,280
+cam2021sanlic,Cambridge University Press,ZA,SANLiC,2021-01-01,2024-12-31,18,416
+cam2021uaz,Cambridge University Press,US,University of Arizona,2021-01-01,2023-12-31,1,391
+cam2021ub,Cambridge University Press,ES,Universitat de Barcelona,2021-01-01,2023-12-31,1,391
+cam2021utexas,Cambridge University Press,US,University of Texas System Digital Library,2021-01-01,2023-12-31,12,395
+cam2021vsnu,Cambridge University Press,NL,UKB/SURF,2021-01-01,2023-12-31,14,396
+cam2022ankos,Cambridge University Press,TR,ANKOS (Anatolian University Libraries Consortium),2022-01-01,2022-12-31,48,380
+cam2022bibsam,Cambridge University Press,SE,Bibsam Consortium,2022-01-01,2024-12-31,36,408
+cam2022caul,Cambridge University Press,AU,CAUL,2022-01-01,2022-12-31,42,372
+cam2022cdl,Cambridge University Press,US,California Digital Library (University of California),2022-01-01,2025-12-31,10,411
+cam2022crkn,Cambridge University Press,CA,Canadian Research Knowledge Network (CRKN),2022-01-01,2024-12-31,54,427
+cam2022gac,Cambridge University Press,DE,"German Academic Consortium, 103 participants, administered by Bayerische Staatsbibliothek",2022-01-01,2024-12-31,165,416
+cam2022heal,Cambridge University Press,GR,HEAL-Link (Hellenic Academic Libraries Link),2022-01-01,2024-12-31,42,380
+cam2022kesli,Cambridge University Press,KR,KESLI,2022-01-01,2024-12-31,14,408
+cam2022kis,Cambridge University Press,LV,Culture Information Systems Centre,2022-01-01,2022-12-31,3,362
+cam2022lmba,Cambridge University Press,LT,Lithuanian Research Library Consortium,2022-01-01,2023-12-31,2,394
+cam2022mahe,Cambridge University Press,IN,Manipal Academy of Higher Education,2022-01-01,2026-12-31,1,410
+cam2022malmad,Cambridge University Press,IL,MALMAD,2022-01-01,2024-12-31,12,409
+cam2022oulu,Cambridge University Press,FI,Oulu University & Oulu University Hospital,2022-01-01,2023-12-31,1,389
+cam2022uantw,Cambridge University Press,NL,University of Antwerp,2022-01-01,2024-12-31,1,409
+cam2022ukhsa,Cambridge University Press,GB,UK Health Security Agency (UKHSA),2022-01-01,2026-12-31,1,435
+cam2022utu,Cambridge University Press,FI,"University of Turku, including Turku University Central Hospital",2022-01-01,2024-12-31,1,410
+cam2023caul,Cambridge University Press,AU,CAUL,2023-01-01,2023-12-31,49,395
+cam2023coup,Cambridge University Press,FR,Couperin,2023-01-01,2025-12-31,39,435
+cam2023crui,Cambridge University Press,IT,CRUI-CARE,2023-01-01,2025-12-31,43,433
+cam2023csic,Cambridge University Press,ES,CSIC Spanish National Research Council,2023-01-01,2025-12-31,153,433
+cam2023czelib,Cambridge University Press,CZ,CzechELib,2023-01-01,2025-12-31,17,435
+cam2023eisz,Cambridge University Press,HU,Electronic Information Service National Programme,2023-01-01,2023-12-31,26,395
+cam2023galileo,Cambridge University Press,US,GALILEO,2023-01-01,2025-12-31,5,434
+cam2023justice,Cambridge University Press,JP,Japan Alliance of University Library Consortia for E-Resources (JUSTICE),2023-01-01,2025-12-31,21,417
+cam2023kb,Cambridge University Press,DK,Royal Danish Library,2023-01-01,2025-12-31,15,257
+cam2023kemoe,Cambridge University Press,AT,KEMOE,2023-01-01,2027-12-31,13,413
+cam2023kis,Cambridge University Press,LV,Culture Information Systems Centre,2023-01-01,2023-12-31,4,396
+cam2023lyrasis,Cambridge University Press,US,Lyrasis,2023-01-01,2028-12-31,63,435
+cam2023msu,Cambridge University Press,US,Montana State University,2023-07-01,2026-07-01,1,411
+cam2023nus,Cambridge University Press,SG,National University of Singapore,2023-01-01,2025-12-31,1,434
+cam2023sikt,Cambridge University Press,NO,Sikt (previously Unit),2023-01-01,2024-12-31,22,411
+cam2023sjtu,Cambridge University Press,CN,Shanghai Jiao Tong University,2023-01-01,2025-12-31,1,438
+cam2024csal,Cambridge University Press,CH,Consortium of Swiss Academic Libraries,2024-01-01,2026-12-31,47,449
+cam2024eisz,Cambridge University Press,HU,Electronic Information Service National Programme,2024-01-01,2024-12-31,27,418
+cam2024finelib,Cambridge University Press,FI,FinELib consortium,2024-01-01,2026-12-31,17,434
+cam2024julac,Cambridge University Press,HK,JULAC,2024-01-01,2026-12-31,8,411
+cam2024lmba,Cambridge University Press,LT,Lithuanian Research Library Consortium,2024-01-01,2026-12-31,4,448
+cam2024rice,Cambridge University Press,US,Rice University,2024-01-01,2026-12-31,1,410
+cam2024ukb,Cambridge University Press,NL,UKB/SURF,2024-01-01,2026-12-31,47,410
+cam2024vanderbilt,Cambridge University Press,US,Vanderbilt University,2024-01-01,2026-12-31,1,414
+cam2024xmu,Cambridge University Press,CN,Xiamen University Libraries,2024-01-01,2024-12-31,1,402
+cam2025bibsam,Cambridge University Press,SE,Bibsam Consortium,2025-01-01,2027-12-31,41,410
+cam2025cas,Cambridge University Press,CN,National Science Library of Chinese Academy of Sciences,2025-01-01,2025-12-31,9,425
+cam2025caul,Cambridge University Press,AU,CAUL,2025-01-01,2025-12-31,50,437
+cam2025crkn,Cambridge University Press,CA,Canadian Research Knowledge Network (CRKN),2025-01-01,2026-12-31,65,411
+cam2025eisz,Cambridge University Press,HU,Electronic Information Service National Programme,2025-01-01,2025-12-31,28,433
+cam2025gac,Cambridge University Press,DE,"German Academic Consortium, 106 participants, administered by Bayerische Staatsbibliothek",2025-01-01,2027-12-31,112,447
+cam2025jisc,Cambridge University Press,GB,Jisc,2025-01-01,2025-12-31,135,447
+cam2025kaust,Cambridge University Press,SA,KAUST,2025-01-01,2027-12-31,1,410
+cam2025kesli,Cambridge University Press,KR,KESLI,2025-01-01,2027-12-31,38,411
+cam2025malmad,Cambridge University Press,IL,MALMAD,2025-01-01,2027-12-31,11,410
+cam2025mpdl,Cambridge University Press,DE,Max Planck Digital Library,2025-01-01,2027-12-31,1,410
+cam2025nerl,Cambridge University Press,US,NorthEast Research Libraries,2025-01-01,2027-12-31,55,410
+cam2025sikt,Cambridge University Press,NO,Sikt (previously Unit),2025-01-01,2025-12-31,24,421
+cam2025uv,Cambridge University Press,ES,University of Valencia,2025-01-01,2027-12-31,1,410
+cam2025xmu,Cambridge University Press,CN,Xiamen University Libraries,2025-01-01,2025-12-31,1,431
+cam2026caul,Cambridge University Press,,CAUL,2026-01-01,2026-12-31,50,410
+cam2026cisug,Cambridge University Press,ES,CISUG (Interuniversitary Consortium of the Galician University System),2026-01-01,2026-12-31,3,410
+cam2026czelib,Cambridge University Press,CZ,CzechELib,2026-01-01,2030-12-31,13,410
+cam2026eisz,Cambridge University Press,HU,Electronic Information Service National Programme,2026-01-01,2026-12-31,26,414
+cam2026ie,Cambridge University Press,IE,IReL,2026-01-01,2028-12-31,17,424
+cam2026jisc,Cambridge University Press,GB,Jisc,2026-01-01,2029-12-31,136,410
+cam2026kb,Cambridge University Press,DK,Royal Danish Library,2026-01-01,2028-12-31,15,410
+cam2026tubitak,Cambridge University Press,TR,EKUAL/TÜBITAK,2026-01-01,2028-12-31,224,410
+cam2026uji,Cambridge University Press,ES,Universitat Jaume I,2026-01-01,2028-12-31,1,410
+compbio2020ie,The Company of Biologists,IE,IReL,2020-01-01,2022-12-31,9,3
+compbio2020jisc,The Company of Biologists,GB,Jisc,2020-01-01,2021-12-31,29,3
+compbio2020malmad,The Company of Biologists,IL,MALMAD,2020-01-01,2022-12-31,7,3
+compbio2021cdl,The Company of Biologists,US,California Digital Library (University of California),2021-01-01,2023-12-31,10,5
+compbio2021csic,The Company of Biologists,ES,CSIC Spanish National Research Council,2021-01-01,2023-12-31,107,3
+compbio2021eifl,The Company of Biologists,,EIFL,2021-04-23,2023-12-31,538,3
+compbio2021ist,The Company of Biologists,AT,Institute of Science and Technology Austria,2021-01-01,2021-12-31,1,3
+compbio2021leiden,The Company of Biologists,NL,Universiteit Leiden,2021-01-01,2023-12-31,1,3
+compbio2021mpdl,The Company of Biologists,DE,Max Planck Digital Library,2021-01-01,2023-12-31,1,5
+compbio2021msu,The Company of Biologists,US,Montana State University,2021-01-01,2023-12-31,1,3
+compbio2021pdx,The Company of Biologists,US,Portland State University Library,2021-01-01,2023-12-31,1,5
+compbio2021ru,The Company of Biologists,NL,Radboud University,2021-01-01,2023-12-31,1,3
+compbio2021rug,The Company of Biologists,NL,University of Groningen,2021-01-01,2023-12-31,1,3
+compbio2021tuebingen,The Company of Biologists,DE,University of Tübingen,2021-01-01,2023-12-31,1,3
+compbio2021uaz,The Company of Biologists,US,University of Arizona,2021-01-01,2023-12-31,1,5
+compbio2021uio,The Company of Biologists,NO,University of Oslo (UiO) incl. Oslo University Hospital,2021-01-01,2023-12-31,2,3
+compbio2021uit,The Company of Biologists,NO,UiT The Arctic University of Norway,2021-01-01,2022-12-31,2,5
+compbio2021univie,The Company of Biologists,AT,University of Vienna,2021-01-01,2023-12-24,1,3
+compbio2021uu,The Company of Biologists,NL,Utrecht University,2021-01-01,2023-12-31,1,3
+compbio2021uva,The Company of Biologists,NL,University of Amsterdam,2021-02-01,2023-12-31,1,5
+compbio2022bibsam,The Company of Biologists,SE,Bibsam Consortium,2022-01-01,2024-12-31,8,5
+compbio2022jisc,The Company of Biologists,GB,Jisc,2022-01-01,2024-12-31,51,5
+compbio2022tum,The Company of Biologists,DE,Technical University of Munich (TUM),2022-01-01,2023-12-31,1,5
+compbio2022ub,The Company of Biologists,ES,Universitat de Barcelona,2022-01-01,2024-12-31,1,5
+compbio2022unl,The Company of Biologists,US,University of Nebraska-Lincoln,2022-01-01,2024-12-31,1,5
+compbio2022utu,The Company of Biologists,FI,University of Turku,2022-01-01,2024-12-31,1,5
+compbio2022vu,The Company of Biologists,NL,Vrije Universiteit Amsterdam,2022-01-01,2022-12-31,1,3
+compbio2023dickinson,The Company of Biologists,US,Dickinson College,2023-01-01,2025-12-31,1,5
+compbio2023frankfurt,The Company of Biologists,DE,Universitätsbibliothek Johann Christian Senckenberg,2023-01-01,2025-12-31,1,5
+compbio2023freiburg,The Company of Biologists,DE,University of Freiburg,2023-01-01,2023-12-31,1,5
+compbio2023gc,The Company of Biologists,US,Grinnell College,2023-01-01,2025-12-31,1,5
+compbio2023georgetown,The Company of Biologists,US,Georgetown University Medical Center/Dahlgren Memorial Library,2023-01-01,2023-12-31,1,5
+compbio2023gettysburg,The Company of Biologists,US,Gettysburg College,2023-01-01,2025-12-31,1,5
+compbio2023ie,The Company of Biologists,IE,IReL,2023-01-01,2025-12-31,9,5
+compbio2023ilstu,The Company of Biologists,US,Illinois State University,2023-01-01,2028-12-31,1,5
+compbio2023julac,The Company of Biologists,HK,JULAC,2023-01-01,2025-12-31,6,5
+compbio2023leipzig,The Company of Biologists,DE,Leipzig University,2023-01-01,2025-12-31,1,5
+compbio2023lmu,The Company of Biologists,DE,Ludwig-Maximilians-Universität München,2023-01-01,2025-12-31,1,3
+compbio2023malmad,The Company of Biologists,IL,MALMAD,2023-01-01,2025-12-31,7,5
+compbio2023mtroyal,The Company of Biologists,CA,Mount Royal University,2023-06-15,2026-06-15,1,5
+compbio2023osu,The Company of Biologists,US,The Ohio State University,2023-01-01,2025-12-31,1,5
+compbio2023oxy,The Company of Biologists,US,Occidental College,2023-01-01,2025-12-31,1,5
+compbio2023sbg,The Company of Biologists,AT,University of Salzburg,2023-01-01,2025-12-31,1,5
+compbio2023tud,The Company of Biologists,DE,Technische Universität Darmstadt,2023-01-01,2025-12-31,1,5
+compbio2023uantw,The Company of Biologists,BE,University of Antwerp,2023-01-01,2025-12-31,1,5
+compbio2023uit,The Company of Biologists,NO,UiT the Arctic University of Norway,2023-01-01,2024-12-31,2,5
+compbio2023und,The Company of Biologists,US,University of North Dakota,2023-01-01,2025-12-31,1,5
+compbio2023unige,The Company of Biologists,CH,Université de Genève,2023-01-01,2025-12-31,1,5
+compbio2023unimib,The Company of Biologists,IT,Università degli Studi di Milano Bicocca,2023-03-29,2025-12-31,1,3
+compbio2023vanderbilt,The Company of Biologists,US,Vanderbilt University,2023-01-01,2025-12-31,1,5
+compbio2024cdl,The Company of Biologists,US,California Digital Library (University of California),2024-01-01,2026-12-31,10,5
+compbio2024csic,The Company of Biologists,ES,CSIC Spanish National Research Council,2024-01-01,2026-12-31,147,5
+compbio2024eifl,The Company of Biologists,,EIFL,2024-01-01,2026-12-31,166,5
+compbio2024iiser,The Company of Biologists,IN,IISER Library Consortium,2024-01-01,2024-12-31,6,5
+compbio2024justice,The Company of Biologists,JP,Japan Alliance of University Library Consortia for E-Resources (JUSTICE),2024-01-01,2026-12-31,39,5
+compbio2024jyu,The Company of Biologists,FI,University of Jyväskylä,2024-01-01,2026-12-31,1,5
+compbio2024kesli,The Company of Biologists,KR,KESLI,2024-01-01,2024-12-31,17,5
+compbio2024leiden,The Company of Biologists,NL,Universiteit Leiden,2024-01-01,2026-12-31,1,3
+compbio2024maine,The Company of Biologists,US,University of Maine,2024-01-01,2026-12-31,1,5
+compbio2024mpdl,The Company of Biologists,DE,Max Planck Digital Library,2024-01-01,2026-12-31,1,5
+compbio2024mssm,The Company of Biologists,US,Icahn School of Medicine at Mount Sinai,2024-01-01,2026-12-31,1,5
+compbio2024nycu,The Company of Biologists,TW,National Yang Ming Chiao Tung University,2024-01-01,2026-12-31,1,5
+compbio2024richmond,The Company of Biologists,US,University of Richmond,2024-01-01,2026-12-31,1,5
+compbio2024ru,The Company of Biologists,NL,Radboud University,2024-01-01,2026-12-31,1,3
+compbio2024rug,The Company of Biologists,NL,University of Groningen,2024-01-01,2026-12-31,1,5
+compbio2024sandiego,The Company of Biologists,US,University of San Diego,2024-01-01,2026-12-31,1,5
+compbio2024sanlic,The Company of Biologists,ZA,SANLiC,2024-01-01,2026-12-31,6,5
+compbio2024univie,The Company of Biologists,AT,University of Vienna,2024-01-01,2026-12-24,1,5
+compbio2024unm,The Company of Biologists,US,University of New Mexico,2024-01-01,2026-12-31,1,5
+compbio2024uscc,The Company of Biologists,US,University of South Carolina Columbia,2024-01-01,2026-12-31,1,5
+compbio2024uu,The Company of Biologists,NL,Utrecht University,2024-01-01,2026-12-31,1,5
+compbio2024uva,The Company of Biologists,NL,University of Amsterdam,2024-01-01,2025-12-31,1,5
+compbio2024williams,The Company of Biologists,US,Williams College,2024-01-01,2026-12-31,1,5
+compbio2024zbmed,The Company of Biologists,DE,ZB MED,2024-01-01,2026-12-31,73,5
+compbio2025actrec,The Company of Biologists,IN,"Advanced Centre for Treatment, Research and Education in Cancer (ACTREC)",2025-01-01,2025-12-31,1,5
+compbio2025bibsam,The Company of Biologists,SE,Bibsam Consortium,2025-01-01,2027-12-31,8,5
+compbio2025bogazici,The Company of Biologists,TR,Boğaziçi University,2025-01-01,2025-12-31,1,5
+compbio2025caul,The Company of Biologists,AU,CAUL,2025-01-01,2025-12-31,25,5
+compbio2025cuni,The Company of Biologists,CZ,"Charles University, Faculty of Sciences",2025-01-01,2028-12-31,1,5
+compbio2025jisc,The Company of Biologists,GB,Jisc,2025-01-01,2026-12-31,45,5
+compbio2025llu,The Company of Biologists,US,Loma Linda University,2025-01-01,2027-12-31,1,5
+compbio2025ub,The Company of Biologists,ES,Universitat de Barcelona,2025-01-01,2027-03-31,1,5
+compbio2025unipd,The Company of Biologists,IT,University of Padua,2025-01-01,2027-12-31,1,5
+compbio2025uri,The Company of Biologists,US,University of Rhode Island,2025-01-01,2025-12-31,1,5
+compbio2025utu,The Company of Biologists,FI,University of Turku,2025-01-01,2027-12-31,1,5
+compbio2026caul,The Company of Biologists,,CAUL,2026-01-01,2026-12-31,24,5
+compbio2026malmad,The Company of Biologists,IL,MALMAD,2026-01-01,2028-01-01,7,5
+compbio2026sbg,The Company of Biologists,AT,University of Salzburg,2026-01-01,2028-12-31,1,5
+compbio2026uva,The Company of Biologists,NL,University of Amsterdam,2026-01-01,2026-12-31,1,5
+cshl2021ie,Cold Spring Harbor Laboratory Press,IE,IReL,2021-01-01,2021-12-31,9,1
+cshl2021jisc,Cold Spring Harbor Laboratory Press,GB,Jisc,2021-01-01,2022-12-31,21,5
+cshl2022kaust,Cold Spring Harbor Laboratory Press,SA,KAUST,2022-01-01,2024-12-31,1,4
+cshl2022su,Cold Spring Harbor Laboratory Press,SE,Stockholm University,2022-01-01,2024-12-31,1,5
+cshl2023helsinki,Cold Spring Harbor Laboratory Press,FI,University of Helsinki,2023-01-01,2024-12-31,1,4
+cshl2023jisc,Cold Spring Harbor Laboratory Press,GB,Jisc,2023-01-01,2024-12-31,20,5
+cshl2023uchicago,Cold Spring Harbor Laboratory Press,US,University of Chicago,2023-01-01,2024-12-31,1,5
+cshl2023ulaval,Cold Spring Harbor Laboratory Press,CA,Université Laval,2023-01-01,2024-12-31,1,4
+cshl2024anu,Cold Spring Harbor Laboratory Press,AU,Australian National University,2024-01-01,2026-12-31,1,4
+cshl2025jisc,Cold Spring Harbor Laboratory Press,GB,Jisc,2025-01-01,2026-12-31,32,4
+cshl2025vanderbilt,Cold Spring Harbor Laboratory Press,US,Vanderbilt University,2025-01-01,2025-12-31,1,4
+csiro2021caul,CSIRO Publishing,AU,CAUL,2021-01-01,2021-12-31,27,13
+csiro2022caul,CSIRO Publishing,AU,CAUL,2022-01-01,2024-12-31,52,22
+csiro2024jisc,CSIRO Publishing,GB,Jisc,2024-01-01,2026-12-31,4,27
+csiro2025caul,CSIRO Publishing,AU,CAUL,2025-01-01,2026-12-31,51,31
+csp2021cdl,Canadian Science Publishing,US,California Digital Library (University of California),2021-01-01,2023-12-31,9,22
+csp2023crkn,Canadian Science Publishing,CA,Canadian Research Knowledge Network (CRKN),2023-01-01,2025-12-31,46,5
+csp2024cdl,Canadian Science Publishing,US,California Digital Library (University of California),2024-01-01,2026-12-31,10,22
+csp2025caul,Canadian Science Publishing,AU,CAUL,2025-01-01,2027-12-31,10,23
+degruy2019at,Walter de Gruyter,AT,"University of Graz, University of Klagenfurt, Johannes Kepler University Linz, Paris Lodron University of Salzburg, University of Innsbruck, Medical University of Innsbruck, University of Vienna",2019-01-01,2021-12-31,7,260
+degruy2019czelib,Walter de Gruyter,CZ,CzechELib,2019-01-01,2022-12-31,3,353
+degruy2019iowa,Walter de Gruyter,US,Iowa State University,2019-01-01,2021-12-31,1,234
+degruy2020crui,Walter de Gruyter,IT,CRUI-CARE,2020-01-01,2022-12-31,18,385
+degruy2020ukb,Walter de Gruyter,NL,UKB/SURF,2020-01-01,2022-12-31,16,423
+degruy2021bibsam,Walter de Gruyter,SE,Bibsam Consortium,2021-01-01,2028-12-31,13,421
+degruy2021heal,Walter de Gruyter,GR,HEAL-Link (Hellenic Academic Libraries Link),2021-01-01,2023-12-31,41,303
+degruy2021jisc,Walter de Gruyter,GB,Jisc,2021-01-01,2023-12-31,10,351
+degruy2021unit,Walter de Gruyter,NO,Unit,2021-01-01,2023-12-31,3,368
+degruy2021zbw,Walter de Gruyter,DE,ZBW Leibniz Information Centre for Economics,2021-01-01,2022-12-31,10,78
+degruy2022bibsam,Walter de Gruyter,,,,,,299
+degruy2022caul,Walter de Gruyter,AU,CAUL,2022-01-01,2022-12-31,5,285
+degruy2022gac,Walter de Gruyter,DE,"German Academic consortium, 66 participating institutions, administered by SUB Göttingen",2022-01-01,2022-12-31,64,103
+degruy2022kemoe,Walter de Gruyter,AT,KEMOE,2022-01-01,2024-12-31,8,404
+degruy2022malmad,Walter de Gruyter,IL,MALMAD,2022-01-01,2024-12-31,4,350
+degruy2022unilj,Walter de Gruyter,SI,University of Ljubljana,2022-01-01,2022-12-31,1,289
+degruy2023caul,Walter de Gruyter,AU,CAUL,2023-01-01,2023-12-31,7,298
+degruy2023cosec,Walter de Gruyter,SI,COSEC Consortium,2023-01-01,2023-12-31,8,285
+degruy2023crui,Walter de Gruyter,IT,CRUI-CARE,2023-01-01,2025-12-31,22,334
+degruy2023csic,Walter de Gruyter,ES,CSIC Spanish National Research Council,2023-01-01,2025-12-31,132,308
+degruy2023czelib,Walter de Gruyter,CZ,CzechELib,2023-01-01,2025-12-31,8,284
+degruy2023eisz,Walter de Gruyter,HU,Electronic Information Service National Programme,2023-01-01,2023-12-31,15,283
+degruy2023gac,Walter de Gruyter,DE,"German Academic consortium, 79 participating institutions, administered by SUB Göttingen",2023-01-01,2024-12-31,84,140
+degruy2023osu,Walter de Gruyter,US,The Ohio State University,2023-01-01,2025-12-31,1,264
+degruy2023ukb,Walter de Gruyter,NL,UKB/SURF,2023-01-01,2025-12-31,12,285
+degruy2024eisz,Walter de Gruyter,HU,Electronic Information Service National Programme,2024-01-01,2024-12-31,14,367
+degruy2024heal,Walter de Gruyter,GR,HEAL-Link (Hellenic Academic Libraries Link),2024-01-01,2024-12-31,41,383
+degruy2024jisc,Walter de Gruyter,GB,Jisc,2024-01-01,2026-12-31,26,297
+degruy2024sikt,Walter de Gruyter,NO,Sikt (previously Unit),2024-01-01,2024-12-31,3,352
+degruy2025caul,Walter de Gruyter,AU,CAUL,2025-01-01,2025-12-31,9,342
+degruy2025eisz,Walter de Gruyter,HU,Electronic Information Service National Programme,2025-01-01,2025-12-31,13,367
+degruy2025gac,Walter de Gruyter,DE,"German Academic consortium, 86 participating institutions, administered by SUB Göttingen",2025-01-01,2025-12-31,84,147
+degruy2025kemoe,Walter de Gruyter,AT,KEMOE,2025-01-01,2026-12-31,8,416
+degruy2025malmad,Walter de Gruyter,IL,MALMAD,2025-01-01,2025-12-31,5,206
+degruy2025uef,Walter de Gruyter,FI,University of Eastern Finland,2025-01-01,2025-12-31,1,402
+degruy2025vanderbilt,Walter de Gruyter,US,Vanderbilt University,2025-01-01,2028-12-31,1,238
+degruy2026eisz,Walter de Gruyter,HU,Electronic Information Service National Programme,2026-01-01,2026-12-31,15,297
+dgb2026caul,Walter de Gruyter,,CAUL,2026-01-01,2026-12-31,10,404
+dgb2026gac,Walter de Gruyter,DE,"German Academic consortium, 82 participating institutions, administered by SUB Göttingen",2026-01-01,2026-12-31,80,175
+dgb2026ie,Walter de Gruyter,IE,IReL,2026-01-01,2028-12-31,18,695
+dgb2026malmad,Walter de Gruyter,IL,MALMAD,2026-01-01,2028-01-01,9,366
+dgb2026malmad2,Walter de Gruyter,IL,MALMAD,2026-01-01,2028-01-01,5,206
+dgb2026mpdl,Walter de Gruyter,DE,MaxIT/Max Planck Digital Library,2026-01-01,2027-12-31,1,759
+dgb2026ukb,Walter de Gruyter,NL,UKB/SURF,2026-01-01,2028-12-31,14,663
+edp2017coup,EDP Sciences,FR,Couperin,2017-01-01,2021-12-31,66,11
+edp2021mpdl,EDP Sciences,DE,Max Planck Digital Library,2021-01-01,2023-12-31,1,1
+edp2022coup,EDP Sciences,FR,Couperin,2022-01-01,2026-12-31,79,29
+edp2022delft,EDP Sciences,NL,TU Delft,2022-01-01,2024-12-31,1,61
+edp2025delft,EDP Sciences,NL,TU Delft,2025-01-01,2027-12-31,1,103
+eep2023jisc,Edward Elgar Publishing,GB,Jisc,2023-01-01,2023-12-31,1,12
+els2019eisz,Elsevier,HU,Electronic Information Service National Programme,2019-07-01,2021-12-31,51,2357
+els2019icm,Elsevier,PL,National academic license coordinated by ICM University of Warsaw,2019-01-01,2021-12-31,386,1500
+els2020bibsam,Elsevier,SE,Bibsam Consortium,2020-01-01,2023-12-31,49,2493
+els2020csal,Elsevier,CH,Consortium of Swiss Academic Libraries,2020-01-01,2023-12-31,43,2366
+els2020ie,Elsevier,IE,Consortium of publicly-funded Irish higher education institutions,2020-01-01,2022-12-31,18,2273
+els2020qnlc,Elsevier,QA,Qatar National Library Consortium,2020-01-01,2022-12-31,46,1778
+els2020ufl,Elsevier,US,University of Florida,2020-07-01,2021-12-31,,1794
+els2020vsnu,Elsevier,NL,UKB/SURF,2020-01-01,2024-12-31,81,2571
+els2021cdl,Elsevier,US,California Digital Library (University of California),2021-04-01,2025-12-31,12,2631
+els2021cern,Elsevier,CH,CERN,2021-01-01,2023-12-31,1,685
+els2021crue,Elsevier,ES,CRUE-CSIC Alliance,2021-01-01,2024-12-31,77,1817
+els2021csiro,Elsevier,AU,Commonwealth Scientific and Industrial Research Organisation (CSIRO),2021-01-01,2023-12-31,1,531
+els2021finelib,Elsevier,FI,FinELib consortium,2021-01-01,2023-12-31,41,1678
+els2021kb,Elsevier,DK,Royal Danish Library,2021-01-01,2024-12-31,34,1735
+els2021kemoe,Elsevier,AT,KEMOE/FWF,2021-01-01,2023-12-31,41,2517
+els2021nst,Elsevier,KR,National Research Council of Science & Technology,2021-01-01,2023-12-31,25,1832
+els2022btu,Elsevier,DE,Brandenburg University of Technology Cottbus – Senftenberg,2022-01-01,2023-12-31,1,1824
+els2022co,Elsevier,CO,Consorcio Colombia,2022-01-01,2024-12-31,65,1806
+els2022fct,Elsevier,PT,b-on / FCT,2022-08-04,2024-10-31,65,1810
+els2022finelib,Elsevier,FI,FinELib consortium,2022-01-01,2024-12-31,15,39
+els2022ie,Elsevier,,,2022-01-01,2023-12-31,17,2470
+els2022jisc,Elsevier,GB,Jisc,2022-01-01,2025-12-31,154,1950
+els2022pl,Elsevier,PL,Consortium of all Polish academic institutions (“national license”),2022-01-01,2024-12-31,403,1114
+els2022sikt,Elsevier,NO,Sikt (previously Unit),2022-01-01,2024-12-31,49,1884
+els2022slov,Elsevier,SI,Slovenian Consortium CTK,2022-01-01,2024-12-31,19,1827
+els2023caul,Elsevier,AU,CAUL,2023-01-01,2025-12-31,55,1659
+els2023crui,Elsevier,IT,CRUI-CARE,2023-01-01,2027-12-31,78,1910
+els2023deal,Elsevier,DE,Projekt DEAL Consortium,2023-09-01,2028-12-31,455,2724
+els2023eisz,Elsevier,HU,Electronic Information Service National Programme,2023-01-01,2023-12-31,42,2278
+els2023ie,Elsevier,IE,ScienceDirect Ireland Consortium,2023-01-01,2025-12-31,17,2598
+els2023mahe,Elsevier,IN,Manipal Academy of Higher Education,2023-01-01,2027-12-31,1,651
+els2023sanlic,Elsevier,ZA,SANLiC,2023-01-01,2025-12-31,30,1780
+els2023skelib,Elsevier,SK,SKeLib (CVTI SR),2023-01-01,2026-12-31,15,2381
+els2024bibsam,Elsevier,SE,Bibsam Consortium,2024-01-01,2027-12-31,49,2696
+els2024coup,Elsevier,FR,Couperin,2024-01-01,2027-12-31,238,2471
+els2024crkn,Elsevier,CA,Canadian Research Knowledge Network,2024-01-01,2026-12-31,71,1812
+els2024csal,Elsevier,CH,Consortium of Swiss Academic Libraries,2024-01-01,2028-12-31,62,2716
+els2024eisz,Elsevier,HU,Electronic Information Service National Programme,2024-01-01,2024-12-31,41,2319
+els2024finelib,Elsevier,FI,FinELib consortium,2024-01-01,2026-12-31,44,2645
+els2024ie,Elsevier,IE,IReL,2024-01-01,2026-12-31,17,42
+els2024justice,Elsevier,JP,Japan Alliance of University Library Consortia for E-Resources (JUSTICE),2024-01-01,2027-03-31,79,1645
+els2024kemoe,Elsevier,AT,KEMOE,2024-01-01,2026-12-31,44,2708
+els2024nst,Elsevier,KR,National Research Council of Science & Technology,2024-01-01,2026-12-31,25,1812
+els2024vanderbilt,Elsevier,US,Vanderbilt University,2024-01-01,2026-12-31,1,1871
+els2025cas,Elsevier,CN,National Science Library of Chinese Academy of Sciences,2025-01-01,2025-12-31,99,1637
+els2025co,Elsevier,CO,Consorcio Colombia,2025-01-01,2027-12-31,67,1648
+els2025csic,Elsevier,ES,CSIC Spanish National Research Council,2025-01-01,2028-12-31,77,1648
+els2025eisz,Elsevier,HU,Electronic Information Service National Programme,2025-01-01,2025-12-31,41,2536
+els2025fct,Elsevier,PT,b-on / FCT,2025-08-13,2027-12-31,65,1641
+els2025galileo,Elsevier,US,GALILEO,2025-01-01,2029-12-31,9,1827
+els2025kb,Elsevier,DK,Royal Danish Library,2025-01-01,2028-12-31,28,1648
+els2025lyrasis,Elsevier,US,Lyrasis,2025-01-01,2027-12-31,51,1812
+els2025malmad,Elsevier,IL,MALMAD,2025-01-01,2028-12-31,21,1662
+els2025nerl,Elsevier,US,NorthEast Research Libraries,2025-01-01,2027-12-31,6,1828
+els2025sikt,Elsevier,NO,Sikt (previously Unit),2025-01-01,2027-12-31,50,2698
+els2025slov,Elsevier,SI,Slovenian Consortium CTK,2025-01-01,2028-12-31,21,1640
+els2025ukb,Elsevier,NL,UKB/SURF,2025-01-01,2027-12-31,81,2675
+els2026caul,Elsevier,,CAUL,2026-01-01,2029-12-31,51,2706
+els2026cdl,Elsevier,US,California Digital Library (University of California),2026-01-01,2027-12-31,12,2711
+els2026czelib,Elsevier,CZ,CzechELib,2026-01-01,2030-12-31,66,1648
+els2026eisz,Elsevier,HU,Electronic Information Service National Programme,2026-01-01,2026-12-31,40,2622
+els2026ie,Elsevier,IE,IReL,2026-01-01,2028-12-31,16,2655
+els2026jisc,Elsevier,GB,Jisc,2026-01-01,2028-12-31,152,1883
+eme2020crui,Emerald,IT,CRUI-CARE,2020-01-01,2024-12-31,41,350
+eme2020kemoe,Emerald,AT,KEMOE,2020-01-01,2022-12-31,21,309
+eme2021bibsam,Emerald,SE,Bibsam Consortium,2021-01-01,2024-12-31,29,401
+eme2021cosec,Emerald,SI,COSEC Consortium,2021-01-01,2023-12-31,8,311
+eme2021czelib,Emerald,CZ,CzechELib,2021-01-01,2022-12-31,7,312
+eme2021finelib,Emerald,FI,FinELib consortium,2021-01-01,2023-12-31,36,310
+eme2021ie,Emerald,IE,IReL,2021-01-01,2023-12-31,10,397
+eme2021vsnu,Emerald,NL,UKB/SURF,2021-01-01,2023-12-31,15,364
+eme2022fct,Emerald,PT,b-on / FCT,2022-08-04,2024-12-31,9,305
+eme2022sanlic,Emerald,ZA,SANLiC,2022-01-01,2024-12-31,25,316
+eme2023czelib,Emerald,CZ,CzechELib,2023-01-01,2025-12-31,10,320
+eme2023eisz,Emerald,HU,Electronic Information Service National Programme,2023-01-01,2023-12-31,10,310
+eme2023kemoe,Emerald,AT,KEMOE,2023-01-01,2025-12-31,22,318
+eme2023zbw,Emerald,DE,ZBW Leibniz Information Centre for Economics,2023-01-01,2025-12-31,50,312
+eme2024eisz,Emerald,HU,Electronic Information Service National Programme,2024-01-01,2024-12-31,9,311
+eme2024ie,Emerald,IE,IReL,2024-01-01,2026-12-31,16,402
+eme2024ukb,Emerald,NL,UKB/SURF,2024-01-01,2024-12-31,14,366
+eme2025bibsam,Emerald,SE,Bibsam Consortium,2025-01-01,2027-12-31,30,319
+eme2025caul,Emerald,AU,CAUL,2025-01-01,2026-12-31,40,324
+eme2025eisz,Emerald,HU,Electronic Information Service National Programme,2025-01-01,2025-12-31,9,311
+eme2025finelib,Emerald,FI,FinELib consortium,2025-01-01,2026-12-31,37,322
+eme2025lmba,Emerald,LT,Lithuanian Research Library Consortium,2025-01-01,2027-12-31,17,311
+eme2026czelib,Emerald,CZ,CzechELib,2026-01-01,2028-12-31,8,309
+eme2026eisz,Emerald,HU,Electronic Information Service National Programme,2026-01-01,2026-12-31,12,310
+eme2026kemoe,Emerald,AT,KEMOE,2026-01-01,2028-12-31,20,317
+eme2026zbw,Emerald,DE,ZBW Leibniz Information Centre for Economics,2026-01-01,2028-12-31,64,363
+ers2020jisc,European Respiratory Society,GB,Jisc,2020-01-01,2021-12-31,11,1
+ers2021eifl,European Respiratory Society,,EIFL,2021-01-01,2023-12-31,726,1
+ers2022jisc,European Respiratory Society,GB,Jisc,2022-01-01,2023-12-31,17,3
+ers2024eifl,European Respiratory Society,,EIFL,2024-01-01,2026-12-31,145,3
+ers2024jisc,European Respiratory Society,GB,Jisc,2024-01-01,2024-12-31,17,3
+ers2024rug,European Respiratory Society,NL,University of Groningen,2024-01-01,2024-12-31,1,1
+ers2025jisc,European Respiratory Society,GB,Jisc,2025-01-01,2025-12-31,13,3
+ers2025rug,European Respiratory Society,NL,University of Groningen,2025-01-01,2025-12-31,1,1
+ers2025unige,European Respiratory Society,CH,Université de Genève,2025-01-01,2025-12-31,1,3
+ers2026jisc,European Respiratory Society,GB,Jisc,2026-01-01,2027-12-31,11,3
+fsg2021caul,Future Science Group,AU,CAUL,2021-01-01,2022-12-31,7,19
+fsg2021jisc,Future Science Group,GB,Jisc,2021-01-01,2022-12-31,10,35
+fsg2022uu,Future Science Group,NL,Utrecht University,2022-01-01,2023-12-31,1,34
+fsg2023caul,Future Science Group,AU,CAUL,2023-01-01,2023-12-31,7,17
+fsg2023jisc,Future Science Group,GB,Jisc,2023-01-01,2023-12-31,10,33
+fsg2023ukhsa,Future Science Group,GB,UK Health Security Agency (UKHSA),2023-01-01,2023-12-31,1,33
+fsg2023unige,Future Science Group,CH,Université de Genève,2023-01-01,2024-12-31,1,34
+fsg2024jisc,Future Science Group,GB,Jisc,2024-01-01,2025-12-31,10,33
+fsg2024utu,Future Science Group,FI,"University of Turku, including Turku University Hospital",2024-01-01,2025-12-31,2,25
+gsl2020ucd,The Geological Society of London,IE,University College Dublin,2020-01-01,2023-12-31,1,8
+gsl2021caul,The Geological Society of London,AU,CAUL,2021-01-01,2021-12-31,4,9
+gsl2021jisc,The Geological Society of London,GB,Jisc,2021-01-01,2021-12-31,20,9
+gsl2022jisc,The Geological Society of London,GB,Jisc,2022-01-01,2023-12-31,30,10
+gsl2022ukri,The Geological Society of London,GB,Jisc / UKRI-NERC,2022-01-01,2023-12-31,3,9
+gsl2022vu,The Geological Society of London,NL,Vrije Universiteit Amsterdam,2022-01-01,2023-12-31,2,9
+gsl2023caul,The Geological Society of London,AU,CAUL,2023-01-01,2023-12-31,8,9
+gsl2023zbmed,The Geological Society of London,DE,ZB MED,2023-01-01,2024-12-31,9,7
+gsl2024jisc,The Geological Society of London,GB,Jisc,2024-01-01,2025-12-31,30,11
+gsl2024ukri,The Geological Society of London,GB,Jisc / UKRI-NERC,2024-01-01,2025-12-31,3,11
+gsl2025caul,The Geological Society of London,AU,CAUL,2025-01-01,2025-12-31,11,8
+gsl2025csic,The Geological Society of London,ES,CSIC Spanish National Research Council,2025-01-01,2026-12-31,132,8
+gsl2025zbmed,The Geological Society of London,DE,ZB MED,2025-01-01,2025-12-31,9,8
+gsl2026caul,The Geological Society of London,,CAUL,2026-01-01,2026-12-31,11,14
+gsl2026jisc,The Geological Society of London,GB,Jisc,2026-01-01,2027-12-31,28,8
+gsl2026zbmed,The Geological Society of London,DE,ZB MED,2026-01-01,2027-12-01,10,8
+hogrefe2021gac,Hogrefe,DE,"German Academic Consortium, 116 participating institutions, administered by SUB Göttingen",2021-01-01,2023-12-31,122,28
+hogrefe2022ph,Hogrefe,CH,"IG Hochschulbibliotheken PH (PH-Konsortium), 8 participating institutions",2022-01-01,2025-12-31,7,28
+hogrefe2024gac,Hogrefe,DE,"German Academic Consortium, 129 participating institutions, administered by SUB Göttingen",2024-01-01,2026-12-31,147,27
+ieee2018czelib,IEEE,CZ,CzechELib,2018-01-01,2022-12-31,12,369
+ieee2020icm,IEEE,PL,Academic consortium coordinated by ICM University of Warsaw,2020-01-01,2022-12-31,12,176
+ieee2021cern,IEEE,CH,CERN,2021-01-01,2023-12-31,1,236
+ieee2021finelib,IEEE,FI,FinELib consortium,2021-01-01,2023-12-31,25,191
+ieee2021ie,IEEE,IE,IReL,2021-01-03,2023-12-31,8,190
+ieee2021kemoe,IEEE,AT,KEMOE/FWF,2021-11-30,2024-12-31,18,217
+ieee2022cdl,IEEE,US,California Digital Library (University of California),2022-07-15,2023-12-31,11,219
+ieee2022crui,IEEE,IT,CRUI-CARE,2022-01-01,2024-12-31,56,241
+ieee2022fct,IEEE,PT,b-on / FCT,2022-10-20,2024-12-31,57,153
+ieee2022heal,IEEE,GR,HEAL-Link (Hellenic Academic Libraries Link),2022-01-01,2024-12-31,42,241
+ieee2022hkbu,IEEE,HK,Hong Kong Baptist University,2022-11-30,2025-12-31,1,222
+ieee2022tui,IEEE,DE,Technische Universität Ilmenau,2022-11-30,2023-11-29,1,229
+ieee2023eisz,IEEE,HU,Electronic Information Service National Programme,2023-01-01,2023-12-31,6,207
+ieee2023fg,IEEE,DE,Fraunhofer-Gesellschaft e. V.,2023-01-01,2025-12-31,1,224
+ieee2023skelib,IEEE,SK,SKeLib (CVTI SR),2023-01-01,2026-12-31,7,223
+ieee2024cern,IEEE,CH,CERN,2024-01-01,2026-12-31,1,246
+ieee2024eisz,IEEE,HU,Electronic Information Service National Programme,2024-01-01,2024-12-31,9,215
+ieee2024finelib,IEEE,FI,FinELib consortium,2024-01-01,2025-12-31,25,218
+ieee2024ie,IEEE,IE,IReL,2024-01-01,2026-12-31,8,248
+ieee2024tub,IEEE,DE,Technische Universität Berlin,2024-10-16,2026-03-05,1,246
+ieee2024vanderbilt,IEEE,US,Vanderbilt University,2024-01-01,2025-12-31,2,222
+ieee2025cas,IEEE,CN,National Science Library of Chinese Academy of Sciences,2025-01-01,2025-12-31,165,222
+ieee2025eisz,IEEE,HU,Electronic Information Service National Programme,2025-01-01,2025-12-31,10,218
+ieee2025kemoe,IEEE,AT,KEMOE,2025-01-01,2027-12-31,20,222
+ieee2025mahe,IEEE,IN,Manipal Academy of Higher Education,2025-01-01,2028-12-31,1,246
+ieee2025slov,IEEE,SI,Slovenian Consortium CTK,2025-01-01,2025-12-31,3,222
+ieee2026finelib,IEEE,FI,FinELib consortium,2026-01-01,2027-12-31,27,222
+ieee2026mpdl,IEEE,DE,Max Planck Digital Library,2026-01-01,2028-12-31,1,219
+ieee2026slov,IEEE,SI,CONNECTK (Slovenian Consortium CTK),2026-01-01,2028-12-31,4,222
+ieee2026tub,IEEE,DE,Technische Universität Berlin,2026-03-06,2028-03-05,1,224
+iop2019tib,IOP Publishing,DE,TIB Consortium,2019-01-01,2021-12-31,58,42
+iop2020cern,IOP Publishing,CH,CERN,2020-01-01,2022-12-31,1,57
+iop2020delft,IOP Publishing,NL,TU Delft,2020-01-01,2022-12-31,1,44
+iop2020icm,IOP Publishing,PL,Academic consortium coordinated by ICM University of Warsaw,2020-01-01,2022-12-31,31,44
+iop2020jisc,IOP Publishing,GB,Jisc,2020-01-01,2023-12-31,60,69
+iop2020kaust,IOP Publishing,SA,KAUST,2020-01-01,2022-12-31,1,56
+iop2020kemoe,IOP Publishing,AT,KEMOE/FWF,2020-01-01,2022-12-31,12,56
+iop2020rug,IOP Publishing,NL,University of Groningen,2020-01-01,2022-12-31,1,44
+iop2020utwente,IOP Publishing,NL,University of Twente,2020-01-01,2022-12-31,1,58
+iop2020uva,IOP Publishing,NL,University of Amsterdam,2020-01-01,2022-12-31,1,44
+iop2021bibsam,IOP Publishing,SE,Bibsam Consortium,2021-01-01,2023-12-31,13,92
+iop2021crkn,IOP Publishing,CA,Canadian Research Knowledge Network (CRKN),2021-12-15,2024-12-14,47,90
+iop2021ie,IOP Publishing,IE,IReL,2021-01-01,2024-12-31,8,54
+iop2021malmad,IOP Publishing,IL,MALMAD,2021-01-01,2023-12-31,5,57
+iop2021mpdl,IOP Publishing,DE,Max Planck Digital Library,2021-01-01,2021-12-31,1,43
+iop2021ru,IOP Publishing,NL,Radboud University,2021-01-01,2023-12-31,1,59
+iop2021tue,IOP Publishing,NL,Eindhoven University of Technology,2021-01-01,2023-12-31,1,65
+iop2021vtt,IOP Publishing,FI,VTT Technical Research Centre of Finland,2021-01-01,2023-12-31,1,56
+iop2022aalto,IOP Publishing,FI,Aalto University,2022-01-01,2024-12-31,1,55
+iop2022csal,IOP Publishing,CH,Consortium of Swiss Academic Libraries,2022-01-01,2024-12-31,33,75
+iop2022fct,IOP Publishing,PT,b-on / FCT,2022-10-14,2024-12-31,56,55
+iop2022heal,IOP Publishing,GR,HEAL-Link (Hellenic Academic Libraries Link),2022-01-01,2024-12-31,42,76
+iop2022mpdl,IOP Publishing,DE,Max Planck Digital Library,2022-01-01,2024-12-31,1,74
+iop2022msu,IOP Publishing,US,Montana State University,2022-11-01,2025-12-31,1,80
+iop2022slov,IOP Publishing,SI,Slovenian Consortium CTK / University of Ljubljana,2022-01-01,2024-12-31,1,56
+iop2022tib,IOP Publishing,DE,TIB Consortium,2022-01-01,2025-12-31,119,131
+iop2023ankos,IOP Publishing,TR,ANKOS (Anatolian University Libraries Consortium),2023-01-01,2025-12-31,35,77
+iop2023btaa,IOP Publishing,US,Big Ten Academic Alliance,2023-01-01,2025-12-31,16,80
+iop2023caul,IOP Publishing,AU,CAUL,2023-01-01,2026-12-31,35,79
+iop2023cern,IOP Publishing,CH,CERN,2023-01-01,2025-12-31,1,80
+iop2023crui,IOP Publishing,IT,CRUI-CARE,2023-01-01,2025-12-31,45,78
+iop2023csic,IOP Publishing,ES,CSIC Spanish National Research Council,2023-01-01,2025-12-31,145,78
+iop2023czelib,IOP Publishing,CZ,CzechELib,2023-01-01,2025-12-31,16,80
+iop2023delft,IOP Publishing,NL,TU Delft,2023-01-01,2025-12-31,1,78
+iop2023eisz,IOP Publishing,HU,Electronic Information Service National Programme,2023-01-01,2023-12-31,7,76
+iop2023helsinki,IOP Publishing,FI,University of Helsinki,2023-01-01,2024-12-31,1,76
+iop2023iowa,IOP Publishing,US,Iowa State University,2023-01-01,2025-12-31,1,80
+iop2023kaust,IOP Publishing,SA,KAUST,2023-01-01,2025-12-31,1,58
+iop2023kb,IOP Publishing,DK,Royal Danish Library,2023-01-01,2025-12-31,10,80
+iop2023kemoe,IOP Publishing,AT,KEMOE,2023-01-01,2026-12-31,14,85
+iop2023leiden,IOP Publishing,NL,Universiteit Leiden,2023-01-01,2025-12-31,1,78
+iop2023lmba,IOP Publishing,LT,Lithuanian Research Library Consortium,2023-01-01,2025-12-31,4,55
+iop2023lyrasis,IOP Publishing,US,Lyrasis,2023-01-01,2028-12-31,23,79
+iop2023mahe,IOP Publishing,IN,Manipal Academy of Higher Education,2023-01-01,2030-12-31,1,78
+iop2023pl,IOP Publishing,PL,Consortium of 32 Polish academic institutions,2023-01-01,2025-12-31,30,80
+iop2023puj,IOP Publishing,CO,Pontifica Universidad Javeriana,2023-01-01,2025-12-31,1,78
+iop2023rug,IOP Publishing,NL,University of Groningen,2023-01-02,2025-12-31,1,78
+iop2023sanlic,IOP Publishing,ZA,SANLiC,2023-01-01,2025-12-31,14,78
+iop2023shu,IOP Publishing,US,Seton Hall University,2023-01-01,2025-12-31,1,78
+iop2023uva,IOP Publishing,NL,University of Amsterdam,2023-02-01,2025-12-31,1,78
+iop2023vanderbilt,IOP Publishing,US,Vanderbilt University,2023-01-01,2025-12-31,1,80
+iop2024eisz,IOP Publishing,HU,Electronic Information Service National Programme,2024-01-01,2024-12-31,6,68
+iop2024hkbu,IOP Publishing,HK,Hong Kong Baptist University,2024-01-01,2026-12-31,1,79
+iop2024ilstu,IOP Publishing,US,Illinois State University,2024-01-01,2026-12-31,1,79
+iop2024jisc,IOP Publishing,GB,Jisc,2024-01-01,2026-12-31,59,79
+iop2024malmad,IOP Publishing,IL,MALMAD,2024-01-01,2026-12-31,8,79
+iop2024ru,IOP Publishing,NL,Radboud University,2024-01-01,2026-12-31,1,78
+iop2024tue,IOP Publishing,NL,Eindhoven University of Technology,2024-01-01,2024-12-31,1,73
+iop2024tuni,IOP Publishing,FI,Tampere University Foundation sr.,2024-01-01,2025-12-31,1,80
+iop2024ub,IOP Publishing,ES,Universitat de Barcelona,2024-01-01,2026-12-31,1,79
+iop2024uef,IOP Publishing,FI,University of Eastern Finland,2024-01-01,2026-12-31,1,79
+iop2024uv,IOP Publishing,ES,University of Valencia,2024-01-01,2026-12-31,1,79
+iop2025aalto,IOP Publishing,FI,Aalto University,2025-01-01,2027-12-31,1,79
+iop2025bibsam,IOP Publishing,SE,Bibsam Consortium,2025-01-01,2028-12-31,13,78
+iop2025cas,IOP Publishing,CN,National Science Library of Chinese Academy of Sciences,2025-01-01,2025-12-31,27,56
+iop2025coup,IOP Publishing,FR,Couperin,2025-01-01,2027-12-31,29,79
+iop2025csal,IOP Publishing,CH,Consortium of Swiss Academic Libraries,2025-01-01,2027-12-31,33,79
+iop2025eisz,IOP Publishing,HU,Electronic Information Service National Programme,2025-01-01,2025-12-31,7,78
+iop2025ie,IOP Publishing,IE,IReL,2025-01-01,2027-12-31,9,79
+iop2025mpdl,IOP Publishing,DE,Max Planck Digital Library,2025-01-01,2027-12-31,1,79
+iop2025slov,IOP Publishing,SI,Slovenian Consortium CTK / University of Ljubljana,2025-01-01,2027-12-31,1,76
+iop2025tue,IOP Publishing,NL,Eindhoven University of Technology,2025-01-01,2027-12-31,1,79
+iop2025utu,IOP Publishing,FI,University of Turku,2025-01-01,2027-12-31,2,78
+iop2025vtt,IOP Publishing,FI,VTT Technical Research Centre of Finland,2025-01-01,2027-12-31,1,78
+iop2026czelib,IOP Publishing,CZ,CzechELib,2026-01-01,2030-12-31,14,79
+iop2026delft,IOP Publishing,NL,TU Delft,2026-01-01,2028-12-31,1,78
+iop2026eisz,IOP Publishing,HU,Electronic Information Service National Programme,2026-01-01,2026-12-31,7,79
+iop2026kaust,IOP Publishing,SA,KAUST,2026-01-01,2028-12-31,1,79
+iop2026tib,IOP Publishing,DE,TIB Consortium,2026-01-01,2028-12-31,119,77
+iop2026tuni,IOP Publishing,FI,Tampere University Foundation sr.,2026-01-01,2026-12-31,1,79
+iop2026uva,IOP Publishing,NL,University of Amsterdam,2026-01-01,2028-12-31,1,79
+ios2019ukb,IOS Press,NL,UKB/SURF,2019-01-01,2022-12-31,17,88
+ios2021bibsam,IOS Press,SE,Bibsam Consortium,2021-01-01,2023-12-31,14,89
+ios2023ukb,IOS Press,NL,UKB/SURF,2023-01-01,2025-12-31,11,82
+ios2025bibsam,IOS Press,SE,Bibsam Consortium,2025-01-01,2025-12-31,13,81
+ir2023kaust,Inter-Research Science Publisher,SA,KAUST,2023-01-01,2024-12-31,1,7
+ir2026kaust,Inter-Research Science Publisher,SA,KAUST,2026-01-01,2026-12-31,1,7
+iwa2019kemoe,IWA Publishing,AT,KEMOE,2019-01-01,2024-12-31,50,15
+iwa2020eifl,IWA Publishing,,EIFL,2020-10-15,2023-12-31,482,14
+iwa2022jisc,IWA Publishing,GB,Jisc,2022-01-01,2024-12-31,17,15
+iwa2023bibsam,IWA Publishing,SE,Bibsam Consortium,2023-01-01,2025-12-31,6,15
+iwa2023caul,IWA Publishing,AU,CAUL,2023-01-01,2025-12-31,11,15
+iwa2024eifl,IWA Publishing,,EIFL,2024-01-01,2026-12-31,112,15
+iwa2024horpk,IWA Publishing,DE,HARRASSOWITZ Offenes Read & Publish Konsortium,2024-01-01,2026-12-31,4,12
+iwa2025delft,IWA Publishing,NL,TU Delft,2025-01-01,2027-12-31,1,13
+iwa2025jisc,IWA Publishing,GB,Jisc,2025-01-01,2025-12-31,18,14
+iwa2025kemoe,IWA Publishing,AT,KEMOE,2025-01-01,2027-12-31,46,13
+iwa2026caul,IWA Publishing,,CAUL,2026-01-01,2026-12-31,11,15
+iwa2026jisc,IWA Publishing,GB,Jisc,2026-01-01,2026-12-31,19,14
+jbp2021leuven,John Benjamins Publishing,BE,KU Leuven,2021-01-01,2021-12-31,1,85
+jbp2021su,John Benjamins Publishing,SE,Stockholm University,2021-01-01,2022-12-31,1,88
+jbp2021uva,John Benjamins Publishing,NL,University of Amsterdam,2021-01-01,2021-12-31,1,85
+jbp2022hub,John Benjamins Publishing,DE,Humboldt-Universität zu Berlin,2022-01-01,2024-12-31,1,91
+jbp2022jisc,John Benjamins Publishing,GB,Jisc,2022-01-01,2024-12-31,22,87
+jbp2022konstanz,John Benjamins Publishing,DE,University of Konstanz,2022-01-01,2024-12-31,1,90
+jbp2022leiden,John Benjamins Publishing,NL,Universiteit Leiden,2022-01-01,2022-12-31,1,89
+jbp2022leipzig,John Benjamins Publishing,DE,Leipzig University,2022-01-01,2022-12-31,1,86
+jbp2022ru,John Benjamins Publishing,NL,Radboud University,2022-01-01,2022-12-31,1,90
+jbp2022rug,John Benjamins Publishing,NL,University of Groningen,2022-01-01,2022-12-31,1,67
+jbp2022tilburg,John Benjamins Publishing,NL,Tilburg University,2022-01-01,2024-12-31,1,91
+jbp2022ucd,John Benjamins Publishing,IE,University College Dublin,2022-01-01,2022-12-31,1,90
+jbp2022univie,John Benjamins Publishing,AT,University of Vienna,2022-01-01,2022-12-31,1,87
+jbp2022uu,John Benjamins Publishing,NL,Utrecht University,2022-01-01,2022-12-31,1,92
+jbp2022uva,John Benjamins Publishing,NL,University of Amsterdam,2022-01-01,2022-12-31,1,89
+jbp2022vu,John Benjamins Publishing,NL,Vrije Universiteit Amsterdam,2022-01-01,2022-12-31,1,91
+jbp2023bibsam,John Benjamins Publishing,SE,Bibsam Consortium,2023-01-01,2024-12-31,10,91
+jbp2023frankfurt,John Benjamins Publishing,DE,Universitätsbibliothek Johann Christian Senckenberg,2023-01-01,2025-12-31,1,91
+jbp2023leiden,John Benjamins Publishing,NL,Universiteit Leiden,2023-01-01,2023-12-31,1,92
+jbp2023leipzig,John Benjamins Publishing,DE,Leipzig University,2023-01-01,2023-12-31,1,90
+jbp2023leuven,John Benjamins Publishing,BE,KU Leuven,2023-01-01,2023-12-31,1,90
+jbp2023mainz,John Benjamins Publishing,DE,Johannes Gutenberg-Universität Mainz,2023-01-01,2024-12-31,1,91
+jbp2023ru,John Benjamins Publishing,NL,Radboud University,2023-01-01,2024-12-31,1,91
+jbp2023uit,John Benjamins Publishing,NO,UiT the Arctic University of Norway,2023-01-01,2023-12-31,1,93
+jbp2023univie,John Benjamins Publishing,AT,University of Vienna,2023-01-01,2025-12-31,1,88
+jbp2023uu,John Benjamins Publishing,NL,Utrecht University,2023-01-01,2023-12-31,1,93
+jbp2023uva,John Benjamins Publishing,NL,University of Amsterdam,2023-01-01,2023-12-31,1,92
+jbp2024leipzig,John Benjamins Publishing,DE,Leipzig University,2024-01-01,2024-12-31,1,88
+jbp2024sub,John Benjamins Publishing,DE,SUB Göttingen,2024-01-01,2024-12-31,2,88
+jbp2024uit,John Benjamins Publishing,NO,UiT the Arctic University of Norway,2024-01-01,2024-12-31,1,90
+jbp2024uu,John Benjamins Publishing,NL,Utrecht University,2024-01-01,2025-12-31,1,89
+jbp2025bibsam,John Benjamins Publishing,SE,Bibsam Consortium,2025-01-01,2027-12-31,12,88
+jbp2025caul,John Benjamins Publishing,AU,CAUL,2025-01-01,2025-12-31,12,89
+jbp2025hkbu,John Benjamins Publishing,HK,Hong Kong Baptist University,2025-01-01,2027-12-31,1,90
+jbp2025hub,John Benjamins Publishing,DE,Humboldt-Universität zu Berlin,2025-01-01,2027-12-31,1,87
+jbp2025jisc,John Benjamins Publishing,GB,Jisc,2025-01-01,2026-12-31,26,88
+jbp2025konstanz,John Benjamins Publishing,DE,University of Konstanz,2025-01-01,2025-12-31,1,89
+jbp2025mainz,John Benjamins Publishing,DE,Johannes Gutenberg-Universität Mainz,2025-01-01,2026-12-31,1,89
+jbp2025sub,John Benjamins Publishing,DE,SUB Göttingen,2025-01-01,2026-12-31,3,88
+jbp2025tuni,John Benjamins Publishing,FI,Tampere University Foundation sr.,2025-01-01,2025-12-31,1,88
+jbp2025uab,John Benjamins Publishing,ES,Universitat Autonoma de Barcelona,2025-01-01,2026-12-31,1,88
+jbp2025uef,John Benjamins Publishing,FI,University of Eastern Finland,2025-01-01,2025-12-31,1,88
+jbp2025uva,John Benjamins Publishing,NL,University of Amsterdam,2025-01-01,2025-12-31,1,80
+jbp2026caul,John Benjamins Publishing,,CAUL,2026-01-01,2026-12-31,11,87
+jbp2026konstanz,John Benjamins Publishing,DE,"University of Konstanz, KIM, Communication, Information, Media Centre",2026-01-01,2026-12-31,1,90
+jbp2026tuni,John Benjamins Publishing,FI,Tampere University Foundation sr.,2026-01-01,2026-12-31,1,88
+jbp2026uji,John Benjamins Publishing,ES,Universitat Jaume I,2026-01-01,2028-12-31,1,87
+jbp2026utu,John Benjamins Publishing,FI,University of Turku,2026-01-01,2026-12-31,1,88
+jbp2026uva,John Benjamins Publishing,NL,University of Amsterdam,2026-01-01,2026-12-31,1,88
+kar2019vsnu,Karger,NL,UKB/SURF,2019-01-01,2021-12-31,9,58
+kar2020csal,Karger,CH,Consortium of Swiss Academic Libraries,2020-01-01,2022-12-31,16,94
+kar2020czelib,Karger,CZ,CzechELib,2020-01-01,2022-12-31,8,101
+kar2020jisc,Karger,GB,Jisc,2020-01-01,2022-12-31,17,118
+kar2021caul,Karger,AU,CAUL,2021-01-01,2021-12-31,5,58
+kar2021gac,Karger,DE,"German Academic Consortium, 20 participants, administered by Bayerische Staatsbibliothek",2021-01-01,2023-12-31,35,59
+kar2021ic,Karger,IS,Iceland Consortium,2021-01-01,2023-12-31,11,102
+kar2021jisc,Karger,GB,Jisc,2021-01-01,2023-12-31,10,100
+kar2022ukb,Karger,NL,UKB/SURF,2022-01-01,2024-12-31,18,90
+kar2023csal,Karger,CH,Consortium of Swiss Academic Libraries,2023-01-01,2025-12-31,17,93
+kar2023czelib,Karger,CZ,CzechELib,2023-01-01,2027-12-31,8,101
+kar2023kesli,Karger,KR,KESLI,2023-01-01,2025-12-31,17,92
+kar2023mahe,Karger,IN,Manipal Academy of Higher Education,2023-04-01,2028-03-31,1,65
+kar2023shedl,Karger,GB,Jisc,2023-01-01,2025-12-31,19,92
+kar2024gac,Karger,DE,"German Academic Consortium, 19 participants, administered by Bayerische Staatsbibliothek",2024-01-01,2026-12-31,36,59
+kar2024jisc,Karger,GB,Jisc,2024-01-01,2026-12-31,10,93
+kar2024unipd,Karger,IT,University of Padua,2024-01-01,2025-12-31,1,57
+kar2025bibsam,Karger,SE,Bibsam Consortium,2025-01-01,2029-12-31,15,99
+kar2025caul,Karger,AU,CAUL,2025-01-01,2025-12-31,10,99
+kar2025malmad,Karger,IL,MALMAD,2025-01-01,2027-12-31,7,96
+kar2025surf,Karger,NL,UKB/SURF,2025-01-01,2027-12-31,16,94
+kar2025uef,Karger,FI,University of Eastern Finland,2025-01-01,2027-12-31,1,78
+kar2026caul,Karger,,CAUL,2026-01-01,2026-12-31,9,100
+kar2026csal,Karger,CH,Consortium of Swiss Academic Libraries,2026-01-01,2028-12-31,7,94
+kar2026kesli,Karger,KR,KESLI,2026-01-01,2028-12-31,12,57
+kar2026shedl,Karger,GB,Jisc,2026-01-01,2028-12-31,16,93
+karger2022bibsam,Karger,SE,Bibsam Consortium,2022-01-01,2024-12-31,15,95
+kia2021eisz,Akadémiai Kiadó,HU,Electronic Information Service National Programme,2021-01-01,2023-12-31,64,46
+kia2024eisz,Akadémiai Kiadó,HU,Electronic Information Service National Programme,2024-01-01,2026-12-31,74,48
+lww2021crui,Wolters Kluwer Health,IT,CRUI-CARE,2021-01-01,2024-12-31,26,66
+lww2021vsnu,Wolters Kluwer Health,NL,UKB/SURF,2021-01-01,2023-12-31,17,263
+lww2022csal,Wolters Kluwer Health,CH,Consortium of Swiss Academic Libraries,2022-01-01,2024-12-31,18,250
+lww2022jisc,Wolters Kluwer Health,GB,Jisc,2022-01-01,2025-12-31,15,256
+lww2023eisz,Wolters Kluwer Health,HU,Electronic Information Service National Programme,2023-01-01,2023-12-31,4,195
+lww2023finelib,Wolters Kluwer Health,FI,FinELib consortium,2022-12-31,2024-12-31,11,287
+lww2023pl,Wolters Kluwer Health,PL,Consortium of 26 Polish academic institutions,2023-01-01,2023-12-31,25,252
+lww2024eisz,Wolters Kluwer Health,HU,Electronic Information Service National Programme,2024-01-01,2024-12-31,4,189
+lww2024mahe,Wolters Kluwer Health,IN,Manipal Academy of Higher Education,2024-12-27,2029-12-31,1,246
+lww2024ukb,Wolters Kluwer Health,NL,UKB/SURF,2024-01-01,2026-12-31,16,252
+lww2025csal,Wolters Kluwer Health,CH,Consortium of Swiss Academic Libraries,2025-01-01,2027-12-31,17,341
+lww2025eisz,Wolters Kluwer Health,HU,Electronic Information Service National Programme,2025-01-01,2025-12-31,5,191
+lww2025finelib,Wolters Kluwer Health,FI,FinELib consortium,2024-12-31,2026-12-31,11,293
+lww2025vanderbilt,Wolters Kluwer Health,US,Vanderbilt University,2025-06-26,2028-12-31,1,294
+lww2025zbmed,Wolters Kluwer Health,DE,ZB MED,2025-01-01,2027-12-31,4,247
+lww2026eisz,Wolters Kluwer Health,HU,Electronic Information Service National Programme,2026-01-01,2026-12-31,5,173
+lww2026jisc,Wolters Kluwer Health,GB,Jisc,2026-01-01,2028-12-31,14,250
+mah2025caul,MA Healthcare,AU,CAUL,2025-01-01,2025-12-31,11,25
+mah2026caul,MA Healthcare,,CAUL,2026-01-01,2026-12-31,12,38
+mal2021mpdl,"Mary Ann Liebert, Inc.",DE,Max Planck Digital Library,2021-01-01,2024-12-31,1,67
+mal2025mpdl,"Mary Ann Liebert, Inc.",DE,Max Planck Digital Library,2025-01-01,2025-12-31,1,68
+mal2025vanderbilt,"Mary Ann Liebert, Inc.",US,Vanderbilt University,2025-01-01,2027-12-31,1,108
+microbio2020caul,Microbiology Society,AU,CAUL,2020-01-01,2021-12-31,14,3
+microbio2020jisc,Microbiology Society,GB,Jisc,2020-01-01,2021-12-31,45,3
+microbio2021csic,Microbiology Society,ES,CSIC Spanish National Research Council,2021-01-01,2023-12-31,26,6
+microbio2021delft,Microbiology Society,NL,TU Delft,2021-01-01,2025-12-31,1,6
+microbio2021ie,Microbiology Society,IE,IReL,2021-01-01,2023-12-31,10,6
+microbio2021ntnu,Microbiology Society,NO,Norwegian University of Science and Technology (NTNU),2021-01-01,2022-12-31,7,6
+microbio2021uio,Microbiology Society,NO,University of Oslo (UiO) incl. Oslo University Hospital,2021-01-01,2022-12-31,2,7
+microbio2021uit,Microbiology Society,NO,UiT The Arctic University of Norway,2021-01-01,2022-12-31,2,6
+microbio2022bibsam,Microbiology Society,SE,Bibsam Consortium,2022-01-01,2024-12-31,7,6
+microbio2022ca,Microbiology Society,CA,Council of Prairie and Pacific University Libraries / Ontario Council of University Libraries / Bureau de coopération interuniversitaire / Council of Atlantic Academic Libraries / Federal Science Libraries Network,2022-01-01,2024-12-31,4,6
+microbio2022jisc,Microbiology Society,GB,Jisc,2022-01-01,2022-12-31,48,6
+microbio2022mpdl,Microbiology Society,DE,Max Planck Digital Library,2022-01-01,2024-12-31,1,6
+microbio2022pdx,Microbiology Society,US,Portland State University Library,2022-01-01,2023-12-31,1,6
+microbio2022tum,Microbiology Society,DE,Technical University of Munich (TUM),2022-01-01,2024-12-31,1,6
+microbio2022uaz,Microbiology Society,US,University of Arizona,2022-04-12,2022-12-31,1,6
+microbio2023btaa,Microbiology Society,US,Big Ten Academic Alliance,2023-01-01,2025-12-31,15,6
+microbio2023caul,Microbiology Society,AU,CAUL,2023-01-01,2023-12-31,20,6
+microbio2023jisc,Microbiology Society,GB,Jisc,2023-01-01,2024-12-31,52,6
+microbio2023julac,Microbiology Society,HK,JULAC,2023-01-01,2025-12-31,5,6
+microbio2023leipzig,Microbiology Society,DE,Leipzig University,2023-01-01,2023-12-31,1,6
+microbio2023uit,Microbiology Society,NO,UiT The Arctic University of Norway,2023-01-01,2024-12-31,1,6
+microbio2023ukhsa,Microbiology Society,GB,UK Health Security Agency (UKHSA),2023-01-01,2026-12-31,1,6
+microbio2023uva,Microbiology Society,NL,University of Amsterdam,2023-01-01,2023-12-31,1,6
+microbio2024csic,Microbiology Society,ES,CSIC Spanish National Research Council,2024-01-01,2024-12-31,26,6
+microbio2024ie,Microbiology Society,IE,IReL,2024-01-01,2026-12-31,10,6
+microbio2024leipzig,Microbiology Society,DE,Leipzig University,2024-01-01,2024-12-31,1,6
+microbio2024unige,Microbiology Society,CH,Université de Genève,2024-01-01,2024-12-31,1,6
+microbio2024uva,Microbiology Society,NL,University of Amsterdam,2024-01-01,2025-12-31,1,6
+microbio2024vanderbilt,Microbiology Society,US,Vanderbilt University,2024-01-01,2025-12-31,1,6
+microbio2025bibsam,Microbiology Society,SE,Bibsam Consortium,2025-01-01,2027-12-31,7,6
+microbio2025caul,Microbiology Society,AU,CAUL,2025-01-01,2025-12-31,21,6
+microbio2025jisc,Microbiology Society,GB,Jisc,2025-01-01,2026-12-31,50,6
+microbio2025unige,Microbiology Society,CH,Université de Genève,2025-01-01,2025-12-31,1,6
+microbio2025zbmed,Microbiology Society,DE,ZB MED,2025-01-01,2027-12-31,42,6
+microbio2026caul,Microbiology Society,,CAUL,2026-01-01,2026-12-31,21,6
+microbio2026delft,Microbiology Society,NL,TU Delft,2026-01-01,2028-12-31,1,6
+microbio2026uva,Microbiology Society,NL,University of Amsterdam,2026-01-01,2026-12-31,1,6
+nas2021cdl,National Academy of Sciences,US,California Digital Library (University of California),2021-08-01,2023-07-31,12,1
+nas2021jisc,National Academy of Sciences,GB,Jisc,2021-07-01,2023-06-30,33,1
+nas2023mpdl,National Academy of Sciences,DE,Max Planck Digital Library,2023-05-01,2026-04-30,1,1
+nas2026jisc,National Academy of Sciences,GB,Jisc,2026-01-01,2027-12-31,15,1
+opg2022ie,Optica Publishing Group,IE,IReL,2022-01-01,2024-12-31,9,9
+opg2022jisc,Optica Publishing Group,GB,Jisc,2022-01-01,2024-12-31,26,10
+opg2023tib,Optica Publishing Group,DE,TIB Consortium,2023-01-01,2026-12-31,15,11
+opg2024delft,Optica Publishing Group,NL,TU Delft,2024-09-01,2027-08-31,1,6
+opg2025ie,Optica Publishing Group,IE,IReL,2025-01-01,2027-12-31,9,10
+opg2025jisc,Optica Publishing Group,GB,Jisc,2025-01-01,2026-12-31,22,11
+opg2025vanderbilt,Optica Publishing Group,US,Vanderbilt University,2025-01-01,2026-12-31,1,11
+oxf2019bibsam,Oxford University Press,SE,Bibsam Consortium,2019-01-01,2021-12-31,30,323
+oxf2020cas,Oxford University Press,CN,Consortia of Chinese Academy of Sciences,2020-01-01,2022-12-31,28,366
+oxf2020csic,Oxford University Press,ES,CSIC Spanish National Research Council,2020-01-01,2024-12-31,100,512
+oxf2020iowa,Oxford University Press,US,Iowa State University,2020-01-01,2022-12-31,1,479
+oxf2020unit,Oxford University Press,NO,Unit,2020-01-01,2022-12-31,16,367
+oxf2021cisug,Oxford University Press,ES,CISUG (Interuniversitary Consortium of the Galician University System),2021-01-01,2021-12-31,3,333
+oxf2021cosec,Oxford University Press,SI,COSEC consortium / University of Ljubljana,2021-01-01,2023-12-31,1,511
+oxf2021finelib,Oxford University Press,FI,FinELib consortium,2021-01-01,2023-12-31,16,374
+oxf2021hub,Oxford University Press,DE,Humboldt-Universität zu Berlin,2021-01-01,2023-12-31,1,480
+oxf2021ie,Oxford University Press,IE,IReL,2021-01-01,2023-12-31,17,378
+oxf2021jisc,Oxford University Press,GB,Jisc,2021-01-01,2023-12-31,71,454
+oxf2021kaust,Oxford University Press,SA,KAUST,2021-01-01,2023-12-31,1,378
+oxf2021mpdl,Oxford University Press,DE,Max Planck Digital Library,2021-01-01,2021-12-31,1,322
+oxf2021shedl,Oxford University Press,GB,Jisc,2021-01-01,2023-12-31,20,481
+oxf2021univie,Oxford University Press,AT,University of Vienna,2021-01-01,2023-12-31,1,478
+oxf2021vsnu,Oxford University Press,NL,UKB/SURF,2021-01-01,2023-12-31,21,379
+oxf2022bibsam,Oxford University Press,SE,Bibsam Consortium,2022-01-01,2025-12-31,30,513
+oxf2022caul,Oxford University Press,AU,CAUL,2022-01-01,2024-12-31,47,368
+oxf2022heal,Oxford University Press,GR,HEAL-Link (Hellenic Academic Libraries Link),2022-01-01,2024-12-31,41,375
+oxf2022mpdl,Oxford University Press,DE,Max Planck Digital Library,2022-01-01,2022-12-31,1,335
+oxf2022ukhsa,Oxford University Press,GB,UK Health Security Agency (UKHSA),2022-01-01,2024-12-31,1,522
+oxf2023csal,Oxford University Press,CH,Consortium of Swiss Academic Libraries,2023-01-01,2024-12-31,35,368
+oxf2023czelib,Oxford University Press,CZ,CzechELib,2023-01-01,2025-12-31,10,534
+oxf2023eisz,Oxford University Press,HU,Electronic Information Service National Programme,2023-01-01,2023-12-31,13,360
+oxf2023justice,Oxford University Press,JP,Japan Alliance of University Library Consortia for E-Resources (JUSTICE),2023-01-01,2025-12-31,32,374
+oxf2023kemoe,Oxford University Press,AT,KEMOE,2023-01-01,2027-12-31,19,532
+oxf2023lmba,Oxford University Press,LT,Lithuanian Research Library Consortium,2023-01-01,2023-12-31,5,494
+oxf2023mpdl,Oxford University Press,DE,Max Planck Digital Library,2023-01-01,2025-12-31,1,387
+oxf2023pl,Oxford University Press,PL,Consortium of 30 Polish academic institutions,2023-01-01,2023-12-31,30,367
+oxf2023sanlic,Oxford University Press,ZA,SANLiC,2023-01-01,2025-12-31,20,376
+oxf2023sikt,Oxford University Press,NO,Sikt (previously Unit),2023-01-01,2024-12-31,20,365
+oxf2024ankos,Oxford University Press,TR,ANKOS (Anatolian University Libraries Consortium),2024-01-01,2025-12-31,40,387
+oxf2024bayreuth,Oxford University Press,DE,Universitätsbibliothek Bayreuth,2024-01-01,2026-12-31,1,528
+oxf2024crkn,Oxford University Press,CA,Canadian Research Knowledge Network,2024-01-01,2026-12-31,77,377
+oxf2024eisz,Oxford University Press,HU,Electronic Information Service National Programme,2024-01-01,2024-12-31,14,365
+oxf2024finelib,Oxford University Press,FI,FinELib consortium,2024-01-01,2026-12-31,20,397
+oxf2024hhu,Oxford University Press,DE,Heinrich-Heine-University Duesseldorf,2024-01-01,2026-12-31,1,377
+oxf2024hub,Oxford University Press,DE,Humboldt-Universität zu Berlin,2024-01-01,2026-12-31,1,528
+oxf2024ie,Oxford University Press,IE,IReL,2024-01-01,2026-12-31,19,377
+oxf2024jisc,Oxford University Press,GB,Jisc,2024-01-01,2025-12-31,109,521
+oxf2024kaust,Oxford University Press,SA,KAUST,2024-01-01,2024-12-31,1,509
+oxf2024lmba,Oxford University Press,LT,Lithuanian Research Library Consortium,2024-01-01,2026-12-31,5,542
+oxf2024mahe,Oxford University Press,IN,Manipal Academy of Higher Education,2024-01-01,2026-12-31,1,531
+oxf2024potsdam,Oxford University Press,DE,University of Potsdam,2024-01-01,2026-12-31,1,533
+oxf2024tum,Oxford University Press,DE,Technical University of Munich (TUM),2024-01-01,2026-12-31,1,377
+oxf2024ukb,Oxford University Press,NL,UKB/SURF,2024-01-01,2026-12-31,21,382
+oxf2024vanderbilt,Oxford University Press,US,Vanderbilt University,2024-01-01,2026-12-31,1,374
+oxf2025andalucia,Oxford University Press,ES,Biblioteca Virtual del Sistema Sanitario Público de Andalucía,2025-01-01,2027-12-31,26,376
+oxf2025braunschweig,Oxford University Press,DE,Technische Universität Braunschweig,2025-01-01,2027-12-31,1,374
+oxf2025cas,Oxford University Press,CN,National Science Library of Chinese Academy of Sciences,2025-01-01,2025-12-31,26,312
+oxf2025caul,Oxford University Press,AU,CAUL,2025-01-01,2027-12-31,49,378
+oxf2025csal,Oxford University Press,CH,Consortium of Swiss Academic Libraries,2025-01-01,2027-12-31,32,374
+oxf2025eisz,Oxford University Press,HU,Electronic Information Service National Programme,2025-01-01,2025-12-31,14,360
+oxf2025greifswald,Oxford University Press,DE,Universität Greifswald,2025-01-01,2027-12-31,1,376
+oxf2025kaust,Oxford University Press,SA,KAUST,2025-01-01,2027-12-31,1,533
+oxf2025lyrasis,Oxford University Press,US,Lyrasis,2025-01-01,2027-12-31,69,528
+oxf2025malmad,Oxford University Press,IL,MALMAD,2025-01-01,2027-12-31,14,376
+oxf2025sikt,Oxford University Press,NO,Sikt (previously Unit),2025-01-01,2027-12-31,23,376
+oxf2025ukhsa,Oxford University Press,GB,UK Health Security Agency (UKHSA),2025-01-01,2026-12-31,1,279
+oxf2026cisug,Oxford University Press,ES,CISUG (Interuniversitary Consortium of the Galician University System),2026-01-01,2026-12-31,3,527
+oxf2026czelib,Oxford University Press,CZ,CzechELib,2026-01-01,2028-12-31,12,527
+oxf2026eisz,Oxford University Press,HU,Electronic Information Service National Programme,2026-01-01,2026-12-31,15,374
+oxf2026jisc,Oxford University Press,GB,Jisc,2026-01-01,2028-12-31,105,523
+oxf2026mpdl,Oxford University Press,DE,Max Planck Digital Library,2026-01-01,2030-12-31,1,374
+oxf2026tubitak,Oxford University Press,TR,EKUAL/TÜBITAK,2026-01-01,2028-12-31,225,397
+portpress2020caul,Portland Press,AU,CAUL,2020-01-01,2021-12-31,12,5
+portpress2020jisc,Portland Press,GB,Jisc,2020-01-01,2021-12-31,30,5
+portpress2020uaz,Portland Press,US,University of Arizona,2020-01-01,2022-12-31,1,7
+portpress2021csic,Portland Press,ES,CSIC Spanish National Research Council,2021-01-01,2022-12-31,1,7
+portpress2021malmad,Portland Press,IL,MALMAD,2021-01-01,2022-12-31,4,7
+portpress2021mpdl,Portland Press,DE,Max Planck Digital Library,2021-01-01,2023-12-31,1,7
+portpress2022cdl,Portland Press,US,California Digital Library (University of California),2022-01-01,2024-12-31,11,7
+portpress2022delft,Portland Press,NL,TU Delft,2022-01-01,2024-12-31,1,7
+portpress2022jisc,Portland Press,GB,Jisc,2022-01-01,2022-12-31,38,7
+portpress2022julac,Portland Press,HK,JULAC,2022-01-01,2022-12-31,1,7
+portpress2022tib,Portland Press,DE,TIB Consortium,2022-01-01,2024-12-31,10,7
+portpress2022uva,Portland Press,NL,University of Amsterdam,2022-01-01,2022-12-31,1,7
+portpress2023bibsam,Portland Press,SE,Bibsam Consortium,2023-01-01,2023-12-31,7,7
+portpress2023caul,Portland Press,AU,CAUL,2023-01-01,2023-12-31,19,7
+portpress2023csic,Portland Press,ES,CSIC Spanish National Research Council,2023-01-01,2024-12-31,132,7
+portpress2023jisc,Portland Press,GB,Jisc,2023-01-01,2023-12-31,42,7
+portpress2023julac,Portland Press,HK,JULAC,2023-01-01,2023-12-31,1,7
+portpress2023malmad,Portland Press,IL,MALMAD,2023-01-01,2025-12-31,5,7
+portpress2023uva,Portland Press,NL,University of Amsterdam,2023-01-01,2025-12-31,1,7
+portpress2024adelphi,Portland Press,US,Adelphi University,2024-01-01,2024-12-31,1,7
+portpress2024bibsam,Portland Press,SE,Bibsam Consortium,2024-01-01,2027-12-31,6,7
+portpress2024jisc,Portland Press,GB,Jisc,2024-01-01,2025-12-31,44,7
+portpress2024julac,Portland Press,HK,JULAC,2024-01-01,2024-12-31,3,7
+portpress2024kb,Portland Press,DK,Royal Danish Library,2024-01-01,2025-12-31,4,7
+portpress2024mpdl,Portland Press,DE,Max Planck Digital Library,2024-01-01,2025-12-31,1,7
+portpress2024unige,Portland Press,CH,Université de Genève,2024-01-01,2024-12-31,1,7
+portpress2025caul,Portland Press,AU,CAUL,2025-01-01,2025-12-31,19,7
+portpress2025cdl,Portland Press,US,California Digital Library (University of California),2025-01-01,2025-12-31,10,7
+portpress2025delft,Portland Press,NL,TU Delft,2025-01-01,2027-12-31,1,7
+portpress2025rug,Portland Press,NL,University of Groningen,2025-01-01,2025-12-31,1,6
+portpress2025tib,Portland Press,DE,TIB Consortium,2025-01-01,2027-12-31,27,7
+portpress2025unige,Portland Press,CH,Université de Genève,2025-01-01,2025-12-31,1,7
+portpress2025vanderbilt,Portland Press,US,Vanderbilt University,2025-01-01,2025-12-31,1,7
+portpress2026caul,Portland Press,,CAUL,2026-01-01,2026-12-31,27,7
+portpress2026jisc,Portland Press,GB,Jisc,2026-01-01,2026-12-31,41,5
+portpress2026malmad,Portland Press,IL,MALMAD,2026-01-01,2028-01-01,4,7
+portpress2026mpdl,Portland Press,DE,Max Planck Digital Library,2026-01-01,2030-12-31,1,5
+portpress2026uva,Portland Press,NL,University of Amsterdam,2026-01-01,2026-12-31,1,7
+rcgp2021jisc,Royal College of General Practitioners,GB,Jisc,2021-01-01,2022-12-31,13,4
+rcgp2023jisc,Royal College of General Practitioners,GB,Jisc,2023-01-01,2024-12-31,16,2
+rcgp2025jisc,Royal College of General Practitioners,GB,Jisc,2025-01-01,2025-12-31,11,2
+ria2021ie,Royal Irish Academy,IE,IReL,2021-01-01,2023-12-31,8,6
+ria2021jisc,Royal Irish Academy,GB,Jisc,2021-01-01,2022-12-31,2,6
+ria2023jisc,Royal Irish Academy,GB,Jisc,2023-01-01,2024-12-31,4,6
+ria2024ie,Royal Irish Academy,IE,IReL,2024-01-01,2026-12-31,10,6
+ria2025jisc,Royal Irish Academy,GB,Jisc,2025-01-01,2026-12-31,3,6
+rsc2018bibsam,Royal Society of Chemistry,SE,Bibsam Consortium,2018-01-01,2021-12-31,15,37
+rsc2019heal,Royal Society of Chemistry,GR,HEAL-Link (Hellenic Academic Libraries Link),2019-01-01,2021-12-31,50,29
+rsc2019iow,Royal Society of Chemistry,US,Iowa State University,2019-01-01,2019-12-31,1,38
+rsc2019kaust,Royal Society of Chemistry,SA,KAUST,2019-01-01,2021-12-31,1,42
+rsc2019ukb,Royal Society of Chemistry,NL,UKB/SURF,2019-01-01,2021-12-31,9,37
+rsc2020finelib,Royal Society of Chemistry,FI,FinELib consortium,2020-01-01,2021-12-31,14,37
+rsc2021csal,Royal Society of Chemistry,CH,Consortium of Swiss Academic Libraries,2021-01-01,2023-12-31,6,37
+rsc2021csic,Royal Society of Chemistry,ES,CSIC Spanish National Research Council,2021-01-01,2022-12-31,1,45
+rsc2021kemoe,Royal Society of Chemistry,AT,KEMOE(KEMOE/FWF for 2021-2023 period),2021-01-01,2024-12-31,8,37
+rsc2021mpdl,Royal Society of Chemistry,DE,Max Planck Digital Library,2021-01-01,2022-12-31,1,40
+rsc2021slov,Royal Society of Chemistry,SI,University of Ljubljana (Slovenian Consortium CTK),2021-01-01,2021-12-31,1,36
+rsc2021tib,Royal Society of Chemistry,DE,TIB Consortium,2021-01-01,2023-12-31,32,49
+rsc2021unit,Royal Society of Chemistry,NO,Unit,2021-01-01,2022-12-31,3,46
+rsc2022bibsam,Royal Society of Chemistry,SE,Bibsam Consortium,2022-01-01,2027-12-31,15,56
+rsc2022crui,Royal Society of Chemistry,IT,CRUI-CARE,2022-01-01,2024-12-31,28,36
+rsc2022finelib,Royal Society of Chemistry,FI,FinELib consortium,2022-01-01,2023-12-31,16,37
+rsc2022heal,Royal Society of Chemistry,GR,HEAL-Link (Hellenic Academic Libraries Link),2022-01-01,2024-12-31,50,52
+rsc2022ie,Royal Society of Chemistry,IE,IReL,2022-01-01,2024-12-31,9,37
+rsc2022jisc,Royal Society of Chemistry,GB,Jisc,2022-01-01,2025-12-31,73,37
+rsc2022kaust,Royal Society of Chemistry,SA,KAUST,2022-01-01,2024-12-31,1,40
+rsc2022slov,Royal Society of Chemistry,SI,Slovenian Consortium CTK,2022-01-01,2022-12-31,4,37
+rsc2022ukb,Royal Society of Chemistry,NL,UKB/SURF,2022-01-01,2024-12-31,9,37
+rsc2023csic,Royal Society of Chemistry,ES,CSIC Spanish National Research Council,2023-01-01,2025-08-31,132,43
+rsc2023czelib,Royal Society of Chemistry,CZ,CzechELib,2023-01-01,2025-12-31,13,52
+rsc2023eisz,Royal Society of Chemistry,HU,Electronic Information Service National Programme,2023-01-01,2023-12-31,4,12
+rsc2023fct,Royal Society of Chemistry,PT,b-on / FCT,2023-01-01,2024-12-31,54,37
+rsc2023hkbu,Royal Society of Chemistry,HK,Hong Kong Baptist University,2023-01-01,2025-12-31,1,37
+rsc2023leuven,Royal Society of Chemistry,BE,KU Leuven,2023-01-01,2025-12-31,1,38
+rsc2023mahe,Royal Society of Chemistry,IN,Manipal Academy of Higher Education,2023-01-01,2027-12-31,7,55
+rsc2023mpdl,Royal Society of Chemistry,DE,Max Planck Digital Library,2023-01-01,2024-12-31,1,49
+rsc2023slov,Royal Society of Chemistry,SI,Slovenian Consortium CTK,2023-01-01,2023-12-31,4,37
+rsc2023uit,Royal Society of Chemistry,NO,UiT the Arctic University of Norway,2023-01-01,2025-12-31,1,51
+rsc2024csal,Royal Society of Chemistry,CH,Consortium of Swiss Academic Libraries,2024-01-01,2026-12-31,27,54
+rsc2024eisz,Royal Society of Chemistry,HU,Electronic Information Service National Programme,2024-01-01,2024-12-31,4,37
+rsc2024finelib,Royal Society of Chemistry,FI,FinELib consortium,2024-01-01,2025-12-31,16,52
+rsc2024ilstu,Royal Society of Chemistry,US,Illinois State University,2024-01-01,2026-12-31,1,37
+rsc2024lmba,Royal Society of Chemistry,LT,Lithuanian Research Library Consortium,2024-01-01,2026-12-31,2,37
+rsc2024lyrasis,Royal Society of Chemistry,US,Lyrasis,2024-01-01,2026-12-31,35,57
+rsc2024malmad,Royal Society of Chemistry,IL,MALMAD,2024-01-01,2024-12-31,4,45
+rsc2024sanlic,Royal Society of Chemistry,ZA,SANLiC,2024-01-01,2027-12-31,9,55
+rsc2024slov,Royal Society of Chemistry,SI,Slovenian Consortium CTK,2024-01-01,2024-12-31,4,61
+rsc2024tib,Royal Society of Chemistry,DE,TIB Consortium,2024-01-01,2027-12-31,123,56
+rsc2024vanderbilt,Royal Society of Chemistry,US,Vanderbilt University,2024-01-01,2026-12-31,1,56
+rsc2025cas,Royal Society of Chemistry,CN,National Science Library of Chinese Academy of Sciences,2025-01-01,2025-12-31,27,37
+rsc2025coup,Royal Society of Chemistry,FR,Couperin,2025-01-01,2027-12-31,19,57
+rsc2025crkn,Royal Society of Chemistry,CA,Canadian Research Knowledge Network,2025-01-01,2027-12-31,54,56
+rsc2025eisz,Royal Society of Chemistry,HU,Electronic Information Service National Programme,2025-01-01,2025-12-31,3,41
+rsc2025ie,Royal Society of Chemistry,IE,IReL,2025-01-01,2028-12-31,9,59
+rsc2025kaust,Royal Society of Chemistry,SA,KAUST,2025-01-01,2027-12-31,1,40
+rsc2025kemoe,Royal Society of Chemistry,AT,KEMOE,2025-01-01,2027-12-31,9,56
+rsc2025malmad,Royal Society of Chemistry,IL,MALMAD,2025-01-01,2025-12-31,5,41
+rsc2025slov,Royal Society of Chemistry,SI,Slovenian Consortium CTK,2025-01-01,2025-12-31,4,37
+rsc2025ukb,Royal Society of Chemistry,NL,UKB/SURF,2025-01-01,2027-12-31,13,58
+rsc2025xmu,Royal Society of Chemistry,CN,Xiamen University Libraries,2025-01-01,2025-12-31,1,58
+rsc2026czelib,Royal Society of Chemistry,CZ,CzechELib,2026-01-01,2028-12-31,13,52
+rsc2026eisz,Royal Society of Chemistry,HU,Electronic Information Service National Programme,2026-01-01,2026-12-31,4,55
+rsc2026jisc,Royal Society of Chemistry,GB,Jisc,2026-01-01,2029-12-31,72,37
+rsc2026malmad,Royal Society of Chemistry,IL,MALMAD,2026-01-01,2026-12-31,5,35
+rsc2026slov,Royal Society of Chemistry,SI,CONNECTK (Slovenian Consortium CTK),2026-01-01,2026-12-31,4,59
+rsc2026tubitak,Royal Society of Chemistry,TR,EKUAL/TÜBITAK,2026-01-01,2028-12-31,227,57
+rsna2021jisc,Radiological Society of North America,GB,Jisc,2021-01-01,2022-12-31,4,1
+rsna2023jisc,Radiological Society of North America,GB,Jisc,2023-01-01,2024-12-31,8,4
+rsna2023utu,Radiological Society of North America,FI,University of Turku,2023-01-01,2023-12-31,1,4
+rsna2024utu,Radiological Society of North America,FI,University of Turku,2024-01-01,2024-12-31,2,4
+rsna2025utu,Radiological Society of North America,FI,University of Turku,2025-01-01,2025-12-31,1,4
+rsna2026utu,Radiological Society of North America,FI,University of Turku,2026-01-01,2026-12-31,1,4
+rup2020jisc,Rockefeller University Press,GB,Jisc,2020-03-01,2021-12-31,24,2
+rup2021mpdl,Rockefeller University Press,DE,Max Planck Digital Library,2021-01-01,2022-12-31,2,3
+rup2022ie,Rockefeller University Press,IE,IReL,2022-01-01,2024-12-31,9,3
+rup2022jisc,Rockefeller University Press,GB,Jisc,2022-01-01,2023-12-31,30,3
+rup2022leuven,Rockefeller University Press,BE,KU Leuven,2022-01-01,2023-12-31,1,3
+rup2022msu,Rockefeller University Press,US,Montana State University,2022-01-01,2024-12-31,1,3
+rup2022rug,Rockefeller University Press,NL,University of Groningen,2022-01-01,2022-12-31,1,3
+rup2022univie,Rockefeller University Press,AT,University of Vienna,2022-01-01,2023-12-31,1,3
+rup2023csic,Rockefeller University Press,ES,CSIC Spanish National Research Council,2023-01-01,2024-12-31,132,3
+rup2023helsinki,Rockefeller University Press,FI,University of Helsinki,2023-01-01,2024-12-31,1,3
+rup2023mpdl,Rockefeller University Press,DE,Max Planck Digital Library,2023-01-01,2025-12-31,1,3
+rup2023uit,Rockefeller University Press,NO,UiT the Arctic University of Norway,2023-01-01,2024-12-31,2,3
+rup2023uva,Rockefeller University Press,NL,University of Amsterdam,2023-01-01,2023-12-31,1,3
+rup2024jisc,Rockefeller University Press,GB,Jisc,2024-01-01,2025-12-31,25,3
+rup2024julac,Rockefeller University Press,HK,JULAC,2024-01-01,2026-12-31,4,3
+rup2024rug,Rockefeller University Press,NL,University of Groningen,2024-01-01,2024-12-31,1,3
+rup2024unige,Rockefeller University Press,CH,Université de Genève,2024-01-01,2024-12-31,1,3
+rup2024univie,Rockefeller University Press,AT,University of Vienna,2024-01-01,2024-12-31,1,3
+rup2024utsw,Rockefeller University Press,US,University of Texas Southwestern Medical Center,2024-01-01,2026-12-31,1,3
+rup2024vanderbilt,Rockefeller University Press,US,Vanderbilt University,2024-01-01,2026-12-31,1,3
+rup2024zbmed,Rockefeller University Press,DE,ZB MED,2024-01-01,2026-12-31,58,3
+rup2025ie,Rockefeller University Press,IE,IReL,2025-01-01,2027-12-31,9,3
+rup2025rug,Rockefeller University Press,NL,University of Groningen,2025-01-01,2025-12-31,1,3
+rup2025unige,Rockefeller University Press,CH,Université de Genève,2025-01-01,2025-12-31,1,3
+rup2025univie,Rockefeller University Press,AT,University of Vienna,2025-01-01,2025-12-31,1,3
+rup2025uva,Rockefeller University Press,NL,University of Amsterdam,2025-01-01,2025-12-31,1,3
+rup2026jisc,Rockefeller University Press,GB,Jisc,2026-01-01,2027-12-31,22,3
+rup2026mpdl,Rockefeller University Press,DE,Max Planck Digital Library,2026-01-01,2028-12-31,1,5
+rup2026uva,Rockefeller University Press,NL,University of Amsterdam,2026-01-01,2026-12-31,1,3
+sage2019kemoe,Sage,AT,KEMOE,2019-01-01,2022-12-31,18,958
+sage2020bibsam,Sage,SE,Bibsam Consortium,2020-01-01,2023-12-31,44,1159
+sage2020finelib,Sage,FI,FinELib consortium,2020-01-01,2022-12-31,36,1062
+sage2020jisc,Sage,GB,Jisc,2020-01-01,2022-12-31,97,938
+sage2020shedl,Sage,GB,Jisc,2020-01-01,2022-12-31,18,938
+sage2020unit,Sage,NO,Unit,2020-01-01,2022-12-31,40,1099
+sage2020vsnu,Sage,NL,UKB/SURF,2020-01-01,2021-12-31,14,862
+sage2021cosec,Sage,SI,COSEC consortium,2021-01-01,2021-12-31,8,890
+sage2021crkn,Sage,CA,Canadian Research Knowledge Network,2021-01-01,2023-12-31,62,1188
+sage2021csal,Sage,CH,Consortium of Swiss Academic Libraries,2021-01-01,2022-12-31,13,1121
+sage2021gac,Sage,DE,"German Academic Consortium, 133 participants, administered by Bayerische Staatsbibliothek",2021-01-01,2023-12-31,140,995
+sage2021ie,Sage,IE,IReL,2021-01-01,2023-12-31,15,1104
+sage2022cdl,Sage,US,California Digital Library (University of California),2022-01-01,2024-12-31,11,1200
+sage2022cosec,Sage,SI,COSEC Consortium,2022-01-01,2022-12-31,9,1081
+sage2022fct,Sage,PT,b-on / FCT,2022-09-16,2024-12-31,56,1171
+sage2022kis,Sage,LV,Culture Information Systems Centre,2022-01-01,2022-12-31,3,909
+sage2022lmba,Sage,LT,Lithuanian Research Library Consortium,2022-01-01,2023-12-31,11,978
+sage2022psu,Sage,US,Pennsylvania State University,2022-01-01,2023-12-31,1,1158
+sage2022sanlic,Sage,ZA,SANLiC,2022-01-01,2024-12-31,19,1186
+sage2022ukb,Sage,NL,UKB/SURF,2022-01-01,2024-12-31,23,1096
+sage2023caul,Sage,AU,CAUL,2023-01-01,2025-12-31,47,1206
+sage2023cosec,Sage,SI,COSEC Consortium,2023-01-01,2023-12-31,9,1159
+sage2023csal,Sage,CH,Consortium of Swiss Academic Libraries,2023-01-01,2025-12-31,51,1271
+sage2023finelib,Sage,FI,FinELib consortium,2023-01-01,2024-12-31,43,1114
+sage2023jisc,Sage,GB,Jisc,2023-01-01,2025-12-31,105,1317
+sage2023kemoe,Sage,AT,KEMOE,2023-01-01,2026-12-31,22,1081
+sage2023kis,Sage,LV,Culture Information Systems Centre,2023-01-01,2023-12-31,2,1167
+sage2023shedl,Sage,GB,Jisc,2023-01-01,2025-12-31,21,1115
+sage2023sikt,Sage,NO,Sikt (previously Unit),2023-01-01,2024-12-31,37,1124
+sage2023vanderbilt,Sage,US,Vanderbilt University,2023-01-01,2027-12-31,1,1291
+sage2024crkn,Sage,CA,Canadian Research Knowledge Network,2024-01-01,2026-12-31,71,1332
+sage2024csic,Sage,ES,CSIC Spanish National Research Council,2024-01-01,2025-12-31,132,1270
+sage2024eisz,Sage,HU,Electronic Information Service National Programme,2024-01-01,2024-12-31,11,1018
+sage2024gac,Sage,DE,"German Academic Consortium, 154 participants, administered by Bayerische Staatsbibliothek",2024-01-01,2025-12-31,157,1307
+sage2024galileo,Sage,US,GALILEO,2024-01-01,2028-12-31,3,1164
+sage2024ie,Sage,IE,IReL,2024-01-01,2026-12-31,15,1163
+sage2024ilstu,Sage,US,Illinois State University,2024-01-01,2026-12-31,1,1056
+sage2024lmba,Sage,LT,Lithuanian Research Library Consortium,2024-01-01,2026-12-31,12,1028
+sage2025bibsam,Sage,SE,Bibsam Consortium,2025-01-01,2027-12-31,46,1310
+sage2025co,Sage,CO,Consorcio Colombia,2025-01-01,2027-12-31,59,1290
+sage2025eisz,Sage,HU,Electronic Information Service National Programme,2025-01-01,2025-12-31,10,1079
+sage2025fct,Sage,PT,b-on / FCT,2025-08-01,2027-12-31,56,1292
+sage2025finelib,Sage,FI,FinELib consortium,2025-01-01,2026-12-31,40,1233
+sage2025sikt,Sage,NO,Sikt,2025-01-01,2026-12-31,42,1227
+sage2025ukb,Sage,NL,UKB/SURF,2025-01-01,2026-12-31,14,1022
+sage2026caul,Sage,,CAUL,2026-01-01,2026-12-31,46,999
+sage2026czelib,Sage,CZ,CzechELib,2026-01-01,2028-12-31,12,1309
+sage2026eisz,Sage,HU,Electronic Information Service National Programme,2026-01-01,2026-12-31,12,1084
+sage2026gac,Sage,DE,"German Academic Consortium, 153 participants, administered by Bayerische Staatsbibliothek",2026-01-01,2028-12-31,148,1126
+sage2026jisc,Sage,GB,Jisc,2026-01-01,2028-12-31,126,1350
+sage2026ukb,Sage,NL,UKB/SURF,2026-01-01,2026-12-31,25,1166
+sc2018vsnu,Springer Nature,NL,UKB/SURF,2018-01-01,2023-12-31,21,2049
+sc2019bibsam,Springer Nature,SE,Bibsam Consortium,2019-01-01,2021-12-31,41,1792
+sc2019icm,Springer Nature,PL,National academic license coordinated by ICM University of Warsaw,2019-01-01,2021-12-31,396,2068
+sc2019jisc,Springer Nature,GB,Jisc,2019-01-01,2022-12-31,112,2073
+sc2019kemoe,Springer Nature,AT,KEMOE/FWF,2019-01-01,2021-12-31,38,1973
+sc2020crui,Springer Nature,IT,CRUI-CARE,2020-01-01,2024-12-31,68,2043
+sc2020csal,Springer Nature,CH,Consortium of Swiss Academic Libraries,2020-01-01,2022-12-31,54,2086
+sc2020unit,Springer Nature,NO,Unit,2020-01-01,2022-12-31,50,1995
+sfn2023jisc,Society for Neuroscience,GB,Jisc,2023-01-01,2023-12-31,15,1
+sfn2024jisc,Society for Neuroscience,GB,Jisc,2024-01-01,2024-12-31,20,1
+sfn2025jisc,Society for Neuroscience,GB,Jisc,2025-01-01,2025-12-31,20,1
+sfn2026jisc,Society for Neuroscience,GB,Jisc,2026-01-01,2026-12-31,19,1
+sn2020cdl,Springer Nature,US,California Digital Library (University of California),2020-09-30,2023-12-31,10,2186
+sn2020deal,Springer Nature,DE,Projekt DEAL Consortium,2020-01-01,2023-12-31,780,2923
+sn2020eisz,Springer Nature,HU,Electronic Information Service National Programme,2020-01-01,2022-12-31,46,2540
+sn2021crue,Springer Nature,ES,CRUE-CSIC Alliance,2021-07-01,2024-12-31,164,1998
+sn2021finelib,Springer Nature,FI,FinELib consortium,2021-01-01,2023-12-31,34,2146
+sn2021gac,Springer Nature,DE,"German academic consortium, administered by Max Planck Digital Library",2021-01-01,2024-12-31,285,51
+sn2021ie,Springer Nature,IE,IReL,2021-01-01,2024-12-31,18,2073
+sn2021mahe,Springer Nature,IN,Manipal Academy of Higher Education,2021-01-01,2027-12-31,1,2068
+sn2022bibsam,Springer Nature,SE,Bibsam Consortium,2022-01-01,2024-12-31,51,2601
+sn2022bibsam2,Springer Nature,SE,Bibsam Consortium,2022-01-01,2024-12-31,10,35
+sn2022caul,Springer Nature,AU,CAUL,2022-01-01,2024-12-31,55,2087
+sn2022co,Springer Nature,CO,Consorcio Colombia,2022-07-01,2024-12-31,61,2088
+sn2022fct,Springer Nature,PT,b-on / FCT,2022-12-07,2024-12-31,60,2026
+sn2022finelib,Springer Nature,FI,FinELib consortium,2022-06-01,2024-12-31,22,39
+sn2022fsln,Springer Nature,CA,Federal Science Libraries Network (FSLN),2022-01-01,2023-12-31,11,2090
+sn2022heal,Springer Nature,GR,HEAL-Link (Hellenic Academic Libraries Link),2022-01-01,2024-12-31,42,2027
+sn2022kemoe,Springer Nature,AT,KEMOE/FWF,2022-01-01,2023-12-31,49,2079
+sn2022pl,Springer Nature,PL,Consortium of all Polish academic institutions (“national license”),2022-01-01,2024-12-31,370,2000
+sn2023csal,Springer Nature,CH,Consortium of Swiss Academic Libraries,2023-01-01,2025-12-31,62,2088
+sn2023csal2,Springer Nature,CH,Consortium of Swiss Academic Libraries,2023-01-01,2025-12-31,28,37
+sn2023csiro,Springer Nature,AU,Commonwealth Scientific and Industrial Research Organisation (CSIRO),2023-01-01,2025-12-31,1,2112
+sn2023czelib,Springer Nature,CZ,CzechELib,2023-01-01,2025-12-31,62,2082
+sn2023eisz,Springer Nature,HU,Electronic Information Service National Programme,2023-01-01,2023-12-31,43,457
+sn2023jisc,Springer Nature,GB,Jisc,2023-01-01,2025-12-31,134,2128
+sn2023kb,Springer Nature,DK,Royal Danish Library,2023-01-01,2026-12-31,29,2088
+sn2023ruc,Springer Nature,JP,"Tohoku University, The University of Tokyo, Tokyo Institute of Technology, Yokohama National University, University of Fukui, Osaka University, Kobe University, Okayama University, Waseda University, Tokyo University of Science",2023-01-01,2025-12-31,10,2091
+sn2023sanlic,Springer Nature,ZA,SANLiC,2023-01-01,2025-12-31,29,2068
+sn2023sikt,Springer Nature,NO,Sikt (previously Unit),2023-01-01,2024-12-31,51,2001
+sn2023skelib,Springer Nature,SK,SKeLib (CVTI SR),2023-01-01,2026-12-31,21,2098
+sn2023slov,Springer Nature,SI,Slovenian Consortium CTK,2023-01-01,2025-12-31,22,2075
+sn2024dae,Springer Nature,IN,Department of Atomic Energy,2024-05-01,2024-12-31,26,1981
+sn2024deal,Springer Nature,DE,Projekt DEAL Consortium,2024-01-01,2028-12-31,492,2939
+sn2024eisz,Springer Nature,HU,Electronic Information Service National Programme,2024-01-01,2024-12-31,42,2042
+sn2024finelib,Springer Nature,FI,FinELib consortium,2024-01-01,2025-12-31,35,2085
+sn2024julac,Springer Nature,HK,JULAC,2024-01-01,2026-12-31,8,1951
+sn2024kemoe,Springer Nature,AT,KEMOE,2024-01-01,2026-12-31,51,2099
+sn2024malmad,Springer Nature,IL,MALMAD,2024-01-01,2026-12-31,25,2080
+sn2024nerl,Springer Nature,US,NorthEast Research Libraries,2024-01-01,2026-12-31,13,2042
+sn2024snu,Springer Nature,KR,Seoul National University,2024-01-01,2026-12-31,2,2036
+sn2024tubitak,Springer Nature,TR,EKUAL/TÜBITAK,2024-01-01,2026-12-31,229,2035
+sn2024ukb,Springer Nature,NL,UKB/SURF,2024-01-01,2026-12-31,23,2000
+sn2025bibsam,Springer Nature,SE,Bibsam Consortium,2025-01-01,2028-12-31,42,2691
+sn2025bibsam2,Springer Nature,SE,Bibsam Consortium,2025-01-01,2028-12-31,10,39
+sn2025caul,Springer Nature,AU,CAUL,2025-01-01,2025-12-31,54,2083
+sn2025cdl,Springer Nature,US,California Digital Library (University of California),2025-01-01,2027-12-31,11,2082
+sn2025co,Springer Nature,CO,Consorcio Colombia,2025-01-01,2027-12-31,57,2088
+sn2025fct,Springer Nature,PT,b-on / FCT,2025-08-13,2027-12-31,66,2044
+sn2025finelib,Springer Nature,FI,FinELib consortium,2025-01-01,2026-12-31,22,39
+sn2025ie,Springer Nature,IE,IReL,2025-01-01,2027-12-31,16,2067
+sn2025ilstu,Springer Nature,US,Illinois State University,2025-01-01,2027-12-31,1,2056
+sn2025kaust,Springer Nature,SA,KAUST,2025-01-01,2027-12-31,1,2112
+sn2025kemoe,Springer Nature,AT,KEMOE,2025-01-01,2027-12-31,24,41
+sn2025sikt,Springer Nature,NO,Sikt (previously Unit),2025-01-01,2027-12-31,62,2530
+sn2025vanderbilt,Springer Nature,US,Vanderbilt University,2025-01-01,2027-12-31,1,41
+sn2026caul,Springer Nature,,CAUL,2026-01-01,2028-12-31,51,2277
+sn2026czelib,Springer Nature,CZ,CzechELib,2026-01-01,2028-12-31,59,2065
+sn2026eisz,Springer Nature,HU,Electronic Information Service National Programme,2026-01-01,2026-12-31,42,2595
+sn2026finelib,Springer Nature,FI,FinELib consortium,2026-01-01,2027-12-31,36,2075
+sn2026jisc,Springer Nature,GB,Jisc,2026-01-01,2028-12-31,135,2169
+sn2026oase,Springer Nature,JP,OASE (Open Access for Scholarly Empowerment),2026-01-01,2028-12-31,81,2012
+sn2026slov,Springer Nature,SI,CONNECTK (Slovenian Consortium CTK),2026-01-01,2029-12-31,24,2012
+sn2026slov2,Springer Nature,SI,CONNECTK (Slovenian Consortium CTK),2026-01-01,2028-12-31,14,41
+spie2020tue,SPIE,NL,Eindhoven University of Technology,2020-09-01,2023-08-31,1,12
+spie2021delft,SPIE,NL,TU Delft,2021-06-30,2022-12-31,1,14
+spie2021fg,SPIE,DE,Fraunhofer-Gesellschaft e. V.,2021-01-01,2023-12-31,74,14
+spie2021kaust,SPIE,SA,KAUST,2021-01-01,2024-12-31,1,15
+spie2021mpdl,SPIE,DE,Max Planck Digital Library,2021-01-01,2023-12-31,1,12
+spie2021tib,SPIE,DE,TIB Consortium,2021-01-01,2023-12-31,26,13
+spie2022justice,SPIE,JP,Japan Alliance of University Library Consortia for E-Resources (JUSTICE),2022-01-01,2024-12-31,3,15
+spie2022utwente,SPIE,NL,University of Twente,2022-01-01,2022-12-31,1,12
+spie2023delft,SPIE,NL,TU Delft,2023-01-01,2023-12-31,1,15
+spie2023tue,SPIE,NL,Eindhoven University of Technology,2023-09-01,2024-08-31,1,15
+spie2023uva,SPIE,NL,University of Amsterdam,2023-01-01,2023-12-31,1,14
+spie2024delft,SPIE,NL,TU Delft,2024-01-01,2026-12-31,1,15
+spie2024fg,SPIE,DE,Fraunhofer-Gesellschaft e. V.,2024-01-01,2026-12-31,78,15
+spie2024mpdl,SPIE,DE,Max Planck Digital Library,2024-01-01,2026-12-31,1,12
+spie2024tib,SPIE,DE,TIB Consortium,2024-01-01,2026-12-31,34,14
+spie2024tue,SPIE,NL,Eindhoven University of Technology,2024-09-01,2025-08-31,1,15
+spie2024vanderbilt,SPIE,US,Vanderbilt University,2024-01-01,2026-12-31,1,15
+spie2024vtt,SPIE,FI,VTT Technical Research Centre of Finland,2024-02-01,2025-12-31,1,14
+spie2025cas,SPIE,CN,National Science Library of Chinese Academy of Sciences,2025-01-01,2025-12-31,1,15
+spie2025tue,SPIE,NL,Eindhoven University of Technology,2025-09-01,2026-08-31,1,15
+spie2025uva,SPIE,NL,University of Amsterdam,2025-01-01,2025-12-31,1,14
+spie2026uva,SPIE,NL,University of Amsterdam,2026-01-01,2026-12-31,1,15
+spie2026vtt,SPIE,FI,VTT Technical Research Centre of Finland,2026-02-01,2027-12-31,1,14
+tf2018bibsam,Taylor and Francis,SE,Bibsam Consortium,2018-01-01,2021-12-31,42,2090
+tf2020finelib,Taylor and Francis,FI,FinELib consortium,2020-01-01,2022-12-31,23,2121
+tf2020kemoe,Taylor and Francis,AT,KEMOE,2020-01-01,2023-12-31,16,2448
+tf2020mpdl,Taylor and Francis,DE,Max Planck Digital Library,2020-01-01,2022-12-31,1,2436
+tf2020osu,Taylor and Francis,US,The Ohio State University,2020-04-13,2022-12-31,1,2411
+tf2020unit,Taylor and Francis,NO,Unit,2020-01-01,2022-12-31,50,2488
+tf2021cosec,Taylor and Francis,SI,COSEC Consortium,2021-01-01,2021-12-31,10,1856
+tf2021csal,Taylor and Francis,CH,Consortium of Swiss Academic Libraries,2021-01-01,2023-12-31,32,2408
+tf2021csic,Taylor and Francis,ES,CSIC Spanish National Research Council,2021-01-01,2023-12-31,1,2401
+tf2021czelib,Taylor and Francis,CZ,CzechELib,2021-01-01,2022-12-31,14,29
+tf2021ie,Taylor and Francis,IE,IReL,2021-01-01,2023-12-31,16,2396
+tf2021jisc,Taylor and Francis,GB,Jisc,2021-01-01,2023-12-31,128,2206
+tf2021lu,Taylor and Francis,LU,Consortium Luxembourg,2021-01-01,2023-12-31,4,2287
+tf2021vsnu,Taylor and Francis,NL,UKB/SURF,2021-01-01,2023-12-31,22,2248
+tf2022bibsam,Taylor and Francis,SE,Bibsam Consortium,2022-01-01,2024-12-31,45,2437
+tf2022co,Taylor and Francis,CO,Consorcio Colombia,2022-01-01,2024-12-31,63,2241
+tf2022cosec,Taylor and Francis,SI,COSEC Consortium,2022-01-01,2022-12-31,11,2206
+tf2022csiro,Taylor and Francis,AU,Commonwealth Scientific and Industrial Research Organisation (CSIRO),2022-01-01,2024-12-31,1,2549
+tf2022msu,Taylor and Francis,US,Montana State University,2022-03-10,2024-12-31,1,2464
+tf2022zbw,Taylor and Francis,DE,ZBW Leibniz Information Centre for Economics,2022-01-01,2022-12-31,50,372
+tf2023caul,Taylor and Francis,AU,CAUL,2023-01-01,2025-12-31,45,2216
+tf2023cosec,Taylor and Francis,SI,COSEC Consortium,2023-01-01,2023-12-31,11,2178
+tf2023czelib,Taylor and Francis,CZ,CzechELib,2023-01-01,2025-12-31,24,2195
+tf2023eisz,Taylor and Francis,HU,Electronic Information Service National Programme,2023-01-01,2023-12-31,8,2151
+tf2023fct,Taylor and Francis,PT,b-on / FCT,2023-02-02,2024-12-31,89,2190
+tf2023finelib,Taylor and Francis,FI,FinELib consortium,2023-01-01,2024-12-31,25,1945
+tf2023hkbu,Taylor and Francis,HK,Hong Kong Baptist University,2023-01-01,2025-12-31,1,2188
+tf2023justice,Taylor and Francis,JP,Japan Alliance of University Library Consortia for E-Resources (JUSTICE),2023-01-01,2025-12-31,1,2175
+tf2023malmad,Taylor and Francis,IL,MALMAD,2023-01-01,2025-12-31,20,2157
+tf2023mpdl,Taylor and Francis,DE,Max Planck Digital Library,2023-01-01,2023-12-31,1,2436
+tf2023osu,Taylor and Francis,US,The Ohio State University,2023-01-01,2025-12-31,1,2455
+tf2023pdx,Taylor and Francis,US,Portland State University Library,2023-01-01,2025-12-31,1,2167
+tf2023sikt,Taylor and Francis,NO,Sikt (previously Unit),2023-01-01,2024-12-31,55,2172
+tf2023zbw,Taylor and Francis,DE,ZBW Leibniz Information Centre for Economics,2023-01-01,2023-12-31,52,384
+tf2024csal,Taylor and Francis,CH,Consortium of Swiss Academic Libraries,2024-01-01,2027-12-31,51,2534
+tf2024csic,Taylor and Francis,ES,CSIC Spanish National Research Council,2024-01-01,2026-12-31,133,2459
+tf2024eisz,Taylor and Francis,HU,Electronic Information Service National Programme,2024-01-01,2024-12-31,10,2130
+tf2024ie,Taylor and Francis,IE,IReL,2024-01-01,2026-12-31,16,2176
+tf2024jisc,Taylor and Francis,GB,Jisc,2024-01-01,2025-12-31,153,2478
+tf2024kb,Taylor and Francis,DK,Royal Danish Library,2024-01-01,2028-12-31,22,2169
+tf2024kemoe,Taylor and Francis,AT,KEMOE,2024-01-01,2027-12-31,27,2515
+tf2024sanlic,Taylor and Francis,ZA,SANLiC,2024-01-01,2026-12-31,30,2178
+tf2024ukb,Taylor and Francis,NL,UKB/SURF,2024-01-01,2026-12-31,22,2243
+tf2024unicamp,Taylor and Francis,BR,Universidade Estadual de Campinas,2024-01-01,2026-12-31,1,2448
+tf2024vanderbilt,Taylor and Francis,US,Vanderbilt University,2024-01-01,2026-12-31,1,2519
+tf2024zbw,Taylor and Francis,DE,ZBW Leibniz Information Centre for Economics,2024-01-01,2026-12-31,155,2241
+tf2025bibsam,Taylor and Francis,SE,Bibsam Consortium,2025-01-01,2027-12-31,50,2477
+tf2025co,Taylor and Francis,CO,Consorcio Colombia,2025-01-01,2027-12-31,63,2144
+tf2025eisz,Taylor and Francis,HU,Electronic Information Service National Programme,2025-01-01,2025-12-31,12,165
+tf2025finelib,Taylor and Francis,FI,FinELib consortium,2025-01-01,2026-12-31,25,2132
+tf2025mahe,Taylor and Francis,IN,Manipal Academy of Higher Education,2025-01-01,2027-12-31,1,2461
+tf2025sikt,Taylor and Francis,NO,Sikt (previously Unit),2025-01-01,2026-12-31,64,2425
+tf2026caul,Taylor and Francis,,CAUL,2026-01-01,2028-12-31,45,2463
+tf2026czelib,Taylor and Francis,CZ,CzechELib,2026-01-01,2029-12-31,23,2160
+tf2026eisz,Taylor and Francis,HU,Electronic Information Service National Programme,2026-01-01,2026-12-31,13,2137
+tf2026jisc,Taylor and Francis,GB,Jisc,2026-01-01,2028-12-31,144,2445
+tf2026malmad,Taylor and Francis,IL,MALMAD,2026-01-01,2028-01-01,20,2172
+tf2026oase,Taylor and Francis,JP,OASE (Open Access for Scholarly Empowerment),2026-01-01,2028-12-31,11,2132
+tf2026utu,Taylor and Francis,FI,University of Turku,2026-01-01,2026-12-31,1,2132
+thie2019ger,Thieme,DE,"ZB MED Consortium, 15 participants",2019-01-01,2023-12-31,19,1
+thie2020jisc,Thieme,GB,Jisc,2020-01-01,2021-12-31,5,30
+thie2021ger,Thieme,DE,ZB MED Consortium,2021-01-01,2025-12-31,11,4
+thie2021kemoe,Thieme,AT,KEMOE,2021-01-01,2023-12-31,4,69
+thie2022jisc,Thieme,GB,Jisc,2022-01-01,2023-12-31,8,31
+thie2022vsnu,Thieme,NL,UKB/SURF,2022-01-01,2024-12-31,11,101
+thie2024jisc,Thieme,GB,Jisc,2024-01-01,2024-12-31,7,31
+thie2024kemoe,Thieme,AT,KEMOE,2024-01-01,2026-12-31,4,124
+thie2025jisc,Thieme,GB,Jisc,2025-01-01,2026-12-31,7,29
+trs2021bibsam,The Royal Society,SE,Bibsam Consortium,2021-01-01,2022-12-31,9,8
+trs2021caul,The Royal Society,AU,CAUL,2021-01-01,2021-12-31,2,8
+trs2021cdl,The Royal Society,US,California Digital Library (University of California),2021-01-01,2023-12-31,9,10
+trs2021ie,The Royal Society,IE,IReL,2021-01-01,2023-12-31,10,9
+trs2021ist,The Royal Society,AT,Institute of Science and Technology Austria,2021-01-01,2023-12-31,1,8
+trs2021jisc,The Royal Society,GB,Jisc,2021-01-01,2021-12-31,18,7
+trs2021malmad,The Royal Society,IL,MALMAD,2021-01-01,2023-12-31,4,9
+trs2021mpdl,The Royal Society,DE,Max Planck Digital Library,2021-01-01,2023-12-31,1,10
+trs2021sbg,The Royal Society,AT,University of Salzburg,2021-01-01,2021-12-31,1,8
+trs2021tue,The Royal Society,NL,Eindhoven University of Technology,2021-01-01,2021-12-31,1,4
+trs2021univie,The Royal Society,AT,University of Vienna,2021-01-01,2021-12-31,1,8
+trs2022csic,The Royal Society,ES,CSIC Spanish National Research Council,2022-01-01,2022-12-31,1,9
+trs2022jisc,The Royal Society,GB,Jisc,2022-01-01,2022-12-31,32,9
+trs2022kaust,The Royal Society,SA,KAUST,2022-01-01,2022-12-31,1,10
+trs2022osu,The Royal Society,US,The Ohio State University,2022-01-01,2022-12-31,1,9
+trs2022sub,The Royal Society,DE,SUB Göttingen,2022-01-01,2022-12-31,1,11
+trs2022tue,The Royal Society,NL,Eindhoven University of Technology,2022-01-01,2022-12-31,1,5
+trs2022univie,The Royal Society,AT,University of Vienna,2022-01-01,2022-12-31,1,10
+trs2022utwente,The Royal Society,NL,University of Twente,2022-01-01,2022-12-31,1,10
+trs2023bibsam,The Royal Society,SE,Bibsam Consortium,2023-01-01,2024-12-31,9,8
+trs2023caul,The Royal Society,AU,CAUL,2023-01-01,2023-12-31,22,10
+trs2023jisc,The Royal Society,GB,Jisc,2023-01-01,2023-12-31,37,10
+trs2023kaust,The Royal Society,SA,KAUST,2023-01-01,2024-12-31,1,10
+trs2023lyrasis,The Royal Society,US,Lyrasis,2023-01-01,2028-12-31,26,10
+trs2023msu,The Royal Society,US,Montana State University,2023-01-01,2023-12-31,1,7
+trs2023osu,The Royal Society,US,The Ohio State University,2023-01-01,2023-12-31,1,10
+trs2023sbg,The Royal Society,AT,University of Salzburg,2023-01-01,2023-12-31,1,8
+trs2023tib,The Royal Society,DE,TIB Consortium,2023-01-01,2023-12-31,1,5
+trs2023tue,The Royal Society,NL,Eindhoven University of Technology,2023-01-01,2023-12-31,1,5
+trs2023univie,The Royal Society,AT,University of Vienna,2023-01-01,2023-12-31,1,10
+trs2024csic,The Royal Society,ES,CSIC Spanish National Research Council,2024-01-01,2024-12-31,132,10
+trs2024ie,The Royal Society,IE,IReL,2024-01-01,2026-12-31,10,9
+trs2024jisc,The Royal Society,GB,Jisc,2024-01-01,2024-12-31,43,10
+trs2024malmad,The Royal Society,IL,MALMAD,2024-01-01,2025-12-31,4,7
+trs2024mpdl,The Royal Society,DE,Max Planck Digital Library,2024-01-01,2026-12-31,1,10
+trs2024tib,The Royal Society,DE,TIB Consortium,2024-01-01,2024-12-31,27,10
+trs2024tue,The Royal Society,NL,Eindhoven University of Technology,2024-01-01,2024-12-31,1,5
+trs2024univie,The Royal Society,AT,University of Vienna,2024-01-01,2024-12-31,1,10
+trs2025bibsam,The Royal Society,SE,Bibsam Consortium,2025-01-01,2027-12-31,9,7
+trs2025caul,The Royal Society,AU,CAUL,2025-01-01,2025-12-31,25,10
+trs2025jisc,The Royal Society,GB,Jisc,2025-01-01,2025-12-31,42,10
+trs2025kaust,The Royal Society,SA,KAUST,2025-01-01,2025-12-31,1,10
+trs2025malmad,The Royal Society,IL,MALMAD,2025-01-01,2027-01-01,4,8
+trs2025sbg,The Royal Society,AT,University of Salzburg,2025-01-01,2027-12-31,1,8
+trs2025tib,The Royal Society,DE,TIB Consortium,2025-01-01,2025-12-31,27,10
+trs2025tue,The Royal Society,NL,Eindhoven University of Technology,2025-01-01,2025-12-31,1,5
+trs2025unipd,The Royal Society,IT,University of Padua,2025-01-01,2025-12-31,1,8
+trs2025univie,The Royal Society,AT,University of Vienna,2025-01-01,2025-12-31,1,9
+trs2026caul,The Royal Society,,CAUL,2026-01-01,2026-12-31,24,11
+trs2026jisc,The Royal Society,GB,Jisc,2026-01-01,2028-12-31,43,10
+trs2026kaust,The Royal Society,SA,KAUST,2026-01-01,2028-12-31,1,10
+trs2026tib,The Royal Society,DE,TIB Consortium,2026-01-01,2026-12-31,27,10
+trs2026tue,The Royal Society,NL,Eindhoven University of Technology,2026-01-01,2026-12-31,1,5
+ttp2021delft,Trans Tech Publications,NL,TU Delft,2021-05-30,2024-12-31,1,18
+ttp2024tib,Trans Tech Publications,DE,TIB Consortium,2024-01-01,2026-12-31,27,18
+ttp2025delft,Trans Tech Publications,NL,TU Delft,2025-01-01,2027-12-31,1,18
+whp2023tue,White Horse Press,NL,Eindhoven University of Technology,2023-01-01,2023-12-31,1,3
+wiley2019deal,Wiley,DE,Projekt DEAL Consortium,2019-01-01,2023-12-31,711,1690
+wiley2019eisz,Wiley,HU,Electronic Information Service National Programme,2019-01-01,2021-12-31,13,1308
+wiley2019unit,Wiley,NO,Unit – The Directorate for ICT and shared services in Higher Education and Research,2019-01-01,2021-12-31,48,1308
+wiley2020bibsam,Wiley,SE,Bibsam Consortium,2020-01-01,2021-12-31,44,1286
+wiley2020crui,Wiley,IT,CRUI-CARE,2020-01-01,2023-12-31,73,1406
+wiley2020finelib,Wiley,FI,FinELib consortium,2020-01-01,2022-12-31,31,1673
+wiley2020jisc,Wiley,GB,Jisc,2020-01-01,2023-12-31,163,1922
+wiley2021csal,Wiley,CH,Consortium of Swiss Academic Libraries,2021-01-01,2024-12-31,53,1326
+wiley2021ie,Wiley,IE,IReL,2021-01-01,2024-12-31,17,1884
+wiley2021iowa,Wiley,US,Iowa State University,2021-01-01,2023-12-31,1,1963
+wiley2021kemoe,Wiley,AT,KEMOE/FWF,2021-01-01,2023-12-31,28,1370
+wiley2021vsnu,Wiley,NL,UKB/SURF,2021-01-01,2023-12-31,23,1356
+wiley2022bibsam,Wiley,SE,Bibsam Consortium,2022-01-01,2026-12-31,50,1900
+wiley2022btaa,Wiley,US,Big Ten Academic Alliance,2022-02-01,2022-12-31,13,1377
+wiley2022caul,Wiley,AU,CAUL,2022-01-01,2024-12-31,54,1884
+wiley2022coup,Wiley,FR,Couperin,2022-01-01,2025-12-31,146,1859
+wiley2022crue,Wiley,ES,CRUE-CSIC Alliance,2022-01-01,2024-12-31,65,1877
+wiley2022csiro,Wiley,AU,Commonwealth Scientific and Industrial Research Organisation (CSIRO),2022-01-01,2024-12-31,1,1914
+wiley2022fct,Wiley,PT,b-on / FCT,2022-08-04,2024-12-31,61,1317
+wiley2022heal,Wiley,GR,HEAL-Link (Hellenic Academic Libraries Link),2022-01-01,2024-12-31,42,1317
+wiley2022jp,Wiley,JP,"Tohoku University, Tokyo Institute of Technology, The Graduate University for Advanced Studies, Tokyo University of Science",2022-04-01,2024-12-31,4,1877
+wiley2022kb,Wiley,DK,Royal Danish Library,2022-01-01,2025-12-31,26,1287
+wiley2022malmad,Wiley,IL,MALMAD,2022-01-01,2024-12-31,24,1324
+wiley2022nst,Wiley,KR,National Research Council of Science & Technology,2022-01-01,2024-12-31,25,1884
+wiley2022sanlic,Wiley,ZA,SANLiC,2022-01-01,2025-12-31,27,1856
+wiley2022sikt,Wiley,NO,Sikt (previously Unit),2022-01-01,2022-12-31,49,1677
+wiley2022slov,Wiley,SI,Slovenian Consortium CTK,2022-01-01,2024-12-31,11,1324
+wiley2023btaa,Wiley,US,Big Ten Academic Alliance,2023-01-01,2025-12-31,40,1848
+wiley2023cdl,Wiley,US,California Digital Library (University of California),2023-01-01,2023-12-31,11,1921
+wiley2023crkn,Wiley,CA,Canadian Research Knowledge Network,2023-01-01,2024-12-31,74,1317
+wiley2023czelib,Wiley,CZ,CzechELib,2023-01-01,2026-12-31,51,1273
+wiley2023eisz,Wiley,HU,Electronic Information Service National Programme,2023-01-01,2023-12-31,15,1919
+wiley2023finelib,Wiley,FI,FinELib consortium,2023-01-01,2024-12-31,27,1876
+wiley2023julac,Wiley,HK,JULAC,2023-01-01,2025-12-31,72,1849
+wiley2023justice,Wiley,JP,Japan Alliance of University Library Consortia for E-Resources (JUSTICE),2023-01-01,2023-12-31,45,1877
+wiley2023mahe,Wiley,IN,Manipal Academy of Higher Education,2023-01-01,2027-12-31,1,1868
+wiley2023msu,Wiley,US,Montana State University,2023-01-01,2023-12-31,1,1920
+wiley2023puj,Wiley,CO,Pontifica Universidad Javeriana,2023-01-01,2026-12-31,1,1873
+wiley2023sikt,Wiley,NO,Sikt (previously Unit),2023-01-01,2024-12-31,59,1874
+wiley2023tubitak,Wiley,TR,EKUAL/TÜBITAK,2023-01-01,2025-12-31,226,1851
+wiley2024carli,Wiley,US,CARLI (Consortium of Academic and Research Libraries in Illinois),2024-01-01,2029-12-31,10,1866
+wiley2024crui,Wiley,IT,CRUI-CARE,2024-01-01,2027-12-31,71,1871
+wiley2024dae,Wiley,IN,Department of Atomic Energy,2024-04-01,2026-12-31,27,1869
+wiley2024deal,Wiley,DE,Projekt DEAL Consortium,2024-01-01,2028-12-31,471,1844
+wiley2024eisz,Wiley,HU,Electronic Information Service National Programme,2024-01-01,2024-12-31,17,1889
+wiley2024fsln,Wiley,CA,Federal Science Libraries Network (FSLN),2024-01-01,2026-12-31,7,1270
+wiley2024jisc,Wiley,GB,Jisc,2024-01-01,2025-12-31,169,1848
+wiley2024kaust,Wiley,SA,KAUST,2024-01-01,2026-12-31,1,1270
+wiley2024kemoe,Wiley,AT,KEMOE,2024-01-01,2026-12-31,29,1872
+wiley2024ukb,Wiley,NL,UKB/SURF,2024-01-01,2026-12-31,23,1282
+wiley2024vanderbilt,Wiley,US,Vanderbilt University,2024-01-01,2028-12-31,1,1866
+wiley2025caul,Wiley,AU,CAUL,2025-01-01,2025-12-31,54,1849
+wiley2025csal,Wiley,CH,Consortium of Swiss Academic Libraries,2025-01-01,2027-12-31,62,1883
+wiley2025eisz,Wiley,HU,Electronic Information Service National Programme,2025-01-01,2025-12-31,16,1849
+wiley2025fct,Wiley,PT,b-on / FCT,2025-08-01,2027-12-31,66,1270
+wiley2025finelib,Wiley,FI,FinELib consortium,2025-01-01,2026-12-31,29,1866
+wiley2025ie,Wiley,IE,IReL,2025-01-01,2028-12-31,18,1866
+wiley2025ilstu,Wiley,US,Illinois State University,2025-01-01,2027-12-31,1,1360
+wiley2025iowa,Wiley,US,Iowa State University,2025-01-01,2027-12-31,1,1866
+wiley2025justice,Wiley,JP,Japan Alliance of University Library Consortia for E-Resources (JUSTICE),2025-01-01,2025-12-31,72,1846
+wiley2025malmad,Wiley,IL,MALMAD,2025-01-01,2027-12-31,24,1270
+wiley2025slov,Wiley,SI,Slovenian Consortium CTK,2025-01-01,2027-12-31,13,1270
+wiley2026caul,Wiley,,CAUL,2026-01-01,2028-12-31,51,1868
+wiley2026coup,Wiley,FR,Couperin,2026-01-01,2028-12-31,142,1270
+wiley2026eisz,Wiley,HU,Electronic Information Service National Programme,2026-01-01,2026-12-31,16,1868
+wiley2026jisc,Wiley,GB,Jisc,2026-01-01,2028-12-31,156,1872
+wiley2026kb,Wiley,DK,Royal Danish Library,2026-01-01,2029-12-31,29,1269
+wiley2026oase,Wiley,JP,OASE (Open Access for Scholarly Empowerment),2026-01-01,2026-12-31,98,1862
+wiley2026tubitak,Wiley,TR,EKUAL/TÜBITAK,2026-01-01,2028-12-31,226,1868
+ws2023jisc,World Scientific,GB,Jisc,2023-01-01,2023-12-31,2,121
+ws2024jisc,World Scientific,GB,Jisc,2024-01-01,2024-12-31,7,127
+ws2025vanderbilt,World Scientific,US,Vanderbilt University,2025-01-01,2027-12-31,1,143

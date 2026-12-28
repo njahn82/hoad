@@ -16,9 +16,11 @@ project:
     - assets/**
     - figures/**
     - overview/index.html
+    - 404.html
 website:
   title: "HOAD"
   description: "Hybrid Open Access Dashboard: publisher-provided open access in hybrid and fully open access journals by publisher, country, institution and agreement. Data CC0."
   site-url: https://njahn82.github.io/hoad
   llms-txt: true
+  open-graph: true
   search: false

@@ -200,7 +200,11 @@
   for (const td of document.querySelectorAll('td[data-trend]')) td.innerHTML = trend(td.dataset.name, JSON.parse(td.dataset.trend), { years: D.years, lab: D.lab, col: D.col });
 
   const near = new IntersectionObserver((seen) => {
-    for (const x of seen) if (x.isIntersecting) { near.unobserve(x.target); start(x.target); }
+    for (const x of seen) if (x.isIntersecting) begin(x.target);
   }, { rootMargin: '1200px 0px' });
-  for (const id of Object.keys(KIND)) { const s = document.getElementById(id); if (s) near.observe(s); }
+  const waiting = new Set(Object.keys(KIND).map((id) => document.getElementById(id)).filter(Boolean));
+  const begin = (section) => { near.unobserve(section); if (waiting.delete(section)) start(section); };
+  for (const section of waiting) near.observe(section);
+  // all of them at once, for a printed page
+  window.oaLoadLists = () => { for (const section of [...waiting]) begin(section); };
 })();

@@ -24,7 +24,7 @@ knitr::opts_knit$set(root.dir = normalizePath(".."))
 source("site/R/setup.R")
 source("site/R/map.R")
 
-# The page reads published tables only, see figure_data() in components.R
+# The page reads published tables only, see figure_data() in components/common.R
 ```
 
 ```{r}

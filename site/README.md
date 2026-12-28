@@ -30,7 +30,7 @@ A journal counts by its type in each year. If it changed from hybrid to fully op
 - Consecutive agreements of one consortium and publisher share a page. Each year belongs to one of them; if they change during a year, to the one with more days in it.
 - The first lines of the page give, in whole sentences (`agreement_intro()`), the key figures of the current agreement and the terms of those before and after. Other agreements in the country with the same publisher stand on the country page only. What kind of source this is stands apart below, smaller and in grey (`.oa-lede-note`).
 - The Agreements page lists all agreements with a page and puts the publishers of DEAL side by side by institution.
-- On an agreement page, the first chapter shows all articles from the country with this publisher, at participating and at other institutions side by side. Participating means listed in the agreement of that year, or part of a listed institution. If the participating institutions have less than 25% of the articles, as the University of California in the United States, they stand alone. Everything else counts only the eligible articles, also licences and open metadata, so a consortium can follow them over the years.
+- On an agreement page, the first chapter shows all articles from the country with this publisher, at participating and at other institutions side by side. Participating means listed in the agreement of that year, or part of a listed institution. If the participating institutions have less than 25% of the articles, as the University of California in the United States, they stand alone. The small charts at the top count the same participating institutions in all years, because there are no eligible articles before an agreement starts. The other chapters and tables count only the eligible articles, also licences and open metadata, so a consortium can follow them, and each number leads to its articles in the data viewer.
 - Agreement pages exist for the publishers and countries with a page, if an agreement with lists runs in the last complete year. Elsevier, Springer Nature and Wiley: consortia chosen by hand. The other publishers (chosen on 28 December 2026 for 2025): one page per publisher and country, for the consortium with most eligible articles and at least five listed institutions, from 500 eligible articles on, in Germany from 100. A publisher without such an agreement has its largest one from 50 articles on. Lists of SHEDL stand beside those of Jisc and are left out, because each year of a page belongs to one agreement. For the same reason, `sage2026ukb` is left out until its overlap with `sage2025ukb` is clear.
 - Where the release has only the year from the agreement ID, the tables say "not known" instead of an end date.
 
@@ -60,11 +60,23 @@ The overview and a country page list publishers, a publisher page countries, an 
 - Small publishers and countries have few articles per row. Their pages use lower limits for listed countries and name the limit in the text.
 - Names on the world map are placed by hand in `R/map.R`. Look at them after a data update and for each new publisher.
 
+## Print and download
+
+"Print or save as PDF" at the end of the chapter menu loads all tables and opens the print dialog (`assets/print.js`). What a printed page shows is set under `@media print` in `assets/components.css`: the charts and the first ten rows of each table, without the list of articles.
+
+"PNG" and "SVG" below a chart, and in its enlarged view, save the chart with its heading, key and source (`assets/download.js`). The browser makes the picture from the page, so the build has no image files and the picture follows the year or publisher the reader has picked. A PNG is about 3,000 pixels wide. The SVG brings its font along for browsers; other programs need Public Sans installed.
+
 ## Publisher pages
 
 The 25 publishers in `R/publisher-pages.csv` have a page: those of DEAL, most of those with a publish and read agreement in the [list of Forum 13+](https://forum13plus.de/articles/vertraege.html) (`R/forum13plus.csv`, copied on 16 April 2026 with registry IDs), and Oxford University Press. Chosen on 28 December 2026: publishers with a German agreement and at least 5,000 articles in 2025 at the publisher, or at least 50 articles under a German agreement (Hogrefe, The Company of Biologists, The Royal Society). Framework agreements for fully open access journals, subscribe to open, crowdfunding and books do not count. Brill counts with De Gruyter Brill. The Electrochemical Society is on the list, but has less than 5% hybrid articles.
 
 The table of the page Publishers lists all publishers. The chart above it shows the 15 largest and adds up the others.
+
+## Changes since the last release
+
+`releases/` compares the two latest folders in `data/releases/`: sources, totals by year, publishers in the last complete year, and agreements that are new, no longer listed or have another term. `R/release.R` writes the folder of a release, `notes.md` in it is written by hand. "Methods" links to the page, the menu does not.
+
+`404.html` is shown for addresses that do not exist. Its links start with `/hoad/`; change them if the site moves.
 
 ## Markdown for language models and search
 
@@ -80,6 +92,6 @@ A list of up to 1 million articles is shown and downloaded in full. Of a longer 
 
 DuckDB runs in the browser and loads only the years and columns a query needs: one year takes 2 MB for counts, 4 MB by institution and up to 16 MB for lists of articles, plus 7 MB for DuckDB. A link that needs more than 45 MB waits for "Run query".
 
-Links come from `viewer()` in `R/components.R`, for example `data/#by=publisher&show=agreements&year=2025&country=DE`.
+Links come from `viewer()` in `R/components/links.R`, for example `data/#by=publisher&show=agreements&year=2025&country=DE`.
 
 `skills/hoad-open-access/` is an agent skill for Claude and other assistants that read the format. It explains the article table and the counting rules, has the queries of the data viewer, and runs new ones with DuckDB (`scripts/hoad.py`). `node site/R/skill.mjs` writes its views and queries from `assets/viewer-sql.js`; `check-viewer.mjs` stops the build if they are out of date. If the site moves, change `SITE` in `hoad.py`.

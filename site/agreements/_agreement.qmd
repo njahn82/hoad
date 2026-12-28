@@ -58,6 +58,7 @@ c_part <- takes_part |> filter(institutions == "participating", pub_year <= y1) 
   transmute(pub_year, articles, hybrid_open_eligible = hybrid_open, fully_open_eligible = fully_open, hybrid_closed_eligible = subscription, share_open, hybrid_open_not_eligible = 0, fully_open_not_eligible = 0, hybrid_closed_not_eligible = 0) |>
   as_parts() |> split_chart(start = run$start_date, end = run$end_date, start_label = run$agreement_id, by_type = TRUE)
 part_lic <- licence_rows(agreement_data(page, "participation-licences-by-year")); part_by <- \(y) cc_by_share(filter(part_lic, pub_year == y))
+part_md <- agreement_data(page, "participation-metadata-by-year")
 c_lic <- licence_chart(part_lic, run = run); lic0 <- min(part_lic$pub_year)
 ```
 
@@ -95,8 +96,8 @@ tagList(
       HTML(paste0(sprintf("CC BY: <b>%s</b> in %d", pct(part_by(y1)), y1), if (lic0 < y1) sprintf(", %s in %d", pct(part_by(lic0)), lic0), ". Open access articles by participating institutions.")),
       "#licences", c_lic("small"), big = zoom_chart(c_lic, h = 3.5)),
     question_card("Which metadata are in Crossref?",
-      sprintf("Of %s CC-licensed articles, %d.", comma(md1$cc_licensed), y1),
-      "#metadata", metadata_bars(md), big = zoom_chart(metadata_columns(md), h = 3))),
+      sprintf("Of %s CC-licensed articles by participating institutions, %d.", comma(part_md$cc_licensed[part_md$pub_year == y1]), y1),
+      "#metadata", metadata_bars(part_md), big = zoom_chart(metadata_columns(part_md), h = 3))),
   zoom_js)
 ```
 
@@ -119,7 +120,7 @@ tagList(
 
   chapter("licences",
     "Creative Commons licences by journal type",
-    sprintf("Open access articles eligible under %s (est.) by licence in Crossref. In the columns: CC BY share. Above them: open access articles.", under),
+    sprintf("Open access articles eligible under %s (est.) by licence in Crossref. In the columns: CC BY share. Above them: open access articles. The small chart at the top also has articles that were not eligible.", under),
     licence_block(in_all("licences", "licences"), own_lic, none = if (!mixed) "No articles in fully open access journals"),
     use_data(file.path("agreements", page, "licences-by-year"), release, in_all("licences", "licences"))),
 
@@ -136,7 +137,7 @@ tagList(
 
   chapter("metadata",
     "Open metadata in Crossref and OpenAPC",
-    sprintf("Share of CC-licensed articles eligible under %s (est.) whose Crossref record has this information.", under),
+    sprintf("Share of CC-licensed articles eligible under %s (est.) whose Crossref record has this information. The small chart at the top also has articles that were not eligible.", under),
     metadata_years(md),
     use_data(file.path("agreements", page, "metadata-by-year"), release, in_all("metadata", "metadata")),
     tagList(
@@ -145,7 +146,7 @@ tagList(
       openapc_block(agreement_data(page, "openapc-by-institution"), apc_year, by = "institution", total = agreement_data(page, "openapc-by-year"), all = "All institutions"),
       use_data(file.path("agreements", page, "openapc-by-institution"), release, more = "OpenAPC"))),
 
-  how_block(release, sprintf("Research articles and reviews, %d to %d. Publication model: all articles from %s in %s journals. All other chapters: articles eligible under the agreements (est.).", y0, y2, from, pub),
+  how_block(release, sprintf("Research articles and reviews, %d to %d. Small charts: all articles by participating institutions. Publication model: all articles from %s in %s journals. All other chapters: articles eligible under the agreements (est.).", y0, y2, from, pub),
     c("Institutions", "Participating institutions", "Agreements", "Licences and metadata"), kb = kb, extra = openapc_note()),
   tip_js, page_foot()))
 ```
