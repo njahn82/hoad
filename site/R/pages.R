@@ -6,7 +6,8 @@
 suppressPackageStartupMessages(library(tidyverse))
 source("site/R/settings.R")
 stub <- '---
-pagetitle: "%s | HOAD"
+title: "%s"
+pagetitle: "%s"
 format:
   html:
     css: [../../assets/styles.css, ../../assets/components.css]
@@ -28,16 +29,19 @@ knitr::opts_knit$set(root.dir = normalizePath("../../.."))
 
 {{< include ../_%s.qmd >}}
 '
-write_pages <- function(folder, id, title, variable, template) {
+# `title` of the browser tab, `llms` in llms.txt, see llms.R
+write_pages <- function(folder, id, title, variable, template, llms = title) {
   stopifnot(!anyDuplicated(id), !anyNA(id))
   old <- setdiff(list.files(file.path("site", folder), "^index\\.qmd$", recursive = TRUE), c("index.qmd", file.path(id, "index.qmd")))
   unlink(file.path("site", folder, dirname(old)), recursive = TRUE)
-  walk2(id, title, \(i, t) {
+  pwalk(list(id, title, llms), \(i, t, l) {
     dir.create(file.path("site", folder, i), showWarnings = FALSE)
-    write_file(sprintf(stub, t, variable, i, template), file.path("site", folder, i, "index.qmd"))
+    write_file(sprintf(stub, l, t, variable, i, template), file.path("site", folder, i, "index.qmd"))
   })
   message(folder, ": ", length(id), " pages")
 }
-write_pages("countries", country_pages$country_code, country_name(country_pages$country_code), "home", "country")
-write_pages("publishers", publisher_pages$page, publisher_pages$publisher, "page", "publisher")
-write_pages("agreements", agreement_pages$page, with(agreement_pages, sprintf("%s agreements in %s%s", publisher, if_else(is.na(region) & country_code %in% c("US", "GB", "NL"), "the ", ""), coalesce(region, country_name(country_code)))), "page", "agreement")
+write_pages("countries", country_pages$country_code, country_name(country_pages$country_code), "home", "country",
+  sprintf("%s: open access by publisher, institution and agreement", country_name(country_pages$country_code)))
+write_pages("publishers", publisher_pages$page, publisher_pages$publisher, "page", "publisher",
+  sprintf("%s: open access by country, institution and agreement", publisher_pages$publisher))
+write_pages("agreements", agreement_pages$page, with(agreement_pages, sprintf("%s %s in %s%s", publisher, if_else(str_detect(agreements, fixed("|")), "agreements", "agreement"), if_else(is.na(region) & country_code %in% c("US", "GB", "NL"), "the ", ""), coalesce(region, country_name(country_code)))), "page", "agreement")

@@ -31,7 +31,7 @@ A journal counts by its type in each year. If it changed from hybrid to fully op
 - The first lines of the page give, in whole sentences (`agreement_intro()`), the key figures of the current agreement and the terms of those before and after. Other agreements in the country with the same publisher stand on the country page only. What kind of source this is stands apart below, smaller and in grey (`.oa-lede-note`).
 - The Agreements page lists all agreements with a page and puts the publishers of DEAL side by side by institution.
 - On an agreement page, the first chapter shows all articles from the country with this publisher, at participating and at other institutions side by side. Participating means listed in the agreement of that year, or part of a listed institution. If the participating institutions have less than 25% of the articles, as the University of California in the United States, they stand alone. Everything else counts only the eligible articles, also licences and open metadata, so a consortium can follow them over the years.
-- Agreement pages exist for the consortia chosen by hand, with Elsevier, Springer Nature and Wiley, if an agreement with lists runs in the last complete year.
+- Agreement pages exist for the publishers and countries with a page, if an agreement with lists runs in the last complete year. Elsevier, Springer Nature and Wiley: consortia chosen by hand. The other publishers (chosen on 28 December 2026 for 2025): one page per publisher and country, for the consortium with most eligible articles and at least five listed institutions, from 500 eligible articles on, in Germany from 100. A publisher without such an agreement has its largest one from 50 articles on. Lists of SHEDL stand beside those of Jisc and are left out, because each year of a page belongs to one agreement. For the same reason, `sage2026ukb` is left out until its overlap with `sage2025ukb` is clear.
 - Where the release has only the year from the agreement ID, the tables say "not known" instead of an end date.
 
 ## OpenAPC
@@ -59,7 +59,13 @@ The overview and a country page list publishers, a publisher page countries, an 
 
 ## Publisher pages
 
-They cover the publishers of DEAL, those with a publish and read agreement in the [list of Forum 13+](https://forum13plus.de/articles/vertraege.html) (`R/forum13plus.csv`, copied on 16 April 2026 with registry IDs), and Oxford University Press. Framework agreements for fully open access journals, subscribe to open, crowdfunding and books do not count. Brill counts with De Gruyter Brill. The Electrochemical Society is on the list, but has less than 5% hybrid articles.
+The 25 publishers in `R/publisher-pages.csv` have a page: those of DEAL, most of those with a publish and read agreement in the [list of Forum 13+](https://forum13plus.de/articles/vertraege.html) (`R/forum13plus.csv`, copied on 16 April 2026 with registry IDs), and Oxford University Press. Chosen on 28 December 2026: publishers with a German agreement and at least 5,000 articles in 2025 at the publisher, or at least 50 articles under a German agreement (Hogrefe, The Company of Biologists, The Royal Society). Framework agreements for fully open access journals, subscribe to open, crowdfunding and books do not count. Brill counts with De Gruyter Brill. The Electrochemical Society is on the list, but has less than 5% hybrid articles.
+
+The table of the page Publishers lists all publishers. The chart above it shows the 15 largest and adds up the others.
+
+## Markdown for language models and search
+
+Quarto writes [`llms.txt`](https://quarto.org/docs/websites/website-llms.html) with a list of all pages, and beside each `index.html` an `index.llms.md`. Charts and the tables drawn in the browser would be missing there. So the Markdown version has a block of its own at the end of each page (`llms_page()` in `R/llms.R`): key figures in sentences, and tables from the same data as the charts. `content-hidden` and `content-visible` keep the two versions apart. `title` at the top of a page is its name in `llms.txt`, `pagetitle` that in the browser tab. The list is complete only after `quarto render site`, not after rendering a single page. `R/check.R` stops the build if a page is missing.
 
 ## Data viewer
 

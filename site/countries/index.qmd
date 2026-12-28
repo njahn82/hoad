@@ -1,5 +1,6 @@
 ---
-pagetitle: "Countries | HOAD"
+title: "Open access by country"
+pagetitle: "Countries"
 format:
   html:
     css: [../assets/styles.css, ../assets/components.css]
@@ -33,6 +34,8 @@ countries <- country_years |> filter(country_code %in% c1$country_code) |> mutat
 country_all <- country_years |> summarise(.by = pub_year, n = sum(total))
 c_map <- country_map(c1, query = viewer("country", year = y1, back = "map", at = "countries/"))
 ```
+
+::::: {.content-hidden when-format="llms-txt"}
 
 ```{r}
 #| label: page
@@ -79,3 +82,17 @@ tagList(
 ```
 
 :::
+
+:::::
+
+::::: {.content-visible when-format="llms-txt"}
+
+```{r}
+#| label: llms
+llms_page(sprintf("Open access in hybrid and fully open access journals by country, %d", y1),
+  sprintf("Articles by the first author's country, in journals of %d publishers with a portfolio of hybrid journals. %d countries have a page of their own, linked in the table.", n_pub, nrow(country_pages)), NULL,
+  llms_top(mutate(countries, name = country_llms(country_code)), "Country", sprintf("Open access by country, %d", y1), sprintf("Shares of all articles of the country. Countries with %d or more articles.", min_country), Inf),
+  path = "countries/", csv = "open-access-by-country")
+```
+
+:::::

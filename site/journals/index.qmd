@@ -1,5 +1,6 @@
 ---
-pagetitle: "Journals | HOAD"
+title: "Open access by journal"
+pagetitle: "Journals"
 format:
   html:
     css: [../assets/styles.css, ../assets/components.css]
@@ -28,6 +29,8 @@ packed <- jsonlite::fromJSON(gzfile("site/figures/journals.json.gz"))
 n_pub <- nrow(chart_data("publishers"))
 stopifnot(identical(as.integer(packed$years), as.integer(years)), length(packed$pubs) == n_pub)
 ```
+
+::::: {.content-hidden when-format="llms-txt"}
 
 ```{r}
 #| label: page
@@ -61,3 +64,19 @@ tagList(
 ```
 
 :::
+
+:::::
+
+::::: {.content-visible when-format="llms-txt"}
+
+```{r}
+#| label: llms
+own_journals <- arrow::read_parquet("site/figures/open-access-by-journal.parquet") |> as_parts() |> mutate(name = paste0(llms_text(title), " (ISSN ", issn_l, ", ", llms_text(publisher), ")"))
+llms_page(sprintf("Open access by journal, %d to %d", y0, y2),
+  sprintf("%s journals of %d publishers with a portfolio of hybrid journals.", comma(length(packed$t)), n_pub), NULL,
+  llms_top(own_journals, "Journal", sprintf("Open access by journal, %d", y1), "Shares of all articles of the journal.", 100),
+  "## All journals", sprintf("All journals and years as a Parquet file: %s", llms_link("open-access-by-journal.parquet", "figures/open-access-by-journal.parquet")),
+  path = "journals/")
+```
+
+:::::

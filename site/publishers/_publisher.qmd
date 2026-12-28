@@ -55,6 +55,8 @@ c_all <- split_chart(all, query = query("year", back = "open"), h_wide = 2.6); c
 c_map <- country_map(p1, query("country", back = "countries", year = y1), labels = publisher_labels(head(p1$country_code, 10)))
 ```
 
+::::: {.content-hidden when-format="llms-txt"}
+
 ```{r}
 #| label: page
 page_head("publishers")
@@ -163,3 +165,25 @@ tagList(
 ```
 
 :::
+
+:::::
+
+::::: {.content-visible when-format="llms-txt"}
+
+```{r}
+#| label: llms
+md_both <- bind_rows(mutate(md_own, name = llms_text(pub)), mutate(md_all, name = "All publishers"))
+llms_page(sprintf("%s: open access in hybrid and fully open access journals, %d to %d", pub, y0, y2),
+  sprintf("Articles in journals of %s, by first authors from all countries.", pub),
+  llms_facts(paste("In journals of", pub), all, lic_home),
+  llms_years(all), llms_licences(lic_home),
+  llms_top(mutate(all_countries, name = country_llms(country_code)), "Country", sprintf("Open access by country, %d", y1), sprintf("Articles in journals of %s by the first author's country.", pub)),
+  llms_top(own_inst |> as_parts() |> mutate(name = paste0(llms_text(institution), ", ", llms_text(country))), "Institution", sprintf("Open access by institution, %d", y1), sprintf("Articles in journals of %s by the first author's institution.", pub)),
+  llms_top(own_journals |> as_parts() |> mutate(name = paste0(llms_text(title), " (ISSN ", issn_l, ")")), "Journal", sprintf("Open access by journal, %d", y1), "Shares of all articles of the journal."),
+  llms_agreements(agr, "Country", paste("with", pub)),
+  llms_metadata(md_both, sprintf("Open metadata in Crossref, %d", y1), "Share of CC-licensed articles whose Crossref record has this information.", "Publisher"),
+  if (with_apc) llms_openapc(own("openapc-by-year")),
+  path = at, csv = file.path("publishers", page, c("open-access-by-country", "agreements", "licences-by-country", "metadata-by-country", if (with_apc) "openapc-by-country")))
+```
+
+:::::

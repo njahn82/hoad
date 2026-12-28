@@ -1,5 +1,6 @@
 ---
-pagetitle: "Data viewer | HOAD"
+title: "Data viewer: query the articles behind HOAD"
+pagetitle: "Data viewer"
 format:
   html:
     css: [../assets/styles.css, ../assets/components.css]
@@ -123,6 +124,8 @@ type_in <- function(id, hint) tagList(tags$input(id = paste0("f-", id), type = "
 simple_table <- function(head, rows) div(class = "oa-result-scroll", tags$table(class = "oa-result",
   tags$thead(tags$tr(lapply(head, \(h) tags$th(scope = "col", class = if (h %in% c("Rows", "Size")) "num", h)))), tags$tbody(rows)))
 ```
+
+::::: {.content-hidden when-format="llms-txt"}
 
 ```{r}
 #| label: page
@@ -248,3 +251,24 @@ addEventListener('load', function(){
 ```
 
 :::
+
+:::::
+
+::::: {.content-visible when-format="llms-txt"}
+
+```{r}
+#| label: llms
+sizes <- sprintf("figures/viewer/%s", viewer_files)
+llms_page("Data viewer: query the articles behind HOAD",
+  "The numbers of the dashboard are counted from one table with one row per article. The data viewer runs SQL on it in the browser. The files can also be queried from elsewhere, for example with DuckDB.",
+  sprintf("In %d, the table has %s articles.", y1, comma(filter(chart_data("open"), pub_year == y1)$articles)),
+  "## Example",
+  paste0("```sql\nSELECT publisher, count(*) AS articles, avg((access <> 'subscription')::INT) AS share_open\nFROM '", llms_site, "/figures/viewer/articles-", y1, ".parquet'\nGROUP BY publisher ORDER BY articles DESC;\n```"),
+  llms_table("Fields", "Fields of the table `articles`, of its views and of the small tables.", transmute(fields, Field = paste0("`", name, "`"), Meaning = llms_text(about), Example = map_chr(examples, \(x) paste0("`", x, "`", collapse = " or ")), Tables = map_chr(tables, \(x) paste(x, collapse = ", ")))),
+  "## Files", paste("-", llms_link(viewer_files, sizes), collapse = "\n"),
+  llms_table("Tables behind the charts", "CSV and Parquet files with counts.", transmute(chart_tables, File = llms_link(file, paste0("figures/", file)), Content = llms_text(grain), Rows = rows)),
+  "## Data release", sprintf("All tables of the release: %s. How they are built: %s", sprintf("[Hugging Face](%s)", tree_url), "[jn_analytics](https://njahn82.github.io/jn_analytics/)"),
+  path = "data/")
+```
+
+:::::

@@ -1,5 +1,6 @@
 # Checks the built site before it is published: every page is there, links and files
-# inside the site exist, no missing values in the text, and it fits on GitHub Pages.
+# inside the site exist, no missing values in the text, the Markdown versions are
+# complete, and it fits on GitHub Pages.
 # Run from the project root after `quarto render site`: Rscript site/R/check.R
 
 suppressPackageStartupMessages(library(tidyverse))
@@ -25,6 +26,21 @@ for (page in setdiff(pages, missing)) {
   if (length(setdiff(anchors, ids))) problems <- c(problems, paste0(page, ": no such anchor: #", setdiff(anchors, ids)))
   text <- html |> str_remove_all("(?s)<(script|style)\\b.*?</\\1>") |> str_remove_all("<[^>]+>")
   if (str_detect(text, "\\bNaN\\b|\\bNA%|\\bInf%")) problems <- c(problems, paste0(page, ": missing value in the text"))
+}
+
+# The Markdown versions, see llms.R: one per page, with figures, listed in llms.txt, and
+# their links inside the site lead to a file
+base <- paste0(sub("/$", "", yaml::read_yaml("site/_quarto.yml")$website$`site-url`), "/")
+md_pages <- str_replace(setdiff(pages, "overview/index.html"), "html$", "llms.md")
+index <- if (file.exists(file.path(site, "llms.txt"))) read_file(file.path(site, "llms.txt")) else ""
+problems <- c(problems, paste("Not in llms.txt:", md_pages[!str_detect(index, fixed(paste0("(", base, md_pages, ")")))]) |> str_subset("index"))
+for (page in md_pages) {
+  if (!file.exists(file.path(site, page))) { problems <- c(problems, paste("Missing:", page)); next }
+  md <- read_file(file.path(site, page))
+  links <- str_match_all(md, paste0("\\]\\(", str_escape(base), "([^)#\\s]*)"))[[1]][, 2] |> unique() |> URLdecode()
+  gone <- links[!file.exists(file.path(site, if_else(links == "" | str_detect(links, "/$"), paste0(links, "index.html"), links)))]
+  if (length(gone)) problems <- c(problems, paste0(page, ": no such file: ", gone))
+  if (!str_detect(md, "\\n\\|") || str_detect(md, "<div|<svg|base64|\\bNaN\\b|\\bNA%")) problems <- c(problems, paste0(page, ": no table, or something other than Markdown"))
 }
 
 size <- sum(file.size(list.files(site, recursive = TRUE, full.names = TRUE))) / 1e6

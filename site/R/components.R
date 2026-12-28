@@ -754,7 +754,7 @@ agreement_intro <- function(run, by_year, who, pub) {
   when <- \(r) { x <- term(r$start_date, r$end_date); paste(if (str_detect(x, "^\\d")) "for" else "from", x) }
   run <- arrange(run, start_date); ended <- now$end_date <= as.Date(release); one <- nrow(run) == 1
   each <- map_chr(seq_len(nrow(run)), \(i) sprintf("%s (%s)", registry_link(run$agreement_id[i]), term(run$start_date[i], run$end_date[i])))
-  paste0("This dashboard presents ", if (str_detect(who, "Library$")) "the ", who, "\u2019s ", if (one) "agreement" else "agreements", " with ", pub,
+  paste0("This dashboard presents ", if (str_detect(who, "Library$|Libraries$|Consortium$|Konsortium$")) "the ", who, if (str_detect(who, "s$")) "\u2019 " else "\u2019s ", if (one) "agreement" else "agreements", " with ", if (str_detect(pub, "^(American|Association|Royal) ")) "the ", pub,
     if (one) paste0(", ", each) else paste0(" over time, starting with ", each[1], ", followed by ", knitr::combine_words(each[-1], oxford_comma = FALSE)), ". ",
     if (one) "It" else if (ended) paste("The agreement", when(now)) else "The current agreement", " lists ", many(now$institutions, "institution"), " and ", many(now$journals, "journal"), ". ",
     if (ended) "An" else "So far, an", " estimated ", many(sum(of_now$articles), "article"), if (ended) " were" else " have been", " eligible, and ",
@@ -799,8 +799,15 @@ md_table <- function(mdp, link = TRUE, what = "Publisher") {
 
 # Articles by publisher and publication model, the largest first. `d`: as_parts()
 # with name
-publisher_chart <- function(d, n_wide = 15) {
-  d <- arrange(d, desc(total)); d$tooltip <- type_tip(d$name, d)
+# `rest`: add up all others in one more bar at the end
+publisher_chart <- function(d, n_wide = 15, rest = FALSE) {
+  d <- arrange(d, desc(total))
+  if (rest) {
+    others <- slice(d, -seq_len(n_wide))
+    d <- bind_rows(head(d, n_wide), others |> summarise(name = sprintf("Other publishers (%d)", n()), across(c(total, open, full_oa, closed, oa), sum)))
+    n_wide <- n_wide + 1
+  }
+  d$tooltip <- type_tip(d$name, d)
   function(size = "wide") {
     small <- size == "small"; e <- head(d, if (small) 5 else n_wide) |> mutate(y = n() + 1 - row_number())
     fs <- by_size(size, 3, 2.9, 3.2)

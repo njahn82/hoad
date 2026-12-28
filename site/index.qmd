@@ -1,5 +1,6 @@
 ---
-pagetitle: "Overview | HOAD"
+title: "Open access in hybrid and fully open access journals"
+pagetitle: "Overview"
 format:
   html:
     css: [assets/styles.css, assets/components.css]
@@ -60,6 +61,8 @@ md_s <- \(k) pct(md_all$share[md_all$row == k])
 c_all <- split_chart(all, query = viewer("year", back = "open"), h_wide = 2.6); c_area <- area_chart(all); c_lic <- licence_chart(lic, query = viewer("year", "licences", back = "licences")); c_md <- strip_chart(md_long, md_all, n_lab = 3)
 c_map <- country_map(c1)
 ```
+
+::::: {.content-hidden when-format="llms-txt"}
 
 ```{r}
 #| label: page
@@ -154,3 +157,23 @@ tagList(
 ```
 
 :::
+
+:::::
+
+::::: {.content-visible when-format="llms-txt"}
+
+```{r}
+#| label: llms
+md_years <- figure_data("metadata-by-publisher") |> summarise(.by = pub_year, across(c(cc_licensed, all_of(names(metadata_vars))), sum)) |> arrange(desc(pub_year))
+llms_page(sprintf("Open access in hybrid and fully open access journals, %d to %d", y0, y2),
+  sprintf("The Hybrid Open Access Dashboard (HOAD) covers %d publishers with a portfolio of hybrid journals in the OA Forward Registry. It shows publisher-provided open access by publisher, country, institution and agreement.", n_pub),
+  llms_facts(sprintf("In the journals of these %d publishers", n_pub), all, lic_all),
+  llms_years(all), llms_licences(lic_all),
+  llms_top(mutate(pub_years, name = publisher_llms(publisher)), "Publisher", sprintf("Open access by publisher, %d", y1), "Shares of all articles of the publisher."),
+  llms_top(mutate(country_years, name = country_llms(country_code)), "Country", sprintf("Open access by country, %d", y1), "By the first author. Shares of all articles of the country."),
+  llms_top(mutate(income_years, name = llms_text(name)), "Income group", sprintf("Open access by income group, %d", y1), "By the first author's country, based on the World Bank classification. China is shown on its own."),
+  llms_metadata(md_years, "Open metadata in Crossref by year", "Share of CC-licensed articles whose Crossref record has this information."),
+  csv = c("open-access-by-year", "open-access-by-publisher", "open-access-by-country", "licences-by-year", "metadata-by-publisher"))
+```
+
+:::::
