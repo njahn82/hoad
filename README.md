@@ -61,6 +61,8 @@ The years are set in the same file. `y1` is the last complete year. The numbers 
 
 Counting rules and design decisions are in [site/README.md](site/README.md).
 
+For language models, [`llms.txt`](https://njahn82.github.io/hoad/llms.txt) lists all pages with their text versions.
+
 ## Licence and contact
 
 The code is under the [MIT License](LICENSE). The data, charts and chart tables are CC0, except those from OpenAPC: `data/openapc.parquet` and tables made from it are under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The dates of agreements come from the OA Forward Registry, whose site is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): name it as a source. The font and DuckDB in `site/assets/` keep their own licences, see `OFL.txt` and `duckdb/README.md` there.

@@ -80,7 +80,7 @@ The table of the page Publishers lists all publishers. The chart above it shows 
 
 ## Markdown for language models and search
 
-Quarto writes [`llms.txt`](https://quarto.org/docs/websites/website-llms.html) with a list of all pages, and beside each `index.html` an `index.llms.md`. Charts and the tables drawn in the browser would be missing there. So the Markdown version has a block of its own at the end of each page (`llms_page()` in `R/llms.R`): key figures in sentences, and tables from the same data as the charts. `content-hidden` and `content-visible` keep the two versions apart. `title` at the top of a page is its name in `llms.txt`, `pagetitle` that in the browser tab. The list is complete only after `quarto render site`, not after rendering a single page. `R/check.R` stops the build if a page is missing.
+Quarto writes [`llms.txt`](https://quarto.org/docs/websites/website-llms.html) with a list of all pages, and beside each `index.html` an `index.llms.md`. Two links in the head of each page, set in `_quarto.yml`, lead there. Charts and the tables drawn in the browser would be missing there. So the Markdown version has a block of its own at the end of each page (`llms_page()` in `R/llms.R`): key figures in sentences, and tables from the same data as the charts. `content-hidden` and `content-visible` keep the two versions apart. `title` at the top of a page is its name in `llms.txt`, `pagetitle` that in the browser tab. The list is complete only after `quarto render site`, not after rendering a single page. `R/check.R` stops the build if a page is missing.
 
 ## Data viewer
 
