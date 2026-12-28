@@ -26,7 +26,7 @@ licence_chart <- function(d, query = NULL, run = NULL) {
     tips <- b |> summarise(.by = c(pub_year, group), tooltip = tip(paste(first(group), first(pub_year)),
       paste0(rev(tip_row(lic_name[part], comma(n), pct(share), colour = fill)[n > 0 | part != "none"]),
         collapse = ""), tip_row("Open access articles", comma(sum(n)), class = "total")))
-    # the columns of the small chart are too narrow for a share: it stands beside the last one
+    # no share in the small chart: its columns are too narrow, and the sentence below has it
     lab <- filter(b, part == "cc_by", size != "small")
     half <- by_size(size, 0.36, 0.42, 0.46)
     # grey areas: the terms of the agreements `run`, a little higher than the columns
@@ -56,9 +56,8 @@ licence_chart <- function(d, query = NULL, run = NULL) {
     # articles without a licence have a label if they were ever more than a thin line
     if (size == "small") return(p +
       geom_text(data = filter(last, part != "none" | max(b$share[b$part == "none"]) > 0.05),
-        aes(z + 0.65, at, label = if_else(part == "cc_by", paste("CC BY", pct(share)),
-          c(other_cc = "Other", nc_nd = "NC-ND", none = "No licence")[part]),
-          fontface = if_else(part == "cc_by", "bold", "plain")), hjust = 0, size = fs, colour = ink, family = plot_font) +
+        aes(z + 0.65, at, label = c(cc_by = "CC BY", other_cc = "Other", nc_nd = "NC-ND",
+          none = "No licence")[part]), hjust = 0, size = fs, colour = ink, family = plot_font) +
       scale_x_continuous(breaks = c(a, z), expand = expansion(add = c(0.1, 2.75))) + theme(plot.margin = margin(2, 2, 2, 2)))
     # panel titles in the colour of the journal type
     p <- p + facet_wrap(~group, nrow = by_size(size, 1, 2)) +
