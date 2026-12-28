@@ -113,12 +113,17 @@ both <- function(f, h, h_narrow = h, h_medium = h, hover = hover_bar, w = 9, w_n
     chapter_girafe(f("narrow"), w = w_narrow, h = h_narrow, hover = hover)))
 
 # One line below each chart, the same everywhere: source, release, then the numbers in the
-# data viewer (`query`, from viewer()) and as a file. What counts and what the data cannot
-# show stands once per page, in how_block()
-source_text <- function(release,
-  more = NULL) sprintf("Source: OA Forward Registry, Journal Checker Tool, Crossref, OpenAlex%s. Release %s. First authors.",
-  if (is.null(more)) "" else paste0(", ", more),
-  release)
+# data viewer (`query`, from viewer()) and as a file. The licence stands here because
+# download.js copies the line into the picture; tables and charts made with OpenAPC
+# (`more`) are under its licence. What counts and what the data cannot show stands once
+# per page, in how_block()
+licence_link <- function(openapc = FALSE) if (openapc) a(href = "https://opendatacommons.org/licenses/odbl/1-0/",
+  title = "Open Database License", .noWS = "outside", "ODbL 1.0") else a(href = "https://creativecommons.org/publicdomain/zero/1.0/",
+  title = "Free to reuse for any purpose", .noWS = "outside", "CC0")
+source_text <- function(release, more = NULL) tagList(
+  sprintf("Source: OA Forward Registry, Journal Checker Tool, Crossref, OpenAlex%s. Release %s, ",
+    if (is.null(more)) "" else paste0(", ", more), release),
+  licence_link(identical(more, "OpenAPC")), ". First authors.")
 use_data <- function(file, release, query = NULL, dir = paste0(site_root, "figures"), more = NULL) div(class = "oa-use",
   div(class = "oa-source-line", span(class = "oa-use-rel", source_text(release, more)), " ",
     span(class = "oa-use-links",
@@ -136,7 +141,7 @@ use_data <- function(file, release, query = NULL, dir = paste0(site_root, "figur
 # The methods note, last chapter of every page and the only place for caveats.
 # `articles`: which articles the page covers; `has`: the entries it needs;
 # `left_out`: publishers below hybrid_min; `kb`: institutions as coded by the KB;
-# `countries`: added to that entry; `extra`: entries of its own
+# `countries`: added to that entry; `extra`: openapc_note() on pages with that chapter
 how_block <- function(release, articles, has = NULL, left_out = NULL, kb = FALSE, countries = NULL, extra = NULL) {
   entry <- \(title, ...) div(tags$b(title), p(...))
   tags$section(id = "how", class = "oa-chapter oa-how",
@@ -164,13 +169,13 @@ how_block <- function(release, articles, has = NULL, left_out = NULL, kb = FALSE
       if ("Participating institutions" %in% has) entry("Participating institutions",
         "Listed in the agreement, or part of a listed institution. The lists have no dates of joining, so each agreement has one list for its whole term. Years before the first agreement use its list, so the same institutions are compared."),
       if ("Agreements" %in% has) entry("Agreements",
-        "Dates from the OA Forward Registry, lists of institutions and journals from the Journal Checker Tool."),
+        "Dates from the OA Forward Registry (CC BY 4.0), lists of institutions and journals from the Journal Checker Tool."),
       if ("Licences and metadata" %in% has) tagList(entry(indicators$licence$name, indicators$licence$text),
         entry(indicators$metadata$name, indicators$metadata$text)),
       extra,
       entry("Data",
-        sprintf("Release %s, CC0. The data viewer counts from one table with one row per article, shows the query and lists the articles behind a number. ",
-          release),
+        sprintf("Release %s. Charts and data are free to reuse for any purpose (", release), licence_link(),
+        paste0(if (!is.null(extra)) ", except those with OpenAPC", "). The data viewer counts from one table with one row per article, shows the query and lists the articles behind a number. "),
         a(href = paste0(site_root, "figures/README.md"), "All columns"), " | ",
         a(href = paste0(site_root, "releases/"), "Changes since the last release"))),
     p(class = "oa-how-links", "More detail: ",
@@ -182,7 +187,9 @@ how_block <- function(release, articles, has = NULL, left_out = NULL, kb = FALSE
 
 # For the methods note of pages with this comparison
 openapc_note <- function() div(tags$b("OpenAPC"),
-  p("Articles that institutions report with their costs, under an agreement or with an article processing charge. Reporting is voluntary. Data of 18 December 2026, Open Database License 1.0."))
+  p("Articles that institutions report with their costs, under an agreement or with an article processing charge. Reporting is voluntary. Data of 18 December 2026. The chart and table are under the same licence as OpenAPC, the ",
+    a(href = "https://opendatacommons.org/licenses/odbl/1-0/", .noWS = "outside", "Open Database License 1.0"),
+    ": name OpenAPC as a source, and share tables made from them under this licence."))
 
 # Tables of one chapter behind tabs, see assets/tabs.js. An address with #<id> of a table
 # opens its tab. `...`: one element per tab, named by its ID; `labels`: the names to show

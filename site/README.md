@@ -64,7 +64,7 @@ The overview and a country page list publishers, a publisher page countries, an 
 
 "Print or save as PDF" at the end of the chapter menu loads all tables and opens the print dialog (`assets/print.js`). What a printed page shows is set under `@media print` in `assets/components.css`: the charts and the first ten rows of each table, without the list of articles.
 
-"Download" below a chart has the chart ("PNG", "SVG") and the data ("CSV"); below a table with one file it is a plain link. "PNG" and "SVG", also in the enlarged view, save the chart with its heading, key and source (`assets/download.js`). The browser makes the picture from the page, so the build has no image files and the picture follows the year or publisher the reader has picked. A PNG is about 3,000 pixels wide. The SVG brings its font along for browsers; other programs need Public Sans installed.
+"Download" below a chart has the chart ("PNG", "SVG") and the data ("CSV"); below a table with one file it is a plain link. "PNG" and "SVG", also in the enlarged view, save the chart with its heading, key and source (`assets/download.js`). The licence stands in the line below each chart, so it is in the picture too: CC0, or ODbL 1.0 where OpenAPC is a source (`more = "OpenAPC"` in `use_data()`). The browser makes the picture from the page, so the build has no image files and the picture follows the year or publisher the reader has picked. A PNG is about 3,000 pixels wide. The SVG brings its font along for browsers; other programs need Public Sans installed.
 
 ## Publisher pages
 
