@@ -24,7 +24,6 @@ by_share <- \(y) cc_by_share(filter(lic, pub_year == y))
 # 3. Publishers
 pub_years <- own("open-access-by-publisher") |> as_parts() |> mutate(key = publisher, name = publisher)
 p1 <- filter(pub_years, pub_year == y1, total > 0) |> arrange(desc(total))
-p1$tooltip <- vapply(seq_len(nrow(p1)), \(i) split_tip(p1$name[i], p1[i, ]), "")
 stopifnot(sum(p1$total) == a1$total)
 top3 <- p1[1:3, ]
 
@@ -122,7 +121,7 @@ tagList(
   chapter("lists",
     sprintf("Open access by publisher, journal and institution, %d", y1),
     tagList(sprintf("Articles with a first author %s. Click a row for every year%s, a name for its articles.", in_home, if (kb) " and the hospital or institutes of an institution" else ""), own_note("Publishers")),
-    rows_data("publishers", pub_years, rename(repo, key = publisher), own = with(publisher_pages, setNames(paste0("publishers/", page, "/"), publisher))), lists_data(home),
+    rows_data("publishers", pub_years, rename(repo, key = publisher), own = row_pages("publisher")), lists_data(home),
     tab_block("Tables", c(publishers = "Publishers", journals = "Journals", institutions = "Institutions"),
       publishers = tagList(country_list("Search publishers"),
         use_data(file.path(home, "open-access-by-publisher"), release, query("publisher", back = "publishers", year = y1))),

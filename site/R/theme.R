@@ -145,37 +145,15 @@ key_row <- function(...) {
   }))
 }
 
-# Simple tabs: buttons switch which panel is visible (no Bootstrap tab plugin)
-oa_tabs <- function(...) {
-  panels <- list(...)
-  switch_js <- paste0(
-    "var t=this.closest('.oa-tabs'),i=+this.dataset.i;",
-    "t.querySelectorAll('[role=tab]').forEach(function(b,j){b.setAttribute('aria-selected',j===i)});",
-    "t.querySelectorAll('[role=tabpanel]').forEach(function(p,j){p.hidden=j!==i});"
-  )
-  div(
-    class = "oa-tabs",
-    div(role = "tablist", class = "oa-tablist",
-        lapply(seq_along(panels), function(i) tags$button(
-          type = "button", role = "tab", `data-i` = i - 1,
-          `aria-selected` = if (i == 1) "true" else "false",
-          onclick = switch_js, names(panels)[i]
-        ))),
-    lapply(seq_along(panels), function(i) div(
-      role = "tabpanel", class = "oa-tabpanel", hidden = if (i > 1) NA else NULL, panels[[i]]
-    ))
-  )
-}
-
 oa_reactable <- function(data, columns, sort, page_size = 10, ...) {
   reactable::reactable(
     data, columns = columns, defaultSorted = sort, defaultSortOrder = "desc", ...,
     defaultPageSize = page_size, showPageInfo = TRUE, paginationType = "simple",
     highlight = TRUE, compact = TRUE, borderless = FALSE,
     theme = reactable::reactableTheme(
-      color = ink, borderColor = "#E7E7E7", headerStyle = list(borderBottom = "1px solid #333333",
+      color = ink, borderColor = "#E2E2E2", headerStyle = list(borderBottom = "1px solid #333333",
         fontWeight = 500, fontSize = "13px", color = muted),
-      style = list(fontFamily = "inherit", fontSize = "15px", fontVariantNumeric = "tabular-nums"),
+      style = list(fontFamily = "inherit", fontSize = "14px", fontVariantNumeric = "tabular-nums"),
       searchInputStyle = list(width = "200px", alignSelf = "flex-start", marginBottom = "6px",
                               padding = "3px 8px", fontSize = "13px", color = ink,
                               border = "1px solid #E2E2E2", borderRadius = "3px")

@@ -75,11 +75,21 @@ click_hint <- '<div style="margin-top:4px;font-size:11px;color:#6A6A6A">Click fo
 part_keys <- function(k = c(rev(closed_parts), open_parts)) do.call(key_row, setNames(as.list(part_col[k]), part_lab[k]))
 
 split_sum <- function(d) summarise(d, across(where(is.numeric) & !any_of("pub_year"), sum))
+# For charts that show the parts with and without an agreement
 split_tip <- function(title, r) {
   order <- c(rev(open_parts), closed_parts)
   tip(title, paste0(vapply(order, \(k) tip_row(part_lab[[k]], comma(r[[k]]), pct(r[[k]] / r$total), colour = part_col[[k]]), ""), collapse = ""),
       tip_row("All articles", comma(r$total), class = "total"))
 }
+
+# For charts that show journal types only, so that the tooltip has the same parts as the
+# chart: number and share of each, and the total. `order`: as in the key or the stack
+type_tip <- function(title, d, order = c("open", "full_oa", "closed"), more = "") {
+  n <- d$open + d$full_oa + d$closed
+  tip(title, do.call(paste0, lapply(order, \(k) tip_row(type_lab[[k]], comma(d[[k]]), pct(d[[k]] / n), colour = type_col[[k]]))),
+    tip_row("All articles", comma(n), class = "total"), more)
+}
+stack_order <- c("full_oa", "open", "closed")  # from the top of a column or area down
 
 # Tooltip row with a short vertical line in the colour of its category, so a
 # row can be matched with its part of the bar.
@@ -91,16 +101,16 @@ tip_row <- function(label, value, note = "", class = "", colour = NA) {
 
 # ---- Page furniture -----------------------------------------------------------
 
-# The same menu on every page. Each page is a folder: overview/, countries/, ...
+# The same menu on every page. The overview is the start page, every other page a folder
 # `crumbs`: the path above the title, e.g. c(Agreements = "../", "Elsevier")
 site_menu <- c(overview = "Overview", countries = "Countries", publishers = "Publishers", agreements = "Agreements", journals = "Journals", data = "Data viewer")
 # A script in assets/. The version in its address changes with the file, so no browser
 # draws a new page with an old script
 asset <- function(file) sprintf("%sassets/%s?v=%s", site_root, file, substr(tools::md5sum(file.path("site/assets", file)), 1, 8))
 page_head <- function(active, root = site_root) {
-  item <- function(id) sprintf('<a href="%s%s/"%s>%s</a>', root, id, if (id == active) ' aria-current="page"' else "", site_menu[[id]])
+  item <- function(id) sprintf('<a href="%s%s"%s>%s</a>', root, if (id == "overview") "" else paste0(id, "/"), if (id == active) ' aria-current="page"' else "", site_menu[[id]])
   tagList(HTML(paste0('<header class="oa-site-header"><div class="oa-site-header-inner">
-  <a class="oa-wordmark" href="', root, 'overview/">HOAD</a><span class="oa-site-name">Hybrid Open Access Dashboard</span><nav class="oa-nav">',
+  <a class="oa-wordmark" href="', root, '">HOAD</a><span class="oa-site-name">Hybrid Open Access Dashboard</span><nav class="oa-nav">',
     paste0(vapply(names(site_menu), item, ""), collapse = ""), "</nav></div></header>")))
 }
 crumbs <- function(...) {
@@ -133,7 +143,8 @@ document.addEventListener('DOMContentLoaded', function(){
 
 # A small multiple: question, chart, answer. The whole card leads to the chapter.
 # `big`: the large chart, shown in an overlay by the enlarge icon (as in V1)
-question_card <- function(question, answer, href, chart, hover = hover_bar, big = NULL) {
+# `big_answer`: the sentence below it, if it is not the same
+question_card <- function(question, answer, href, chart, hover = hover_bar, big = NULL, big_answer = answer) {
   id <- paste0("zoom-", sub("^#", "", href))
   div(class = "oa-q",
     a(class = "oa-q-title", href = href, question),
@@ -148,8 +159,8 @@ question_card <- function(question, answer, href, chart, hover = hover_bar, big 
       div(class = "oa-zoom-box", role = "dialog", `aria-modal` = "true", `aria-label` = question,
         div(class = "oa-zoom-head", div(class = "oa-zoom-title", question),
           tags$button(type = "button", class = "oa-zoom-close", `aria-label` = "Close", title = "Close (Esc)", onclick = "oaZoom()", HTML("&times;"))),
-        div(class = "oa-zoom-chart", role = "img", `aria-label` = paste("Chart:", question), big),
-        p(class = "oa-q-answer", answer),
+        if (inherits(big, "shiny.tag") && big$name == "table") big else div(class = "oa-zoom-chart", role = "img", `aria-label` = paste("Chart:", question), big),
+        p(class = "oa-q-answer", big_answer),
         a(class = "oa-q-more", href = href, onclick = "oaZoom(null, null, true)", "More ↓"))))
 }
 # The large chart for the overlay
@@ -213,7 +224,7 @@ split_chart <- function(by_year, start = NULL, end = NULL, start_label = "agreem
   grid_y <- setdiff(seq(-step * 20, step * 20, step), 0)
   grid_y <- grid_y[grid_y > -low & grid_y < top]
   function(size = "wide") {
-    fs <- by_size(size, 3, 2.9, 2.6); g <- span * by_size(size, 0.003, 0.003, 0.004)
+    fs <- by_size(size, 3, 2.9, 3.2); g <- span * by_size(size, 0.003, 0.003, 0.004)
     shown <- if (size == "small") filter(by_year, pub_year %in% c(a, z)) else by_year
     p <- ggplot(b)
     if (!is.null(start)) {
@@ -245,7 +256,7 @@ split_chart <- function(by_year, start = NULL, end = NULL, start_label = "agreem
       geom_text(data = shown, aes(pub_year, oa, label = pct(oa / total)), vjust = -0.5, fontface = "bold", size = fs, colour = ink, family = plot_font) +
       scale_fill_manual(values = part_col) +
       scale_y_continuous(breaks = c(0, grid_y), labels = \(x) fmt_axis(abs(x)), expand = expansion(mult = if (is.null(start)) c(0.02, by_size(size, 0.1, 0.1, 0.16)) else c(0, 0))) +
-      theme_chapter(by_size(size, 10, 9, 10.7)) +
+      theme_chapter(by_size(size, 10, 10, 10.7)) +
       theme(panel.grid.major = element_blank(), axis.line.x = element_blank(), axis.ticks.x = element_blank())
     if (size == "small") {
       # hue names the journal type; the card says that darker means eligible
@@ -254,7 +265,7 @@ split_chart <- function(by_year, start = NULL, end = NULL, start_label = "agreem
                     y = c(-l$closed / 2, (l$agr + l$other) / 2, l$agr + l$other + (l$full_agr + l$full_other) / 2))
       if (sum(by_year$full_agr, by_year$full_other) == 0) grp <- grp[1:2, ]  # an agreement without fully open journals
       return(p + geom_text(data = grp, aes(x = z + 0.55, y = y, label = label), hjust = 0, lineheight = 0.85, size = fs, colour = ink, family = plot_font) +
-        scale_x_continuous(breaks = c(a, z), expand = expansion(add = c(0.4, 2.9))) + theme(axis.text.y = element_blank(), plot.margin = margin(2, 2, 2, 2)))
+        scale_x_continuous(breaks = c(a, z), expand = expansion(add = c(0.4, 3.6))) + theme(axis.text.y = element_blank(), plot.margin = margin(2, 2, 2, 2)))
     }
     if (size == "narrow") return(p + scale_x_continuous(breaks = yy, labels = year_axis))
     lab <- filter(b, pub_year == z, n > 0) |> mutate(y = (lo + hi) / 2, label = part_lab2[part], lines = 1 + str_count(label, "\n")) |> arrange(y)
@@ -288,10 +299,7 @@ area_chart <- function(d) {
     mutate(type = factor(type, names(type_col))) |> arrange(pub_year, desc(type)) |>
     mutate(.by = pub_year, hi = cumsum(n), lo = hi - n, mid = (lo + hi) / 2)
   tips <- d |> mutate(total = full_oa + open + closed, ymin = 0, ymax = total,
-    tooltip = tip(pub_year, tip_row(type_lab[["full_oa"]], comma(full_oa), pct(full_oa / total), colour = type_col[["full_oa"]]),
-      tip_row(type_lab[["open"]], comma(open), pct(open / total), colour = type_col[["open"]]),
-      tip_row(type_lab[["closed"]], comma(closed), pct(closed / total), colour = type_col[["closed"]]),
-      tip_row("All articles", comma(total), class = "total")))
+    tooltip = type_tip(pub_year, d, stack_order))
   function(size = "wide") {
     big <- size != "small"; fs <- by_size(size, 3, 2.9, 3.2)
     lab <- filter(long, pub_year == z) |> mutate(label = if (size == "small") c(full_oa = "Fully open\naccess", open = "Hybrid", closed = "Subscription")[as.character(type)] else type_lab[as.character(type)])
@@ -307,7 +315,7 @@ area_chart <- function(d) {
       geom_text(data = lab, aes(x = z + 0.15, y = mid, label = label), hjust = 0, lineheight = 0.85, size = fs, colour = ink, family = plot_font) +
       scale_fill_manual(values = type_col) +
       scale_y_continuous(labels = fmt_axis) +
-      theme_chapter(by_size(size, 10, 9, 10.7)) +
+      theme_chapter(by_size(size, 10, 10, 10.7)) +
       theme(axis.line.x = element_blank(), axis.ticks.x = element_blank())
     if (size == "small") return(p + scale_x_continuous(breaks = c(a, z), expand = expansion(add = c(0, 3.4))) +
       scale_y_continuous(expand = expansion(mult = c(0, 0.05))) + coord_cartesian(clip = "off") +
@@ -328,11 +336,7 @@ participation_chart <- function(d, run, place, from) {
   groups <- c(participating = "Participating institutions", other = paste("Other institutions in", from))
   d <- mutate(d, group = factor(groups[institutions], groups)) |> arrange(group, pub_year)
   yy <- sort(unique(d$pub_year)); a <- min(yy); z <- max(yy); top <- max(d$articles)
-  d$tooltip <- vapply(seq_len(nrow(d)), \(i) with(d[i, ], tip(paste(group, year_name(pub_year), sep = ", "),
-    tip_row(type_lab[["full_oa"]], comma(fully_open), pct(fully_open / articles), colour = type_col[["full_oa"]]),
-    tip_row(type_lab[["open"]], comma(hybrid_open), pct(hybrid_open / articles), colour = type_col[["open"]]),
-    tip_row(type_lab[["closed"]], comma(subscription), pct(subscription / articles), colour = type_col[["closed"]]),
-    tip_row("All articles", comma(articles), class = "total"))), "")
+  d$tooltip <- type_tip(paste(d$group, vapply(d$pub_year, year_name, ""), sep = ", "), select(d, open = hybrid_open, full_oa = fully_open, closed = subscription), stack_order)
   b <- d |> select(group, pub_year, open = hybrid_open, full_oa = fully_open, closed = subscription) |> pivot_longer(c(open, full_oa, closed), names_to = "part", values_to = "n") |>
     mutate(.by = c(group, pub_year), hi = cumsum(n), lo = hi - n)
   at <- \(x) as.integer(format(x, "%Y")) + (as.integer(format(x, "%j")) - 1) / 365 - 0.5
@@ -355,7 +359,7 @@ participation_chart <- function(d, run, place, from) {
       scale_fill_manual(values = type_col) +
       scale_x_continuous(breaks = yy, labels = year_axis, expand = expansion(add = 0.05)) +
       scale_y_continuous(breaks = c(0, grid_y), labels = fmt_axis, limits = c(0, top * 1.3), expand = expansion(0)) +
-      theme_chapter(by_size(size, 10, 9)) +
+      theme_chapter(10) +
       theme(panel.grid.major = element_blank(), axis.line.x = element_blank(), axis.ticks.x = element_blank(), panel.spacing.x = unit(22, "pt"), panel.spacing.y = unit(16, "pt"),
         strip.text = element_text(size = rel(1), margin = margin(b = 6)))
   }
@@ -390,9 +394,9 @@ change_block <- function(totals, pubs, n_pub = NULL, country = NULL, back = "ope
           tags$input(id = "chg-search", class = "oa-chg-search", type = "search", placeholder = paste("Search", many), `aria-label` = paste("Search", many))),
         div(class = "oa-chg-scroll", tags$table(class = "oa-chg-table",
           tags$thead(tags$tr(tags$th(str_to_title(by)),
-            tags$th(class = "num", style = "width:106px", tags$button(type = "button", `data-sort` = "to", id = "chg-th-to")),
-            tags$th(class = "num", style = "width:120px", id = "chg-th-oa"),
-            tags$th(class = "num", style = "width:82px", tags$button(type = "button", `data-sort` = "change", "Change")),
+            tags$th(class = "num", style = "width:86px", tags$button(type = "button", `data-sort` = "to", id = "chg-th-to")),
+            tags$th(class = "num", style = "width:106px", id = "chg-th-oa"),
+            tags$th(class = "num", style = "width:88px", tags$button(type = "button", `data-sort` = "change", "Change")),
             tags$th(class = "bar", "By type"))),
           tags$tbody(id = "chg-rows"))))),
     tags$script(type = "application/json", id = "chg-data", HTML(gsub("</", "<\\/", jsonlite::toJSON(data, auto_unbox = TRUE), fixed = TRUE))),
@@ -431,8 +435,8 @@ document.addEventListener('DOMContentLoaded', function(){
     document.getElementById('chg-all-note').textContent = M(sum(a)) + ' articles in ' + y0 + ', ' + M(sum(b)) + ' in ' + z + '.';
     // each publisher: articles in the end year, change, and the change by type on one scale
     document.getElementById('chg-pub-cap').textContent = 'By ' + D.by + ': articles in ' + z + ', change since ' + y0;
-    document.getElementById('chg-th-to').textContent = 'Articles ' + z;
-    document.getElementById('chg-th-oa').textContent = 'Open access ' + z;
+    document.getElementById('chg-th-to').textContent = 'Articles, ' + z;
+    document.getElementById('chg-th-oa').textContent = 'Open access, ' + z;
     var q = search.value.trim().toLowerCase();
     var rows = Object.keys(D.pubs).map(function(n){
       var p = D.pubs[n], u = p[y0] || [0, 0, 0], v = p[z] || [0, 0, 0];
@@ -498,7 +502,7 @@ strip_chart <- function(d, marks, n_lab = 6, mark = NULL) {
     p + scale_size_area(max_size = by_size(size, 11, 7, 4.5)) +
       scale_x_continuous(labels = scales::label_percent(), breaks = by_size(size, seq(0, 1, 0.25), seq(0, 1, 0.25), c(0, 0.5, 1)), limits = c(0, 1), expand = expansion(add = 0.03)) +
       scale_y_continuous(limits = c(by_size(size, -0.5, -0.5, -0.25), length(rows) - 0.25), breaks = NULL) +
-      coord_cartesian(clip = "off") + theme_chapter(by_size(size, 10, 9, 10.7)) + theme(panel.grid.major = element_blank(), plot.margin = if (size == "small") margin(6, 11, 2, 5) else margin(4, 4, 2, 2))
+      coord_cartesian(clip = "off") + theme_chapter(by_size(size, 10, 10, 10.7)) + theme(panel.grid.major = element_blank(), plot.margin = if (size == "small") margin(6, 11, 2, 5) else margin(4, 4, 2, 2))
   }
 }
 
@@ -526,22 +530,23 @@ licence_chart <- function(d, query = NULL) {
     tips <- b |> summarise(.by = c(pub_year, group), tooltip = tip(paste(first(group), first(pub_year)),
       paste0(rev(tip_row(lic_name[part], comma(n), pct(share), colour = fill)[n > 0 | part != "none"]), collapse = ""), tip_row("Open access articles", comma(sum(n)), class = "total")))
     lab <- filter(b, part == "cc_by"); if (size == "small") lab <- filter(lab, pub_year %in% c(a, z))
+    half <- by_size(size, 0.36, 0.42, 0.46)  # wide enough for the share
     p <- ggplot(b) +
-      geom_rect(aes(xmin = pub_year - 0.36, xmax = pub_year + 0.36, ymin = lo + 0.004, ymax = hi - 0.004, fill = fill)) +
-      geom_text(data = lab, aes(pub_year, hi - 0.03, label = pct(share)), vjust = 1, colour = "white", fontface = "bold", size = by_size(size, 3, 2.4, 1.9), family = plot_font) +
+      geom_rect(aes(xmin = pub_year - half, xmax = pub_year + half, ymin = lo + 0.004, ymax = hi - 0.004, fill = fill)) +
+      geom_text(data = lab, aes(pub_year, hi - 0.03, label = pct(share)), vjust = 1, colour = "white", fontface = "bold", size = by_size(size, 3, 2.7, 2.8), family = plot_font) +
       geom_rect_interactive(data = tips, aes(xmin = pub_year - 0.48, xmax = pub_year + 0.48, ymin = 0, ymax = 1, tooltip = tooltip, data_id = paste(group, pub_year)), fill = "transparent") +
       (if (!is.null(query) && size == "wide") geom_rect_interactive(
         data = filter(b, n > 0) |> left_join(tips, by = c("pub_year", "group")) |>
           mutate(tooltip = paste0(tooltip, click_hint), go = to_number(paste0(query, "&access=", if_else(group == "Hybrid journals", "hybrid", "fully"), "%20open%20access"), recode(part, nc_nd = "cc_by_nc_nd", none = "no_licence"), year = pub_year)),
         aes(xmin = pub_year - 0.36, xmax = pub_year + 0.36, ymin = lo, ymax = hi, tooltip = tooltip, data_id = paste(group, pub_year, part), onclick = go), fill = "transparent")) +
       scale_fill_identity() + scale_y_continuous(breaks = NULL, expand = expansion(0.01)) +
-      coord_cartesian(clip = "off") + theme_chapter(by_size(size, 10, 9, 10.7)) + theme(panel.grid.major = element_blank(), axis.line.x = element_blank(), axis.ticks.x = element_blank())
+      coord_cartesian(clip = "off") + theme_chapter(by_size(size, 10, 10, 10.7)) + theme(panel.grid.major = element_blank(), axis.line.x = element_blank(), axis.ticks.x = element_blank())
     # labels at the last year, from the top down, each at least `gap` below the one above
     apart <- \(x, gap) { o <- order(-x); y <- x[o]; for (i in seq_along(y)[-1]) y[i] <- min(y[i], y[i - 1] - gap); x[o] <- y; x }
     last <- last |> mutate(.by = group, at = apart((lo + hi) / 2, by_size(size, 0.055, 0.055, 0.09)))
     # articles without a licence have a label if they were ever more than a thin line
-    if (size == "small") return(p + geom_text(data = filter(last, part != "none" | max(b$share[b$part == "none"]) > 0.05), aes(z + 0.5, at, label = c(cc_by = "CC BY", other_cc = "Other", nc_nd = "NC-ND", none = "No licence")[part]), hjust = 0, size = fs, colour = ink, family = plot_font) +
-      scale_x_continuous(breaks = c(a, z), expand = expansion(add = c(0.1, 2.5))) + theme(plot.margin = margin(2, 2, 2, 2)))
+    if (size == "small") return(p + geom_text(data = filter(last, part != "none" | max(b$share[b$part == "none"]) > 0.05), aes(z + 0.65, at, label = c(cc_by = "CC BY", other_cc = "Other", nc_nd = "NC-ND", none = "No licence")[part]), hjust = 0, size = fs, colour = ink, family = plot_font) +
+      scale_x_continuous(breaks = c(a, z), expand = expansion(add = c(0.1, 2.75))) + theme(plot.margin = margin(2, 2, 2, 2)))
     # panel titles in the colour of the journal type
     p <- p + facet_wrap(~group, nrow = by_size(size, 1, 2)) + theme(strip.text = element_blank(), panel.spacing.x = unit(26, "pt")) +
       geom_text(data = distinct(b, group), aes(a - 0.4, 1.035, label = group, colour = group), hjust = 0, vjust = 0, fontface = "bold", size = fs, family = plot_font) +
@@ -652,52 +657,6 @@ own_note <- function(what) paste0(" ", what, " in bold have their own page.")
 # Names and addresses of the pages, for tables drawn in the browser
 own_pages <- function(by) if (by == "country") with(country_pages, as.list(setNames(country_href(country_code), country_name(country_code)))) else as.list(setNames(publisher_href(publisher_pages$publisher), publisher_pages$publisher))
 
-# Chapter 3: the V1 table. One row per publisher or country, listed by size:
-# articles, share of all, open access split into hybrid and fully open, and the
-# agreement estimate in grey (all shares of all articles). Mini columns per
-# year; a click on a row opens the numbers per year. The name links to the
-# data viewer. `d` has one row per key and year (as_parts), `all_totals` the
-# articles of all publishers or all countries per year.
-# Mini columns and the numbers per year are drawn by tables.js from who_data().
-# `order`: a fixed row order (income groups) instead of by size; `link` NULL: no link
-who_data <- function(..., all_totals) {
-  per <- function(d) {
-    d <- complete(select(d, key, name, pub_year, total, closed, open, full_oa, agr, full_agr, covered), nesting(key, name), pub_year = years,
-                  fill = list(total = 0, closed = 0, open = 0, full_oa = 0, agr = 0, full_agr = 0, covered = 0)) |> arrange(key, pub_year)
-    lapply(split(d, d$key), \(r) list(name = r$name[1], v = unname(as.matrix(transmute(r, total, closed, open, full_oa, agr + full_agr + covered)))))
-  }
-  json_data("who-data", list(years = years, all = arrange(all_totals, pub_year)$all_total, col = as.list(type_col),
-    lab = list(closed = "Subscription", open = "Hybrid open access", full_oa = "Fully open access"), keys = do.call(c, lapply(list(...), per))))
-}
-who_table <- function(d, all_totals, what, link, id, search, order = NULL) {
-  zero <- c("total", "closed", "open", "full_oa", "oa", "agr", "full_agr", "covered")
-  d <- d |>
-    complete(nesting(key, name), pub_year = years, fill = setNames(as.list(rep(0, length(zero))), zero)) |>
-    mutate(hybrid = open) |> left_join(all_totals, by = "pub_year") |> arrange(key, pub_year)
-  rows <- d |> filter(pub_year == y1, total > 0) |>
-    transmute(key, name, total, share_all = total / all_total, oa = oa / total, hybrid = hybrid / total,
-              full = full_oa / total, agr = (agr + full_agr + covered) / total)  # with subscription articles, as in the tables by journal and institution
-  if (!is.null(order)) rows <- arrange(rows, factor(name, order))
-  rows$trend <- 0  # drawn by tables.js
-  p0 <- reactable::colFormat(percent = TRUE, digits = 0, locales = "en-US")
-  rc <- \(name, width, format = p0, ...) reactable::colDef(name = name, align = "right", width = width, searchable = FALSE, format = format, ...)
-  oa_reactable(rows, elementId = id, sort = if (is.null(order)) "total", searchable = is.null(order),
-    language = reactable::reactableLang(searchPlaceholder = search, pageSizeOptions = "Show {rows}"),
-    showPageSizeOptions = TRUE, pageSizeOptions = c(10, 25, 100),
-    details = reactable::colDef(html = TRUE, details = reactable::JS("(r) => oaTables.whoYears(r.values.key)")), onClick = "expand", rowStyle = list(cursor = "pointer"),
-    columns = list(
-      key = reactable::colDef(show = FALSE, searchable = FALSE),
-      name = reactable::colDef(name = what, minWidth = 200,
-        cell = if (!is.null(link)) \(value, index) { h <- link(rows$key[index]); if (is.na(h)) value else name_link(h, value) }),
-      total = rc(paste("Articles,", y1), 112, reactable::colFormat(separators = TRUE, locales = "en-US")),
-      share_all = rc("Share of all", 92),
-      oa = rc("Open access", 100, style = list(fontWeight = 600)),
-      hybrid = rc("Hybrid", 74),
-      full = rc("Fully open access", 86),
-      agr = rc("Eligible (est.)", 118, class = "oa-est", headerClass = "oa-est"),
-      trend = reactable::colDef(name = "Trend", html = TRUE, align = "left", cell = reactable::JS("(c) => oaTables.whoTrend(c.row.key)"), sortable = FALSE, searchable = FALSE, minWidth = 220)))
-}
-
 # Income groups as used by Elsevier (based on the World Bank), as in V1; China
 # has no Elsevier group and is shown on its own. `d`: one row per country and
 # year (as_parts), all countries, not only those listed
@@ -706,30 +665,6 @@ by_income <- function(d) d |>
   left_join(read_tsv("site/R/wb_data.tsv", na = "", show_col_types = FALSE) |> transmute(country_code = iso2c, income = trimws(income_group_els)), by = "country_code") |>
   mutate(name = case_when(country_code == "CN" ~ "China", is.na(income) | income == "" ~ "Not classified", TRUE ~ income), key = name) |>
   summarise(.by = c(pub_year, key, name), across(c(total, closed, open, full_oa, oa, agr, full_agr, covered), sum))
-
-# The way to the data viewer and back keeps the tab and the search. On a publisher
-# page, the chapter is "countries" and the links name it already
-who_js <- tags$script(HTML("
-(function () {
-  var who = document.getElementById('who'), root = who || document.getElementById('countries'); if (!root) return;
-  var q = new URLSearchParams(location.search), where = /\\/(countries|publishers)\\//.exec(location.pathname);
-  var state = function (id) { try { return Reactable.getState(id).searchValue || ''; } catch (e) { return ''; } };
-  // capture: the click on a name only leads to the data viewer, it does not open the row
-  root.addEventListener('click', function (e) {
-    var a = e.target.closest('a.oa-who-link'); if (!a) return;
-    e.stopPropagation();
-    if (a.getAttribute('href').indexOf('#') < 0) return; // to a country page
-    var panel = a.closest('[role=tabpanel]') || root, t = panel.querySelector('.reactable');
-    var tab = Math.max(0, [].indexOf.call(root.querySelectorAll('[role=tabpanel]'), panel));
-    var find = state(t && t.id);
-    a.href = (who ? a.getAttribute('href').replace(/&back=.*/, '') + '&back=who' + (where ? '&at=' + where[1] + '/' : '') : a.getAttribute('href').replace(/&(tab|wfind)=[^&]*/g, '')) + (tab ? '&tab=' + ['income', 'countries'][tab] : '') + (find ? '&wfind=' + encodeURIComponent(find) : '');
-  }, true);
-  var at = ['income', 'countries'].indexOf(q.get('tab'));
-  if (at > 0) { var b = root.querySelectorAll('[role=tab]')[at]; if (b) b.click(); }
-  var find = q.get('wfind'); if (!find) return;
-  var id = ['who-countries', 'who-publishers', 'country-table'].find(function (x) { return document.getElementById(x); }), n = 0;
-  (function set() { try { Reactable.setSearch(id, find); } catch (e) { if (n++ < 40) setTimeout(set, 100); } })();
-})();"))
 
 # Chapter 4, part 1: licence metadata gaps, laid out as in hoaddash. One table: each
 # publisher with its open access share in hybrid journals by Crossref and by OpenAlex, and the
@@ -863,9 +798,9 @@ md_table <- function(mdp, link = TRUE, what = "Publisher") {
 # ---- Country pages ---------------------------------------------------------------
 
 # Articles by publisher and publication model, the largest first. `d`: as_parts()
-# with name, tooltip
+# with name
 publisher_chart <- function(d, n_wide = 15) {
-  d <- arrange(d, desc(total))
+  d <- arrange(d, desc(total)); d$tooltip <- type_tip(d$name, d)
   function(size = "wide") {
     small <- size == "small"; e <- head(d, if (small) 5 else n_wide) |> mutate(y = n() + 1 - row_number())
     fs <- by_size(size, 3, 2.9, 3.2)
@@ -876,7 +811,7 @@ publisher_chart <- function(d, n_wide = 15) {
       geom_rect(aes(xmin = lo, xmax = hi, ymin = y + half[1], ymax = y + half[2], fill = part)) +
       geom_rect_interactive(data = e, aes(xmin = 0, xmax = max(total), ymin = y - 0.48, ymax = y + 0.48, tooltip = tooltip, data_id = name), fill = "transparent") +
       geom_text(data = e, aes(total, y + mean(half), label = paste0(pct(oa / total), if_else(y == max(y), " OA", ""))), hjust = -0.1, size = fs, fontface = "bold", colour = ink, family = plot_font) +
-      scale_fill_manual(values = type_col) + theme_chapter(by_size(size, 10, 9, 10.7)) +
+      scale_fill_manual(values = type_col) + theme_chapter(by_size(size, 10, 10, 10.7)) +
       theme(panel.grid.major = element_blank(), axis.line.x = element_blank(), axis.ticks.x = element_blank())
     if (small) return(p + geom_text(data = e, aes(0, y + 0.02, label = name), hjust = 0, vjust = 0, size = fs, colour = ink, family = plot_font) +
       scale_x_continuous(breaks = NULL, expand = expansion(mult = c(0, 0.33))) + scale_y_continuous(breaks = NULL, expand = expansion(add = c(0.05, 0.1))) + theme(plot.margin = margin(2, 2, 2, 2)))
@@ -948,12 +883,14 @@ agreement_table <- function(d, until, by = "publisher") {
 # `publisher`: the page in publisher_pages, for the worldwide lists of a publisher page.
 # `trend`: first and last year of the mini columns, `mixed`: FALSE if an agreement page has
 # no articles in fully open journals, so the tables leave out the split by journal type.
+# `at`: address of a page on all countries or publishers, "" for the overview
 # `across`: pages whose institutions the table puts side by side, each with page and name
-lists_data <- function(country, folder = country, agreement = NULL, across = NULL, publisher = NULL, trend = NULL, mixed = NULL) tagList(
-  json_data("lists-data", compact(list(root = site_root, country = country, folder = folder, agreement = agreement, publisher = publisher, name = if (!is.null(publisher)) publisher_pages$publisher[publisher_pages$page == publisher], across = across, trend = trend, mixed = mixed, year = y1, years = years, col = as.list(type_col), lab = list(closed = "Subscription", open = "Hybrid open access", full_oa = "Fully open access")))),
+lists_data <- function(country = NULL, folder = country, agreement = NULL, across = NULL, publisher = NULL, trend = NULL, mixed = NULL, at = NULL) tagList(
+  json_data("lists-data", compact(list(root = site_root, country = country, folder = folder, agreement = agreement, publisher = publisher, name = if (!is.null(publisher)) publisher_pages$publisher[publisher_pages$page == publisher], across = across, trend = trend, mixed = mixed, at = at, year = y1, years = years, col = as.list(type_col), lab = list(closed = "Subscription", open = "Hybrid open access", full_oa = "Fully open access")))),
   tags$script(src = asset("lists.js"), defer = NA))
 # Rows that stand in the page, drawn like the journals and institutions: the publishers of
-# a country, or the countries and income groups of a publisher. `d`: as_parts() with key
+# a country, the countries and income groups of a publisher, all of them on the overview
+# and the pages Countries and Publishers. `d`: as_parts() with key
 # and name, `id`: of the tab, `repo`: key, pub_year and repository_only, where it is known,
 # `all`: all articles per year, `own`: pages of the keys, `fixed`: keep the order, no links
 rows_data <- function(id, d, repo = NULL, all = NULL, own = NULL, fixed = NULL) {
@@ -966,6 +903,8 @@ rows_data <- function(id, d, repo = NULL, all = NULL, own = NULL, fixed = NULL) 
   json_data(paste0(id, "-data"), compact(list(years = years, all = all$n[match(years, all$pub_year)], t = rows$name, i = enc(rows$key),
     own = if (!is.null(own)) coalesce(unname(own[rows$key]), ""), repo = !is.null(repo), fixed = if (!is.null(fixed)) TRUE, v = rows$v)))
 }
+# Pages of countries or publishers by key, for `own` in rows_data()
+row_pages <- function(by) if (by == "country") with(country_pages, setNames(paste0("countries/", country_code, "/"), country_code)) else with(publisher_pages, setNames(paste0("publishers/", page, "/"), publisher))
 list_key <- function(mixed = TRUE) div(class = "oa-who-key", do.call(key_row, c(list(Subscription = pal[["closed"]], `Hybrid open access` = pal[["hybrid"]]), if (mixed) list(`Fully open access` = pal[["full_oa"]]))), span("Trend: articles per year, scaled per row."))
 # `search` NULL: a short table without a search
 country_list <- function(search, mixed = TRUE) div(class = "oa-list",
@@ -981,13 +920,17 @@ agreement_data <- function(page, name) figure_data(file.path("agreements", page,
 # Open metadata of the CC-licensed articles in the agreements of a page. `d`:
 # metadata-by-year.csv. The small chart shows the last complete year, the table all years
 metadata_vars <- c(with_orcid = "ORCID iDs", with_funder = "Funders", with_abstract = "Abstracts", with_affiliation = "Affiliations")
-metadata_bars <- function(d) {
+# `ref`: the same table for all publishers, shown as a line in each bar
+metadata_bars <- function(d, ref = NULL) {
   r <- filter(d, pub_year == y1)
-  b <- tibble(row = unname(metadata_vars), n = unlist(r[names(metadata_vars)]), share = n / r$cc_licensed, y = rev(seq_along(metadata_vars)),
-    tooltip = tip(row, tip_row("CC-licensed articles with this information", comma(n), pct(share), colour = md_col), tip_row("CC-licensed articles", comma(r$cc_licensed), class = "total")))
+  g <- if (!is.null(ref)) { g <- filter(ref, pub_year == y1); unlist(g[names(metadata_vars)]) / g$cc_licensed }
+  b <- tibble(row = unname(metadata_vars), n = unlist(r[names(metadata_vars)]), share = n / r$cc_licensed, y = rev(seq_along(metadata_vars)), ref = if (is.null(g)) NA_real_ else unname(g),
+    tooltip = tip(row, tip_row("CC-licensed articles with this information", comma(n), pct(share), colour = md_col), tip_row("CC-licensed articles", comma(r$cc_licensed), class = "total"),
+      if (!is.null(g)) tip_row("All publishers", "", pct(ref), colour = ink) else ""))
   ggplot(b) +
     geom_rect(aes(xmin = 0, xmax = 1, ymin = y - 0.16, ymax = y + 0.16), fill = track) +
     geom_rect(aes(xmin = 0, xmax = share, ymin = y - 0.16, ymax = y + 0.16), fill = md_col) +
+    (if (!is.null(g)) geom_rect(aes(xmin = pmin(pmax(ref - 0.006, 0), 0.988), xmax = pmin(pmax(ref - 0.006, 0), 0.988) + 0.012, ymin = y - 0.21, ymax = y + 0.21), fill = ink)) +
     geom_text(aes(0, y + 0.24, label = row), hjust = 0, vjust = 0, size = 3.2, colour = ink, family = plot_font) +
     geom_text(aes(1, y + 0.24, label = pct(share)), hjust = 1, vjust = 0, size = 3.2, fontface = "bold", colour = ink, family = plot_font) +
     geom_rect_interactive(aes(xmin = 0, xmax = 1, ymin = y - 0.3, ymax = y + 0.6, tooltip = tooltip, data_id = row), fill = "transparent") +
@@ -1008,6 +951,15 @@ metadata_columns <- function(d) \(size = "wide") {
     scale_y_continuous(breaks = NULL, limits = c(0, 1.1), expand = expansion(0)) +
     theme_chapter(10) + theme(panel.grid.major = element_blank(), axis.line.x = element_blank(), axis.ticks.x = element_blank(), panel.spacing.x = unit(22, "pt"),
       strip.text = element_text(face = "bold", hjust = 0, colour = ink, margin = margin(0, 0, 8, 0)), strip.background = element_blank())
+}
+# A publisher beside all publishers, for the overlay of its page
+metadata_beside <- function(d, ref, name) {
+  x <- list(filter(d, pub_year == y1), filter(ref, pub_year == y1)); num <- \(...) tags$td(class = "num", ...)
+  tags$table(class = "oa-jt oa-myears oa-beside",
+    tags$thead(tags$tr(tags$th(scope = "col", "Information"), lapply(c(name, "All publishers"), \(n) tags$th(scope = "col", class = "num", n)))),
+    tags$tbody(
+      lapply(names(metadata_vars), \(v) tags$tr(tags$th(scope = "row", metadata_vars[[v]]), num(tags$b(pct(x[[1]][[v]] / x[[1]]$cc_licensed))), num(pct(x[[2]][[v]] / x[[2]]$cc_licensed)))),
+      tags$tr(class = "other", tags$th(scope = "row", "CC-licensed articles"), lapply(x, \(r) num(comma(r$cc_licensed))))))
 }
 metadata_years <- function(d) {
   num <- \(x) tags$td(class = "num", x)
@@ -1073,7 +1025,7 @@ pages_table <- function(d) {
         publisher = reactable::colDef(name = "Publisher", minWidth = 120, cell = \(value, i) tagList(
           a(class = "oa-who-link oa-own", href = paste0(site_root, "agreements/", rows$page[i], "/"), title = paste("Page on", agreement_title(value, d$country_code[i], 2, d$region[i])), value), span(class = "oa-also", rows$country[i]))),
         consortium = reactable::colDef(name = "Consortium", minWidth = 110),
-        agreements = reactable::colDef(name = "Agreements", minWidth = 138, cell = \(value, i) { run <- filter(d$run[[i]], relation != "other"); lapply(seq_len(nrow(run)), \(k) term(run[k, ])) }),
+        agreements = reactable::colDef(name = "Agreements", minWidth = 152, cell = \(value, i) { run <- filter(d$run[[i]], relation != "other"); lapply(seq_len(nrow(run)), \(k) term(run[k, ])) }),
         institutions = col("Institutions listed", 92, n), journals = col("Journals listed", 76, n), articles = col(paste("Eligible (est.),", y1), 100, n),
         oa = col("Open access", 72, style = list(fontWeight = 600)), hybrid = col("Hybrid", 66), full = col("Fully open access", 78),
         repository = col("Repository only", 88, class = "oa-est", headerClass = "oa-est"),

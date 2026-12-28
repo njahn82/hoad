@@ -68,8 +68,8 @@ map_labels <- tribble(~country_code, ~side, ~dx,
 publisher_labels <- function(large) map_labels |> mutate(dx = if_else(country_code == "GB", -0.4, dx)) |>
   bind_rows(filter(tibble(country_code = "RU", side = "below", dx = 0), country_code %in% large))
 
-# `d`: chart_data("countries") as_parts() with name, go (where a click leads), tooltip
-# (large map) and tooltip_small. The tooltip hangs on one clear circle per
+# `d`: chart_data("countries") as_parts() with name, go (where a click leads) and
+# tooltip. The tooltip hangs on one clear circle per
 # country and not on its wedges, which keeps the page small. `r_max`: radius of the
 # largest pie, `r_min`: of the smallest, both in 1000 km
 map_chart <- function(d, labels = map_labels, r_max = c(wide = 1.45, small = 2.1), r_min = c(wide = 0.06, small = 0.09)) {
@@ -87,7 +87,7 @@ map_chart <- function(d, labels = map_labels, r_max = c(wide = 1.45, small = 2.1
   a <- 2 * pi * (0:23) / 24
   # at least a small target, so that small countries can be hit
   circles <- function(e) e |> mutate(target = pmax(r, 0.1), pts = map2(x, y, \(x, y) tibble(cx = x, cy = y, a = a))) |>
-    select(country_code, tooltip, tooltip_small, go, target, pts) |> unnest(pts) |> mutate(px = cx + target * sin(a), py = cy + target * cos(a))
+    select(country_code, tooltip, go, target, pts) |> unnest(pts) |> mutate(px = cx + target * sin(a), py = cy + target * cos(a))
   function(size = "wide") {
     small <- size == "small"; e <- laid[[if (small) "small" else "wide"]]; b <- wedges(e)
     p <- ggplot() +
@@ -95,7 +95,7 @@ map_chart <- function(d, labels = map_labels, r_max = c(wide = 1.45, small = 2.1
       (if (!small) geom_segment(data = filter(e, country_code == "DE"), aes(x = x, y = y, xend = x + 2.1, yend = y - 0.04), colour = "#9A9A9A", linewidth = 0.3)) +
       geom_polygon(data = circles(mutate(e, r = r + if (small) 0.05 else 0.03)), aes(px, py, group = country_code), fill = "white") +
       geom_polygon(data = b, aes(px, py, group = id, fill = part)) +
-      (if (small) geom_polygon_interactive(data = circles(e), aes(px, py, group = country_code, tooltip = tooltip_small, data_id = country_code), fill = "transparent")
+      (if (small) geom_polygon_interactive(data = circles(e), aes(px, py, group = country_code, tooltip = tooltip, data_id = country_code), fill = "transparent")
        else geom_polygon_interactive(data = circles(e), aes(px, py, group = country_code, tooltip = paste0(tooltip, if_else(country_code %in% country_pages$country_code, sub("Click for the numbers", "Click for the country page", click_hint, fixed = TRUE), click_hint)), data_id = country_code, onclick = go), fill = "transparent")) +
       scale_fill_manual(values = type_col, guide = "none") +
       coord_equal(xlim = if (small) c(-12.6, 15) else c(-13.4, 16), ylim = if (small) c(-6, 8.2) else c(-5.9, 8.2), expand = FALSE, clip = "off") +
@@ -115,12 +115,9 @@ map_chart <- function(d, labels = map_labels, r_max = c(wide = 1.45, small = 2.1
 hover_map <- "stroke:#1E1E1E;stroke-width:0.8px;"
 # `query`: the numbers in the data viewer, from viewer()
 country_map <- function(d, query = viewer("country", year = y1, back = "who"), labels = map_labels) {
-  d$tooltip <- vapply(seq_len(nrow(d)), \(i) split_tip(recode(country_name(d$country_code[i]), `United States` = "USA", `United Kingdom` = "UK"), d[i, ]), "")
+  d$tooltip <- type_tip(short_country(d$country_code), d)
   d |> mutate(name = short_country(country_code),
-    go = if_else(country_code %in% country_pages$country_code, sprintf("location.href=`%s`", country_href(country_code)), to_number(query, "share_open", country = country_name(country_code))),
-    tooltip_small = tip(name, tip_row(type_lab[["full_oa"]], pct(full_oa / total), colour = type_col[["full_oa"]]),
-      tip_row(type_lab[["open"]], pct(open / total), colour = type_col[["open"]]), tip_row(type_lab[["closed"]], pct(closed / total), colour = type_col[["closed"]]),
-      tip_row("All articles", comma(total), class = "total"))) |> map_chart(labels)
+    go = if_else(country_code %in% country_pages$country_code, sprintf("location.href=`%s`", country_href(country_code)), to_number(query, "share_open", country = country_name(country_code)))) |> map_chart(labels)
 }
 # `what`: "articles in journals of Wiley" on a publisher page
 map_note <- function(n, min_country, what = "articles") sprintf("Area: number of %s in %d, by first author. %d countries with %d or more articles.", what, y1, n, min_country)

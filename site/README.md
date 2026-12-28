@@ -44,13 +44,16 @@ The overview and a country page list publishers, a publisher page countries, an 
 
 - Country, publisher and agreement pages have the same order: small charts, publication model, licences, countries or publishers, journals, institutions, agreements, open metadata, methods. Change them together. Tables of the same articles are tabs of one chapter (`tab_block()`): publishers, journals and institutions on a country page, countries, income groups, journals and institutions on a publisher page, journals, institutions and articles on an agreement page. Agreement pages have no table of agreements, and a name there opens its articles in the third tab.
 - The tables of an agreement without articles in fully open journals leave out the split by journal type. The licence chart keeps both panels and says that there are none.
-- No chart compares the open access shares of countries, publishers or institutions; tables list them by number of articles. The exception is open metadata: the small chart at the top has one dot per publisher, because comparing publishers matters there. Agreement pages show their own articles by year instead.
+- No chart compares the open access shares of countries, publishers or institutions; tables list them by number of articles. The exception is open metadata, because comparing publishers matters there: the small chart of the overview and the country pages has one dot per publisher, that of a publisher page a bar with a line for all publishers. Agreement pages show their own articles by year instead.
 - Titles say what is measured, by what and for which years. Agreement pages leave out the years, because the term of an agreement and the years of a chart can differ. They contain no results.
 - Caveats stand once per page, in "Methods" at the end (`how_block()`). It says that the figures show trends and that exact numbers need care. No notes on gaps under charts or tables.
 - Titles of agreement pages name publisher and country, not the consortium: these are not pages of a consortium. Its name stands in the text and the tables. An agreement ID links to its entry in the OA Forward Registry.
 - Blue is hybrid, ochre is fully open access, grey is subscription; the darker shade is eligible under an agreement (est.). Licences are terracotta, metadata in Crossref is teal.
 - A name in bold has a page of its own. Every other link leads to the data viewer.
-- Tables have pages of ten rows.
+- Tables have pages of ten rows. Tables of publishers, countries, income groups, journals and institutions are drawn by one script on all pages (`rows_data()`, `country_list()` and `assets/lists.js`).
+- Text sizes and greys are set once, at the top of `assets/styles.css`; no other file has sizes of its own. Labels in charts come out at 12 px.
+- A tooltip has the same parts as the chart: `type_tip()` for charts by journal type, `split_tip()` for those that also show agreements.
+- The overview is the start page (`index.qmd`). `overview/` forwards there, so links to the former address still work.
 - Small publishers and countries have few articles per row. Their pages use lower limits for listed countries and name the limit in the text.
 - Names on the world map are placed by hand in `R/map.R`. Look at them after a data update and for each new publisher.
 
@@ -60,7 +63,7 @@ They cover the publishers of DEAL, those with a publish and read agreement in th
 
 ## Data viewer
 
-All numbers in the data viewer are counted from one table, `articles`, with one row per article (`R/viewer.R`, in `figures/viewer/`). Views of it give one row per country, institution or agreement of an article. The form writes the query (`assets/viewer-sql.js`), and the reader can change it. The list of articles behind a number is derived from the query on screen, so it also works for a changed query that counts with `count(*)` and `GROUP BY`.
+All numbers in the data viewer are counted from one table, `articles`, with one row per article (`R/viewer.R`, in `figures/viewer/`). Views of it give one row per country, institution or agreement of an article. The form writes the query (`assets/viewer-sql.js`), and the reader can change it. The list beside the query shows the fields of the table it reads, with a meaning and examples (`fields` in `data/index.qmd`); a click on a name or an example adds it to the query (`assets/fields.js`). The build stops if the list and the columns of the files differ. The list of articles behind a number is derived from the query on screen, so it also works for a changed query that counts with `count(*)` and `GROUP BY`.
 
 `R/check-viewer.mjs` compares the queries with the tables behind the charts and stops the build if a number differs. It also checks that a list has as many articles as its number says.
 

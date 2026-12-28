@@ -44,18 +44,15 @@ own_inst <- arrow::read_parquet(file.path("site/figures/publishers", page, "open
 stopifnot(sum(own_journals$articles) == a1$total)
 
 # 6. Metadata of CC-licensed articles: this publisher among the others, and by country
-md_vars <- c(with_orcid = "ORCID iDs", with_funder = "Funders", with_abstract = "Abstracts", with_affiliation = "Affiliations")
-md_long <- figure_data("metadata-by-publisher") |> filter(pub_year == y1, cc_licensed > 0) |> pivot_longer(all_of(names(md_vars)), names_to = "var", values_to = "k") |>
-  transmute(row = factor(md_vars[var], md_vars), id = paste0("m-", publisher), name = publisher, n = cc_licensed, share = k / n,
-            tooltip = tip(name, tip_row(as.character(row), pct(share)), tip_row("CC-licensed articles", comma(n), class = "total")))
-md_all <- md_long |> summarise(.by = row, share = sum(share * n) / sum(n)) |> mutate(label = paste("all articles", pct(share)), short = pct(share))
-md_s <- \(k) pct(md_long$share[md_long$name == pub & md_long$row == k])
+md_pubs <- figure_data("metadata-by-publisher") |> filter(pub_year == y1)
+md_all <- summarise(md_pubs, .by = pub_year, across(c(cc_licensed, all_of(names(metadata_vars))), sum))
+md_own <- filter(md_pubs, publisher == pub); stopifnot(nrow(md_own) == 1, md_own$cc_licensed > 0)
 with_apc <- file.exists(file.path("site/figures/publishers", page, "openapc-by-country.csv"))  # not without any agreement
 if (with_apc) apc <- own("openapc-by-country")
 md <- own("metadata-by-country") |> filter(country_code %in% shown$country_code) |> mutate(publisher = country_name(country_code))
 
 c_all <- split_chart(all, query = query("year", back = "open"), h_wide = 2.6); c_area <- area_chart(all); c_lic <- licence_chart(lic)
-c_map <- country_map(p1, query("country", back = "countries", year = y1), labels = publisher_labels(head(p1$country_code, 10))); c_md <- strip_chart(md_long, md_all, n_lab = 3, mark = paste0("m-", pub))
+c_map <- country_map(p1, query("country", back = "countries", year = y1), labels = publisher_labels(head(p1$country_code, 10)))
 ```
 
 ```{r}
@@ -95,9 +92,9 @@ tagList(
         key_row(`Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]], Subscription = pal[["closed"]]),
         p(class = "oa-fig-note", map_note(nrow(p1), min_n, paste("articles in journals of", pub))))),
     question_card("Which metadata are in Crossref?",
-      HTML(sprintf("ORCID iDs <b>%s</b>, affiliations <b>%s</b> of CC-licensed articles, %d.", md_s("ORCID iDs"), md_s("Affiliations"), y1)),
-      "#metadata", c_md("small"), hover_dot, big = tagList(zoom_chart(c_md, h = 5.4, hover = hover_dot),
-        p(class = "oa-fig-note", sprintf("One dot per publisher. Black: %s.", pub))))),
+      sprintf("Of %s CC-licensed articles, %d. Line: all publishers.", comma(md_own$cc_licensed), y1),
+      "#metadata", metadata_bars(md_own, md_all), big = metadata_beside(md_own, md_all, pub),
+      big_answer = sprintf("Share of CC-licensed articles whose Crossref record has this information, %d.", y1))),
   zoom_js)
 ```
 
@@ -129,7 +126,7 @@ tagList(
   chapter("lists",
     sprintf("Open access by country, journal and institution, %d", y1),
     tagList(sprintf("Articles in journals of %s, by the first author. Click a row for every year, a name for its articles.", pub), own_note("Countries")),
-    rows_data("countries", all_countries, all = rename(totals, n = all_total), own = with(country_pages, setNames(paste0("countries/", country_code, "/"), country_code))),
+    rows_data("countries", all_countries, all = rename(totals, n = all_total), own = row_pages("country")),
     rows_data("income", income_years, all = rename(totals, n = all_total), fixed = income_levels),
     lists_data(NULL, folder = paste0("publishers/", page), publisher = page),
     tab_block("Tables", c(countries = "Countries", income = "Income groups", journals = "Journals", institutions = "Institutions"),
