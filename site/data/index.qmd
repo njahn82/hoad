@@ -192,8 +192,7 @@ tags$section(id = "query", class = "oa-bench", `aria-label` = "Query",
           tags$pre(id = "error", class = "oa-error", role = "alert", hidden = NA),
           tags$table(id = "rows", class = "oa-result", tags$thead(), tags$tbody()),
           div(id = "more")))),
-    p(class = "oa-fig-note", "Everything runs in your browser. Neither the query nor the result leaves your computer. Results are free to reuse (",
-      licence_link(), "), those from the table openapc under ", licence_link(TRUE), ".")))
+    p(class = "oa-fig-note", "Everything runs in your browser. Neither the query nor the result leaves your computer.")))
 ```
 
 ```{r}

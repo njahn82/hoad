@@ -111,7 +111,7 @@
     const x0 = Math.min(...rects.map((r) => r.left)), y0 = Math.min(...rects.map((r) => r.top));
     // a figure can be wider than its chart, so the picture ends where the drawing does
     const width = Math.max(...rects.map((r) => r.right)) - x0, height = Math.max(...rects.map((r) => r.bottom)) - y0;
-    const { page, title, intro, source } = wording(use, parts[0]), reuse = text(use.querySelector('.oa-dl-reuse'));
+    const { page, title, intro, source } = wording(use, parts[0]);
     const svg = make('svg', { xmlns: NS, 'font-family': "'Public Sans', Arial, sans-serif" });
     let y = MARGIN;
     const write = (string, size, weight, fill, after) => {
@@ -132,7 +132,7 @@
     for (const el of parts) draw(el, body, x0, y0);
     svg.append(body);
     y += height + 22;
-    write(`${source} ${reuse}`.trim(), 12, 400, '#6A6A6A', 0);
+    write(source, 12, 400, '#6A6A6A', 0);
     write(`Hybrid Open Access Dashboard, ${location.host}${location.pathname.replace(/index\.html$/, '')}`, 12, 400, '#6A6A6A', 0);
     const w = Math.ceil(width + 2 * MARGIN), h = Math.ceil(y + MARGIN - 6);
     svg.prepend(make('style', {}, await font()), make('rect', { width: w, height: h, fill: '#fff' }));
@@ -177,7 +177,12 @@
     return g;
   };
   for (const use of document.querySelectorAll('.oa-use')) {
-    if (chartsOf(use).length) use.querySelector('.oa-dl-groups')?.prepend(group('Chart'));
+    const menu = use.querySelector('.oa-dl-menu'), files = menu?.querySelectorAll('a') ?? [];
+    if (menu && chartsOf(use).length) menu.prepend(group('Chart'));
+    else if (files.length === 1) { // one file and no chart: no menu
+      files[0].textContent = `Download ${files[0].textContent}`;
+      menu.parentElement.replaceWith(files[0]);
+    }
   }
   // A menu closes after a choice, on Escape and with a click elsewhere
   const close = (except) => { for (const d of document.querySelectorAll('.oa-dl[open]')) if (d !== except) d.open = false; };
@@ -191,8 +196,7 @@
     const line = Object.assign(document.createElement('div'), { className: 'oa-zoom-save' });
     const more = box.querySelector(':scope > .oa-q-more');
     if (more) line.append(more);
-    const reuse = document.querySelector('.oa-dl-reuse')?.cloneNode(true); // no chart with OpenAPC is enlarged
-    line.append(Object.assign(document.createElement('span'), { textContent: 'Download' }), ...buttons(), ...(reuse ? [reuse] : []));
+    line.append(Object.assign(document.createElement('span'), { textContent: 'Download' }), ...buttons());
     box.append(line);
   }
 })();

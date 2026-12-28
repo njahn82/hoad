@@ -18,11 +18,15 @@ crumbs <- function(...) {
   div(class = "oa-crumbs", lapply(seq_along(x),
     \(i) if (nzchar(names(x)[i] %||% "")) tagList(a(href = x[[i]], names(x)[i]), " › ") else span(x[[i]])))
 }
-# Last line of every page: who to contact, where the code is, what may be reused
+# Last lines of every page: how charts and data can be reused (only here, not at the
+# charts), who to contact, where the code is
 page_foot <- function() tagList(tags$script(src = asset("download.js"), defer = NA), tags$footer(class = "oa-foot",
+  p("Charts and data are free to reuse under ",
+    a(href = "https://creativecommons.org/publicdomain/zero/1.0/", .noWS = "outside", "CC0"), ", those with data from OpenAPC under ",
+    a(href = "https://opendatacommons.org/licenses/odbl/1-0/", .noWS = "outside", "ODbL 1.0"), "."),
   "Contact: Najko Jahn, ", a(href = "mailto:najko.jahn@sub.uni-goettingen.de", "najko.jahn@sub.uni-goettingen.de"), " | ",
   a(href = "https://github.com/njahn82/hoad", "Source code"), " (MIT) | ",
-  a(href = "https://huggingface.co/datasets/najkoja/jn_analytics", "Data"), " (CC0)"))
+  a(href = "https://huggingface.co/datasets/najkoja/jn_analytics", "Data")))
 facts <- function(...) {
   x <- list(...)
   tags$dl(class = "oa-facts", lapply(names(x), \(n) div(tags$dt(n), tags$dd(x[[n]]))))
@@ -113,18 +117,12 @@ both <- function(f, h, h_narrow = h, h_medium = h, hover = hover_bar, w = 9, w_n
     chapter_girafe(f("narrow"), w = w_narrow, h = h_narrow, hover = hover)))
 
 # One line below each chart, the same everywhere: source, release, then the numbers in the
-# data viewer (`query`, from viewer()) and as a file. The menu "Download" says how the
-# files can be reused, and download.js copies that into the picture; what is made with
-# OpenAPC (`more`) is under its licence. What counts and what the data cannot show stands
-# once per page, in how_block()
-licence_link <- function(openapc = FALSE) if (openapc) a(href = "https://opendatacommons.org/licenses/odbl/1-0/",
-  title = "Open Database License", .noWS = "outside", "ODbL 1.0") else a(href = "https://creativecommons.org/publicdomain/zero/1.0/",
-  title = "Free to reuse for any purpose", .noWS = "outside", "CC0")
-source_text <- function(release, more = NULL) sprintf(
-  "Source: OA Forward Registry, Journal Checker Tool, Crossref, OpenAlex%s. Release %s. First authors.",
-  if (is.null(more)) "" else paste0(", ", more), release)
-reuse_text <- function(openapc = FALSE) p(class = "oa-dl-reuse",
-  if (openapc) "Reuse with OpenAPC as source, under " else "Free to reuse under ", licence_link(openapc), ".")
+# data viewer (`query`, from viewer()) and as a file. What counts and what the data cannot
+# show stands once per page, in how_block()
+source_text <- function(release,
+  more = NULL) sprintf("Source: OA Forward Registry, Journal Checker Tool, Crossref, OpenAlex%s. Release %s. First authors.",
+  if (is.null(more)) "" else paste0(", ", more),
+  release)
 use_data <- function(file, release, query = NULL, dir = paste0(site_root, "figures"), more = NULL) div(class = "oa-use",
   div(class = "oa-source-line", span(class = "oa-use-rel", source_text(release, more)), " ",
     span(class = "oa-use-links",
@@ -132,18 +130,17 @@ use_data <- function(file, release, query = NULL, dir = paste0(site_root, "figur
       # and download.js adds the chart as a picture
       if (!is.null(query)) a(class = "oa-open-query", href = viewer_url(query), "Data viewer"),
       if (length(file)) tags$details(class = "oa-dl", tags$summary("Download"),
-        div(class = "oa-dl-menu", div(class = "oa-dl-groups", div(class = "oa-dl-group", span("Data"),
+        div(class = "oa-dl-menu", div(class = "oa-dl-group", span("Data"),
           lapply(file, \(f) if (endsWith(f, ".parquet")) a(href = paste0(dir, "/", f), download = NA,
             title = paste("Download", f), "Parquet, all years") else a(href = sprintf("%s/%s.csv", dir, f),
             download = NA, title = paste0("Download ", f, ".csv"),
-            if (length(file) > 1) paste("CSV", names(file)[file == f] %||% sub("^.*-by-", "by ", f)) else "CSV")))),
-          reuse_text(identical(more, "OpenAPC")))),
+            if (length(file) > 1) paste("CSV", names(file)[file == f] %||% sub("^.*-by-", "by ", f)) else "CSV"))))),
       a(href = "#how", "Methods"))))
 
 # The methods note, last chapter of every page and the only place for caveats.
 # `articles`: which articles the page covers; `has`: the entries it needs;
 # `left_out`: publishers below hybrid_min; `kb`: institutions as coded by the KB;
-# `countries`: added to that entry; `extra`: openapc_note() on pages with that chapter
+# `countries`: added to that entry; `extra`: entries of its own
 how_block <- function(release, articles, has = NULL, left_out = NULL, kb = FALSE, countries = NULL, extra = NULL) {
   entry <- \(title, ...) div(tags$b(title), p(...))
   tags$section(id = "how", class = "oa-chapter oa-how",
@@ -176,13 +173,10 @@ how_block <- function(release, articles, has = NULL, left_out = NULL, kb = FALSE
         entry(indicators$metadata$name, indicators$metadata$text)),
       extra,
       entry("Data",
-        sprintf("Release %s. The data viewer counts from one table with one row per article, shows the query and lists the articles behind a number. ",
+        sprintf("Release %s, CC0. The data viewer counts from one table with one row per article, shows the query and lists the articles behind a number. ",
           release),
         a(href = paste0(site_root, "figures/README.md"), "All columns"), " | ",
-        a(href = paste0(site_root, "releases/"), "Changes since the last release")),
-      entry("Reuse", "You can reuse the charts and the data for any purpose, without asking, under ", licence_link(), ".",
-        if (!is.null(extra)) tagList(" Charts and tables with data from OpenAPC are under its licence, the ", licence_link(TRUE),
-          ": name OpenAPC as a source, and share tables made from them under the same licence."))),
+        a(href = paste0(site_root, "releases/"), "Changes since the last release"))),
     p(class = "oa-how-links", "More detail: ",
       a(href = paste0(site_root, "countries/"), "Countries"), " | ",
       a(href = paste0(site_root, "publishers/"), "Publishers"), " | ",
@@ -192,7 +186,7 @@ how_block <- function(release, articles, has = NULL, left_out = NULL, kb = FALSE
 
 # For the methods note of pages with this comparison
 openapc_note <- function() div(tags$b("OpenAPC"),
-  p("Articles that institutions report with their costs, under an agreement or with an article processing charge. Reporting is voluntary. Data of 18 December 2026."))
+  p("Articles that institutions report with their costs, under an agreement or with an article processing charge. Reporting is voluntary. Data of 18 December 2026, Open Database License 1.0."))
 
 # Tables of one chapter behind tabs, see assets/tabs.js. An address with #<id> of a table
 # opens its tab. `...`: one element per tab, named by its ID; `labels`: the names to show
