@@ -198,9 +198,16 @@ export function definitions(f, file, names = f.years.map((y) => `${f.kind}-${y}.
     ...f.tables.map((t) => `CREATE OR REPLACE VIEW ${t} AS SELECT * FROM read_parquet('${file(tableFile(t))}');`),
     ...f.views.map((v) => `CREATE OR REPLACE VIEW ${v} AS ${VIEWS[v]};`)];
 }
-// The same query for DuckDB, R and Python. R raw strings may not contain )---"
+// The same query for DuckDB, R and Python. In R and Python it is a text within the code, and
+// nothing in the query may end this text: R takes more dashes for that, Python another form
+function rText(sql) {
+  let dashes = '---';
+  while (sql.includes(`)${dashes}"`)) dashes += '-';
+  return `r"${dashes}(${sql})${dashes}"`;
+}
+const pythonText = (sql) => (sql.includes('"""') ? JSON.stringify(sql) : `r"""${sql}"""`);
 export const snippets = {
   sql: (before, sql) => `${before.join('\n')}\n\n${sql}\n`,
-  r: (before, sql) => `library(duckdb)\n\ncon <- dbConnect(duckdb())\n${before.map((x) => `dbExecute(con, r"---(${x})---")\n`).join('')}result <- dbGetQuery(con, r"---(\n${sql}\n)---")\ndbDisconnect(con)\n`,
-  python: (before, sql) => `import duckdb\n\nduckdb.sql(r"""\n${before.join('\n')}\n""")\nresult = duckdb.sql(r"""\n${sql}\n""").df()\n`,
+  r: (before, sql) => `library(duckdb)\n\ncon <- dbConnect(duckdb())\n${before.map((x) => `dbExecute(con, ${rText(x)})\n`).join('')}result <- dbGetQuery(con, ${rText(`\n${sql}\n`)})\ndbDisconnect(con)\n`,
+  python: (before, sql) => `import duckdb\n\nduckdb.sql(${pythonText(`\n${before.join('\n')}\n`)})\nresult = duckdb.sql(${pythonText(`\n${sql}\n`)}).df()\n`,
 };

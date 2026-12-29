@@ -134,6 +134,16 @@ const written = () => countSql(picks());
 
 let backTo = null, marked = null; // { column, row }
 let behind = null; // the list of articles of a number: { column, row, sql, title, form }, `form`: counted by the form
+// Anyone can write a link with a query (#sql=…). It runs by itself only if the reader ran it
+// before, which the history remembers (`ran`), or came from a page of this site, such as
+// the tutorial. Any other waits for "Run query"
+let fromLink = false, first = true;
+const site = new URL('../', location.href).href;
+function ranBefore(at) {
+  const known = !at.has('sql') || location.hash === $('example').hash || (first && document.referrer.startsWith(site));
+  first = false;
+  return history.state?.ran ?? known;
+}
 const same = (a, b) => a.trim().replace(/;\s*$/, '') === b.trim().replace(/;\s*$/, '');
 function address() {
   const p = picks(), at = new URLSearchParams();
@@ -172,7 +182,7 @@ const backText = (to) => (/^\.\.\/(?:[?#]|$)/.test(to) ? '← Back to the overvi
   : /^\.\.\/agreements\/[a-z]/.test(to) ? '← Back to the agreement page' : '← Back to the agreements');
 
 async function arrive() {
-  const at = new URLSearchParams(location.hash.slice(1));
+  const at = new URLSearchParams(location.hash.slice(1)), ran = ranBefore(at);
   // the address keeps the way back only on arrival, after that it is in the history
   backTo = (at.has('back') ? null : history.state?.back) ?? wayBack(at);
   const phone = $('phone-back');
@@ -193,11 +203,11 @@ async function arrive() {
   narrow();
   behind = at.get('list') ? toList(written(), at.get('list'), row, true) : history.state?.behind ?? null;
   setSql(at.get('sql') ?? (at.get('list') && behind?.sql) ?? written());
-  history.replaceState({ ...history.state, back: backTo }, '', address());
+  fromLink = !ran;
+  history.replaceState({ ...history.state, back: backTo, ran }, '', address());
   lastBy = $('f-by').value;
   if (!$('query-form').getClientRects().length) return; // on a phone there is only the note
-  // a query in a link runs by itself only if it reads nothing from elsewhere
-  if (toLoad() > ASK_FIRST || /https?:|hf:|s3:/i.test(at.get('sql') ?? '')) { stop(); shown = null; state('empty'); $('guide').hidden = true; } else run();
+  if (fromLink || toLoad() > ASK_FIRST) { stop(); shown = null; state('empty'); $('guide').hidden = true; } else run();
 }
 
 // ---- DuckDB -------------------------------------------------------------------------
@@ -280,7 +290,7 @@ function card() {
     $('wait-size').textContent = part < 1 ? `${num(p.done / 1e6)} of ${num(p.total / 1e6)} MB` : '';
   } else {
     const size = toLoad();
-    $('wait-text').textContent = now === 'old' ? 'The query has changed.' : 'The result appears here.';
+    $('wait-text').textContent = now === 'old' ? 'The query has changed.' : fromLink ? 'This query comes from a link. Read it before you run or copy it.' : 'The result appears here.';
     $('wait-size').textContent = size ? `Loads ${mb(size)}, once` : '';
   }
 }
@@ -421,7 +431,7 @@ function list(row, column) {
   if (form) history.replaceState(history.state, '', address());
   behind = toList(shown.sql, column, at, form);
   setSql(behind.sql);
-  history.pushState({ back: backTo, list: true, behind }, '', address());
+  history.pushState({ back: backTo, ran: true, list: true, behind }, '', address());
   marked = null;
   run();
 }
@@ -476,7 +486,7 @@ async function download() {
 
 let lastBy = 'publisher';
 window.viewerStarted = true; // else the page says that the form could not be loaded
-function go() { history.pushState({ back: backTo }, '', address()); run(); }
+function go() { fromLink = false; history.pushState({ back: backTo, ran: true }, '', address()); run(); }
 let turns = 0;
 async function changed(field) {
   const mine = ++turns;
