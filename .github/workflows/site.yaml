@@ -66,7 +66,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: my_data
-          key: data-${{ hashFiles('site/R/settings.R', 'site/R/data.R', 'data/*.parquet') }}
+          key: data-${{ hashFiles('site/R/settings.R', 'site/R/data.R', 'site/R/duckdb.R', 'site/R/sql/eligible-countries.sql', 'data/*.parquet') }}
       - name: Data release
         # A dropped connection leaves my_data/ as it was, so try again
         run: |
@@ -82,7 +82,7 @@ jobs:
       - name: Chart tables
         id: tables
         env:
-          FILE: figures-${{ hashFiles('site/R/figures.R', 'site/R/indicators.R', 'site/R/check-totals.R', 'site/R/viewer.R', 'site/R/scope.R', 'site/R/settings.R', 'site/R/data.R', 'site/R/*.mjs', 'site/R/*.csv', 'site/assets/viewer-sql.js', 'skills/**', 'data/*.parquet', 'DESCRIPTION') }}.tar.zst
+          FILE: figures-${{ hashFiles('site/R/figures.R', 'site/R/figures/**', 'site/R/indicators.R', 'site/R/check-totals.R', 'site/R/viewer.R', 'site/R/duckdb.R', 'site/R/sql/**', 'site/R/scope.R', 'site/R/settings.R', 'site/R/data.R', 'site/R/*.mjs', 'site/R/*.csv', 'site/assets/viewer-sql.js', 'skills/**', 'data/*.parquet', 'DESCRIPTION') }}.tar.zst
         run: |
           if curl -fsSL --retry 3 -o /tmp/tables.tar.zst "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/chart-tables/$FILE" && tar --zstd -xf /tmp/tables.tar.zst -C site; then
             echo "Tables from $FILE"

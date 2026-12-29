@@ -1,0 +1,5 @@
+# Formatting of the R code, by air (https://posit-dev.github.io/air/). Positron and RStudio
+# format on save with it, on the command line: air format .
+[format]
+line-width = 100
+indent-width = 2

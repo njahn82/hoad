@@ -50,7 +50,12 @@ tables_js
 #| label: table
 tagList(
   journal_block(packed$pubs),
-  use_data("open-access-by-journal.parquet", release, viewer("journal", "access", year = y1, back = "journals", at = "journals/")))
+  use_data(
+    "open-access-by-journal.parquet",
+    release,
+    viewer("journal", "access", year = y1, back = "journals", at = "journals/")
+  )
+)
 ```
 
 :::
@@ -58,9 +63,10 @@ tagList(
 ```{r}
 #| label: how
 tagList(
-  div(class = "oa-chapters",
-    figures_note(release)),
-  tip_js, page_foot())
+  div(class = "oa-chapters", figures_note(release)),
+  tip_js,
+  page_foot()
+)
 ```
 
 :::
@@ -71,12 +77,27 @@ tagList(
 
 ```{r}
 #| label: llms
-own_journals <- arrow::read_parquet("site/figures/open-access-by-journal.parquet") |> as_parts() |> mutate(name = paste0(llms_text(title), " (ISSN ", issn_l, ", ", llms_text(publisher), ")"))
-llms_page(sprintf("Open access by journal, %d to %d", y0, y2),
-  sprintf("%s journals of %s.", comma(length(packed$t)), publishers_covered), NULL,
-  llms_top(own_journals, "Journal", sprintf("Open access by journal, %d", y1), "Shares of all articles of the journal.", 100),
-  "## All journals", sprintf("All journals and years as a Parquet file: %s", llms_link("open-access-by-journal.parquet", "figures/open-access-by-journal.parquet")),
-  path = "journals/")
+own_journals <- arrow::read_parquet("site/figures/open-access-by-journal.parquet") |>
+  as_parts() |>
+  mutate(name = paste0(llms_text(title), " (ISSN ", issn_l, ", ", llms_text(publisher), ")"))
+llms_page(
+  sprintf("Open access by journal, %d to %d", y0, y2),
+  sprintf("%s journals of %s.", comma(length(packed$t)), publishers_covered),
+  NULL,
+  llms_top(
+    own_journals,
+    "Journal",
+    sprintf("Open access by journal, %d", y1),
+    "Shares of all articles of the journal.",
+    100
+  ),
+  "## All journals",
+  sprintf(
+    "All journals and years as a Parquet file: %s",
+    llms_link("open-access-by-journal.parquet", "figures/open-access-by-journal.parquet")
+  ),
+  path = "journals/"
+)
 ```
 
 :::::

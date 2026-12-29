@@ -5,7 +5,9 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { definitions, countSql, listSql, VIEWS } from '../assets/viewer-sql.js';
 
-const settings = readFileSync('site/R/settings.R', 'utf8'), release = /data_release <- "([^"]+)"/.exec(settings)[1], [, y0, y1] = /y0 <- (\d+); y1 <- (\d+)/.exec(settings).map(Number);
+const settings = readFileSync('site/R/settings.R', 'utf8');
+const setting = (name) => new RegExp(`^${name} <- "?([^"\\s]+)`, 'm').exec(settings)[1];
+const release = setting('data_release'), y0 = Number(setting('y0')), y1 = Number(setting('y1'));
 const inProgress = Number(/so_far <- (\d+)/.exec(settings)?.[1] ?? 0), years = Array.from({ length: (inProgress || y1) - y0 + 1 }, (_, i) => y0 + i);
 const all = { kind: 'articles', years, tables: ['institutions', 'agreement_names', 'openapc'], views: Object.keys(VIEWS) };
 

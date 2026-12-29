@@ -81,32 +81,46 @@ WHERE year = {y1}
   AND publisher = 'Elsevier'
   AND access = 'subscription'
   AND list_contains(institution_ids, '01y9bpm73')
-ORDER BY journal, doi;") |> map(\(x) as.character(str_glue(x)))
+ORDER BY journal, doi;"
+) |>
+  map(\(x) as.character(str_glue(x)))
 r <- map(q, run_query)
 by_access <- deframe(r$group)
 # The same question for the full release, in step 10. It is not sent to Hugging Face at each
 # build: the number is checked with the files of the release in my_data/
 rel <- jsonlite::fromJSON("my_data/jn_release.json")
 release_url <- sprintf("https://huggingface.co/datasets/%s/tree/%s", rel$repo, rel$release)
-release_sql <- str_glue("SELECT count(*) AS articles
+release_sql <- str_glue(
+  "SELECT count(*) AS articles
 FROM 'hf://datasets/{rel$repo}@{rel$release}/article_overview/article_overview_{y1}.parquet'
 WHERE publisher = 'Elsevier'
   AND work_type IN ('article', 'review')
   AND list_has_any(rors, [
     'https://ror.org/01y9bpm73',
     'https://ror.org/021ft0n22'
-  ]);")
-in_release <- run_query(str_glue("SELECT count(DISTINCT doi) AS articles
+  ]);"
+)
+in_release <- run_query(str_glue(
+  "SELECT count(DISTINCT doi) AS articles
 FROM 'my_data/articles/articles_{y1}.parquet'
 JOIN 'my_data/journals.parquet' USING (issn_l)
 JOIN 'my_data/article_first_authors/article_first_authors_{y1}.parquet' USING (doi)
 WHERE publisher = 'Elsevier' AND work_type IN ('article', 'review')
-  AND ror IN ('https://ror.org/01y9bpm73', 'https://ror.org/021ft0n22');"))$articles
+  AND ror IN ('https://ror.org/01y9bpm73', 'https://ror.org/021ft0n22');"
+))$articles
 stopifnot(in_release == r$institution$articles)
 # What the text says about the results
-stopifnot(nrow(r$look) == 5, "01y9bpm73" %in% r$find$institution_id, nrow(r$find) > 1, setequal(names(by_access), c("hybrid open access", "fully open access", "subscription")),
-  sum(r$group$articles) == r$institution$articles, r$share$articles == r$institution$articles, nrow(r$list) == by_access[["subscription"]],
-  nrow(r$years) == 3, last(r$years$percent) == r$share$percent)
+stopifnot(
+  nrow(r$look) == 5,
+  "01y9bpm73" %in% r$find$institution_id,
+  nrow(r$find) > 1,
+  setequal(names(by_access), c("hybrid open access", "fully open access", "subscription")),
+  sum(r$group$articles) == r$institution$articles,
+  r$share$articles == r$institution$articles,
+  nrow(r$list) == by_access[["subscription"]],
+  nrow(r$years) == 3,
+  last(r$years$percent) == r$share$percent
+)
 ```
 
 ::::: {.content-hidden when-format="llms-txt"}
@@ -141,7 +155,18 @@ crumbs(`Data viewer` = "../data/", "Tutorial")
 
 ```{r}
 #| label: nav
-page_nav(list(look = "Look", count = "Count", filter = "Filter", institution = "Institution", group = "Groups", share = "Share", years = "Years", list = "Articles", computer = "Your computer", release = "Full release"))
+page_nav(list(
+  look = "Look",
+  count = "Count",
+  filter = "Filter",
+  institution = "Institution",
+  group = "Groups",
+  share = "Share",
+  years = "Years",
+  list = "Articles",
+  computer = "Your computer",
+  release = "Full release"
+))
 ```
 
 :::::

@@ -10,7 +10,10 @@ publisher_scope <- jnanalytics::jn_oa(src, by = c("pub_year", "publisher", "oa_m
   filter(pub_year %in% y0:y1) |>
   summarise(.by = publisher, hybrid_share = sum(articles[oa_model == "hybrid"]) / sum(articles))
 in_scope <- publisher_scope$publisher[publisher_scope$hybrid_share >= hybrid_min]
-left_out <- publisher_scope |> filter(hybrid_share < hybrid_min) |> arrange(publisher) |> pull(publisher)
+left_out <- publisher_scope |>
+  filter(hybrid_share < hybrid_min) |>
+  arrange(publisher) |>
+  pull(publisher)
 
 # The jnanalytics counts, restricted to the publishers in scope: group by
 # publisher as well, keep those in scope, add up and recompute the shares.
@@ -20,14 +23,17 @@ in_scope_counts <- function(fun, src, by, keys = by, ...) {
     filter(publisher %in% in_scope) |>
     summarise(.by = all_of(keys), across(where(is.numeric) & !starts_with("share"), sum))
 }
+
 jn_oa <- function(src, by = "pub_year", ...) {
   in_scope_counts(jnanalytics::jn_oa, src, by, ...) |>
     mutate(share_oa = articles_oa / articles, share_oa_openalex = articles_oa_openalex / articles)
 }
+
 jn_licenses <- function(src, by = "pub_year", ...) {
   in_scope_counts(jnanalytics::jn_licenses, src, by, keys = c(by, "cc_license"), ...) |>
     mutate(.by = all_of(by), share = articles / sum(articles))
 }
+
 jn_metadata <- function(src, by = "pub_year", ...) {
   d <- in_scope_counts(jnanalytics::jn_metadata, src, by, ...)
   for (col in grep("^articles_with_", names(d), value = TRUE)) {

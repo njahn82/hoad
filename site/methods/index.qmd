@@ -31,7 +31,8 @@ source("site/R/setup.R")
 # methods_at() in R/components/page.R
 left_out <- figure_data("publishers-left-out")$publisher
 # The example: first authors in Göttingen in journals of Elsevier
-example <- agreement_data("deal-elsevier", "open-access-by-institution") |> filter(ror == "https://ror.org/01y9bpm73", pub_year == y1)
+example <- agreement_data("deal-elsevier", "open-access-by-institution") |>
+  filter(ror == "https://ror.org/01y9bpm73", pub_year == y1)
 stopifnot(nrow(example) == 1)
 ```
 
@@ -62,7 +63,16 @@ page_head("methods")
 
 ```{r}
 #| label: nav
-page_nav(list(articles = "Articles", `open-access` = "Open access", eligible = "Eligible articles", places = "Countries", metadata = "Licences and metadata", openapc = "OpenAPC", counting = "Counting", sources = "Sources"))
+page_nav(list(
+  articles = "Articles",
+  `open-access` = "Open access",
+  eligible = "Eligible articles",
+  places = "Countries",
+  metadata = "Licences and metadata",
+  openapc = "OpenAPC",
+  counting = "Counting",
+  sources = "Sources"
+))
 ```
 
 :::::

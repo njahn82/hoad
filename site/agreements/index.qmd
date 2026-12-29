@@ -25,7 +25,14 @@ source("site/R/setup.R")
 
 ```{r}
 #| label: data
-d <- agreement_pages |> mutate(run = lapply(page, agreement_data, "agreements"), by_year = lapply(page, agreement_data, "articles-by-year"), agreement_name = pmap_chr(list(publisher, country_code, lengths(run), region), \(p, k, n, r) agreement_title(p, k, 2, r)))
+d <- agreement_pages |>
+  mutate(
+    run = lapply(page, agreement_data, "agreements"),
+    by_year = lapply(page, agreement_data, "articles-by-year"),
+    agreement_name = pmap_chr(list(publisher, country_code, lengths(run), region), \(p, k, n, r) {
+      agreement_title(p, k, 2, r)
+    })
+  )
 ```
 
 ::::: {.content-hidden when-format="llms-txt"}
@@ -47,9 +54,13 @@ tables_js
 ```{r}
 #| label: agreements
 tagList(
-  p(class = "oa-intro oa-agr-intro", "Consecutive agreements of a consortium share a row. Some have an agreement page with all figures. An ID leads to its entry in the registry."),
-  agreements_table(),
-  use_data(c(Agreements = "agreements", `Articles by year` = "agreements-by-year"), release))
+  p(
+    class = "oa-intro oa-agr-intro",
+    "Consecutive agreements of a consortium share a row. Some have an agreement page with all figures. An ID leads to its entry in the registry."
+  ),
+  all_agreements_table(),
+  use_data(c(Agreements = "agreements", `Articles by year` = "agreements-by-year"), release)
+)
 ```
 
 :::
@@ -67,12 +78,37 @@ tagList(div(class = "oa-chapters", figures_note(release)), tip_js, page_foot())
 
 ```{r}
 #| label: llms
-llms_page(sprintf("Open access in agreements by publisher and country, %d", y1),
-  sprintf("Agreements with %d publishers in %d countries, each with a page of its own. All other agreements are in agreements.csv, which the page offers for download.", n_distinct(d$publisher), n_distinct(d$country_code)), NULL,
-  llms_table(sprintf("Eligible articles, %d", y1), "Articles eligible under the agreements of a page (est.), and the open access share of these articles.",
-    d |> mutate(now = map(by_year, \(x) filter(x, pub_year == y1)), n = map_int(now, \(x) as.integer(sum(x$articles))), open = map_int(now, \(x) as.integer(sum(x$hybrid_open_eligible + x$fully_open_eligible)))) |> arrange(desc(n)) |>
-      transmute(Agreements = llms_link(llms_text(agreement_name), paste0("agreements/", page, "/index.llms.md")), Consortium = llms_text(consortium), IDs = str_replace_all(agreements, fixed("|"), ", "), Articles = comma(n), `Open access` = llms_part(open, n))),
-  path = "agreements/")
+llms_page(
+  sprintf("Open access in agreements by publisher and country, %d", y1),
+  sprintf(
+    "Agreements with %d publishers in %d countries, each with a page of its own. All other agreements are in agreements.csv, which the page offers for download.",
+    n_distinct(d$publisher),
+    n_distinct(d$country_code)
+  ),
+  NULL,
+  llms_table(
+    sprintf("Eligible articles, %d", y1),
+    "Articles eligible under the agreements of a page (est.), and the open access share of these articles.",
+    d |>
+      mutate(
+        now = map(by_year, \(x) filter(x, pub_year == y1)),
+        n = map_int(now, \(x) as.integer(sum(x$articles))),
+        open = map_int(now, \(x) as.integer(sum(x$hybrid_open_eligible + x$fully_open_eligible)))
+      ) |>
+      arrange(desc(n)) |>
+      transmute(
+        Agreements = llms_link(
+          llms_text(agreement_name),
+          paste0("agreements/", page, "/index.llms.md")
+        ),
+        Consortium = llms_text(consortium),
+        IDs = str_replace_all(agreements, fixed("|"), ", "),
+        Articles = comma(n),
+        `Open access` = llms_part(open, n)
+      )
+  ),
+  path = "agreements/"
+)
 ```
 
 :::::
