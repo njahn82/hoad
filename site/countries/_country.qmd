@@ -115,7 +115,7 @@ tagList(
 
   chapter("licences",
     sprintf("Creative Commons licences by journal type, %d to %d", y0, y2),
-    sprintf("Open access articles with a first author %s by licence in Crossref. In the columns: CC BY share. Above them: open access articles.", in_home),
+    sprintf("Open access articles with a first author %s by licence in Crossref. Each column shows the share of CC BY, with the number of open access articles above it.", in_home),
     licence_block(query("year", "licences", back = "licences"), lic_home, own("licences-by-publisher")),
     use_data(c("licences-by-country", file.path(home, "licences-by-publisher")), release, query("year", "licences", back = "licences"))),
 
@@ -133,7 +133,8 @@ tagList(
 
   chapter("agreements",
     "Agreements by end date",
-    tagList(sprintf("Agreements of consortia and institutions %s with these publishers, running in %d or later. One row per publisher and consortium, with the latest agreement on record. Click a row for its agreements, an ID for the entry in the registry.", in_home, y0)),
+    tagList(sprintf("Agreements of consortia and institutions %s with these publishers, running in %d or later. One row per publisher and consortium, with the latest agreement on record.", in_home, y0),
+      how_to("Click a row to see its agreements, or an ID to open the entry in the registry.")),
     if (home == "DE") p(class = "oa-intro", HTML('DEAL negotiates with Elsevier, Springer Nature and Wiley. For small and medium-sized publishers and societies, library consortia negotiate; they coordinate in <a href="https://forum13plus.de/">Forum 13+</a>, a working group of consortia, university libraries and open access infrastructure projects. Most publishers with a publish and read agreement in its <a href="https://forum13plus.de/articles/vertraege.html">list</a> have a page of their own here.')),
     agreement_table(agr, until),
     use_data(file.path(home, "agreements"), release)),
@@ -142,12 +143,12 @@ tagList(
     "Open metadata in Crossref and OpenAPC",
     "What publishers deposit in Crossref for their articles, and what institutions report to OpenAPC.",
     h3(class = "oa-sub", sprintf("Metadata of open access articles, %d", y1)),
-    p(class = "oa-intro", sprintf("Share of CC-licensed articles with a first author %s in %d whose Crossref record has this information. Mini columns: %d to %d, on a scale from 0 to 100%%; hover for the year.", in_home, y1, y0, y2)),
+    p(class = "oa-intro", sprintf("Share of CC-licensed articles with a first author %s in %d whose Crossref record has this information. The mini columns show %d to %d on a scale from 0 to 100%%.", in_home, y1, y0, y2), how_to("Hover over them for the year.")),
     md_table(md, query("publisher", "metadata", back = "metadata", year = y1)),
     use_data(c("metadata-by-country", file.path(home, "metadata-by-publisher")), release, query("publisher", "metadata", back = "metadata", year = y1)),
     tagList(
       h3(class = "oa-sub", id = "openapc", "Our estimate and OpenAPC"),
-      p(class = "oa-intro", HTML(sprintf('Open access articles eligible under an agreement (est.), matched by DOI with the articles that institutions %s have reported to <a href="https://openapc.net/">OpenAPC</a>. Below the line: reported there, but not in our estimate. Bold: share of the estimate that is in OpenAPC.', in_home))),
+      p(class = "oa-intro", HTML(sprintf('Open access articles eligible under an agreement (est.), matched by DOI with the articles that institutions %s have reported to <a href="https://openapc.net/">OpenAPC</a>. Articles below the line were reported there, but are not in our estimate. The bold numbers show the share of the estimate that is in OpenAPC.', in_home))),
       openapc_block(apc, apc_year),
       use_data(file.path(home, "openapc-by-publisher"), release, if (country_pages$openapc[country_pages$country_code == home]) query("publisher", "openapc", back = "openapc", year = apc_year), more = "OpenAPC"))),
   figures_note(release, openapc = TRUE),

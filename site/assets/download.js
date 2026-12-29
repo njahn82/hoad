@@ -91,8 +91,8 @@
       if (!(el.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING)) break;
       if (el.matches('p')) intro.push(text(el)); else { title = text(el); intro = []; }
     }
-    const kept = intro.join(' ').split(/(?<=\.)\s+(?=[A-Z])/).filter((s) => !/^(Click|The small chart|All publishers:|.* in bold have)|hover|you choose/.test(s));
-    return { page, title: title ?? text(document.querySelector('h1')), intro: kept.join(' ').replace(', linked to the numbers', ''), source: use.dataset.source };
+    const kept = intro.join(' ').split(/(?<=\.)\s+(?=[A-Z])/).filter((s) => !/^(Click|Hover|The small chart|All publishers:|.* in bold have)|hover|you choose/.test(s));
+    return { page, title: title ?? text(document.querySelector('h1')), intro: kept.join(' '), source: use.dataset.source };
   }
 
   let fonts;

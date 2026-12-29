@@ -75,7 +75,7 @@ tables_js
 
 # Open access in hybrid and fully open access journals, `r y0` to `r y2` {.unnumbered}
 
-[This dashboard covers `r publishers_covered`. The figures show trends.]{.oa-lede .oa-lede-key}
+[This dashboard covers `r publishers_covered`.]{.oa-lede .oa-lede-key}
 
 [Independent analysis of publisher-provided open access, based on open research information.]{.oa-lede-note}
 
@@ -120,7 +120,8 @@ tagList(
 
   chapter("licences",
     sprintf("Creative Commons licences by journal type, %d to %d", y0, y2),
-    "Open access articles by licence in Crossref. In the columns: CC BY share. Above them: open access articles, linked to the numbers.",
+    tagList("Open access articles by licence in Crossref. Each column shows the share of CC BY, with the number of open access articles above it.",
+      how_to("Click this number to open it in the data viewer.", "oa-how-to oa-to-viewer")),
     licence_block(viewer("year", "licences", back = "licences"), lic_all, figure_data("licences-by-publisher")),
     use_data(c("licences-by-year", "licences-by-publisher"), release, viewer("year", "licences", back = "licences"))),
 
@@ -139,15 +140,15 @@ tagList(
     sprintf("Open metadata in Crossref by publisher, %d", y1),
     "What publishers deposit in Crossref for their articles, and what institutions report to OpenAPC.",
     h3(class = "oa-sub", "Licence metadata gaps"),
-    p(class = "oa-intro", "Open access share of all articles in hybrid journals, calculated in two ways: with the Creative Commons licences in Crossref, and with the category hybrid in OpenAlex, which also analyses publisher websites. A higher share in OpenAlex suggests that publishers have not deposited licences in Crossref for all articles, a higher share in Crossref may indicate a delay in OpenAlex."),
+    p(class = "oa-intro", "Open access share of all articles in hybrid journals, calculated in two ways: with the Creative Commons licences in Crossref, and with the category hybrid in OpenAlex, which also analyses publisher websites. A higher share in OpenAlex suggests that publishers have not deposited licences in Crossref for all articles. A higher share in Crossref may indicate a delay in OpenAlex."),
     gap_block(figure_data("licences-crossref-openalex")),
     use_data("licences-crossref-openalex", release),
     h3(class = "oa-sub", "Metadata of open access articles"),
-    p(class = "oa-intro", sprintf("Share of CC-licensed articles in %d whose Crossref record has this information. Mini columns: %d to %d, on a scale from 0 to 100%%; hover for the year.", y1, y0, y2)),
+    p(class = "oa-intro", sprintf("Share of CC-licensed articles in %d whose Crossref record has this information. The mini columns show %d to %d on a scale from 0 to 100%%.", y1, y0, y2), how_to("Hover over them for the year.")),
     md_table(figure_data("metadata-by-publisher"), viewer("publisher", "metadata", year = y1, back = "metadata")),
     use_data("metadata-by-publisher", release, viewer("publisher", "metadata", year = y1, back = "metadata")),
     h3(class = "oa-sub", id = "openapc", "Our estimate and OpenAPC"),
-    p(class = "oa-intro", HTML('Open access articles eligible under an agreement (est.), matched by DOI with the articles that institutions in the same country have reported to <a href="https://openapc.net/">OpenAPC</a>. Below the line: reported there under an agreement, but not in our estimate. Bold: share of the estimate that is in OpenAPC.')),
+    p(class = "oa-intro", HTML('Open access articles eligible under an agreement (est.), matched by DOI with the articles that institutions in the same country have reported to <a href="https://openapc.net/">OpenAPC</a>. Articles below the line were reported there under an agreement, but are not in our estimate. The bold numbers show the share of the estimate that is in OpenAPC.')),
     openapc_block(figure_data("openapc-by-publisher"), apc_year),
     use_data("openapc-by-publisher", release, more = "OpenAPC")),
   figures_note(release, openapc = TRUE),

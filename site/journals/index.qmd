@@ -44,7 +44,7 @@ tables_js
 
 # Open access by journal, `r y0` to `r y2` {.unnumbered}
 
-[`r comma(length(packed$t))` journals of `r publishers_covered`. Click a row for every year[, the number of articles to open it in the data viewer]{.oa-to-viewer}.]{.oa-lede}
+[`r comma(length(packed$t))` journals of `r publishers_covered`. [Click a row to see every year[, or the number of articles to open it in the data viewer]{.oa-to-viewer}.]{.oa-how-to}]{.oa-lede}
 
 ```{r}
 #| label: table

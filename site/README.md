@@ -56,6 +56,7 @@ The overview and a country page list publishers, a publisher page countries, an 
 - "Methods" below a chart leads to the section that explains it (`methods_at()`); `R/check.R` stops if there is no such section. The build of the data viewer stops if a field of `articles` is not explained there.
 - Titles of agreement pages name publisher and country, not the consortium: these are not pages of a consortium. Its name stands in the text and the tables. An agreement ID links to its entry in the OA Forward Registry.
 - Blue is hybrid, ochre is fully open access, grey is subscription; the darker shade is eligible under an agreement (est.). Licences are terracotta, metadata in Crossref is teal.
+- Hints on how to use a chart or table ("Click a row …") go into `how_to()` (`R/components/links.R`), so they are left out in print and in downloaded pictures. Captions are full sentences.
 - In a table, a name leads to a page and a number to the data. A name with a page of its own is in bold, any other name is plain text (`name_link()`). The number of articles opens the data viewer (`number_link()`), on agreement pages the tab Articles. The sentence above the table says so (`click_note()`).
 - Tables have pages of ten rows. Tables of publishers, countries, income groups, journals and institutions are drawn by one script on all pages (`rows_data()`, `country_list()` and `assets/lists.js`).
 - Text sizes and greys are set once, at the top of `assets/styles.css`; no other file has sizes of its own. Labels in charts come out at 12 px.

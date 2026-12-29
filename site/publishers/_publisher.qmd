@@ -119,7 +119,7 @@ tagList(
 
   chapter("licences",
     sprintf("Creative Commons licences by journal type, %d to %d", y0, y2),
-    sprintf("Open access articles in journals of %s by licence in Crossref. In the columns: CC BY share. Above them: open access articles.", pub),
+    sprintf("Open access articles in journals of %s by licence in Crossref. Each column shows the share of CC BY, with the number of open access articles above it.", pub),
     licence_block(query("year", "licences", back = "licences"), lic_home, own("licences-by-country") |> filter(country_code %in% shown$country_code) |> mutate(country = country_name(country_code)), by = "country"),
     use_data(c("licences-by-publisher", file.path("publishers", page, "licences-by-country")), release, query("year", "licences", back = "licences"))),
 
@@ -141,18 +141,19 @@ tagList(
 
   chapter("agreements",
     "Agreements by end date",
-    tagList(sprintf("Agreements of consortia and institutions with %s, running in %d or later. One row per country and consortium, with the latest agreement on record. Click a row for its agreements, an ID for the entry in the registry.", pub, y0)),
+    tagList(sprintf("Agreements of consortia and institutions with %s, running in %d or later. One row per country and consortium, with the latest agreement on record.", pub, y0),
+      how_to("Click a row to see its agreements, or an ID to open the entry in the registry.")),
     agreement_table(agr, until, by = "country"),
     use_data(file.path("publishers", page, "agreements"), release)),
 
   chapter("metadata",
     if (with_apc) "Open metadata in Crossref and OpenAPC" else sprintf("Open metadata in Crossref by country, %d", y1),
-    sprintf("Share of CC-licensed articles in journals of %s in %d whose Crossref record has this information, by the first author's country. Mini columns: %d to %d, on a scale from 0 to 100%%; hover for the year.", pub, y1, y0, y2),
+    tagList(sprintf("Share of CC-licensed articles in journals of %s in %d whose Crossref record has this information, by the first author's country. The mini columns show %d to %d on a scale from 0 to 100%%.", pub, y1, y0, y2), how_to("Hover over them for the year.")),
     md_table(md, query("country", "metadata", back = "metadata", year = y1), what = "Country"),
     use_data(c("metadata-by-publisher", file.path("publishers", page, "metadata-by-country")), release, query("country", "metadata", back = "metadata", year = y1)),
     if (with_apc) tagList(
       h3(class = "oa-sub", id = "openapc", "Our estimate and OpenAPC"),
-      p(class = "oa-intro", HTML(('Open access articles eligible under an agreement (est.), matched by DOI with the articles that institutions in the same country have reported to <a href="https://openapc.net/">OpenAPC</a>. Below the line: reported there under an agreement, but not in our estimate. Bold: share of the estimate that is in OpenAPC.'))),
+      p(class = "oa-intro", HTML(('Open access articles eligible under an agreement (est.), matched by DOI with the articles that institutions in the same country have reported to <a href="https://openapc.net/">OpenAPC</a>. Articles below the line were reported there under an agreement, but are not in our estimate. The bold numbers show the share of the estimate that is in OpenAPC.'))),
       openapc_block(apc, apc_year, by = "country", total = own("openapc-by-year"), all = "All countries"),
       use_data(file.path("publishers", page, "openapc-by-country"), release, more = "OpenAPC"))),
   figures_note(release, if (with_country < 0.9) sprintf("OpenAlex has a country for %s of the articles in %d. ", pct(with_country), y1), openapc = with_apc),

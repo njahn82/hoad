@@ -31,7 +31,9 @@
       const by = v[0] / t;
       // the share in bold where the CC BY part is tall enough to hold it
       const fits = (room * v[0]) / max >= (narrow ? 17 : 20) || (by < 0.12 && (room * t) / max >= 40);
-      const seg = v.map((n, i) => `<i style='height:${(100 * n) / t}%;background:${cols[i]}'>${i === 0 && fits ? `<b class='${by < 0.12 ? 'low' : ''}'>${P(by)}</b>` : ''}</i>`).join('');
+      // on paper the columns are lower, 133 px instead of 203 (components.css)
+      const tight = by >= 0.12 && (133 * v[0]) / max < 20;
+      const seg = v.map((n, i) => `<i style='height:${(100 * n) / t}%;background:${cols[i]}'>${i === 0 && fits ? `<b class='${by < 0.12 ? 'low' : tight ? 'tight' : ''}'>${P(by)}</b>` : ''}</i>`).join('');
       return `<div class='oa-lic-col'><span class='oa-lic-stack'>${n}<span class='oa-lic-bar' style='height:calc((100% - 22px) * ${(t / max).toFixed(4)})' data-tip="${esc(`<div class='oa-tip'><b>${esc(title)}</b><table>${rows}</table></div>`)}">${seg}</span></span><span class='oa-lic-year'>${oaTables.year(y).replace(' ', '<br>')}</span></div>`;
     });
     const none = D.years.every((y) => !tot(d && d[y]));

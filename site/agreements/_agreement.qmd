@@ -119,13 +119,13 @@ tagList(
 
   chapter("licences",
     "Creative Commons licences by journal type",
-    sprintf("Open access articles eligible under %s (est.) by licence in Crossref. In the columns: CC BY share. Above them: open access articles. The small chart at the top also has articles that were not eligible.", under),
+    sprintf("Open access articles eligible under %s (est.) by licence in Crossref. Each column shows the share of CC BY, with the number of open access articles above it. The small chart at the top also has articles that were not eligible.", under),
     licence_block(in_all("licences", "licences"), own_lic, none = if (!mixed) "No articles in fully open access journals"),
     use_data(file.path("agreements", page, "licences-by-year"), release, in_all("licences", "licences"))),
 
   chapter("eligible",
     "Open access by journal and institution",
-    sprintf("Articles eligible under %s (est.). Click a row for every year, the number of articles to list them.", under),
+    tagList(sprintf("Articles eligible under %s (est.).", under), how_to("Click a row to see every year, or the number of articles to list them.")),
     tab_block("Tables", c(journals = "Journals", institutions = "Institutions", articles = "Articles"),
       journals = tagList(country_list("Search journals", mixed),
         use_data(file.path("agreements", page, "open-access-by-journal"), release, in_agreement("journal", "journals"))),
@@ -141,7 +141,7 @@ tagList(
     use_data(file.path("agreements", page, "metadata-by-year"), release, in_all("metadata", "metadata")),
     tagList(
       h3(class = "oa-sub", id = "openapc", "Our estimate and OpenAPC"),
-      p(class = "oa-intro", HTML(sprintf('Open access articles eligible under %s (est.), matched by DOI with the articles that institutions in %s have reported to <a href="https://openapc.net/">OpenAPC</a>. Below the line: reported there under the agreement, but not in our estimate. Bold: share of the estimate that is in OpenAPC.', under, from))),
+      p(class = "oa-intro", HTML(sprintf('Open access articles eligible under %s (est.), matched by DOI with the articles that institutions in %s have reported to <a href="https://openapc.net/">OpenAPC</a>. Articles below the line were reported there under the agreement, but are not in our estimate. The bold numbers show the share of the estimate that is in OpenAPC.', under, from))),
       openapc_block(agreement_data(page, "openapc-by-institution"), apc_year, by = "institution", total = agreement_data(page, "openapc-by-year"), all = "All institutions"),
       use_data(file.path("agreements", page, "openapc-by-institution"), release, more = "OpenAPC"))),
 

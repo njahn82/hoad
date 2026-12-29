@@ -455,6 +455,7 @@ a.oa-own { font-weight: 600; }
   .oa-nav, .oa-pagenav, .oa-q-foot, .oa-zoom, .oa-tablist, .oa-pager, .oa-from, .oa-lic-head > .oa-from, .oa-use-links, .oa-list-find, .rt-search, .rt-pagination,
   .oa-chg-search, .oa-tabbed:has(.oa-at), .oa-tabbed:has(.oa-list .oa-jt > thead:empty) { display: none !important; }
   .oa-print-only { display: inline; }
+  .oa-how-to, .oa-lic-bar i b.tight { display: none; }
   .oa-tabbed[hidden]:not(:has(.oa-at)) { display: block !important; }
   .oa-tabbed[data-title]::before { content: attr(data-title); display: block; margin: 0 0 10px; font-weight: 600; }
   body { zoom: 0.8; }
