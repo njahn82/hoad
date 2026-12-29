@@ -9,7 +9,7 @@ site <- "site/_site"
 problems <- character()
 
 # index.html is the overview, overview/ forwards from its former address
-pages <- c("index.html", file.path(c("overview", "countries", "publishers", "agreements", "journals", "data", "methods", "privacy", "releases",
+pages <- c("index.html", file.path(c("overview", "countries", "publishers", "agreements", "journals", "data", "methods", "tutorial", "privacy", "releases",
   file.path("countries", country_pages$country_code), file.path("publishers", publisher_pages$page),
   file.path("agreements", agreement_pages$page)), "index.html"))
 missing <- c(pages, "404.html")[!file.exists(file.path(site, c(pages, "404.html")))]

@@ -115,7 +115,7 @@ An article belongs to the country and the institution of its first author, as re
 
 On the pages for Germany, institutions and sectors follow the Kompetenznetzwerk Bibliometrie (KB). Universities count with their hospital, Max Planck and Fraunhofer with their institutes.
 
-The income groups are those that Elsevier uses, based on the classification of the World Bank. China is shown on its own.
+The income groups are those that Elsevier uses for its [geographical pricing](https://www.elsevier.support/publishing/answer/geographical-pricing-for-open-access). They are based on the World Bank, but divide the upper-middle income countries into three groups. Our list is older than the one Elsevier shows now, so some countries are in another group there. China is shown on its own.
 
 :::
 
@@ -143,7 +143,7 @@ Institutions report to [OpenAPC](https://openapc.net/) which articles they paid 
 
 ## How to count correctly {.unnumbered}
 
-You can check every number in the [data viewer](../data/), which shows the query behind it and lists the articles. If you calculate your own figures, four things matter.
+You can check every number in the [data viewer](../data/), which shows the query behind it and lists the articles. If you calculate your own figures, four things matter. The [tutorial](../tutorial/) shows how to write a query.
 
 **Add counts, then divide.** Suppose one journal has 10 articles, all open access, and another has 990, none of them open access. The average of the two shares is 50%, but only 1% of the articles are open access. Add up the articles first and calculate the share from the sums.
 

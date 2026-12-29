@@ -64,6 +64,9 @@ html:has(.oa-pagenav) { scroll-padding-top: 48px; }
 .oa-links a:hover b { text-decoration: underline; text-underline-offset: 3px; }
 /* Quarto wraps output in a box that scrolls sideways, which would stop the menu from sticking */
 .cell-output-display:has(.oa-pagenav) { overflow: visible; }
+/* On a page of text (Methods, tutorial) the bar comes from a cell of its own. It stays in view
+   only as long as its box is in view, so this cell must not be the box */
+:is(.cell, .cell-output-display):has(.oa-pagenav):not(:has(.oa-chapter)) { display: contents; }
 
 /* One line below each chart: source, data viewer, file, methods */
 .oa-use { margin: 8px 0 18px; font-size: var(--t-small); color: var(--oa-muted); }
@@ -318,10 +321,20 @@ a.oa-own { font-weight: 600; }
 .oa-page .oa-chapter .oa-prose h3 { margin: 24px 0 4px; }
 .oa-prose pre { margin: 0 0 10px; padding: 12px 12px 0; overflow-x: auto; font-size: var(--t-small); border: 1px solid var(--oa-hair); }
 @media (max-width: 640px) { #example { color: inherit; text-decoration: none; border: 0; pointer-events: none; } }
+/* Tutorial: queries with their results */
+.oa-prose table { width: auto; margin: 0 0 14px; font-size: var(--t-small); }
+.oa-prose :is(th, td) { padding: 5px 24px 5px 0; border-bottom: 1px solid var(--oa-hair); text-align: left; vertical-align: top; font-variant-numeric: tabular-nums; }
+.oa-prose th { font-weight: 500; color: var(--oa-muted); border-bottom-color: var(--oa-ink); }
+.oa-prose ul { margin: 0 0 10px; padding-left: 20px; }
+.oa-page .oa-prose div.sourceCode { margin: 0 0 6px; background: none; border: 0; }
+.oa-page .oa-prose pre.sourceCode { margin: 0; padding: 12px; overflow-x: auto; font-size: var(--t-small); line-height: 1.55; border: 1px solid var(--oa-hair); }
+.oa-only-phone { display: none; }
+.oa-prose :is(th, td):last-child { padding-right: 0; }
+@media (max-width: 640px) { .oa-prose :is(th, td) { padding-right: 12px; overflow-wrap: anywhere; } .oa-run, .oa-not-phone { display: none; } .oa-only-phone { display: inline; } }
 .oa-print-only { display: none; }
 .oa-page .oa-methods h2 { font-size: var(--t-chapter); line-height: 1.3; margin: 0 0 8px; }
 .oa-methods { padding-top: 28px; }
-.oa-methods > div { margin-top: 40px; }
+.oa-methods > div { margin-top: 40px; scroll-margin-top: 14px; }
 .oa-page .oa-prose code { color: var(--oa-ink); }
 .oa-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 20px 40px; margin: 48px 0 32px; padding-top: 16px; border-top: 1px solid var(--oa-hair); font-size: var(--t-small); color: var(--oa-muted); }
 .oa-foot p { margin: 0 0 4px; }

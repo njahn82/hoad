@@ -177,7 +177,8 @@ export function filesFor(sql, years) {
   if (!has('articles') && !views.length) return { kind: null, years: [], views, tables };
   const whole = has('doi') || /(\bselect|,)\s*(\w+\.)?\*/i.test(flat) || /\bcolumns\s*\(/i.test(flat) || /^\s*(describe|summarize|from)\b/i.test(flat);
   const places = has('institution_ids?|unit_ids|eligible_through|article_institutions|article_participants'), kind = whole || (places && has('journal|issn_l')) ? 'articles' : places ? 'places' : 'counts';
-  const where = clauses(sql)?.where ?? '', at = outline(where).outer;
+  // LIMIT at the end cuts the result, it does not change the years
+  const where = clauses(sql.replace(/\blimit\s+\d+\s*;?\s*$/i, ''))?.where ?? '', at = outline(where).outer;
   let some = years;
   if (where && !/\bor\b/i.test(at)) {
     const one = /(?:^|\band)\s*year\s*=\s*(\d{4})\s*(?=\band\b|$)/i.exec(at), range = /(?:^|\band)\s*year\s+between\s+(\d{4})\s+and\s+(\d{4})\s*(?=\band\b|$)/i.exec(at);

@@ -207,7 +207,7 @@ example_sql <- sprintf("SELECT count(*) AS articles\nFROM articles\nWHERE year =
 fields_text <- tagList(
   p("Each row of the table ", code("articles"), " is one article, and each column says one thing about it. Suppose you want to know how many hybrid open access articles Wiley published in ", y1, " with a first author in Germany. You need four columns:"),
   tags$pre(tags$code(example_sql)),
-  p(a(id = "example", .noWS = "outside", href = paste0("#sql=", URLencode(example_sql, reserved = TRUE)), "Run this query"), ". To ask about another publisher or year, change the values. To see the articles instead of their number, write ", code("SELECT *"), "."),
+  p(a(id = "example", .noWS = "outside", href = paste0("#sql=", URLencode(example_sql, reserved = TRUE)), "Run this query"), ". To ask about another publisher or year, change the values. If you have never written a query, the ", a(href = "../tutorial/", .noWS = "outside", "tutorial"), " explains how, step by step. To see the articles instead of their number, write ", code("SELECT *"), "."),
   h3("The article and its journal"),
   p(code("doi"), " identifies the article, and ", code("year"), " is the year of publication. ", code("journal"), ", ", code("issn_l"), " and ", code("publisher"), " say where it appeared. ", code("in_crossref"), " is true if the DOI has a record in Crossref."),
   h3("Open access"),
@@ -242,6 +242,7 @@ tagList(
 
   chapter("elsewhere", "Take the query with you", "The same query runs in R, Python and DuckDB on your computer. Use the copy buttons above the query.",
     link_cards(
+      list("../tutorial/", "Tutorial", "Count and filter articles with DuckDB, step by step."),
       list(tree_url, "Data release on Hugging Face", "All files, one fixed version per release."),
       list("https://njahn82.github.io/jn_analytics/articles/data-model.html", "Data model", "Tables, columns and how they connect."),
       list("../figures/README.md", "Chart tables", "What their columns mean.")),

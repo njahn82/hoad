@@ -53,6 +53,8 @@ document.addEventListener('DOMContentLoaded', function(){
   function mark(){
     var now = null;
     links.forEach(function(l){ var s = document.getElementById(l.hash.slice(1)); if (s && s.getBoundingClientRect().top < 140) now = l; });
+    var page = document.documentElement;
+    if (scrollY > 0 && scrollY + innerHeight >= page.scrollHeight - 2 && now) now = links[links.length - 1];
     links.forEach(function(l){ if (l === now) { if (!l.hasAttribute('aria-current')) { l.setAttribute('aria-current', 'true'); box.scrollLeft = l.offsetLeft - 24; } } else l.removeAttribute('aria-current'); });
   }
   addEventListener('scroll', mark, {passive: true}); mark();
