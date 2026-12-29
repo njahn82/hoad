@@ -47,7 +47,6 @@ country_years <- figure_data("open-access-by-country") |> as_parts()
 countries <- country_years |> filter(country_code %in% c1$country_code) |> mutate(key = country_code, name = country_name(country_code))
 country_all <- country_years |> summarise(.by = pub_year, n = sum(total))
 income_years <- by_income(country_years)
-n_pub <- nrow(p1)
 
 # 4. Open metadata
 md_vars <- c(with_orcid = "ORCID iDs", with_funder = "Funders", with_abstract = "Abstracts", with_affiliation = "Affiliations")
@@ -76,7 +75,7 @@ tables_js
 
 # Open access in hybrid and fully open access journals, `r y0` to `r y2` {.unnumbered}
 
-[This dashboard covers `r n_pub` publishers with a portfolio of hybrid journals in the OA Forward Registry. The figures show trends.]{.oa-lede .oa-lede-key}
+[This dashboard covers `r publishers_covered`. The figures show trends.]{.oa-lede .oa-lede-key}
 
 [Independent analysis of publisher-provided open access, based on open research information.]{.oa-lede-note}
 
@@ -106,23 +105,23 @@ tagList(
 ```{r}
 #| label: chapters
 tagList(
-  page_nav(list(open = "Publication model", licences = "Licences", who = "Countries and income groups", metadata = "Open metadata", how = "Methods")),
+  page_nav(list(open = "Publication model", licences = "Licences", who = "Countries and income groups", metadata = "Open metadata")),
   div(class = "oa-chapters oa-even",
   chapter("open",
     sprintf("Articles by publication model and agreement, %d to %d", y0, y2),
-    HTML(sprintf('Research articles and reviews in journals of %d publishers. Bold: open access share. Eligible (est.): published during the term of an agreement that lists the first author\'s institution and the journal.', n_pub)),
+    HTML(sprintf('Research articles and reviews in journals of all publishers covered. Bold: open access share. Eligible (est.): published during the term of an agreement that lists the first author\'s institution and the journal.')),
     both(c_all, h = 2.6, h_narrow = 2.6, w_narrow = 3, h_medium = 3.2, alt = sprintf("Articles per year by publication model and agreement. Open access share: %s in %d, %s in %d.", pct(a0$oa / a0$total), y0, pct(a1$oa / a1$total), y1)),
     div(class = "oa-narrow oa-medium", part_keys()),
     use_data("open-access-by-year", release, viewer("year", back = "open")),
     h3(class = "oa-sub", sprintf("Change in articles by publisher, up to %d", y1)),
     p(class = "oa-intro", sprintf("Change in articles by journal type between a year you choose and %d, for all publishers and for each publisher.", y1), click_note(), own_note("Publishers")),
-    change_block(all, pub_years, n_pub),
+    change_block(all, pub_years),
     use_data(c("open-access-by-year", "open-access-by-publisher"), release, viewer("publisher", "access", year = y1, back = "open"))),
 
   chapter("licences",
     sprintf("Creative Commons licences by journal type, %d to %d", y0, y2),
     "Open access articles by licence in Crossref. In the columns: CC BY share. Above them: open access articles, linked to the numbers.",
-    licence_block(viewer("year", "licences", back = "licences"), lic_all, figure_data("licences-by-publisher"), n_pub),
+    licence_block(viewer("year", "licences", back = "licences"), lic_all, figure_data("licences-by-publisher")),
     use_data(c("licences-by-year", "licences-by-publisher"), release, viewer("year", "licences", back = "licences"))),
 
   chapter("who",
@@ -151,8 +150,7 @@ tagList(
     p(class = "oa-intro", HTML('Open access articles eligible under an agreement (est.), matched by DOI with the articles that institutions in the same country have reported to <a href="https://openapc.net/">OpenAPC</a>. Below the line: reported there under an agreement, but not in our estimate. Bold: share of the estimate that is in OpenAPC.')),
     openapc_block(figure_data("openapc-by-publisher"), apc_year),
     use_data("openapc-by-publisher", release, more = "OpenAPC")),
-  how_block(release, sprintf("Research articles and reviews in journals of %d publishers with a portfolio of hybrid journals, %d to %d.", n_pub, y0, y2), c("Countries", "Income groups", "Licences and metadata"), figure_data("publishers-left-out")$publisher,
-    extra = openapc_note()),
+  figures_note(release, openapc = TRUE),
   tip_js, page_foot()))
 ```
 
@@ -166,8 +164,8 @@ tagList(
 #| label: llms
 md_years <- figure_data("metadata-by-publisher") |> summarise(.by = pub_year, across(c(cc_licensed, all_of(names(metadata_vars))), sum)) |> arrange(desc(pub_year))
 llms_page(sprintf("Open access in hybrid and fully open access journals, %d to %d", y0, y2),
-  sprintf("The Hybrid Open Access Dashboard (HOAD) covers %d publishers with a portfolio of hybrid journals in the OA Forward Registry. It shows publisher-provided open access by publisher, country, institution and agreement.", n_pub),
-  llms_facts(sprintf("In the journals of these %d publishers", n_pub), all, lic_all),
+  sprintf("The Hybrid Open Access Dashboard (HOAD) covers %s. It shows publisher-provided open access by publisher, country, institution and agreement.", publishers_covered),
+  llms_facts("In the journals of these publishers", all, lic_all),
   llms_years(all), llms_licences(lic_all),
   llms_top(mutate(pub_years, name = publisher_llms(publisher)), "Publisher", sprintf("Open access by publisher, %d", y1), "Shares of all articles of the publisher."),
   llms_top(mutate(country_years, name = country_llms(country_code)), "Country", sprintf("Open access by country, %d", y1), "By the first author. Shares of all articles of the country."),

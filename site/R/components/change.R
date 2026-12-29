@@ -4,15 +4,15 @@
 # publishers on the left, each publisher in a table on the right. Drawn in
 # the browser, so the start year can change. `totals`: pub_year, full_oa,
 # open, closed; `pubs`: the same with publisher. On a country page `country` is its
-# code, `n_pub` stays empty and `back` is the chapter
+# code and `back` is the chapter
 # `by`: "publisher", or "country" on a publisher page. The rows are then countries, with
 # `codes` (named by country) for the links; `link` and `all` replace the defaults
-change_block <- function(totals, pubs, n_pub = NULL, country = NULL, back = "open", by = "publisher",
+change_block <- function(totals, pubs, country = NULL, back = "open", by = "publisher",
   link = NULL, all = NULL, codes = NULL) {
   totals <- filter(totals, pub_year <= y1); pubs <- filter(pubs, pub_year <= y1)  # a change up to a complete year
   yy <- sort(unique(totals$pub_year)); z <- max(yy); many <- c(publisher = "publishers", country = "countries")[[by]]
   three <- \(d) unname(as.list(as.data.frame(t(as.matrix(d[, names(type_col)])))))
-  data <- list(end = z, all = all %||% paste(c("All", n_pub, "publishers"), collapse = " "), back = back,
+  data <- list(end = z, all = all %||% "All publishers", back = back,
     by = by, codes = as.list(codes), pages = own_pages(by),
     link = link %||% viewer_url(viewer("year", "access", country = country, at = if (!is.null(country)) sprintf("countries/%s/", country))),
     col = as.list(type_col), lab = as.list(type_lab),

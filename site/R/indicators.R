@@ -4,22 +4,19 @@
 # The data viewer has its own copy in assets/viewer-sql.js, compared by check-viewer.mjs.
 # Needs settings.R and the tidyverse loaded.
 
-# `name` as on the pages, `text`: what is counted, relative to what
+# `name` as on the pages, `text`: how it is counted and why, as running text for "Methods"
 indicators <- list(
-  articles = list(name = "Articles",
-    text = "Research articles and reviews in journals of publishers with a portfolio of hybrid journals."),
-  open = list(name = "Publisher-provided OA",
-    text = "Open access share of all articles: articles in fully open access journals, and articles in hybrid journals with a Creative Commons licence in Crossref."),
+  open = list(name = "Open access",
+    text = "An article can be open access from the publisher in two ways. It appeared in a fully open access journal, where every article is open access. Or it appeared in a hybrid journal and has a Creative Commons licence in Crossref. We use Crossref because publishers deposit the licences there themselves."),
   closed = list(name = "Subscription",
-    text = "All other articles in hybrid journals. Repository only: with a free copy in a repository, according to OpenAlex."),
+    text = "All other articles in hybrid journals count as subscription. If OpenAlex knows a free copy in a repository, we show them as \"repository only\"."),
   eligible = list(name = "Eligible (est.)",
-    text = "Share of all articles published during the term of an agreement that lists the first author's institution and the journal. Whether the agreement paid for the article is not known. On the page of an agreement only this agreement counts, elsewhere any agreement. Journals count under their current publisher, also for years when they were in another publisher's agreement."),
+    text = c("We do not know which articles an agreement paid for, so we estimate which ones were eligible. Take an article from 2025 in an Elsevier journal, with a first author at the University of Göttingen. If the journal and the university are on the lists of the DEAL agreement with Elsevier, we count the article as eligible, because it was published during the term of the agreement.",
+      "Eligible articles can also be subscription articles, for example because an agreement covers only a certain number of articles. The lists do not say when a journal or an institution joined, so we use them for the whole term. We look at first authors because corresponding authors are often missing in OpenAlex. Journals count under their current publisher, also for years when they were in another publisher's agreement.")),
   licence = list(name = "Licences",
-    text = "CC BY share of all open access articles, as publishers deposit licences in Crossref. No CC licence in Crossref: articles in fully open access journals without one there."),
+    text = "The CC BY share is a share of all open access articles. This includes articles in fully open access journals that have no licence in Crossref."),
   metadata = list(name = "Open metadata",
-    text = "Share of CC-licensed articles whose Crossref record has the information, for at least one author or funder."),
-  openapc = list(name = "In OpenAPC",
-    text = "Share of eligible open access articles that institutions in the same country have reported to OpenAPC."))
+    text = "For open metadata, we look at articles with a Creative Commons licence. An article counts if its Crossref record has the information for at least one author or funder."))
 
 # ---- Open access and agreements: six parts of all articles ------------------------
 part_names <- c("hybrid_open_eligible", "hybrid_open_not_eligible", "fully_open_eligible",

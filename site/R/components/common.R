@@ -94,3 +94,7 @@ json_data <- function(id, x) tags$script(type = "application/json", id = id,
 
 # The largest of `steps` that at least `rows` values reach, else the smallest step
 at_least <- function(n, steps, rows) c(steps[vapply(steps, \(s) sum(n >= s) >= rows, NA)], min(steps))[1]
+
+# Which publishers the dashboard covers, for the first lines of a page. Without their number:
+# it changes with each release and says little. All have agreements there, or figures.R stops
+publishers_covered <- "publishers with a hybrid journal portfolio and agreements in the OA Forward Registry"

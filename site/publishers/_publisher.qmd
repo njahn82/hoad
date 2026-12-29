@@ -12,7 +12,6 @@ pub <- publisher_pages$publisher[publisher_pages$page == page]
 own <- function(name) figure_data(file.path("publishers", page, name))
 at <- sprintf("publishers/%s/", page)  # for the way back from the data viewer
 query <- function(by, show = "agreements", back = NULL, year = NULL) viewer(by, show, year = year, publisher = pub, back = back, at = at)
-n_pub <- nrow(chart_data("publishers"))
 
 # 1. Publication model, from the same table as the overview
 all <- figure_data("open-access-by-publisher") |> as_parts() |> filter(publisher == pub) |> arrange(pub_year)
@@ -104,7 +103,7 @@ tagList(
 ```{r}
 #| label: chapters
 tagList(
-  page_nav(list(open = "Publication model", licences = "Licences", lists = "Countries, journals, institutions", agreements = "Agreements", metadata = "Open metadata", how = "Methods")),
+  page_nav(list(open = "Publication model", licences = "Licences", lists = "Countries, journals, institutions", agreements = "Agreements", metadata = "Open metadata")),
   div(class = "oa-chapters oa-even",
   chapter("open",
     sprintf("Articles by publication model and agreement, %d to %d", y0, y2),
@@ -156,10 +155,7 @@ tagList(
       p(class = "oa-intro", HTML(('Open access articles eligible under an agreement (est.), matched by DOI with the articles that institutions in the same country have reported to <a href="https://openapc.net/">OpenAPC</a>. Below the line: reported there under an agreement, but not in our estimate. Bold: share of the estimate that is in OpenAPC.'))),
       openapc_block(apc, apc_year, by = "country", total = own("openapc-by-year"), all = "All countries"),
       use_data(file.path("publishers", page, "openapc-by-country"), release, more = "OpenAPC"))),
-  how_block(release, sprintf("Research articles and reviews in journals of %s, %d to %d.", pub, y0, y2),
-    c("Countries", "Income groups", "Institutions", "Agreements", "Licences and metadata"),
-    countries = if (with_country < 0.9) sprintf(" OpenAlex has a country for %s of the articles in %d.", pct(with_country), y1),
-    extra = if (with_apc) openapc_note()),
+  figures_note(release, if (with_country < 0.9) sprintf("OpenAlex has a country for %s of the articles in %d. ", pct(with_country), y1), openapc = with_apc),
   tip_js, page_foot()))
 ```
 

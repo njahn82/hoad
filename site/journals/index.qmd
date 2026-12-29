@@ -44,7 +44,7 @@ tables_js
 
 # Open access by journal, `r y0` to `r y2` {.unnumbered}
 
-[`r comma(length(packed$t))` journals of `r n_pub` publishers with a portfolio of hybrid journals. Click a row for every year[, the number of articles to open it in the data viewer]{.oa-to-viewer}.]{.oa-lede}
+[`r comma(length(packed$t))` journals of `r publishers_covered`. Click a row for every year[, the number of articles to open it in the data viewer]{.oa-to-viewer}.]{.oa-lede}
 
 ```{r}
 #| label: table
@@ -59,7 +59,7 @@ tagList(
 #| label: how
 tagList(
   div(class = "oa-chapters",
-    how_block(release, sprintf("Research articles and reviews in journals of %d publishers with a portfolio of hybrid journals, %d to %d.", n_pub, y0, y2), left_out = figure_data("publishers-left-out")$publisher)),
+    figures_note(release)),
   tip_js, page_foot())
 ```
 
@@ -73,7 +73,7 @@ tagList(
 #| label: llms
 own_journals <- arrow::read_parquet("site/figures/open-access-by-journal.parquet") |> as_parts() |> mutate(name = paste0(llms_text(title), " (ISSN ", issn_l, ", ", llms_text(publisher), ")"))
 llms_page(sprintf("Open access by journal, %d to %d", y0, y2),
-  sprintf("%s journals of %d publishers with a portfolio of hybrid journals.", comma(length(packed$t)), n_pub), NULL,
+  sprintf("%s journals of %s.", comma(length(packed$t)), publishers_covered), NULL,
   llms_top(own_journals, "Journal", sprintf("Open access by journal, %d", y1), "Shares of all articles of the journal.", 100),
   "## All journals", sprintf("All journals and years as a Parquet file: %s", llms_link("open-access-by-journal.parquet", "figures/open-access-by-journal.parquet")),
   path = "journals/")

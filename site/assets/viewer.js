@@ -502,6 +502,7 @@ $('sql').addEventListener('input', () => {
 });
 $('sql').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); go(); } });
 $('download').addEventListener('click', download);
+$('example').addEventListener('click', () => scrollTo(0, 0)); // the example in "Fields" runs at the top
 // 17,000 journals: the list under the field has only those that fit what was typed and
 // the publisher and agreement
 $('f-issn').addEventListener('focus', () => { loadJournals(); if ($('f-agreement').value) loadAgreed(); });

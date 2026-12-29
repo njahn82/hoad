@@ -65,6 +65,6 @@ For language models, [`llms.txt`](https://njahn82.github.io/hoad/llms.txt) lists
 
 ## Licence and contact
 
-The code is under the [MIT License](LICENSE). The data, charts and chart tables are CC0, except those from OpenAPC: `data/openapc.parquet` and tables made from it are under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The dates of agreements come from the OA Forward Registry, whose site is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): name it as a source. The font and DuckDB in `site/assets/` keep their own licences, see `OFL.txt` and `duckdb/README.md` there.
+The code is under the [MIT License](LICENSE). The data, charts and chart tables are CC0, except those from OpenAPC: `data/openapc.parquet` and tables made from it are under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The dates of agreements come from the OA Forward Registry, whose site is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): name it as a source. The logo in `site/assets/logos/` belongs to the library. The font and DuckDB in `site/assets/` keep their own licences, see `OFL.txt` and `duckdb/README.md` there.
 
 Contact: Najko Jahn, <najko.jahn@sub.uni-goettingen.de>

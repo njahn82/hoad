@@ -26,7 +26,6 @@ source("site/R/setup.R")
 ```{r}
 #| label: data
 p1 <- chart_data("publishers") |> as_parts() |> mutate(name = publisher)
-n_pub <- nrow(p1)
 publisher_years <- figure_data("open-access-by-publisher") |> as_parts() |> mutate(key = publisher, name = publisher)
 publisher_all <- publisher_years |> summarise(.by = pub_year, n = sum(total))
 stopifnot(setequal(p1$publisher, publisher_years$publisher[publisher_years$pub_year == y1 & publisher_years$total > 0]))
@@ -49,7 +48,7 @@ tables_js
 
 # Open access in hybrid and fully open access journals by publisher, `r y1` {.unnumbered}
 
-[`r n_pub` publishers with a portfolio of hybrid journals. The `r nrow(publisher_pages)` publishers in bold in the table have a page of their own: those of DEAL, most of those with a publish and read agreement in the <a href="https://forum13plus.de/articles/vertraege.html">list of Forum 13+</a>, and Oxford University Press.]{.oa-lede .oa-lede-key}
+[Publishers with a hybrid journal portfolio and agreements in the OA Forward Registry. The `r nrow(publisher_pages)` publishers in bold in the table have a page of their own: those of DEAL, most of those with a publish and read agreement in the <a href="https://forum13plus.de/articles/vertraege.html">list of Forum 13+</a>, and Oxford University Press.]{.oa-lede .oa-lede-key}
 
 [Independent analysis of publisher-provided open access, based on open research information.]{.oa-lede-note}
 
@@ -58,7 +57,7 @@ tables_js
 tagList(
   both(c_pub, h = 3.5, h_narrow = 4.4, w_narrow = 3.6, h_medium = 4.6, alt = sprintf("Articles of the %d largest publishers and of all others by hybrid open access, fully open access and subscription, %d.", n_bars, y1)),
   key_row(`Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]], Subscription = pal[["closed"]]),
-  p(class = "oa-fig-note", sprintf("The %d publishers with most articles in %d, the other %d added up. Bold: open access share.", n_bars, y1, n_pub - n_bars)))
+  p(class = "oa-fig-note", sprintf("The %d publishers with most articles in %d, all others added up. Bold: open access share.", n_bars, y1)))
 ```
 
 :::
@@ -69,11 +68,11 @@ tagList(
   div(class = "oa-chapters oa-even",
   chapter("publishers",
     sprintf("Open access by publisher, %d", y1),
-    tagList(sprintf("Shares of all articles. %d publishers, listed by number of articles.", n_pub), click_note("every year"), own_note("Publishers")),
+    tagList("Shares of all articles, listed by number of articles.", click_note("every year"), own_note("Publishers")),
     rows_data("publishers", publisher_years, all = publisher_all, own = row_pages("publisher")), lists_data(at = "publishers/"),
     country_list("Search publishers"),
     use_data("open-access-by-publisher", release, viewer("publisher", "access", year = y1, back = "publishers", at = "publishers/"))),
-  how_block(release, sprintf("Research articles and reviews in journals of %d publishers with a portfolio of hybrid journals, %d to %d.", n_pub, y0, y2), left_out = figure_data("publishers-left-out")$publisher),
+  figures_note(release),
   tip_js, page_foot()))
 ```
 
@@ -86,7 +85,7 @@ tagList(
 ```{r}
 #| label: llms
 llms_page(sprintf("Open access in hybrid and fully open access journals by publisher, %d", y1),
-  sprintf("%d publishers with a portfolio of hybrid journals. %d of them have a page of their own, linked in the table.", n_pub, nrow(publisher_pages)), NULL,
+  sprintf("Publishers with a hybrid journal portfolio and agreements in the OA Forward Registry. %d of them have a page of their own, linked in the table.", nrow(publisher_pages)), NULL,
   llms_top(mutate(publisher_years, name = publisher_llms(publisher)), "Publisher", sprintf("Open access by publisher, %d", y1), "Shares of all articles of the publisher.", Inf),
   path = "publishers/", csv = "open-access-by-publisher")
 ```

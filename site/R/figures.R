@@ -21,6 +21,8 @@ save <- function(d, name) { write_csv(d, file.path(out, paste0(name, ".csv")), n
 
 # ---- Agreement coverage: first author and journal in an agreement that year ----
 journal_pub <- jn_tbl(src, "journals") |> filter(publisher %in% in_scope) |> distinct(issn_l, publisher)
+# The first lines of the pages say so, see publishers_covered in components/common.R
+stopifnot(all(in_scope %in% (jn_tbl(src, "agreements") |> distinct(publisher) |> pull())))
 agr_cc <- jn_tbl(src, "agreements") |> distinct(agreement_id, country) |> collect() |>
   left_join(country_fill, by = "agreement_id") |> transmute(agreement_id, country_code = coalesce(country, cc))
 matched <- jn_tbl(src, "agreement_articles") |>
@@ -757,6 +759,7 @@ writeLines(c(
   "",
   "The files in `viewer/` have one row per article, see `R/viewer.R`. `agreement-countries.csv` has the country of each consortium, from the release or the OA Forward Registry.",
   "",
+  "Sources: [OA Forward Registry](https://oaforward.org/community-resources/agreement-registry/) (CC BY 4.0), [Journal Checker Tool](https://journalcheckertool.org/) (CC BY 4.0), [Crossref](https://www.crossref.org/) and [OpenAlex](https://openalex.org/) (CC0), combined and counted for this dashboard.", "",
   "Matching agreement: published during the term of an agreement that lists the first author's institution and the journal.", "",
   "Add up counts first, then compute shares. `openapc-by-*.csv` is made with data from [OpenAPC](https://github.com/OpenAPC/openapc-de), Open Database License 1.0. Do not add up countries: an article counts once for each country of its first author. In the country tables, an article counts as eligible in the country of the participating institution, not of the consortium."),
   file.path(out, "README.md"))

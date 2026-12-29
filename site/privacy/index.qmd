@@ -1,0 +1,70 @@
+---
+title: "Privacy"
+pagetitle: "Privacy"
+format:
+  html:
+    css: [../assets/styles.css, ../assets/components.css]
+    page-layout: full
+    title-block-style: none
+    html-table-processing: none
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: root
+knitr::opts_knit$set(root.dir = normalizePath("../.."))
+```
+
+```{r}
+#| label: setup
+# After the privacy note of hoaddash. If a page loads something from another server, sets a
+# cookie or keeps something else in the browser, change the text
+source("site/R/setup.R")
+```
+
+::::: {.content-hidden when-format="llms-txt"}
+
+```{r}
+#| label: page
+page_head("privacy")
+```
+
+:::::
+
+::: {.oa-page}
+
+::::::: {.content-hidden when-format="llms-txt"}
+
+:::::: {.oa-overview}
+
+# Privacy {.unnumbered}
+
+::::::
+
+:::::::
+
+:::: {.oa-prose .oa-methods}
+
+We do not collect, store or process any personal data on this website. It sets no cookies, does not track visits and loads nothing from other servers. Your browser remembers two display settings on your device, such as whether the list of fields in the data viewer is open.
+
+Queries in the data viewer run in your browser. Neither the query nor the result leaves your computer.
+
+This website is hosted on GitHub Pages. GitHub logs the IP addresses of visitors for security reasons, see the [GitHub documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) and the [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+
+For more information, see the [data protection policy](https://www.sub.uni-goettingen.de/en/data-protection-policy) and the [imprint](https://www.sub.uni-goettingen.de/impressum/) (in German) of the Göttingen State and University Library.
+
+::::
+
+::::: {.content-hidden when-format="llms-txt"}
+
+```{r}
+#| label: foot
+page_foot()
+```
+
+:::::
+
+:::

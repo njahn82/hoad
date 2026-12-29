@@ -26,7 +26,6 @@ source("site/R/setup.R")
 ```{r}
 #| label: data
 d <- agreement_pages |> mutate(run = lapply(page, agreement_data, "agreements"), by_year = lapply(page, agreement_data, "articles-by-year"), agreement_name = pmap_chr(list(publisher, country_code, lengths(run), region), \(p, k, n, r) agreement_title(p, k, 2, r)))
-n_pub <- nrow(chart_data("publishers"))
 # The publishers of one consortium side by side, by institution
 side <- filter(d, consortium == "DEAL")
 across <- lapply(seq_len(nrow(side)), \(i) list(page = side$page[i], name = side$publisher[i]))
@@ -73,7 +72,7 @@ tagList(
     sprintf("All %s institutions with articles eligible under the agreements with Elsevier, Springer Nature and Wiley, listed by number of articles. On the right: open access by publisher. Click a row for the publishers side by side.", comma(n_inst)),
     country_list("Search institutions"),
     use_data(setNames(file.path("agreements", side$page, "open-access-by-institution"), side$publisher), release)),
-  how_block(release, sprintf("Research articles and reviews eligible under the agreements (est.), %d to %d.", y0, y2), c("Institutions", "Agreements"), kb = TRUE),
+  figures_note(release),
   tip_js, page_foot()))
 ```
 

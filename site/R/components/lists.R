@@ -87,7 +87,7 @@ journal_block <- function(pubs) {
       lab = list(closed = "Subscription", open = "Hybrid open access", full_oa = "Fully open access"))),
     tags$form(class = "oa-jfs", id = "jn-form", role = "search", `aria-label` = "Filter journals",
       f("jn-year", "Year", tags$select(id = "jn-year", year_options(years))),
-      f("jn-pub", "Publisher", tagList(text("jn-pub", sprintf("All %d publishers", length(pubs)), "jn-pubs"),
+      f("jn-pub", "Publisher", tagList(text("jn-pub", "All publishers", "jn-pubs"),
         tags$datalist(id = "jn-pubs", lapply(pubs, \(x) tags$option(value = x))))),
       f("jn-agr", "Agreement", tagList(text("jn-agr", "Publisher, consortium or ID", "jn-agrs"), tags$datalist(id = "jn-agrs"))),
       f("jn-type", "Journal type", tags$select(id = "jn-type", tags$option(value = "", "All journals"),

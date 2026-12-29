@@ -10,7 +10,6 @@ home_name <- country_name(home); in_home <- paste("in", the_country(home))
 own <- function(name) figure_data(file.path(home, name))
 at <- sprintf("countries/%s/", home)  # for the way back from the data viewer
 query <- function(by, show = "agreements", back, year = NULL) viewer(by, show, year = year, country = home, back = back, at = at)
-n_pub <- nrow(chart_data("publishers"))
 
 # 1. Publication model, from the same table as the overview
 all <- figure_data("open-access-by-country") |> as_parts() |> filter(country_code == home) |> arrange(pub_year)
@@ -71,7 +70,7 @@ crumbs(Countries = "../", home_name)
 
 # `r home_name`: open access in hybrid and fully open access journals, `r y0` to `r y2` {.unnumbered}
 
-[Articles with a first author `r in_home`, in journals of `r n_pub` publishers with a portfolio of hybrid journals.]{.oa-lede .oa-lede-key}
+[Articles with a first author `r in_home`, in journals of `r publishers_covered`.]{.oa-lede .oa-lede-key}
 
 [Independent analysis of publisher-provided open access, based on open research information.]{.oa-lede-note}
 
@@ -101,7 +100,7 @@ tagList(
 ```{r}
 #| label: chapters
 tagList(
-  page_nav(list(open = "Publication model", licences = "Licences", lists = "Publishers, journals, institutions", agreements = "Agreements", metadata = "Open metadata", how = "Methods")),
+  page_nav(list(open = "Publication model", licences = "Licences", lists = "Publishers, journals, institutions", agreements = "Agreements", metadata = "Open metadata")),
   div(class = "oa-chapters oa-even",
   chapter("open",
     sprintf("Articles by publication model and agreement, %d to %d", y0, y2),
@@ -117,7 +116,7 @@ tagList(
   chapter("licences",
     sprintf("Creative Commons licences by journal type, %d to %d", y0, y2),
     sprintf("Open access articles with a first author %s by licence in Crossref. In the columns: CC BY share. Above them: open access articles.", in_home),
-    licence_block(query("year", "licences", back = "licences"), lic_home, own("licences-by-publisher"), n_distinct(own("licences-by-publisher")$publisher)),
+    licence_block(query("year", "licences", back = "licences"), lic_home, own("licences-by-publisher")),
     use_data(c("licences-by-country", file.path(home, "licences-by-publisher")), release, query("year", "licences", back = "licences"))),
 
   chapter("lists",
@@ -151,9 +150,7 @@ tagList(
       p(class = "oa-intro", HTML(sprintf('Open access articles eligible under an agreement (est.), matched by DOI with the articles that institutions %s have reported to <a href="https://openapc.net/">OpenAPC</a>. Below the line: reported there, but not in our estimate. Bold: share of the estimate that is in OpenAPC.', in_home))),
       openapc_block(apc, apc_year),
       use_data(file.path(home, "openapc-by-publisher"), release, if (country_pages$openapc[country_pages$country_code == home]) query("publisher", "openapc", back = "openapc", year = apc_year), more = "OpenAPC"))),
-  how_block(release, sprintf("Research articles and reviews with a first author %s, in journals of %d publishers with a portfolio of hybrid journals, %d to %d.", in_home, n_pub, y0, y2),
-    c("Countries", "Institutions", "Agreements", "Licences and metadata"), figure_data("publishers-left-out")$publisher, kb = kb,
-    extra = openapc_note()),
+  figures_note(release, openapc = TRUE),
   tip_js, page_foot()))
 ```
 
@@ -166,7 +163,7 @@ tagList(
 ```{r}
 #| label: llms
 llms_page(sprintf("%s: open access in hybrid and fully open access journals, %d to %d", home_name, y0, y2),
-  sprintf("Articles with a first author %s, in journals of %d publishers with a portfolio of hybrid journals.", in_home, n_pub),
+  sprintf("Articles with a first author %s, in journals of %s.", in_home, publishers_covered),
   llms_facts(paste0("I", substring(in_home, 2)), all, lic_home),
   llms_years(all), llms_licences(lic_home),
   llms_top(mutate(pub_years, name = publisher_llms(publisher)), "Publisher", sprintf("Open access by publisher, %d", y1), sprintf("Articles with a first author %s. Shares of all articles of the publisher.", in_home)),

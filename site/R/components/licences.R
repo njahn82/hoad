@@ -78,12 +78,12 @@ licence_chart <- function(d, query = NULL, run = NULL) {
 # Without `pubs`, as on the page of an agreement, there is no field to pick one.
 # `by`: "country" on a publisher page, where the reader picks a country
 # `none`: said in place of the columns for fully open journals, if an agreement has none
-licence_block <- function(query, all, pubs = NULL, n_pub = 1, by = "publisher", none = NULL) {
+licence_block <- function(query, all, pubs = NULL, by = "publisher", none = NULL) {
   if (by == "country") pubs <- mutate(select(pubs, -publisher), publisher = country)
   if (!is.null(pubs)) pubs <- filter(pubs, .by = publisher, sum(open_access) > 0)
   four <- \(d) lapply(split(d, d$pub_year), \(r) unname(colSums(licence_rows(r)[lic_parts])))
   per <- \(d) list(hybrid = four(filter(d, journal_type == "hybrid")), full = four(filter(d, journal_type == "fully open")))
-  data <- compact(list(years = sort(unique(all$pub_year)), n = n_pub, by = by, link = viewer_url(query),
+  data <- compact(list(years = sort(unique(all$pub_year)), by = by, link = viewer_url(query),
     col = as.list(lic_col), lab = as.list(lic_name),
     none = none, all = per(all), pubs = if (!is.null(pubs)) lapply(split(pubs, pubs$publisher), per)))
   panel <- \(id, name) tags$figure(class = "oa-fig", tags$figcaption(name),
@@ -93,7 +93,7 @@ licence_block <- function(query, all, pubs = NULL, n_pub = 1, by = "publisher", 
       if (!is.null(pubs)) div(class = "oa-from", tags$label(`for` = "lic-pub", str_to_title(by)),
         # type to find a publisher or country; empty means all
         tags$input(id = "lic-pub", type = "search", list = "lic-pubs", autocomplete = "off", spellcheck = "false",
-          placeholder = if (by == "country") "All countries" else sprintf("All %d publishers", n_pub)),
+          placeholder = if (by == "country") "All countries" else "All publishers"),
         tags$datalist(id = "lic-pubs", lapply(sort(names(data$pubs)), \(x) tags$option(value = x)))),
       # one legend for both panels
       div(class = "oa-lic-legend", lapply(lic_parts,

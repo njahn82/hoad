@@ -72,7 +72,8 @@ stopifnot(setequal(chart_tables$file, figs), nrow(rel_tables) > 10)
 ```{r}
 #| label: fields
 # The fields of the table `articles`, of its views and of the small tables: meaning, examples
-# as conditions, and the tables that have them. Shown beside the query and in "Fields" below
+# as conditions, and the tables that have them. Shown beside the query; the text
+# in "Fields" below explains those of `articles`
 viewer_columns <- function(file) names(arrow::open_dataset(file.path(viewer_dir, file))$schema)
 of_article <- viewer_columns(sprintf("articles-%d.parquet", y1))
 views_of <- c("articles", "article_countries", "article_institutions", "article_participants", "article_agreements")
@@ -200,18 +201,34 @@ tags$section(id = "query", class = "oa-bench", `aria-label` = "Query",
 
 ```{r}
 #| label: chapters
-views <- c(
-  "article_countries, article_institutions, article_agreements" = "The same table with one row for each country, institution or agreement of an article. They add the columns country, institution and institution_id, or agreement, agreement_id and period.",
-  "article_participants" = "One row for each agreement and participating institution through which an article is eligible.",
-  "institutions, agreement_names" = "Names of institutions and agreements. part_of: the larger institution that a hospital or institute counts with.",
-  "openapc" = "Open access articles in Germany eligible under an agreement or reported to OpenAPC, by DOI. From OpenAPC, under the Open Database License (ODbL).")
+code <- \(...) tags$code(..., .noWS = "outside")
+# The question that explains the table, also linked as a query
+example_sql <- sprintf("SELECT count(*) AS articles\nFROM articles\nWHERE year = %d\n  AND publisher = 'Wiley'\n  AND access = 'hybrid open access'\n  AND list_contains(countries, 'Germany');", y1)
+fields_text <- tagList(
+  p("Each row of the table ", code("articles"), " is one article, and each column says one thing about it. Suppose you want to know how many hybrid open access articles Wiley published in ", y1, " with a first author in Germany. You need four columns:"),
+  tags$pre(tags$code(example_sql)),
+  p(a(id = "example", .noWS = "outside", href = paste0("#sql=", URLencode(example_sql, reserved = TRUE)), "Run this query"), ". To ask about another publisher or year, change the values. To see the articles instead of their number, write ", code("SELECT *"), "."),
+  h3("The article and its journal"),
+  p(code("doi"), " identifies the article, and ", code("year"), " is the year of publication. ", code("journal"), ", ", code("issn_l"), " and ", code("publisher"), " say where it appeared. ", code("in_crossref"), " is true if the DOI has a record in Crossref."),
+  h3("Open access"),
+  p(code("access"), " has three values: hybrid open access, fully open access and subscription. ", code("licence"), " is the Creative Commons licence in Crossref, and it is empty if there is none. ", code("in_repository"), " marks subscription articles with a free copy in a repository, according to OpenAlex."),
+  h3("Authors and institutions"),
+  p(code("countries"), " and ", code("institution_ids"), " belong to the first author. Both are lists, because an author can have more than one address. This is why the query above uses ", code("list_contains()"), " and not an equals sign. Institutions are given as ROR IDs. German universities count with their hospital; ", code("unit_ids"), " tells which hospital or institute it was."),
+  h3("Agreements"),
+  p(code("eligible"), " is our estimate (see ", a(href = "../methods/#eligible", .noWS = "outside", "Methods"), "): the article was published during the term of an agreement that lists an institution of the first author and the journal. ", code("agreements"), " has the IDs of these agreements, ", code("eligible_countries"), " the countries of the listed institutions, and ", code("eligible_through"), " each agreement together with the institution."),
+  h3("Metadata in Crossref"),
+  p(code("has_orcid"), ", ", code("has_affiliation"), ", ", code("has_funder"), " and ", code("has_abstract"), " are true if publishers deposited this information in Crossref, for at least one author or funder."),
+  h3("When you count by country, institution or agreement"),
+  p("An article with two countries has one row in ", code("articles"), ". To count by country, it needs two. The view ", code("article_countries"), " has one row for each country of an article. ", code("article_institutions"), " and ", code("article_agreements"), " do the same for institutions and agreements, and ", code("article_participants"), " has a row for each agreement and participating institution through which an article is eligible."),
+  p("If you add up shares or countries, read ", a(href = "../methods/#counting", .noWS = "outside", "how to count correctly"), " first."),
+  p("Two small tables, ", code("institutions"), " and ", code("agreement_names"), ", have the names that belong to the IDs. The table ", code("openapc"), " has the open access articles in Germany that are eligible under an agreement or were reported to OpenAPC. It comes under the Open Database License (ODbL)."))
+# Every column is explained, also after a change of the table
+stopifnot(all(str_detect(as.character(fields_text), fixed(paste0("<code>", of_article, "</code>")))))
 tagList(
-  page_nav(list(query = "Query", columns = "Fields", tables = "Tables", rules = "Counting rules", elsewhere = "Other tools"), print = FALSE),
+  page_nav(list(query = "Query", columns = "Fields", tables = "Tables", elsewhere = "Other tools"), print = FALSE),
   div(class = "oa-chapters",
-  chapter("columns", "Fields of the table articles", sprintf("Research articles and reviews of %d publishers with a portfolio of hybrid journals, %d to %s.", length(pubs), y0, year_name(y2)),
-    simple_table(c("Field", "Contents", "Example"), with(fields[match(of_article, fields$name), ], Map(\(name, text, x) tags$tr(tags$td(tags$code(name)), tags$td(text), tags$td(tags$code(x[1]))), name, about, examples)) |> unname()),
-    h3("Views and small tables"),
-    simple_table(c("Name", "Contents"), Map(\(name, text) tags$tr(tags$td(tags$code(name)), tags$td(text)), names(views), views) |> unname())),
+  chapter("columns", "What is in the table", sprintf("Research articles and reviews of %s, %d to %s.", publishers_covered, y0, year_name(y2)),
+    div(class = "oa-prose", fields_text)),
 
   chapter("tables", "Tables to download", "The chart tables hold the figures shown on these pages. The release has everything else.",
     facts(`Data release` = rel$release, Licence = "CC0, tables with OpenAPC ODbL 1.0", Articles = sprintf("%d to %s on these pages, from 2016 in the release", y0, year_name(y2)), Formats = "CSV and Parquet"),
@@ -222,13 +239,6 @@ tagList(
     simple_table(c("Table", "Contents", "Rows", "Size"), lapply(seq_len(nrow(rel_tables)), \(i) with(rel_tables[i, ],
       tags$tr(tags$td(tags$code(table)), tags$td(grain), tags$td(class = "num", rows), tags$td(class = "num", size))))),
     p(class = "oa-intro", a(href = tree_url, "Download from Hugging Face"), " | ", a(href = "https://njahn82.github.io/jn_analytics/articles/data-model.html", "All tables and columns"))),
-
-  chapter("rules", "Four rules for correct figures", "They apply to every table here.",
-    div(class = "oa-about",
-      div(tags$b("Add counts, then divide"), p("Never average shares. Add up the articles first and calculate the share from the sums.")),
-      div(tags$b("Choose the work types"), p("These pages and the table above count research articles and reviews. In the release, filter ", tags$code("work_type"), " to ", tags$code("article"), " and ", tags$code("review"), ".")),
-      div(tags$b("Do not add up countries"), p("An article counts once for each country of its first author. Take totals from ", tags$code("journal_year"), ".")),
-      div(tags$b("Match agreements by first author"), p("Filter ", tags$code("author_role"), " to ", tags$code("first"), ". Corresponding authors are often missing in OpenAlex.")))),
 
   chapter("elsewhere", "Take the query with you", "The same query runs in R, Python and DuckDB on your computer. Use the copy buttons above the query.",
     link_cards(

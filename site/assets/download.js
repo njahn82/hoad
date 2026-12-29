@@ -85,14 +85,14 @@
   function wording(use, first) {
     const box = use.closest('.oa-zoom-box');
     const page = document.querySelector('.oa-crumbs') ? document.title.replace(/ – HOAD$/, '') : ''; // "Germany", nothing on the overview
-    if (box) return { page, title: text(box.querySelector('.oa-zoom-title')), intro: text(box.querySelector(':scope > .oa-q-answer')), source: text(document.querySelector('.oa-use-rel')) };
+    if (box) return { page, title: text(box.querySelector('.oa-zoom-title')), intro: text(box.querySelector(':scope > .oa-q-answer')), source: document.querySelector('.oa-use')?.dataset.source ?? '' };
     let title, intro = [];
     for (const el of (first.closest('section') ?? document.querySelector('main')).querySelectorAll('h1, h2, h3, p.oa-intro')) {
       if (!(el.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING)) break;
       if (el.matches('p')) intro.push(text(el)); else { title = text(el); intro = []; }
     }
     const kept = intro.join(' ').split(/(?<=\.)\s+(?=[A-Z])/).filter((s) => !/^(Click|The small chart|All publishers:|.* in bold have)|hover|you choose/.test(s));
-    return { page, title: title ?? text(document.querySelector('h1')), intro: kept.join(' ').replace(', linked to the numbers', ''), source: text(use.querySelector('.oa-use-rel')) };
+    return { page, title: title ?? text(document.querySelector('h1')), intro: kept.join(' ').replace(', linked to the numbers', ''), source: use.dataset.source };
   }
 
   let fonts;

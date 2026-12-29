@@ -15,7 +15,6 @@ at <- sprintf("agreements/%s/", page)  # for the way back from the data viewer
 query <- function(by, show = "agreements", back, year = NULL) viewer(by, show, year = year, publisher = pub, country = home, back = back, at = at)
 in_agreement <- function(by, back) viewer(by, "access", year = y1, agreement = now$agreement_id, back = back, at = at)
 in_all <- function(show, back) viewer("year", show, agreement = paste(run$agreement_id, collapse = "|"), back = back, at = at)  # all years of the page
-n_pub <- nrow(chart_data("publishers"))
 
 # The agreements this page joins
 run <- agreement_data(page, "agreements") |> filter(relation != "other")
@@ -106,7 +105,7 @@ tagList(
 ```{r}
 #| label: chapters
 tagList(
-  page_nav(list(open = "Publication model", licences = "Licences", eligible = "Journals and institutions", metadata = "Open metadata", how = "Methods")),
+  page_nav(list(open = "Publication model", licences = "Licences", eligible = "Journals and institutions", metadata = "Open metadata")),
   lists_data(home, folder = paste0("agreements/", page), agreement = TRUE, trend = range(by_year$pub_year), mixed = mixed),
   div(class = "oa-chapters oa-even",
   chapter("open",
@@ -146,8 +145,7 @@ tagList(
       openapc_block(agreement_data(page, "openapc-by-institution"), apc_year, by = "institution", total = agreement_data(page, "openapc-by-year"), all = "All institutions"),
       use_data(file.path("agreements", page, "openapc-by-institution"), release, more = "OpenAPC"))),
 
-  how_block(release, sprintf("Research articles and reviews, %d to %d. Small charts: all articles by participating institutions. Publication model: all articles from %s in %s journals. All other chapters: articles eligible under the agreements (est.).", y0, y2, from, pub),
-    c("Institutions", "Participating institutions", "Agreements", "Licences and metadata"), kb = kb, extra = openapc_note()),
+  figures_note(release, openapc = TRUE),
   tip_js, page_foot()))
 ```
 

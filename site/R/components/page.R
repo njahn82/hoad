@@ -1,10 +1,10 @@
 # Page furniture: head, menu, chapters, small charts with their questions, tabs, the line
-# below a chart, methods.
+# below a chart, the note at the end.
 
 # The same menu on every page. The overview is the start page, every other page a folder
 # `crumbs`: the path above the title, e.g. c(Agreements = "../", "Elsevier")
 site_menu <- c(overview = "Overview", countries = "Countries", publishers = "Publishers",
-  agreements = "Agreements", journals = "Journals", data = "Data viewer")
+  agreements = "Agreements", journals = "Journals", data = "Data viewer", methods = "Methods")
 page_head <- function(active, root = site_root) {
   item <- function(id) sprintf('<a href="%s%s"%s>%s</a>', root, if (id == "overview") "" else paste0(id, "/"),
     if (id == active) ' aria-current="page"' else "", site_menu[[id]])
@@ -20,13 +20,22 @@ crumbs <- function(...) {
 }
 # Last lines of every page: how charts and data can be reused (only here, not at the
 # charts), who to contact, where the code is
+# The logo is of the library, where HOAD is developed: the one on its website, where it is
+# white on blue, in the blue of the library. The DFG is named in words, not with its
+# logo "Funded by", because the project has ended
 page_foot <- function() tagList(tags$script(src = asset("download.js"), defer = NA), tags$footer(class = "oa-foot",
-  p("Charts and data are free to reuse under ",
-    a(href = "https://creativecommons.org/publicdomain/zero/1.0/", .noWS = "outside", "CC0"), ", those with data from OpenAPC under ",
-    a(href = "https://opendatacommons.org/licenses/odbl/1-0/", .noWS = "outside", "ODbL 1.0"), "."),
-  "Contact: Najko Jahn, ", a(href = "mailto:najko.jahn@sub.uni-goettingen.de", "najko.jahn@sub.uni-goettingen.de"), " | ",
-  a(href = "https://github.com/njahn82/hoad", "Source code"), " (MIT) | ",
-  a(href = "https://huggingface.co/datasets/najkoja/jn_analytics", "Data")))
+  div(
+    p("Charts and data are free to reuse under ",
+      a(href = "https://creativecommons.org/publicdomain/zero/1.0/", .noWS = "outside", "CC0"), ", those with data from OpenAPC under ",
+      a(href = "https://opendatacommons.org/licenses/odbl/1-0/", .noWS = "outside", "ODbL 1.0"), "."),
+    p("HOAD started in a ", a(href = "https://gepris.dfg.de/gepris/projekt/416115939", "project"), " funded by the German Research Foundation (DFG)."),
+    p("Contact: Najko Jahn, ", a(href = "mailto:najko.jahn@sub.uni-goettingen.de", "najko.jahn@sub.uni-goettingen.de"), " | ",
+      a(href = "https://github.com/njahn82/hoad", "Source code"), " (MIT) | ",
+      a(href = "https://huggingface.co/datasets/najkoja/jn_analytics", "Data"), " | ",
+      a(href = paste0(site_root, "privacy/"), "Privacy"), " | ",
+      a(href = "https://www.sub.uni-goettingen.de/impressum/", hreflang = "de", "Imprint"))),
+  a(class = "oa-logo", href = "https://www.sub.uni-goettingen.de/en/",
+    tags$img(src = asset("logos/sub.svg"), width = 340, height = 31, alt = "Göttingen State and University Library"))))
 facts <- function(...) {
   x <- list(...)
   tags$dl(class = "oa-facts", lapply(names(x), \(n) div(tags$dt(n), tags$dd(x[[n]]))))
@@ -116,15 +125,29 @@ both <- function(f, h, h_narrow = h, h_medium = h, hover = hover_bar, w = 9, w_n
   div(class = paste("oa-narrow", class), role = "img", `aria-label` = alt,
     chapter_girafe(f("narrow"), w = w_narrow, h = h_narrow, hover = hover)))
 
-# One line below each chart, the same everywhere: source, release, then the numbers in the
-# data viewer (`query`, from viewer()) and as a file. What counts and what the data cannot
-# show stands once per page, in how_block()
-source_text <- function(release,
-  more = NULL) sprintf("Source: OA Forward Registry, Journal Checker Tool, Crossref, OpenAlex%s. Release %s. First authors.",
-  if (is.null(more)) "" else paste0(", ", more),
-  release)
+# One line below each chart, the same everywhere: the numbers in the data viewer (`query`,
+# from viewer()), as a file, and the section of "Methods" that explains them. The sources
+# are the same for all charts, so they stand once at the end of a page. Only OpenAPC is
+# named here, because its licence asks for a notice where the data are used. A downloaded
+# picture leaves the page, so download.js writes all sources into it (`data-source`)
+source_text <- function(release, more = NULL) sprintf(
+  "Source: OA Forward Registry, Journal Checker Tool, Crossref, OpenAlex%s. Release %s. First authors.",
+  if (is.null(more)) "" else paste0(", ", more), release)
+odbl_url <- "https://opendatacommons.org/licenses/odbl/1-0/"
+methods_url <- function(section = NULL) paste0(site_root, "methods/", if (!is.null(section)) paste0("#", section))
+# The section for a chart, by what it counts: `query` first, else its file
+methods_at <- function(file, query = NULL, more = NULL) {
+  name <- basename(as.character(file)); by <- str_match(query %||% "", "^by=([a-z]+)")[, 2]
+  if (!is.null(more)) "openapc"
+  else if (any(str_detect(name, "^(licences|metadata)-"))) "metadata"
+  else if (by %in% c("country", "institution") || any(str_detect(name, "by-institution$"))) "places"
+  else if (!length(name) && is.na(by) || any(str_detect(name, "^(agreements|participation-by-year)$"))) "eligible"
+  else "open-access"
+}
 use_data <- function(file, release, query = NULL, dir = paste0(site_root, "figures"), more = NULL) div(class = "oa-use",
-  div(class = "oa-source-line", span(class = "oa-use-rel", source_text(release, more)), " ",
+  `data-source` = source_text(release, if (!is.null(more)) paste(more, "(ODbL 1.0)")),
+  div(class = "oa-source-line",
+    if (!is.null(more)) span("With data from ", a(href = "https://github.com/OpenAPC/openapc-de", more), " (", a(href = odbl_url, .noWS = "outside", "ODbL 1.0"), ")"), " ",
     span(class = "oa-use-links",
       # "Data viewer" opens the numbers there, as in the top menu. "Download" has the files,
       # and download.js adds the chart as a picture
@@ -135,58 +158,17 @@ use_data <- function(file, release, query = NULL, dir = paste0(site_root, "figur
             title = paste("Download", f), "Parquet, all years") else a(href = sprintf("%s/%s.csv", dir, f),
             download = NA, title = paste0("Download ", f, ".csv"),
             if (length(file) > 1) paste("CSV", names(file)[file == f] %||% sub("^.*-by-", "by ", f)) else "CSV"))))),
-      a(href = "#how", "Methods"))))
+      a(href = methods_url(methods_at(file, query, more)), "Methods"))))
 
-# The methods note, last chapter of every page and the only place for caveats.
-# `articles`: which articles the page covers; `has`: the entries it needs;
-# `left_out`: publishers below hybrid_min; `kb`: institutions as coded by the KB;
-# `countries`: added to that entry; `extra`: entries of its own
-how_block <- function(release, articles, has = NULL, left_out = NULL, kb = FALSE, countries = NULL, extra = NULL) {
-  entry <- \(title, ...) div(tags$b(title), p(...))
-  tags$section(id = "how", class = "oa-chapter oa-how",
-    h2("Methods"),
-    p(class = "oa-intro",
-      "Independent analysis based on open research information. The figures show trends. Treat exact numbers with care."),
-    div(class = "oa-about oa-how-list",
-      entry("Articles", articles,
-        if (length(left_out)) sprintf(" These publishers have at least 5%% hybrid articles. Below that, and not included: %s.",
-          knitr::combine_words(left_out))),
-      entry(indicators$open$name, indicators$open$text),
-      entry(indicators$closed$name, indicators$closed$text),
-      entry(indicators$eligible$name, indicators$eligible$text),
-      entry("Year", "Publication date in Crossref.",
-        if (length(so_far)) sprintf(" %d covers articles up to the release of %s. Rankings and changes use %d.", so_far, release,
-          y1)),
-      if ("Countries" %in% has) entry("Countries",
-        "By the first author's institution, from OpenAlex. An article counts once for each country, so countries can add up to more than the total. Articles without a known country are only in the total.",
-        countries),
-      if ("Income groups" %in% has) entry("Income groups",
-        "As used by Elsevier, based on the World Bank classification. China is shown on its own."),
-      if ("Institutions" %in% has) entry("Institutions",
-        "By first author, from OpenAlex. An article counts once for each institution, so institutions can add up to more than the total. NA: no institution in OpenAlex.",
-        if (kb) " German institutions and sectors follow the Kompetenznetzwerk Bibliometrie (KB): universities count with their hospital, Max Planck and Fraunhofer with their institutes."),
-      if ("Participating institutions" %in% has) entry("Participating institutions",
-        "Listed in the agreement, or part of a listed institution. The lists have no dates of joining, so each agreement has one list for its whole term. Years before the first agreement use its list, so the same institutions are compared."),
-      if ("Agreements" %in% has) entry("Agreements",
-        "Dates from the OA Forward Registry (CC BY 4.0), lists of institutions and journals from the Journal Checker Tool."),
-      if ("Licences and metadata" %in% has) tagList(entry(indicators$licence$name, indicators$licence$text),
-        entry(indicators$metadata$name, indicators$metadata$text)),
-      extra,
-      entry("Data",
-        sprintf("Release %s, CC0. The data viewer counts from one table with one row per article, shows the query and lists the articles behind a number. ",
-          release),
-        a(href = paste0(site_root, "figures/README.md"), "All columns"), " | ",
-        a(href = paste0(site_root, "releases/"), "Changes since the last release"))),
-    p(class = "oa-how-links", "More detail: ",
-      a(href = paste0(site_root, "countries/"), "Countries"), " | ",
-      a(href = paste0(site_root, "publishers/"), "Publishers"), " | ",
-      a(href = paste0(site_root, "agreements/"), "Agreements"), " | ",
-      a(href = paste0(site_root, "journals/"), "Journals"), " | ", a(href = paste0(site_root, "data/"), "Data viewer")))
-}
-
-# For the methods note of pages with this comparison
-openapc_note <- function() div(tags$b("OpenAPC"),
-  p("Articles that institutions report with their costs, under an agreement or with an article processing charge. Reporting is voluntary. Data of 18 December 2026, Open Database License 1.0."))
+# Last lines of a page, the only place for caveats, and the same everywhere: what to keep in
+# mind, where the methods are, and once the sources. The first lines of a page say which
+# articles it covers. `...`: what holds for this page only; `openapc`: it has this comparison
+figures_note <- function(release, ..., openapc = FALSE) tags$section(id = "about", class = "oa-chapter oa-note",
+  h2("About the figures"),
+  p(class = "oa-intro", "The figures show trends, so treat exact numbers with care. ", ...,
+    a(href = methods_url(), "Methods"), span(class = "oa-print-only", sprintf("(%s/methods/)", llms_site)),
+    " explains how we count articles by first author, how we estimate which ones were eligible under an agreement, and where the data come from: the OA Forward Registry, the Journal Checker Tool, ",
+    if (openapc) "Crossref, OpenAlex and OpenAPC. " else "Crossref and OpenAlex. ", sprintf("This is release %s.", release)))
 
 # Tables of one chapter behind tabs, see assets/tabs.js. An address with #<id> of a table
 # opens its tab. `...`: one element per tab, named by its ID; `labels`: the names to show
