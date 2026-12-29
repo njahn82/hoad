@@ -31,7 +31,7 @@ publisher_all <- publisher_years |> summarise(.by = pub_year, n = sum(total))
 stopifnot(setequal(p1$publisher, publisher_years$publisher[publisher_years$pub_year == y1 & publisher_years$total > 0]))
 stopifnot(all(publisher_pages$publisher %in% p1$publisher))
 n_bars <- 15
-c_pub <- publisher_chart(p1, n_bars, rest = TRUE)
+c_pub <- publisher_chart(p1, n_bars, rest = TRUE, link = TRUE)
 ```
 
 ::::: {.content-hidden when-format="llms-txt"}
@@ -48,16 +48,14 @@ tables_js
 
 # Open access in hybrid and fully open access journals by publisher, `r y1` {.unnumbered}
 
-[Publishers with a hybrid journal portfolio and agreements in the OA Forward Registry. The `r nrow(publisher_pages)` publishers in bold in the table have a page of their own: those of DEAL, most of those with a publish and read agreement in the <a href="https://forum13plus.de/articles/vertraege.html">list of Forum 13+</a>, and Oxford University Press.]{.oa-lede .oa-lede-key}
-
-[Independent analysis of publisher-provided open access, based on open research information.]{.oa-lede-note}
+[The most prolific publishers of hybrid journals with agreements in the OA Forward Registry. Each bar leads to the page of a publisher.]{.oa-lede .oa-lede-key}
 
 ```{r}
 #| label: chart
 tagList(
   both(c_pub, h = 3.5, h_narrow = 4.4, w_narrow = 3.6, h_medium = 4.6, alt = sprintf("Articles of the %d largest publishers and of all others by hybrid open access, fully open access and subscription, %d.", n_bars, y1)),
   key_row(`Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]], Subscription = pal[["closed"]]),
-  p(class = "oa-fig-note", sprintf("The %d publishers with most articles in %d, all others added up. Bold: open access share.", n_bars, y1)))
+  p(class = "oa-fig-note", sprintf("The chart shows the %d publishers with most articles in %d and adds up all others. %s", n_bars, y1, bold_note)))
 ```
 
 :::

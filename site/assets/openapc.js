@@ -17,8 +17,8 @@
   const order = { n: (r) => r.n, s: share, o: (r) => r.only };
 
   function draw() {
-    const q = search.value.trim().toLowerCase();
-    const rows = Object.entries(D.pubs).filter(([p, v]) => v[year.value] && p.toLowerCase().includes(q))
+    const words = oaTables.words(search.value);
+    const rows = Object.entries(D.pubs).filter(([p, v]) => v[year.value] && oaTables.fits(oaTables.fold(p), words))
       .map(([p, v]) => { const [both, est, only] = v[year.value]; return { p, both, est, only, n: both + est }; })
       .sort((a, b) => order[sort](b) - order[sort](a) || b.n - a.n || b.only - a.only || (a.p < b.p ? -1 : 1));
     document.getElementById('apc-cap').textContent = `By ${D.by}, ${oaTables.year(year.value)}`;

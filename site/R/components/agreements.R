@@ -30,24 +30,32 @@ agreement_intro <- function(run, by_year, who, pub) {
     pct(1 - sum(of_now$hybrid_closed_eligible) / sum(of_now$articles)), " of them are open access.")
 }
 
-# Agreements of a country, one row per publisher and consortium with the latest
-# record; a click opens all its records. `d`: figures/<CC>/agreements.csv, `until`:
-# end of the year of the data release
+# Agreements of a country, one row per publisher and consortium with the latest record; a click
+# opens all its records. First those that run at the time of the release, the next to end at the
+# top, then those without dates, then those that have ended. `d`: figures/<CC>/agreements.csv,
+# `until`: end of the year of the release
 # "Tohoku University and 9 others" for an agreement that names all its institutions
 short_list <- function(x) { all <- str_split_1(x, " *, +")
   if (length(all) > 3) span(title = x, sprintf("%s and %d others", all[1], length(all) - 1)) else x }
 month_year <- function(x) paste0(month.abb[as.integer(format(x, "%m"))], "\u00a0", format(x, "%Y"))
 # `dates` is FALSE if only the year in the agreement ID is known
 with_dates <- function(d) if (is.null(d$dates)) mutate(d, dates = TRUE) else d
-agreement_rows <- function(d, until, by = "publisher") with_dates(d) |>
+# `key`: publisher or country and consortium. If a consortium has two pages with a publisher, each has
+# a row of its own, with the name used on the page if these differ (Jisc and SHEDL)
+with_key <- function(d, by) d |> mutate(on = map_int(agreement_id, \(id) match(TRUE, agreement_pages$page %in% agreement_page(id)))) |>
+  mutate(.by = all_of(c(by, "consortium")), on = coalesce(on, first(na.omit(on))), several = n_distinct(on) > 1,
+    consortium = if_else(several & n_distinct(agreement_pages$consortium[on]) > 1, agreement_pages$consortium[on], consortium)) |>
+  mutate(key = paste(.data[[by]], consortium, sep = " | "), key = if_else(several, paste(key, on, sep = " | "), key)) |>
+  select(!c(on, several))
+agreement_rows <- function(d, until, by = "publisher") with_key(with_dates(d), by) |>
   filter(end_date >= as.Date(paste0(y0, "-01-01"))) |> arrange(end_date, start_date) |>
-  summarise(.by = all_of(c(by, "consortium")), start = last(start_date), end = last(end_date), known = last(dates),
+  summarise(.by = all_of(c("key", by, "consortium")), start = last(start_date), end = last(end_date), known = last(dates),
+            ids = paste(agreement_id, collapse = " "),
             # all eligible articles, open access or not: caps can leave some of them subscription
             open = sum(open_access, na.rm = TRUE), articles = if (all(is.na(articles))) NA else sum(articles, na.rm = TRUE)) |>
-  mutate(key = paste(.data[[by]], consortium, sep = " | "), later = if_else(end <= until, "no later record", ""),
-         share = open / articles) |>
-  # the table sorts by end date, latest first, and turns the order of equal dates around
-  arrange(desc(end), !is.na(articles), articles)
+  mutate(later = if_else(end <= until, "no later record", ""),
+         share = open / articles, runs = known & end >= as.Date(release)) |>
+  arrange(desc(runs), known, if_else(runs, as.integer(end), -as.integer(end)), desc(articles))
 # On a publisher page (`by` = "country") one row per country and consortium. "No later
 # record" stands only where a registry-<CC>.csv says so, not on publisher pages
 # An agreement ID leads to its entry in the OA Forward Registry (formerly ESAC). `known`:
@@ -65,10 +73,10 @@ agreement_page <- function(ids) agreement_pages$page[map_lgl(str_split(agreement
 agreement_table <- function(d, until, by = "publisher") {
   checked <- by == "publisher" && is.null(d$dates)  # dates from a registry-<CC>.csv
   d <- with_dates(d)
-  rows <- agreement_rows(d, until, by) |> transmute(key, first = .data[[by]], consortium,
+  rows <- agreement_rows(d, until, by) |> transmute(key, ids, first = .data[[by]], consortium,
     start = if_else(known, format(start), format(start, "%Y")), end = if_else(known, format(end), NA), later, articles, share)
   if (!checked) rows$later <- NULL
-  recs <- d |> mutate(key = paste(.data[[by]], consortium, sep = " | ")) |> filter(key %in% rows$key) |>
+  recs <- with_key(d, by) |> filter(key %in% rows$key) |>
     arrange(desc(end_date), desc(start_date)) |>
     mutate(year = pmax(as.integer(format(start_date, "%Y")), pmin(as.integer(format(end_date, "%Y")), y1)))
   data <- json_data("agr-data", list(root = site_root, registry = registry_url, years = c(y0, y2),
@@ -78,9 +86,9 @@ agreement_table <- function(d, until, by = "publisher") {
     if_else(r$dates, month_year(r$end_date), "not known"), r$lists, coalesce(r$institutions, 0),
     coalesce(r$articles, 0), coalesce(r$open_access, 0), r$year)))))
   when <- reactable::JS("(c) => oaTables.month(c.value)")
-  col <- \(title, w, ...) reactable::colDef(name = title, align = "right", width = w, searchable = FALSE,
-    ...)  # not `name`: `na` would match it
-  tagList(data, oa_reactable(rows, sort = "end", searchable = TRUE, elementId = "agr-table",
+  col <- \(title, w, searchable = FALSE, ...) reactable::colDef(name = title, align = "right",
+    width = w, searchable = searchable, ...)  # not `name`: `na` would match it
+  tagList(data, oa_reactable(rows, searchable = TRUE, elementId = "agr-table",
     language = reactable::reactableLang(searchPlaceholder = "Search agreements", pageSizeOptions = "Show {rows}"),
     showPageSizeOptions = TRUE, pageSizeOptions = c(10, 25, 100),
     details = reactable::colDef(width = 30, class = "oa-open-row", html = TRUE,
@@ -88,14 +96,13 @@ agreement_table <- function(d, until, by = "publisher") {
         rowStyle = list(cursor = "pointer"),
     columns = compact(list(
       key = reactable::colDef(show = FALSE, searchable = FALSE),
-      first = reactable::colDef(name = str_to_title(by), minWidth = if (by == "country") 130 else 190),
-      consortium = reactable::colDef(name = "Consortium or institution", minWidth = 250, cell = \(value, i) {
-        page <- agreement_page(d$agreement_id[paste(d[[by]], d$consortium, sep = " | ") == rows$key[i]])
-        tagList(short_list(value), if (length(page)) a(class = "oa-who-link oa-own oa-agr-page",
-          href = paste0(site_root, "agreements/", page, "/"), "Agreement page"))
-      }),
-      start = col("Starts", 84, cell = when), end = col("Ends", 84, cell = when),
-      later = if (checked) reactable::colDef(name = "", width = 128, searchable = FALSE, sortable = FALSE, class = "oa-later"),
+      ids = reactable::colDef(show = FALSE, searchable = TRUE),  # the search finds an agreement by its ID, too
+      first = reactable::colDef(name = str_to_title(by), minWidth = if (by == "country") 130 else 190,
+        cell = \(value) name_link(own_pages(by)[[value]], value)),
+      consortium = reactable::colDef(name = "Consortium or institution", minWidth = 250,
+        cell = \(value, i) tagList(short_list(value), agreement_link(agreement_page(str_split_1(rows$ids[i], " "))))),
+      start = col("Starts", 88, TRUE, cell = when), end = col("Ends", 88, TRUE, cell = when),
+      later = if (checked) reactable::colDef(name = "", width = 120, searchable = FALSE, sortable = FALSE, class = "oa-later"),
       articles = col(sprintf("Eligible (est.), %d to %d", y0, y2), 200,
         format = reactable::colFormat(separators = TRUE, locales = "en-US"), na = "–"),
       share = col("Open access", 104, style = list(fontWeight = 600),
@@ -104,50 +111,66 @@ agreement_table <- function(d, until, by = "publisher") {
 
 agreement_data <- function(page, name) figure_data(file.path("agreements", page, name))
 
-# Agreements with a page, one row per consortium and publisher. `d`: agreement_pages with
-# the columns run (agreements.csv of the page) and by_year (its articles-by-year)
-pages_table <- function(d) {
-  zero <- list(articles = 0, hybrid_closed_eligible = 0, hybrid_open_eligible = 0, fully_open_eligible = 0, repository_only = 0)
-  all <- lapply(d$by_year, \(x) x |> complete(pub_year = years, fill = zero) |> arrange(pub_year))
-  last <- bind_rows(all) |> filter(pub_year == y1)
-  now <- d$run |> map(\(r) filter(r, relation == "current")) |> bind_rows()
-  term <- \(r) div(class = "oa-period", registry_link(r$agreement_id),
-    span(class = "oa-also", paste(month_year(r$start_date), "to", month_year(r$end_date))))
-  rows <- transmute(d, page, publisher, country = if_else(is.na(region), country_name(country_code),
-    paste0(region, ", ", country_name(country_code))), consortium,
-      agreements = map_chr(run, \(r) paste(r$agreement_id[r$relation != "other"], collapse = " ")),
-    institutions = now$institutions, journals = now$journals, articles = last$articles, oa = last$share_open,
-    hybrid = last$hybrid_open_eligible / articles,
-    full = last$fully_open_eligible / articles, repository = last$repository_only / articles,
-    trend = 0)  # trend: drawn by tables.js
+# All agreements, one row per publisher, country and consortium, from figures/agreements.csv and
+# agreements-by-year.csv. With filters for publisher and country, see assets/agreements.js. The cells
+# are drawn by tables.js (allAgreements), which keeps the page small
+agreements_table <- function() {
+  year_or_month <- \(date, dates) if_else(dates, month_year(date), format(date, "%Y"))
+  d <- figure_data("agreements") |> left_join(select(agreement_pages, row = page, region, page_consortium = consortium), by = "row") |>
+    mutate(page = if_else(row %in% agreement_pages$page, row, ""), consortium = coalesce(page_consortium, consortium),
+      home = coalesce(country_name(country_code), ""), country = if_else(is.na(region), home, paste0(region, ", ", home)),
+      # as shown, so the search finds IDs and months
+      term = if_else(is.na(start_date), "not known", paste(year_or_month(start_date, dates), "to", if_else(dates, month_year(end_date), "not known"))),
+      now = coalesce(start_date <= as.Date(paste0(y1, "-12-31")) & end_date >= as.Date(paste0(y1, "-01-01")), FALSE)) |>
+    arrange(row, start_date)
+  # what an agreement lists: the one of the last complete year, or else the latest with lists
+  listed <- d |> filter(!is.na(institutions)) |> arrange(row, now, start_date) |> slice_tail(n = 1, by = row) |> select(row, institutions, journals)
+  counts <- figure_data("agreements-by-year")
+  rows <- d |> summarise(.by = row, page = first(page), country = first(country), publisher = first(publisher), consortium = first(consortium),
+      agreements = paste(agreement_id, term, collapse = " | ")) |>
+    left_join(listed, by = "row") |>
+    left_join(filter(counts, pub_year == y1) |> transmute(row, articles, oa = share_open, hybrid = hybrid_open_eligible / articles,
+      full = fully_open_eligible / articles, repository = repository_only / articles), by = "row") |>
+    mutate(trend = 0) |> arrange(desc(articles), publisher, country)
+  by_year <- counts |> semi_join(rows, by = "row") |> mutate(k = match(row, rows$row), at = match(pub_year, years)) |>
+    transmute(k, at, v = pmap(list(articles, hybrid_closed_eligible, hybrid_open_eligible, fully_open_eligible), c)) |> split(~k) |>
+    map(\(x) { all <- rep(list(0), length(years)); all[x$at] <- x$v; all })
+  rows$row <- as.character(seq_len(nrow(rows)))
   n <- reactable::colFormat(separators = TRUE, locales = "en-US")
   p <- reactable::colFormat(percent = TRUE, digits = 0, locales = "en-US")
   col <- \(title, w, format = p, ...) reactable::colDef(name = title, align = "right", width = w,
-    searchable = FALSE, format = format, ...)
+    searchable = FALSE, format = format, na = "–", ...)
+  drawn <- \(part) reactable::JS(sprintf("(c) => oaTables.allAgreements.%s(c)", part))
+  # `value`: the names that fit, from agreements.js. The country is the last part of "California, United States"
+  chosen <- reactable::JS("(rows, id, value) => rows.filter((r) => value.includes(r.values[id].split(', ').at(-1)))")
+  field <- \(id, label, hint, list = NULL) div(class = "oa-jf", tags$label(`for` = id, label), tags$input(id = id, type = "search",
+    placeholder = hint, list = list, autocomplete = "off", spellcheck = "false", disabled = NA), if (!is.null(list)) tags$datalist(id = list))
+  pairs <- distinct(d, publisher, home) |> filter(home != "")
   tagList(
-    json_data("who-data", list(years = years, col = as.list(type_col),
+    div(class = "oa-jfs oa-agr-fields",
+      field("agr-publisher", "Publisher", "All publishers", "agr-publishers"),
+      field("agr-country", "Country", "All countries", "agr-countries"),
+      field("agr-find", "Search", "Consortium, agreement ID or date")),
+    list_key(),
+    json_data("agreement-pairs", unname(Map(c, pairs$publisher, pairs$home))),
+    tags$script(src = asset("agreements.js"), defer = NA),
+    json_data("all-agreements", list(root = site_root, registry = registry_url, years = years, col = as.list(type_col),
       lab = list(closed = "Subscription", open = "Hybrid open access", full_oa = "Fully open access"),
-      keys = setNames(Map(\(x, name) list(name = name,
-        v = unname(as.matrix(select(x, articles, hybrid_closed_eligible, hybrid_open_eligible,
-          fully_open_eligible)))), all, paste0(d$publisher, ", ", coalesce(d$region, country_name(d$country_code)))), d$page))),
-    oa_reactable(rows, elementId = "agreement-pages", sort = "articles", searchable = TRUE,
-      language = reactable::reactableLang(searchPlaceholder = "Search agreements", pageSizeOptions = "Show {rows}"),
+      publishers = own_pages("publisher"), rows = by_year)),
+    oa_reactable(rows, elementId = "agreement-pages",
+      language = reactable::reactableLang(pageSizeOptions = "Show {rows}", noData = "No agreement with these choices"),
       showPageSizeOptions = TRUE, pageSizeOptions = c(10, 25, 100),
       columns = list(
-        page = reactable::colDef(show = FALSE, searchable = FALSE), country = reactable::colDef(show = FALSE, searchable = TRUE),
-        publisher = reactable::colDef(name = "Publisher", minWidth = 120, cell = \(value, i) tagList(
-          a(class = "oa-who-link oa-own", href = paste0(site_root, "agreements/", rows$page[i], "/"),
-            title = paste("Page on", agreement_title(value, d$country_code[i], 2, d$region[i])), value),
-              span(class = "oa-also", rows$country[i]))),
-        consortium = reactable::colDef(name = "Consortium", minWidth = 110),
-        agreements = reactable::colDef(name = "Agreements", minWidth = 152,
-          cell = \(value, i) { run <- filter(d$run[[i]], relation != "other"); lapply(seq_len(nrow(run)), \(k) term(run[k, ])) }),
-        institutions = col("Institutions listed", 92, n), journals = col("Journals listed", 76, n),
-        articles = col(paste("Eligible (est.),", y1), 100, n),
-        oa = col("Open access", 72, style = list(fontWeight = 600)), hybrid = col("Hybrid", 66),
+        row = reactable::colDef(show = FALSE, searchable = FALSE), page = reactable::colDef(show = FALSE, searchable = FALSE),
+        country = reactable::colDef(show = FALSE, searchable = TRUE, filterMethod = chosen),
+        publisher = reactable::colDef(name = "Publisher", minWidth = 128, filterMethod = chosen, html = TRUE, cell = drawn("publisher")),
+        consortium = reactable::colDef(name = "Consortium", minWidth = 112, html = TRUE, cell = drawn("consortium")),
+        agreements = reactable::colDef(name = "Agreements", minWidth = 148, html = TRUE, cell = drawn("ids")),
+        institutions = col("Institutions listed", 88, n), journals = col("Journals listed", 72, n),
+        articles = col(paste("Eligible (est.),", y1), 92, n),
+        oa = col("Open access", 72, style = list(fontWeight = 600)), hybrid = col("Hybrid", 64),
         full = col("Fully open access", 78),
-        repository = col("Repository only", 88, class = "oa-est", headerClass = "oa-est"),
+        repository = col("Repository only", 84, class = "oa-est", headerClass = "oa-est"),
         trend = reactable::colDef(name = "Trend", html = TRUE, align = "left", width = 134,
-          class = "oa-jmini", sortable = FALSE, searchable = FALSE,
-          cell = reactable::JS("(c) => oaTables.whoTrend(c.row.page)")))))
+          class = "oa-jmini", sortable = FALSE, searchable = FALSE, cell = drawn("trend")))))
 }

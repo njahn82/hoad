@@ -44,6 +44,10 @@ part_column <- c(agr = "hybrid_open_eligible", full_agr = "fully_open_eligible",
   full_other = "fully_open_not_eligible", other = "hybrid_open_not_eligible",
                  covered = "hybrid_closed_eligible", uncovered = "hybrid_closed_not_eligible")
 
+# How to read the first chart of the overview, a country page and a publisher page
+bold_note <- "The bold numbers show the open access share."
+eligible_note <- "An article counts as eligible (est.) if it was published during the term of an agreement that lists the first author\u2019s institution and the journal."
+
 part_keys <- function(k = c(rev(closed_parts), open_parts)) do.call(key_row, setNames(as.list(part_col[k]), part_lab[k]))
 
 # For charts that show the parts with and without an agreement

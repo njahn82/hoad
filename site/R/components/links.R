@@ -41,6 +41,14 @@ publisher_href <- function(pub) {
 name_link <- function(href, name) if (is.null(href) || is.na(href)) name else
   a(class = "oa-who-link oa-own", href = href, title = paste(name, "has its own page"), name)
 number_link <- function(href, n) a(class = "oa-number", href = href, title = to_viewer, comma(n))
+# The page of an agreement opens from this link beside the consortium, in every table. `page`:
+# in agreement-pages.csv, may be empty
+agreement_link <- function(page) {
+  if (!length(page)) return(NULL)
+  p <- agreement_pages[match(page, agreement_pages$page), ]; stopifnot(nrow(p) == 1)
+  a(class = "oa-who-link oa-own oa-agr-page", href = paste0(site_root, "agreements/", page, "/"),
+    title = agreement_title(p$publisher, p$country_code, lengths(str_split(p$agreements, fixed("|"))), p$region), "Agreement page")
+}
 own_note <- function(what) paste0(" ", what, " in bold have their own page.")
 # How to use a table or chart, for its introduction. Not printed, as paper cannot be clicked
 # (one string: tags of their own would put spaces before the punctuation)

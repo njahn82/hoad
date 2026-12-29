@@ -50,9 +50,9 @@ for (const { country_code: cc, openapc } of rows('country-pages')) {
 for (const { page, publisher } of rows('publisher-pages')) {
   const at = `pub_year = ${y1}`;
   add({ by: 'country', show: 'agreements', publisher, year: y1 }, csv(`publishers/${page}/open-access-by-country`), 'country', at);
-  add({ by: 'country', show: 'metadata', publisher, year: y1 }, csv(`publishers/${page}/metadata-by-country`), 'country', at);
+  add({ by: 'journal', show: 'metadata', publisher, year: y1 }, parquet('metadata-by-journal'), 'issn_l', `${at} AND publisher = '${publisher}'`);
   add({ by: 'agreement', show: 'access' }, csv(`publishers/${page}/agreements`), 'agreement_id', 'articles > 0', ['articles']);
-  add({ by: 'institution', show: 'access', publisher, year: y1 }, parquet(`publishers/${page}/open-access-by-institution`), 'ror', `${at} AND ror IS NOT NULL AND country <> 'Germany'`);
+  add({ by: 'institution', show: 'access', publisher, year: y1 }, parquet(`publishers/${page}/open-access-by-institution`), 'ror', `${at} AND ror IS NOT NULL`);
 }
 for (const { page, agreements } of rows('agreement-pages')) {
   // each year belongs to one agreement of the page

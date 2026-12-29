@@ -57,7 +57,7 @@ pal   <- c(full_oa = "#DCAA5D", hybrid = "#4B92B7", closed = "#DADADA")
 
 open_light <- "#79ACCD"
 
-fmt_axis <- scales::label_number(scale_cut = scales::cut_short_scale())
+fmt_axis <- scales::label_number(scale_cut = c(0, k = 1e3, M = 1e6))  # 627k, as in the tables, see short() in tables.js
 pct      <- scales::label_percent(accuracy = 1)
 comma    <- scales::label_comma()
 
@@ -145,10 +145,12 @@ key_row <- function(...) {
   }))
 }
 
-oa_reactable <- function(data, columns, sort, page_size = 10, ...) {
+# A table written by R. `sort`: the column it is sorted by, NULL for the order of its rows.
+# All tables search in the same way, see tables.js
+oa_reactable <- function(data, columns, sort = NULL, page_size = 10, ...) {
   reactable::reactable(
     data, columns = columns, defaultSorted = sort, defaultSortOrder = "desc", ...,
-    defaultPageSize = page_size, showPageInfo = TRUE, paginationType = "simple",
+    searchMethod = reactable::JS("oaTables.searchRows"), defaultPageSize = page_size, showPageInfo = TRUE, paginationType = "simple",
     highlight = TRUE, compact = TRUE, borderless = FALSE,
     theme = reactable::reactableTheme(
       color = ink, borderColor = "#E2E2E2", headerStyle = list(borderBottom = "1px solid #333333",

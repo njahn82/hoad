@@ -20,8 +20,9 @@ a.oa-wordmark { color: inherit; text-decoration: none; }
 .oa-q-chart { max-width: 250px; }
 @media (max-width: 1100px) { .oa-q-chart { max-width: 300px; } .oa-q-chart svg text[font-size^="6.8"] { font-size: 7.6px; } }
 
-/* What kind of source this is, apart from what the page is about */
-.oa-lede.oa-lede-key { font-size: var(--t-head); line-height: 1.45; color: var(--oa-ink); margin-bottom: 8px; }
+/* What the page is about. Below it on the overview: what kind of source this is */
+.oa-lede.oa-lede-key { font-size: var(--t-head); line-height: 1.45; color: var(--oa-ink); }
+p:has(+ p > .oa-lede-note) .oa-lede-key { margin-bottom: 8px; }
 .oa-lede-note { display: block; font-size: var(--t-small); line-height: 1.45; color: var(--oa-muted); margin-bottom: 20px; }
 @media (max-width: 640px) {
   .oa-site-header-inner { padding-inline: 24px; }
@@ -57,11 +58,6 @@ a.oa-wordmark { color: inherit; text-decoration: none; }
 /* Its height, kept free above whatever a link or the keyboard jumps to */
 html:has(.oa-pagenav) { scroll-padding-top: 48px; }
 .oa-pagenav + .oa-chapter, .oa-chapters > .oa-chapter:first-of-type { border-top: 0; }
-.oa-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 20px 28px; }
-.oa-links a { display: block; border-top: 1px solid var(--oa-ink); padding-top: 10px; text-decoration: none; }
-.oa-links b { display: block; color: var(--oa-head); }
-.oa-links span { font-size: var(--t-text); color: var(--oa-muted); }
-.oa-links a:hover b { text-decoration: underline; text-underline-offset: 3px; }
 /* Quarto wraps output in a box that scrolls sideways, which would stop the menu from sticking */
 .cell-output-display:has(.oa-pagenav) { overflow: visible; }
 /* On a page of text (Methods, tutorial) the bar comes from a cell of its own. It stays in view
@@ -344,8 +340,8 @@ a.oa-own { font-weight: 600; }
 /* Search: one look and one place, at the right on the line above its table */
 .oa-chg-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; }
 @media (min-width: 1000px) {
-  :is(.oa-chapter, #publishers) .reactable { position: relative; }
-  :is(.oa-chapter, #publishers) .rt-search { position: absolute; right: 0; top: -51px; margin: 0 !important; }
+  .oa-chapter .reactable { position: relative; }
+  .oa-chapter .rt-search { position: absolute; right: 0; top: -51px; margin: 0 !important; }
 }
 
 /* Country pages */
@@ -387,12 +383,17 @@ a.oa-own { font-weight: 600; }
 .oa-jmini svg { display: block; width: 110px; height: 16px; }
 .oa-jmore > td { padding: 8px 8px 16px 30px !important; }
 .oa-jissn { margin: 0 0 6px; font-size: var(--t-small); color: var(--oa-muted); }
+.oa-jfs.oa-agr-fields { grid-template-columns: repeat(3, minmax(0, 260px)); margin: 0 0 14px; }  /* Agreements page */
+.oa-agr-fields ~ .oa-who-key { margin-bottom: 8px; }
+.oa-agr-intro { max-width: none; margin-bottom: 14px; }
 @media (max-width: 960px) { .oa-jfs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .oa-jfs.oa-agr-fields { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 480px) { .oa-jfs { grid-template-columns: minmax(0, 1fr); } }
 
 /* Country pages: journals and institutions, drawn by lists.js. The heights keep the
    place of ten rows, so nothing moves when they arrive */
 .oa-list-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; margin: 0 0 8px; }
+.oa-list-find { margin-left: auto; }
 .oa-who-key { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; }
 .oa-who-key .oa-keys { margin: 0; }
 .oa-who-key > span { font-size: var(--t-small); color: var(--oa-muted); }
@@ -400,7 +401,6 @@ a.oa-own { font-weight: 600; }
 .oa-list .oa-jscroll { min-height: 345px; }
 
 /* Agreement pages: three tables behind tabs, with columns in the same places */
-.oa-overview #publishers { margin-top: 20px; } .oa-overview #publishers .oa-intro { margin-bottom: 14px; }
 .oa-tablist + .oa-tabbed, .oa-tabbed ~ .oa-tabbed { padding-top: 18px; }
 .oa-tabbed { scroll-margin-top: 230px; }  /* a link to a table shows the title of the chapter, too */
 .oa-tabbed .oa-jname { width: 100%; }
@@ -409,11 +409,27 @@ a.oa-own { font-weight: 600; }
 .oa-tabbed .oa-jt > thead .num { width: auto; }
 .oa-tabbed .oa-jt > thead [data-k="n"] { min-width: 104px; }
 .oa-tabbed .oa-jfs { margin-top: 0; }
-.oa-tabbed th:is([data-k="listed"], [data-k="listed"] ~ [data-k="repo"]) { white-space: normal !important; width: 74px !important; }  /* two lines, for the names */
+.oa-tabbed th:is([data-k="full"], [data-k="listed"], [data-k="listed"] ~ [data-k="repo"]) { white-space: normal !important; width: 74px !important; }  /* two lines, for the names */
+.oa-tabbed th[data-k="full"] { width: 86px !important; }
 .oa-jname a.oa-own { font-weight: 600; }
 
-/* On a tablet and a phone the names keep their width; a phone scrolls to the last columns */
-@media (max-width: 960px) { .oa-list .oa-jt { min-width: 640px; } .oa-list .oa-jt > thead th { white-space: nowrap; } .oa-list .oa-jname { width: 190px; min-width: 190px; max-width: 190px; } .oa-list .oa-jmini { width: 90px; } .oa-list .oa-jmini svg { width: 74px; } }
+/* On a tablet and a phone the names keep their width; a phone scrolls to the last columns
+   and shows long names in two lines, as it has no tooltip */
+@media (max-width: 960px) {
+  :is(.oa-list, .oa-journals) .oa-jt { min-width: 640px; }
+  :is(.oa-list, .oa-journals) .oa-jt > thead th { white-space: nowrap; }
+  :is(.oa-list, .oa-journals) .oa-jname { width: 190px; min-width: 190px; max-width: 190px; }
+  :is(.oa-list, .oa-journals) .oa-jmini { width: 90px; }
+  :is(.oa-list, .oa-journals) .oa-jmini svg { width: 74px; }
+}
+@media (max-width: 640px) {
+  :is(.oa-list, .oa-journals) td.oa-jname { white-space: normal; line-height: 1.35; padding-left: 30px; text-indent: -22px; }
+  .oa-jopen { text-indent: 0; }
+}
+/* Open metadata by journal, on a publisher page */
+#metadata .oa-list .oa-jt > thead .num { width: 142px; }
+#metadata .oa-list .oa-jname { width: auto; }
+@media (max-width: 960px) { #metadata .oa-list .oa-jt > thead [data-k="n"] { min-width: 104px; white-space: normal; } }
 /* Open metadata of an agreement: one row per kind of information, one column per year */
 .oa-myears { min-width: 0; border-collapse: separate; border-spacing: 0; }  /* separate: lines move with the fixed first column */
 .oa-myears > thead .num { width: auto; }
@@ -423,6 +439,7 @@ a.oa-own { font-weight: 600; }
 .oa-beside { max-width: 620px; margin: 8px 0 12px; }
 .oa-myears tr.other :is(th, td) { color: var(--oa-muted); }
 .oa-agr-page { margin-left: 10px; font-size: var(--t-small); white-space: nowrap; }
+#agreement-pages .oa-agr-page { display: block; margin-left: 0; line-height: 1.35; }
 .oa-period { white-space: nowrap; } .oa-period + .oa-period { margin-top: 4px; }
 .oa-jt :is(th, td).oa-jpart.first { border-left: 1px solid var(--oa-hair); }
 .oa-afs { grid-template-columns: 122px 190px minmax(0, 1.35fr) minmax(0, 1fr); }
@@ -470,6 +487,7 @@ a.oa-own { font-weight: 600; }
   .oa-list .oa-jt { min-width: 0; }
   .oa-list .oa-jt > thead th { white-space: normal; }
   .oa-list .oa-jname { width: auto; min-width: 180px; max-width: none; white-space: normal; }
+  .oa-list td.oa-jname { line-height: 1.35; padding-left: 30px; text-indent: -22px; } .oa-jopen { text-indent: 0; }
   .reactable { zoom: 0.78; }
   .oa-list, .oa-list .oa-jscroll { min-height: 0 !important; }
   .oa-jscroll, .oa-chg-scroll { overflow: visible; }

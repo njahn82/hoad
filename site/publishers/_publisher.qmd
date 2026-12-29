@@ -34,20 +34,19 @@ with_country <- sum(income_years$total[income_years$pub_year == y1]) / a1$total 
 # 4. Agreements
 agr <- own("agreements") |> mutate(country = coalesce(country, "Not known"))
 until <- as.Date(paste0(substr(release, 1, 4), "-12-31"))
-agr_rows <- agreement_rows(agr, until, "country")
 
 # 5. Journals and institutions, the numbers of the tables
 own_journals <- arrow::read_parquet("site/figures/open-access-by-journal.parquet") |> filter(publisher == pub, pub_year == y1)
 own_inst <- arrow::read_parquet(file.path("site/figures/publishers", page, "open-access-by-institution.parquet")) |> filter(pub_year == y1, !is.na(ror))
 stopifnot(sum(own_journals$articles) == a1$total)
 
-# 6. Metadata of CC-licensed articles: this publisher among the others, and by country
+# 6. Metadata of CC-licensed articles: this publisher among the others. The table has them by
+# journal, because a publisher can act on its journals
 md_pubs <- figure_data("metadata-by-publisher") |> filter(pub_year == y1)
 md_all <- summarise(md_pubs, .by = pub_year, across(c(cc_licensed, all_of(names(metadata_vars))), sum))
 md_own <- filter(md_pubs, publisher == pub); stopifnot(nrow(md_own) == 1, md_own$cc_licensed > 0)
 with_apc <- file.exists(file.path("site/figures/publishers", page, "openapc-by-country.csv"))  # not without any agreement
 if (with_apc) apc <- own("openapc-by-country")
-md <- own("metadata-by-country") |> filter(country_code %in% shown$country_code) |> mutate(publisher = country_name(country_code))
 
 c_all <- split_chart(all, query = query("year", back = "open"), h_wide = 2.6); c_area <- area_chart(all); c_lic <- licence_chart(lic)
 c_map <- country_map(p1, query("country", "access", back = "countries", year = y1), labels = publisher_labels(head(p1$country_code, 10)))
@@ -74,8 +73,6 @@ crumbs(Publishers = "../", pub)
 
 [Articles in journals of `r pub`, by first authors from all countries.]{.oa-lede .oa-lede-key}
 
-[Independent analysis of publisher-provided open access, based on open research information.]{.oa-lede-note}
-
 ```{r}
 #| label: top
 tagList(
@@ -92,7 +89,7 @@ tagList(
         key_row(`Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]], Subscription = pal[["closed"]]),
         p(class = "oa-fig-note", map_note(nrow(p1), min_n, paste("articles in journals of", pub))))),
     question_card("Which metadata are in Crossref?",
-      sprintf("Of %s CC-licensed articles, %d. Line: all publishers.", comma(md_own$cc_licensed), y1),
+      sprintf("Share of %s CC-licensed articles in %d. The line shows all publishers.", comma(md_own$cc_licensed), y1),
       "#metadata", metadata_bars(md_own, md_all), big = metadata_beside(md_own, md_all, pub),
       big_answer = sprintf("Share of CC-licensed articles whose Crossref record has this information, %d.", y1))),
   zoom_js)
@@ -107,7 +104,7 @@ tagList(
   div(class = "oa-chapters oa-even",
   chapter("open",
     sprintf("Articles by publication model and agreement, %d to %d", y0, y2),
-    sprintf("Research articles and reviews in journals of %s. Bold: open access share. Eligible (est.): published during the term of an agreement that lists the first author's institution and the journal.", pub),
+    paste(sprintf("Research articles and reviews in journals of %s.", pub), bold_note, eligible_note),
     both(c_all, h = 2.6, h_narrow = 2.6, w_narrow = 3, h_medium = 3.2, alt = sprintf("Articles in journals of %s per year by publication model and agreement. Open access share: %s in %d, %s in %d.", pub, pct(a0$oa / a0$total), y0, pct(a1$oa / a1$total), y1)),
     div(class = "oa-narrow oa-medium", part_keys()),
     use_data("open-access-by-publisher", release, query("year", back = "open")),
@@ -125,7 +122,7 @@ tagList(
 
   chapter("lists",
     sprintf("Open access by country, journal and institution, %d", y1),
-    tagList(sprintf("Articles in journals of %s, by the first author.", pub), click_note("every year"), own_note("Countries")),
+    tagList(sprintf("Articles in journals of %s, by the first author.", pub), click_note("every year and the hospital or institutes of an institution in Germany"), own_note("Countries")),
     rows_data("countries", all_countries, all = rename(totals, n = all_total), own = row_pages("country")),
     rows_data("income", income_years, all = rename(totals, n = all_total), fixed = income_levels),
     lists_data(NULL, folder = paste0("publishers/", page), publisher = page),
@@ -141,16 +138,16 @@ tagList(
 
   chapter("agreements",
     "Agreements by end date",
-    tagList(sprintf("Agreements of consortia and institutions with %s, running in %d or later. One row per country and consortium, with the latest agreement on record.", pub, y0),
+    tagList(sprintf("Agreements of consortia and institutions with %s, running in %d or later. One row per country and consortium, with the latest agreement on record. Those that end next come first.", pub, y0),
       how_to("Click a row to see its agreements, or an ID to open the entry in the registry.")),
     agreement_table(agr, until, by = "country"),
     use_data(file.path("publishers", page, "agreements"), release)),
 
   chapter("metadata",
-    if (with_apc) "Open metadata in Crossref and OpenAPC" else sprintf("Open metadata in Crossref by country, %d", y1),
-    tagList(sprintf("Share of CC-licensed articles in journals of %s in %d whose Crossref record has this information, by the first author's country. The mini columns show %d to %d on a scale from 0 to 100%%.", pub, y1, y0, y2), how_to("Hover over them for the year.")),
-    md_table(md, query("country", "metadata", back = "metadata", year = y1), what = "Country"),
-    use_data(c("metadata-by-publisher", file.path("publishers", page, "metadata-by-country")), release, query("country", "metadata", back = "metadata", year = y1)),
+    if (with_apc) "Open metadata in Crossref and OpenAPC" else sprintf("Open metadata in Crossref by journal, %d", y1),
+    tagList(sprintf("Share of CC-licensed articles in %d whose Crossref record has this information, for each journal of %s. The mini columns show %d to %d on a scale from 0 to 100%%.", y1, pub, y0, y2), click_note("every year")),
+    country_list("Search journals", key = NULL),
+    use_data(c("metadata-by-publisher", "metadata-by-journal.parquet"), release, query("journal", "metadata", back = "metadata", year = y1)),
     if (with_apc) tagList(
       h3(class = "oa-sub", id = "openapc", "Our estimate and OpenAPC"),
       p(class = "oa-intro", HTML(('Open access articles eligible under an agreement (est.), matched by DOI with the articles that institutions in the same country have reported to <a href="https://openapc.net/">OpenAPC</a>. Articles below the line were reported there under an agreement, but are not in our estimate. The bold numbers show the share of the estimate that is in OpenAPC.'))),
@@ -179,7 +176,7 @@ llms_page(sprintf("%s: open access in hybrid and fully open access journals, %d 
   llms_agreements(agr, "Country", paste("with", pub)),
   llms_metadata(md_both, sprintf("Open metadata in Crossref, %d", y1), "Share of CC-licensed articles whose Crossref record has this information.", "Publisher"),
   if (with_apc) llms_openapc(own("openapc-by-year")),
-  path = at, csv = file.path("publishers", page, c("open-access-by-country", "agreements", "licences-by-country", "metadata-by-country", if (with_apc) "openapc-by-country")))
+  path = at, csv = file.path("publishers", page, c("open-access-by-country", "agreements", "licences-by-country", if (with_apc) "openapc-by-country")))
 ```
 
 :::::

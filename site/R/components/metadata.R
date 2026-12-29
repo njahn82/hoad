@@ -48,9 +48,8 @@ strip_chart <- function(d, marks, n_lab = 6, mark = NULL) {
 # CC-licensed articles in the end year; per element the share in that year and
 # mini columns for every year on a scale from 0 to 100%.
 # `query`: the same numbers in the data viewer, from viewer()
-# `what`: "Country" on a publisher page, with the country names in the column `publisher`
-md_table <- function(mdp, query, what = "Publisher") {
-  find <- c(Publisher = "Search publishers", Country = "Search countries")[[what]]
+# A publisher page has the same by journal, drawn by lists.js
+md_table <- function(mdp, query) {
   vars <- metadata_vars  # the same names and order as in the small charts and on agreement pages
   d <- mdp |> complete(publisher, pub_year = years, fill = list(cc_licensed = 0)) |> arrange(publisher, pub_year)
   rows <- d |> filter(pub_year == y1, cc_licensed > 0) |>
@@ -61,14 +60,13 @@ md_table <- function(mdp, query, what = "Publisher") {
   share_col <- \(v) reactable::colDef(name = vars[[v]], align = "right", minWidth = 150, searchable = FALSE, html = TRUE,
     cell = reactable::JS(sprintf("(c) => oaTables.metadata(c.row.publisher, '%s')", v)))
   tagList(data, oa_reactable(rows, sort = "cc_licensed", searchable = TRUE, elementId = "md-table",
-    language = reactable::reactableLang(searchPlaceholder = find, pageSizeOptions = "Show {rows}"),
+    language = reactable::reactableLang(searchPlaceholder = "Search publishers", pageSizeOptions = "Show {rows}"),
     showPageSizeOptions = TRUE, pageSizeOptions = c(10, 25, 100),
     columns = c(list(
-      publisher = reactable::colDef(name = what, minWidth = 210,
-        cell = \(value) name_link(own_pages(str_to_lower(what))[[value]], value)),
+      publisher = reactable::colDef(name = "Publisher", minWidth = 210,
+        cell = \(value) name_link(publisher_href(value), value)),
       cc_licensed = reactable::colDef(name = paste0("CC-licensed, ", y1), align = "right", width = 150, searchable = FALSE,
-        cell = \(value, i) number_link(do.call(number_href, c(list(query, "cc_licensed"),
-          setNames(list(rows$publisher[i]), str_to_lower(what)))), value))),
+        cell = \(value, i) number_link(number_href(query, "cc_licensed", publisher = rows$publisher[i]), value))),
       setNames(lapply(names(vars), share_col), names(vars)))))
 }
 

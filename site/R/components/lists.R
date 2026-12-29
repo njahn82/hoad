@@ -16,6 +16,7 @@ lists_data <- function(country = NULL, folder = country, agreement = NULL, acros
     agreement = agreement, publisher = publisher,
     name = if (!is.null(publisher)) publisher_pages$publisher[publisher_pages$page == publisher],
     across = across, trend = trend, mixed = mixed, at = at, year = y1, years = years, col = as.list(type_col),
+    vars = if (!is.null(publisher)) as.list(metadata_vars), metadata = if (!is.null(publisher)) md_col,
     lab = list(closed = "Subscription", open = "Hybrid open access", full_oa = "Fully open access")))),
   tags$script(src = asset("lists.js"), defer = NA))
 # Rows that stand in the page, drawn like the journals and institutions: the publishers of
@@ -38,11 +39,11 @@ rows_data <- function(id, d, repo = NULL, all = NULL, own = NULL, fixed = NULL) 
 }
 list_key <- function(mixed = TRUE) div(class = "oa-who-key",
   do.call(key_row, c(list(Subscription = pal[["closed"]], `Hybrid open access` = pal[["hybrid"]]),
-    if (mixed) list(`Fully open access` = pal[["full_oa"]]))), span("Trend: articles per year, scaled per row."))
-# `search` NULL: a short table without a search
-country_list <- function(search, mixed = TRUE) div(class = "oa-list",
+    if (mixed) list(`Fully open access` = pal[["full_oa"]]))), span("Trend shows the articles per year, each row on its own scale."))
+# `search` NULL: a short table without a search. `key`: the colours, NULL without a trend
+country_list <- function(search, mixed = TRUE, key = list_key(mixed)) div(class = "oa-list",
   div(class = "oa-list-head",
-    list_key(mixed),
+    key,
     tags$input(type = "search", class = "oa-list-find oa-chg-search", `aria-label` = search,
       placeholder = search, autocomplete = "off", spellcheck = "false", disabled = NA, hidden = if (is.null(search)) NA)),
   div(class = "oa-jscroll", tags$table(class = "oa-jt",

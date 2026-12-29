@@ -107,10 +107,6 @@ function oaZoom(id, from, go){
 addEventListener('keydown', function(e){ if (e.key === 'Escape' && document.querySelector('.oa-zoom:not([hidden])')) oaZoom(); });"))
 # `cols = 3`: for six cards in two rows
 question_grid <- function(..., cols = 4) div(class = paste("oa-qgrid", if (cols == 3) "three"), ...)
-link_cards <- function(...) {
-  x <- Filter(Negate(is.null), list(...))
-  div(class = "oa-links", lapply(x, \(i) a(href = i[[1]], tags$b(i[[2]], " →"), span(i[[3]]))))
-}
 
 # A chapter without the numbered label of ../R/helpers.R: the menu names it already
 chapter <- function(id, title, intro, ...) tags$section(id = id, class = "oa-chapter",
@@ -157,7 +153,8 @@ use_data <- function(file, release, query = NULL, dir = paste0(site_root, "figur
       if (length(file)) tags$details(class = "oa-dl", tags$summary("Download"),
         div(class = "oa-dl-menu", div(class = "oa-dl-group", span("Data"),
           lapply(file, \(f) if (endsWith(f, ".parquet")) a(href = paste0(dir, "/", f), download = NA,
-            title = paste("Download", f), "Parquet, all years") else a(href = sprintf("%s/%s.csv", dir, f),
+            title = paste("Download", f), if (length(file) > 1) paste("Parquet", str_extract(f, "by-\\w+") |>
+              str_replace("-", " ")) else "Parquet, all years") else a(href = sprintf("%s/%s.csv", dir, f),
             download = NA, title = paste0("Download ", f, ".csv"),
             if (length(file) > 1) paste("CSV", names(file)[file == f] %||% sub("^.*-by-", "by ", f)) else "CSV"))))),
       a(href = methods_url(methods_at(file, query, more)), "Methods"))))

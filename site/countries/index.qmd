@@ -48,9 +48,7 @@ tables_js
 
 # Open access in hybrid and fully open access journals by country, `r y1` {.unnumbered}
 
-[Articles by the first author's country, in journals of `r publishers_covered`. `r if (nrow(country_pages) > 5) paste(nrow(country_pages), "countries have a page of their own, in bold in the table.") else sprintf("Country pages so far: %s.", knitr::combine_words(sprintf('<a href="%s">%s</a>', country_href(country_pages$country_code), country_name(country_pages$country_code)), oxford_comma = FALSE))`]{.oa-lede .oa-lede-key}
-
-[Independent analysis of publisher-provided open access, based on open research information.]{.oa-lede-note}
+[Articles by the first author's country, in journals of `r publishers_covered`.]{.oa-lede .oa-lede-key}
 
 ```{r}
 #| label: map

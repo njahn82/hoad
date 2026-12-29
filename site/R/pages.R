@@ -49,4 +49,6 @@ write_pages("agreements", agreement_pages$page,
   with(agreement_pages, sprintf("%s %s in %s%s", publisher,
     if_else(str_detect(agreements, fixed("|")), "agreements", "agreement"),
     if_else(is.na(region) & country_code %in% c("US", "GB", "NL"), "the ", ""),
-    coalesce(region, country_name(country_code)))), "page", "agreement")
+    coalesce(region, country_name(country_code)))), "page", "agreement",
+  # titles do not name the consortium and can be the same, the list for language models tells them apart
+  with(agreement_pages, sprintf("%s in %s, %s", publisher, coalesce(region, country_name(country_code)), consortium)))

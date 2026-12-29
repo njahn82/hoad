@@ -7,6 +7,8 @@ source("site/R/settings.R")
 source("site/R/indicators.R")  # how everything is counted
 src <- jn_source("my_data")  # reads the release as it is, no download
 source("site/R/scope.R")
+# Where the release has no country. The Australian consortium CAUL also covers New Zealand and
+# counts under Australia, as in the release
 country_fill <- read_csv("site/R/registry-countries.csv", show_col_types = FALSE) |>
   transmute(agreement_id, cc = countrycode::countrycode(country_name, "country.name", "iso2c", warn = FALSE))
 out <- "site/figures"
@@ -68,12 +70,16 @@ save(licences(lic, c("country_code", "pub_year")) |>
   arrange(country_code, pub_year, journal_type), "licences-by-country")
 
 # ---- Open metadata in Crossref: articles with a CC licence, by publisher --------
-meta <- jn_tbl(src, "articles") |>
-  filter(pub_year %in% !!years, work_type %in% c("article", "review"), !is.na(cc_license)) |>
-  inner_join(journal_pub, by = "issn_l") |> group_by(publisher, pub_year) |>
+# How many of these articles have each kind of information in Crossref
+count_metadata <- function(d, by) d |> group_by(across(all_of(by))) |>
   summarise(cc_licensed = n(), across(c(has_affiliation, has_orcid, has_funder, has_abstract),
     ~ sum(as.integer(.x), na.rm = TRUE)), .groups = "drop") |>
-  collect() |> rename_with(~ sub("^has_", "with_", .x))
+  collect() |> rename_with(~ sub("^has_", "with_", .x)) |> mutate(across(where(is.numeric), as.integer))
+cc_licensed <- jn_tbl(src, "articles") |>
+  filter(pub_year %in% !!years, work_type %in% c("article", "review"), !is.na(cc_license)) |>
+  select(doi, issn_l, pub_year, has_affiliation, has_orcid, has_funder, has_abstract) |>
+  inner_join(journal_pub, by = "issn_l")
+meta <- count_metadata(cc_licensed, c("publisher", "pub_year"))
 save(by_pub |> filter(articles > 0) |> distinct(publisher, pub_year) |> left_join(meta, by = c("publisher", "pub_year")) |>
   mutate(across(where(is.numeric), ~ as.integer(coalesce(.x, 0)))) |> arrange(publisher, pub_year), "metadata-by-publisher")
 
@@ -87,15 +93,10 @@ save(jn_tbl(src, "articles") |> filter(pub_year %in% !!years, work_type %in% c("
 # Open metadata by country of the first author. article_first_authors is not among the
 # default tables of jn_download(): jn_download(tables = "article_first_authors")
 # Year by year, because the first authors of all years need 6 GB of memory
-meta_country <- map(years, \(y) jn_tbl(src, "articles") |>
-  filter(pub_year == y, work_type %in% c("article", "review"), !is.na(cc_license)) |>
-  select(doi, issn_l, has_affiliation, has_orcid, has_funder, has_abstract) |> inner_join(journal_pub, by = "issn_l") |>
+meta_country <- map(years, \(y) filter(cc_licensed, pub_year == y) |>
   inner_join(jn_tbl(src, "article_first_authors") |> filter(pub_year == y, !is.na(country_code)) |>
-    distinct(doi, pub_year, country_code), by = "doi") |>
-  group_by(publisher, country_code, pub_year) |>
-  summarise(cc_licensed = n(), across(c(has_affiliation, has_orcid, has_funder, has_abstract),
-    ~ sum(as.integer(.x), na.rm = TRUE)), .groups = "drop") |>
-  collect()) |> bind_rows() |> rename_with(~ sub("^has_", "with_", .x)) |> mutate(across(where(is.numeric), as.integer))
+    distinct(doi, country_code), by = "doi") |>
+  count_metadata(c("publisher", "country_code", "pub_year"))) |> bind_rows()
 save(meta_country |> summarise(.by = c(country_code, pub_year), across(cc_licensed:with_abstract, sum)) |>
   arrange(country_code, pub_year) |>
        mutate(country = country_name(country_code), .after = country_code), "metadata-by-country")
@@ -136,6 +137,12 @@ stopifnot(nrow(journals) == nrow(by_journal), journals$repository_only <= journa
   journals$hybrid_closed_not_eligible)
 arrow::write_parquet(journals, file.path(out, "open-access-by-journal.parquet"), compression = "zstd")
 message("open-access-by-journal: ", nrow(journals), " rows")
+# Open metadata by journal, for the publisher pages: a publisher can act on its journals
+meta_journal <- count_metadata(filter(cc_licensed, publisher %in% !!publisher_pages$publisher),
+  c("issn_l", "pub_year")) |> inner_join(titles, by = "issn_l") |>
+  select(title, issn_l, publisher, pub_year, cc_licensed:with_abstract) |> arrange(issn_l, pub_year)
+arrow::write_parquet(meta_journal, file.path(out, "metadata-by-journal.parquet"), compression = "zstd")
+message("metadata-by-journal: ", nrow(meta_journal), " rows")
 
 # The same numbers for the table of the Journals page, packed small: one string per
 # journal with the years separated by ";". Fully open: "f" and the articles.
@@ -269,10 +276,14 @@ pack_parts <- function(rows, ids, places) {
     arrange(id, part) |> summarise(.by = id, u = list(pmap(list(part, v, words), \(p, v, w) c(p, v, w)))) |>
     (\(d) lapply(ids, \(x) { k <- match(x, d$id); if (is.na(k)) list() else d$u[[k]] }))()
 }
-# The packed file of a table by institution. `p`: its rows, `parts`: those of the hospitals and institutes
-pack_institutions <- function(cc, p, parts, places, file) {
+# The packed file of a table by institution. `p`: its rows, with a country on publisher pages,
+# `parts`: those of the German hospitals and institutes, NULL in other countries
+pack_institutions <- function(p, parts, places, file) {
   x <- list(years = years, t = p$institution, i = str_remove(p$id, "https://ror.org/"), o = p$words, v = p$v)
-  if (cc == "DE") {
+  if ("country" %in% names(p)) {
+    x$countries <- sort(unique(p$country)); x$c <- match(p$country, x$countries) - 1L
+  }
+  if (!is.null(parts)) {
     x$sectors <- sort(unique(p$sector)); x$s <- match(p$sector, x$sectors) - 1L
     x$u <- pack_parts(parts, p$id, places)
   }
@@ -432,8 +443,9 @@ for (cc in country_pages$country_code) {
   p <- by_row(own_inst, "ror") |> left_join(tops, by = "id") |>
     mutate(institution = coalesce(institution, no_name), sector = coalesce(sector, "NA"),
       words = coalesce(words, "")) |> arrange(institution)
-  pack_institutions(cc, p, by_row(mutate(own_parts, key = paste(id, part, sep = "\t")), "key"), places,
-    file.path(cc, "institutions.json.gz"))
+  parts_of <- if (cc == "DE") by_row(mutate(own_parts, key = paste(id, part, sep = "\t")), "key")
+  pack_institutions(p, parts_of, places, file.path(cc, "institutions.json.gz"))
+  if (cc == "DE") german <- list(places = places, tops = tops, parts = filter(at_place, !is.na(part)))
 }
 
 # ---- Publisher pages: the same tables by country ------------------------------------
@@ -447,6 +459,13 @@ country_agreements <- map(country_pages$country_code, \(cc) {
   if (!"dates" %in% names(d)) d$dates <- TRUE
   mutate(d, country_code = cc)
 }) |> bind_rows()
+# Country and consortium of agreements that are not in the table of a country. `d`: from
+# `agreements` with country_code and code
+with_consortium <- function(d) d |> left_join(codes, by = "code") |>
+  mutate(country_code = coalesce(country_code, code_country)) |>
+  arrange(start_date) |> mutate(.by = c(country_code, code),
+    consortium = str_squish(coalesce(last(na.omit(lead_institution)), first(code_name), toupper(first(code))))) |>
+  mutate(dates = !is_period_inferred, lists = TRUE)
 # The large tables are read once, for all publishers with a page
 keys <- c("country_code", "pub_year")
 oa_pages <- jn_oa(src, by = c("pub_year", "country_code", "publisher", "oa_model")) |>
@@ -460,13 +479,29 @@ counts_pages <- listed_n |>
   left_join(in_agreement |> filter(is_oa) |> distinct(agreement_id, doi) |>
     count(agreement_id, name = "open_access") |> collect(), by = "agreement_id") |>
   mutate(open_access = coalesce(open_access, 0L))
-first_of <- jn_tbl(src, "article_first_authors") |> filter(pub_year %in% !!years, !is.na(ror))
-where_pages <- first_of |> filter(!is.na(country_code)) |> count(ror, country_code) |> collect() |>
-  arrange(ror, desc(n), country_code) |> distinct(ror, .keep_all = TRUE) |> transmute(ror, country = country_name(country_code))
-inst_pages <- map(years, \(y) one_by_one(filter(matched, pub_year == y), in_years = y) |>
-  filter(is_in_crossref, publisher %in% !!publisher_pages$publisher) |>
-  left_join(first_of |> filter(pub_year == y) |> distinct(doi, ror), by = "doi") |>
-  six(c("publisher", "ror", "pub_year"))) |> bind_rows()
+# Institutions. In Germany as on its page: a university counts with its hospital, Max Planck and
+# Fraunhofer with their institutes. Elsewhere one row per ROR ID, as in the data viewer
+top_level <- german$places |> filter(id != ror) |> distinct(ror, top = id) |> arrow::arrow_table()
+first_of <- jn_tbl(src, "article_first_authors") |> filter(pub_year %in% !!years, !is.na(ror)) |>
+  left_join(top_level, by = "ror") |>
+  mutate(id = if_else(country_code == "DE" & !is.na(top), top, ror, missing = ror))
+where_pages <- first_of |> filter(!is.na(country_code)) |> count(id, country_code) |> collect() |>
+  arrange(id, desc(n), country_code) |> distinct(id, .keep_all = TRUE) |> transmute(id, country = country_name(country_code))
+counted_pages <- map(years, \(y) {
+  of_year <- one_by_one(filter(matched, pub_year == y), in_years = y) |>
+    filter(is_in_crossref, publisher %in% !!publisher_pages$publisher) |> compute()
+  list(institutions = of_year |> left_join(first_of |> filter(pub_year == y) |> distinct(doi, id), by = "doi") |>
+      six(c("publisher", "id", "pub_year")),
+    parts = of_year |> inner_join(arrow::arrow_table(german$parts), by = "doi") |>
+      six(c("publisher", "id", "part", "pub_year")))
+})
+inst_pages <- map(counted_pages, "institutions") |> bind_rows()
+part_pages <- map(counted_pages, "parts") |> bind_rows()
+# Names as in the KB for Germany, from OpenAlex for all others
+names_pages <- institution_names(inst_pages$id) |> select(id = ror, institution, words = other_words) |>
+  mutate(sector = "NA") |> rows_update(select(german$tops, id, institution, words, sector), by = "id", unmatched = "ignore") |>
+  left_join(where_pages, by = "id") |>
+  bind_rows(tibble(id = NA, institution = no_name, words = "", sector = "NA")) |> mutate(country = coalesce(country, "NA"))
 for (k in seq_len(nrow(publisher_pages))) {
   pub <- publisher_pages$publisher[k]; dir <- file.path("publishers", publisher_pages$page[k])
   dir.create(file.path(out, dir), showWarnings = FALSE, recursive = TRUE)
@@ -479,8 +514,6 @@ for (k in seq_len(nrow(publisher_pages))) {
 
   save(licences(filter(lic_pages, publisher == pub), keys) |> arrange(country_code, pub_year, journal_type) |>
     named(), file.path(dir, "licences-by-country"))
-  save(meta_country |> filter(publisher == pub) |> select(-publisher) |> arrange(country_code, pub_year) |>
-    named(), file.path(dir, "metadata-by-country"))
 
   # OpenAPC, by country; by year an article with authors in two countries counts once
   apc <- filter(openapc_all, publisher == pub)
@@ -492,13 +525,8 @@ for (k in seq_len(nrow(publisher_pages))) {
   # Agreements worldwide. Countries with a page: as there
   checked <- filter(country_agreements, publisher == pub)
   mine <- filter(agr_pub, publisher == pub)
-  rest <- mine |> left_join(codes, by = "code") |>
-    mutate(country_code = coalesce(country_code, code_country)) |> filter(!country_code %in% country_pages$country_code) |>
-    arrange(start_date) |> mutate(.by = c(country_code, code),
-      consortium = coalesce(last(na.omit(lead_institution)), first(code_name), toupper(first(code)))) |>
-    left_join(counts_pages, by = "agreement_id") |>
-    transmute(agreement_id, publisher, country_code, consortium = str_squish(consortium), start_date,
-      end_date, dates = !is_period_inferred, lists = TRUE, institutions, articles, open_access)
+  rest <- with_consortium(mine) |> filter(!country_code %in% country_pages$country_code) |> left_join(counts_pages, by = "agreement_id") |>
+    select(agreement_id, publisher, country_code, consortium, start_date, end_date, dates, lists, institutions, articles, open_access)
   save(bind_rows(checked, rest) |> mutate(country = if_else(is.na(country_code), NA, country_name(country_code))) |>
     select(agreement_id, publisher, country_code, country, consortium, start_date, end_date, dates, lists,
       institutions, articles, open_access) |> arrange(country, consortium, start_date), file.path(dir, "agreements"))
@@ -510,22 +538,27 @@ for (k in seq_len(nrow(publisher_pages))) {
   pack(list(years = years, pubs = I(pub), t = p$title, i = p$id, o = coalesce(p$issns, ""),
     p = rep(0L, nrow(p)), since = since(p$id), v = p$v), file.path(dir, "journals.json.gz"))
 
+  # Open metadata by journal, for those with CC-licensed articles in the last complete year. One
+  # string per journal, years separated by ";": CC-licensed articles, then those with each of `vars`
+  vars <- c("with_orcid", "with_funder", "with_abstract", "with_affiliation")
+  p <- meta_journal |> filter(publisher == pub) |> filter(issn_l %in% issn_l[pub_year == y1]) |>
+    unite("v", all_of(c("cc_licensed", vars)), sep = ",") |> select(id = issn_l, pub_year, v) |>
+    complete(id, pub_year = years, fill = list(v = "")) |> arrange(id, pub_year) |>
+    summarise(.by = id, v = paste(v, collapse = ";")) |> inner_join(titles, by = c(id = "issn_l")) |>
+    left_join(rename(other_issns, id = issn_l), by = "id")
+  pack(list(years = years, vars = vars, t = p$title, i = p$id, o = coalesce(p$issns, ""), v = p$v), file.path(dir, "metadata.json.gz"))
+
   # All institutions, each with the country OpenAlex gives most often. Listed: matched
   # to any agreement. The page shows those with articles in the last complete year
-  own_inst <- filter(inst_pages, publisher == pub)
-  inst <- institution_names(own_inst$ror) |> left_join(where_pages, by = "ror") |>
-    bind_rows(tibble(ror = NA, institution = no_name, other_words = "")) |> mutate(country = coalesce(country, "NA"))
-  own_inst <- left_join(own_inst, inst, by = "ror") |>
-    select(publisher, institution, ror, country, pub_year, hybrid_open_eligible:articles, share_open,
+  own_inst <- filter(inst_pages, publisher == pub) |> left_join(names_pages, by = "id") |>
+    select(publisher, institution, ror = id, country, pub_year, hybrid_open_eligible:articles, share_open,
       repository_only) |> arrange(institution, ror, pub_year)
   arrow::write_parquet(own_inst, file.path(out, dir, "open-access-by-institution.parquet"), compression = "zstd")
   message(dir, "/open-access-by-institution: ", nrow(own_inst), " rows")
-  blank <- \(d) mutate(d, ror = coalesce(ror, ""))
-  p <- own_inst |> filter(ror %in% ror[pub_year == y1]) |> blank() |> by_row("ror") |>
-    inner_join(blank(inst), by = c(id = "ror")) |> arrange(institution)
-  ccs <- sort(unique(p$country))
-  pack(list(years = years, countries = ccs, t = p$institution, i = str_remove(p$id, "https://ror.org/"),
-    o = p$other_words, c = match(p$country, ccs) - 1L, v = p$v), file.path(dir, "institutions.json.gz"))
+  p <- own_inst |> filter(ror %in% ror[pub_year == y1]) |> mutate(ror = coalesce(ror, "")) |> by_row("ror") |>
+    inner_join(mutate(names_pages, id = coalesce(id, "")), by = "id") |> arrange(institution)
+  own_parts <- filter(part_pages, publisher == pub, id %in% p$id) |> mutate(key = paste(id, part, sep = "\t"))
+  pack_institutions(p, by_row(own_parts, "key"), german$places, file.path(dir, "institutions.json.gz"))
 }
 
 # ---- Agreement pages: one per consortium and publisher ------------------------------
@@ -545,16 +578,25 @@ crossref_has <- jn_tbl(src, "articles") |> filter(pub_year %in% !!years, is_in_c
   semi_join(matched |> filter(agreement_id %in%
     !!unlist(str_split(agreement_pages$agreements, fixed("|")))) |> distinct(doi), by = "doi") |>
   collect() |> mutate(across(starts_with("with_"), ~ as.integer(coalesce(.x, FALSE))))
-oa_home <- first_all <- NULL
-oa_home_of <- ""  # articles and first authors of a country, kept while its agreements follow each other
+home_of <- ""  # articles and first authors of a country, kept while its agreements follow each other
 for (k in seq_len(nrow(agreement_pages))) {
   pg <- agreement_pages[k, ]; dir <- file.path("agreements", pg$page)
   dir.create(file.path(out, dir), showWarnings = FALSE, recursive = TRUE)
   home <- pg$country_code
-  if (home != oa_home_of) { oa_home <- one_by_one(filter(matched, is.na(doi)), first_authors(home)) |>
-    filter(publisher %in% !!unique(agreement_pages$publisher)) |>
-    select(doi, pub_year, publisher, oa_model, cc_license, hybrid, cc, starts_with("with_")) |> collect()
-    first_all <- collect(first_authors(home)); oa_home_of <- home }
+  if (home != home_of) {
+    home_of <- home
+    page_ids <- unlist(str_split(agreement_pages$agreements[agreement_pages$country_code == home], fixed("|")))
+    of_pages <- filter(matched, agreement_id %in% !!page_ids)
+    first_all <- collect(first_authors(home))
+    # Some listed institutions are in another country, e.g. a university in New Zealand
+    listed_rors <- na.omit(unique(agr_i$ror[agr_i$agreement_id %in% page_ids]))
+    first_listed <- jn_tbl(src, "article_first_authors") |>
+      filter(pub_year %in% !!years, ror %in% !!listed_rors) |> distinct(doi, ror) |> collect()
+    all_dois <- unique(c(first_all$doi, first_listed$doi, pull(distinct(of_pages, doi), as_vector = TRUE)))
+    all_home <- one_by_one(of_pages, arrow::arrow_table(doi = all_dois)) |>
+      filter(publisher %in% !!unique(agreement_pages$publisher) | listed == 1L) |>
+      select(doi, issn_l, pub_year, publisher, oa_model, cc_license, hybrid, cc, starts_with("with_")) |> collect()
+  }
   ids <- str_split_1(pg$agreements, fixed("|"))
   run <- agr_all |> filter(agreement_id %in% ids) |> arrange(start_date)
   if (!setequal(run$agreement_id, ids) || any(run$publisher != pg$publisher)) stop("agreement-pages.csv, ",
@@ -588,19 +630,18 @@ for (k in seq_len(nrow(agreement_pages))) {
     left_join(has |> summarise(.by = pub_year, cc_licensed = n(), across(starts_with("with_"), sum)), by = "pub_year") |>
     mutate(across(cc_licensed:last_col(), ~ coalesce(.x, 0L))) |> arrange(pub_year), file.path(dir, "metadata-by-year"))
 
-  # Participating and other institutions of the country, all articles with this publisher.
-  # Participating: listed, or part of a listed one. The release does not say which hospitals
-  # and institutes are part of a listed university; the matched articles whose first author
-  # has no other institution show it. The lists have no dates: each year has the list of its
-  # agreement, years before the first or after the last one that of the nearest
-  own_pub <- oa_home |> filter(publisher == pg$publisher)
-  first_home <- filter(first_all, doi %in% own_pub$doi)
-  alone <- first_home |> filter(!is.na(ror), !doi %in% doi[duplicated(doi)])
-  member <- bind_rows(filter(agr_i, agreement_id %in% ids),
-    inner_join(distinct(at, agreement_id, doi), select(alone, doi, ror), by = "doi")) |> distinct(agreement_id, ror)
+  # Participating institutions, wherever they are, and others in the country: all articles with
+  # this publisher, and eligible ones in journals that are now with another publisher.
+  # Who takes part comes from jn_analytics alone: the articles it matched, and all others by first
+  # authors at an institution on the agreement's list. A second address of an author adds nobody.
+  # The lists have no dates: each year has the list of its agreement, years before the first
+  # or after the last one that of the nearest
+  own_pub <- all_home |> filter(publisher == pg$publisher | doi %in% at$doi)
   nearest <- tibble(pub_year = years, agreement_id = map_chr(years, \(y) when$agreement_id[which.min(abs(when$pub_year - y))]))
-  takes_part <- union(at$doi, first_home |> inner_join(select(own_pub, doi, pub_year), by = "doi") |>
-    inner_join(nearest, by = "pub_year") |> semi_join(member, by = c("agreement_id", "ror")) |> pull(doi))
+  takes_part <- union(at$doi, first_listed |> inner_join(select(own_pub, doi, pub_year), by = "doi") |>
+    inner_join(nearest, by = "pub_year") |> semi_join(agr_i, by = c("agreement_id", "ror")) |> pull(doi))
+  own_pub <- filter(own_pub, doi %in% c(first_all$doi, takes_part))
+  stopifnot(!anyDuplicated(own_pub$doi), at$doi %in% own_pub$doi)
   save(own_pub |> mutate(institutions = if_else(doi %in% takes_part, "participating", "other")) |>
     summarise(.by = c(institutions, pub_year), hybrid_open = sum(hybrid * cc), fully_open = sum(1L - hybrid),
       subscription = sum(hybrid * (1L - cc)), articles = n()) |>
@@ -667,8 +708,8 @@ for (k in seq_len(nrow(agreement_pages))) {
     select(agreement_id, institution, part, sector, kb_id, ror = id, pub_year, articles:repository_only) |>
     arrange(institution, part, pub_year), file.path(dir, "open-access-by-institution-part"))
   p <- packed_row(i, "ror") |> inner_join(tops, by = "id") |> arrange(institution)
-  pack_institutions(home, p, packed_row(mutate(own_parts, key = paste(id, part, sep = "\t")), "key"), places,
-    file.path(dir, "institutions.json.gz"))
+  parts_of <- if (home == "DE") packed_row(mutate(own_parts, key = paste(id, part, sep = "\t")), "key")
+  pack_institutions(p, parts_of, places, file.path(dir, "institutions.json.gz"))
 
   # OpenAPC, by institution as above. Only in OpenAPC: reported under an agreement of the page
   open_eligible <- art |> filter(access != "subscription") |> transmute(doi, pub_year, country_code = home) |>
@@ -723,6 +764,34 @@ for (k in seq_len(nrow(agreement_pages))) {
   }
 }
 
+# ---- All agreements, for the table of the Agreements page ----------------------------
+# One row per publisher, country and consortium, `row`: the page, where there is one. Agreements
+# that ended before the first year are left out, as in the tables of the countries
+on_page <- agreement_pages |> select(row = page, agreements) |> separate_longer_delim(agreements, "|") |> rename(agreement_id = agreements)
+every_agreement <- bind_rows(country_agreements |> select(!c(institutions, articles, open_access)),
+    # also those whose country is missing in the release and known only from the code of the consortium
+    jn_tbl(src, "agreements") |> collect() |> filter(publisher %in% in_scope) |> anti_join(country_agreements, by = "agreement_id") |>
+      left_join(agr_cc, by = "agreement_id") |> mutate(code = consortium_code(agreement_id)) |> with_consortium() |>
+      select(agreement_id, publisher, country_code, consortium, start_date, end_date, dates, lists)) |>
+  filter(is.na(end_date) | end_date >= as.Date(paste0(y0, "-01-01"))) |> left_join(on_page, by = "agreement_id") |>
+  # earlier and later ones that are only in the registry, not in the release, join the row of the page
+  mutate(.by = c(publisher, country_code, consortium), row = if_else(lists, row, coalesce(row, first(na.omit(row))))) |>
+  mutate(row = coalesce(row, paste(publisher, coalesce(country_code, ""), consortium, sep = " | "))) |>
+  left_join(listed_n, by = "agreement_id") |> left_join(count(agr_j, agreement_id, name = "journals"), by = "agreement_id")
+stopifnot(!anyDuplicated(every_agreement$agreement_id), on_page$agreement_id %in% every_agreement$agreement_id)
+save(every_agreement |> select(row, agreement_id, publisher, country_code, consortium, start_date, end_date, dates, lists,
+  institutions, journals) |> arrange(row, start_date), "agreements")
+# An article in two agreements of a row counts once. The rows with a page have the numbers of the page
+others <- filter(every_agreement, !row %in% agreement_pages$page)
+save(bind_rows(
+  matched |> filter(agreement_id %in% !!others$agreement_id) |> anti_join(no_record, by = "doi") |>
+    distinct(agreement_id, pub_year, doi, oa_model, is_oa, oa_status) |> collect() |>
+    inner_join(select(others, agreement_id, row), by = "agreement_id") |> distinct(row, pub_year, doi, oa_model, is_oa, oa_status) |>
+    mutate(access = case_when(oa_model == "full_oa" ~ "fully open access", is_oa ~ "hybrid open access", TRUE ~ "subscription")) |>
+    group_by(row, pub_year) |> three_parts(),
+  map(agreement_pages$page, \(x) read_csv(file.path(out, "agreements", x, "articles-by-year.csv"), show_col_types = FALSE) |>
+    mutate(row = x) |> select(!agreement_id)) |> bind_rows()) |> arrange(row, pub_year), "agreements-by-year")
+
 # ---- What the columns mean --------------------------------------------------------
 writeLines(c(
   "# Tables behind the charts", "",
@@ -734,24 +803,25 @@ writeLines(c(
   "| `hybrid_closed_eligible`, `hybrid_closed_not_eligible` | Other articles in hybrid journals, eligible under an agreement (est.) or not |",
   "| `share_open` | Open articles divided by all articles |",
   "| `cc_by` to `cc_by_nc_nd`, `cc_licensed`, `no_licence`, `open_access` | Open access articles by CC licence in Crossref, all with one, those in fully open access journals without one there, and all together. `share_cc_by` is the share of `open_access` |",
-  "| `with_affiliation`, `with_orcid`, `with_funder`, `with_abstract` | Articles with this information in Crossref, for at least one author or funder. By publisher and by country: of the articles in `cc_licensed`. By year: of `articles_in_crossref`, open and closed; in the folder of an agreement, of `cc_licensed` |",
-  "| `participation-*.csv` | In the folder of an agreement: all articles by participating institutions in the journals of the publisher, also those that are not eligible. The other tables there have only the eligible articles |",
+  "| `with_affiliation`, `with_orcid`, `with_funder`, `with_abstract` | Articles with this information in Crossref, for at least one author or funder. By publisher, country and journal: of the articles in `cc_licensed`. By year: of `articles_in_crossref`, open and closed; in the folder of an agreement, of `cc_licensed` |",
+  "| `participation-*.csv` | In the folder of an agreement: all articles by participating institutions with the publisher, also those that are not eligible. The other tables there have only the eligible articles |",
   sprintf("| `hybrid_share` | In `publishers-left-out.csv`: share of the publisher's articles in hybrid journals, %d to %d |", y0,
     y1),
   "| `repository_only`, `journal_type`, `fully_open_since` | In `open-access-by-journal.parquet`: subscription articles whose only free copy is in a repository according to OpenAlex, also counted in `hybrid_closed_*` and not in `share_open`; type of the journal in that year; first year as a fully open access journal, if it was hybrid before |",
   "| `repository_only`, `institution`, `ror`, `kb_id`, `sector`, `part` | In the tables by journal and by institution of a country: as above; institution of the first author with its ROR ID, KB ID and sector as coded by the Kompetenznetzwerk Bibliometrie (KB). A university counts with its hospital, Max Planck and Fraunhofer with their institutes; `open-access-by-institution-part.csv` has these parts, `kb-institutions.csv` the ROR IDs behind them. An article with first-author affiliations at several institutions counts once for each. Institutions without a KB code have the sector NA. The names of institutions are those of the KB in Germany and of OpenAlex elsewhere; articles without an institution in OpenAlex share one row without ROR ID. Articles without a record in Crossref are left out by institution |",
   "| `institutions`, `articles`, `open_access`, `lists` | In `agreements.csv` of a country: institutions listed in the agreement, eligible articles by their first authors in the years above, those of them that are open access, and whether the release has the agreement's journal and institution lists |",
+  "| `row` | In `agreements.csv` and `agreements-by-year.csv`, the table of the Agreements page: agreements of one consortium and publisher in a country, with the name of their page if they have one |",
   "| `eligible_open`, `in_openapc_agreement`, `in_openapc_apc`, `not_in_openapc` | In `openapc-by-*.csv`, for all articles and for a country, publisher or agreement: open access articles eligible under an agreement, those that an institution in the same country has reported to OpenAPC under an agreement or with an article processing charge, and the others |",
   "| `only_in_openapc` | In the same tables: articles reported to OpenAPC under an agreement, on an agreement page under one of its agreements, in the journals and years of the page, that are not in `eligible_open` |",
   "| `open_crossref`, `open_openalex` | In `licences-crossref-openalex.csv`, of the `articles` in hybrid journals of the publisher: those with a CC licence in Crossref, and those with the status `hybrid` in OpenAlex |",
   "| `relation` | In `agreements/*/agreements.csv`: the current agreement of the page, i.e. in the last year, an earlier or a later one, or another one in the country with the same publisher |",
-  "| `institutions` | In `agreements/*/participation-by-year.csv`: all articles from the country in the publisher's journals, by first authors at institutions that take part in the agreement of that year, or at others. Years before the first agreement use its list |",
+  "| `institutions` | In `agreements/*/participation-by-year.csv`: `participating` has the eligible articles and all others in the publisher's journals by first authors at institutions on the list of that year's agreement, also in other countries; `other` has the remaining articles from the country. Years before the first agreement use its list |",
   "| `access`, `institutions` | In `agreements/*/articles.parquet`: open access in a hybrid or a fully open access journal, or subscription; institutions of the first author that take part in the agreement |",
   "| `dates` | In `publishers/*/agreements.csv`: FALSE if the release has only the year from the agreement ID, so start and end date are not known |",
   "",
   "Folders such as `agreements/deal-elsevier/` have the tables of an agreement page: articles with a first author at a participating institution, in journals listed in the agreement. Consecutive agreements of one consortium and publisher share a folder. Only articles with a record in Crossref.",
   "",
-  "Folders such as `publishers/elsevier/` have the tables of a publisher page: articles in the journals of that publisher, by country and institution of the first author, and its agreements. By institution, an article counts as eligible if it is matched to any agreement with the publisher.",
+  "Folders such as `publishers/elsevier/` have the tables of a publisher page: articles in the journals of that publisher, by country and institution of the first author, and its agreements. By institution, an article counts as eligible if it is matched to any agreement. Institutions in Germany are coded as in `DE/`, all others by their ROR ID.",
   "",
   "Folders such as `DE/` have the tables of a country page: articles with a first author in that country, by publisher, journal and institution. An article counts as eligible if a first-author institution in the country takes part in an agreement with the journal.",
   "",

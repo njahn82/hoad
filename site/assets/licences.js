@@ -6,7 +6,6 @@
   const parts = ['cc_by', 'other_cc', 'nc_nd', 'none']; // from the bottom up; none: no CC licence in Crossref
   const C = (x) => Math.round(x).toLocaleString('en-US');
   const P = (x) => Math.round(100 * x) + '%';
-  const K = (x) => (x >= 1e4 ? Math.round(x / 1e3) + 'k' : C(x));
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
   const enc = (s) => encodeURIComponent(s).replace(/'/g, '%27');
   // the numbers in the data viewer; the way back keeps the pick
@@ -26,7 +25,7 @@
       if (!t) return `<div class='oa-lic-col' data-tip="${esc(`<div class='oa-tip'><b>${esc(title)}</b><table>${row('No open access articles', '', '')}</table></div>`)}"><span class='oa-lic-stack'><span class='oa-lic-n'>0</span></span><span class='oa-lic-year'>${oaTables.year(y).replace(' ', '<br>')}</span></div>`;
       // the number of open access articles, linked to the row in the data viewer
       const go = `${link(pub)}${type === 'all' ? '' : `&access=${type === 'full' ? 'fully' : 'hybrid'}%20open%20access`}&mark=open_access&row.year=${y}`;
-      const n = `<a class='oa-lic-n' href='${go}' title='${C(t)} open access articles. Open in the data viewer'>${K(t)}</a>`;
+      const n = `<a class='oa-lic-n' href='${go}' title='${C(t)} open access articles. Open in the data viewer'>${oaTables.short(t)}</a>`;
       const rows = [3, 2, 1, 0].filter((i) => v[i] || i < 3).map((i) => row(D.lab[parts[i]], C(v[i]), P(v[i] / t), cols[i])).join('') + row('Open access articles', C(t), '', '', 'total');
       const by = v[0] / t;
       // the share in bold where the CC BY part is tall enough to hold it
@@ -49,11 +48,11 @@
   // the field takes a publisher's name, typed or picked from the suggestions
   const names2 = Object.keys(D.pubs || {});
   const find = (text, loose) => {
-    const t = text.trim().toLowerCase();
-    if (!t) return '';
-    const hit = names2.find((n) => n.toLowerCase() === t);
+    const { fold, words, fits } = oaTables, typed = words(text);
+    if (!typed.length) return '';
+    const hit = names2.find((n) => fold(n) === fold(text));
     if (hit || !loose) return hit;
-    const some = names2.filter((n) => n.toLowerCase().includes(t));
+    const some = names2.filter((n) => fits(fold(n), typed));
     return some.length === 1 ? some[0] : undefined;
   };
   let shown = null;
@@ -63,7 +62,7 @@
     shown = pub;
     const d = pub ? D.pubs[pub] : D.all;
     // one panel by journal type, or a single one on some agreement pages
-    const panels = [['hybrid', 'Hybrid journals'], ['full', 'Fully open journals'], ['all', 'All journals']].filter(([type]) => document.getElementById(`lic-${type}`));
+    const panels = [['hybrid', 'Hybrid journals'], ['full', 'Fully open access journals'], ['all', 'All journals']].filter(([type]) => document.getElementById(`lic-${type}`));
     const max = Math.max(1, ...D.years.flatMap((y) => panels.map(([type]) => tot(d && d[type] && d[type][y]))));
     for (const [type, label] of panels) panel(document.getElementById(`lic-${type}`), d && d[type], type, label, pub, max);
     // the link under the chart follows the menu

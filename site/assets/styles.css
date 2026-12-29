@@ -59,8 +59,8 @@ a { color: var(--oa-ink); }
 a:hover { color: #357AB6; }
 
 /* ---- Site header -------------------------------------------------------- */
-.oa-site-header { border-bottom: 1px solid var(--oa-ink); }
-.oa-site-header-inner { max-width: 1120px; margin: 0 auto; padding: 8px 24px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 32px; }
+.oa-site-header-inner { max-width: 1120px; margin: 0 auto; padding: 8px 24px 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 32px; }
+.oa-site-header-inner::after { content: ""; flex: 0 0 100%; margin-top: 8px; border-bottom: 1px solid var(--oa-ink); }  /* as wide as the text below */
 .oa-wordmark { font-size: var(--t-chapter); font-weight: 600; padding: 8px 0; }
 .oa-site-name { color: var(--oa-muted); }
 .oa-nav { margin-left: auto; display: flex; gap: 24px; }
@@ -70,6 +70,7 @@ a:hover { color: #357AB6; }
 
 /* ---- Page and chapters --------------------------------------------------- */
 .oa-page { max-width: 1120px; margin-inline: auto; padding: 0 24px 72px; }
+@media (max-width: 640px) { .page-columns > main.content { grid-column: 1 / -1; } }  /* no margins of Quarto on top of ours */
 .oa-overview { padding: 24px 0 64px; }  /* the answers fit on a 1280 x 665 window */
 .oa-page :is(h1, h2, h3) { font-weight: 600; color: var(--oa-head); font-variant-numeric: lining-nums; text-wrap: balance; border: 0; }
 .oa-page h1 { font-size: var(--t-title); line-height: 1.25; max-width: 22em; margin: 0 0 20px; }
@@ -119,7 +120,7 @@ th.oa-est, .rt-th.oa-est { font-style: italic; }
 
 /* Every year of a row, below it */
 .oa-drill { margin: 6px 0 12px 40px; font-size: var(--t-small); font-variant-numeric: tabular-nums; border-collapse: collapse; }
-.oa-drill th { font-size: var(--t-mini); font-weight: 400; color: var(--oa-muted); text-align: right; padding: 4px 0 4px 20px; border-bottom: 1px solid var(--oa-hair); }
+.oa-drill th { font-size: var(--t-mini); font-weight: 400; line-height: 1.25; vertical-align: bottom; color: var(--oa-muted); text-align: right; padding: 4px 0 4px 20px; border-bottom: 1px solid var(--oa-hair); }
 .oa-drill td { padding: 3px 0 3px 20px; }
 .oa-drill td.num { text-align: right; }
 .oa-drill :is(th, td):first-child { text-align: left; padding-left: 6px; }

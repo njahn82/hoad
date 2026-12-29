@@ -49,10 +49,12 @@ export const VIEWS = {
 // Small tables, by the name of their file
 const TABLES = { institutions: 'institutions', agreement_names: 'agreements', openapc: 'openapc' };
 
+// The label of an institution ends with its country, which a title may name already
+const institutionOf = (p) => (p.country ? p.institutionName?.replace(`, ${p.country}`, '') : p.institutionName) ?? p.institution?.replace(/^u:/, '');
 // What a query counts, in words: "Open access by publisher, Germany, 2025"
 export function about(p) {
   const show = SHOW[p.show], by = BY[show.by && !show.by.includes(p.by) ? 'year' : p.by], openapc = p.show === 'openapc';
-  return [`${show.label} by ${by.label.toLowerCase()}`, p.publisher, p.journal ?? p.issn, openapc ? p.country || 'Germany' : p.country, !openapc && (p.institutionName ?? p.institution?.replace(/^u:/, '')), !openapc && p.agreement?.replaceAll('|', ' and '), p.access, p.year || 'all years'].filter(Boolean).join(', ');
+  return [`${show.label} by ${by.label.toLowerCase()}`, p.publisher, p.journal ?? p.issn, openapc ? p.country || 'Germany' : p.country, !openapc && institutionOf(p), !openapc && p.agreement?.replaceAll('|', ' and '), p.access, p.year || 'all years'].filter(Boolean).join(', ');
 }
 // The number in column `name` of a row, in words: "Hybrid, eligible (est.), Germany, 2025".
 // `names`: columns with a name in the charts, `p`: the choices of the form
@@ -63,9 +65,10 @@ const NAMES = {
 };
 export function aboutNumber(name, row, names, p) {
   const both = (...x) => [...new Set(x.filter(Boolean))].join(' and '), first = (x) => x[0].toUpperCase() + x.slice(1);
+  const inRow = row.institution ?? row.institution_id, chosen = institutionOf(p);
   const all = name === 'articles', what = all ? (p.access ? first(p.access) : 'All articles') : names[name]?.name ?? NAMES[name] ?? name;
   return [what, !all && p.access, both(row.publisher, p.publisher), row.journal ?? row.issn_l ?? p.journal ?? p.issn, both(row.country, p.show === 'openapc' ? p.country || 'Germany' : p.country),
-    both(row.institution ?? row.institution_id, p.institutionName ?? p.institution?.replace(/^u:/, '')), row.agreement_id ? both(row.agreement ?? row.agreement_id) : p.agreement?.replaceAll('|', ' and '),
+    both(inRow, chosen?.startsWith(inRow) ? '' : chosen), row.agreement_id ? both(row.agreement ?? row.agreement_id) : p.agreement?.replaceAll('|', ' and '),
     row.year ?? (p.year || 'all years')].filter(Boolean).join(', ');
 }
 

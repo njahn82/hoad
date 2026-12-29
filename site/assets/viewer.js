@@ -382,12 +382,17 @@ function show() {
   guide();
   near.disconnect(); near.observe($('more'));
 }
+// Shares in percent as on the pages, with half to even as pct() in R. The exact value is in the
+// tooltip and in the CSV file
+const percent = (v) => { const x = 100 * v, f = Math.floor(x); return `${+(x - f).toFixed(9) === 0.5 ? f + (f % 2) : Math.round(x)}%`; };
 function tableRow(values) {
   const tr = document.createElement('tr'), row = Object.fromEntries(shown.columns.map((c, i) => [c.name, values[i]]));
   shown.columns.forEach((c, i) => {
     const td = document.createElement('td'), v = values[i], numeric = isNumeric(c);
     if (numeric) td.className = 'num'; else if (/^(issn_l|institution_id)$/.test(c.name)) td.className = 'id';
-    const text = v === null ? '–' : numeric && !/year/i.test(c.name) ? num(Number(v), 4) : c.type.endsWith('[]') ? v.replace(/^\[|\]$/g, '') : v;
+    const share = numeric && /^share_/.test(c.name) && v >= 0 && v <= 1 && v !== null;
+    if (share) td.title = v;
+    const text = v === null ? '–' : share ? percent(v) : numeric && !/year/i.test(c.name) ? num(Number(v), 4) : c.type.endsWith('[]') ? v.replace(/^\[|\]$/g, '') : v;
     if (numeric && Number(v) > 0 && shown.links?.cols.some((x) => x.name === c.name && x.count)) {
       const button = document.createElement('button');
       button.type = 'button'; button.textContent = text;

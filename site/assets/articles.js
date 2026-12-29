@@ -6,9 +6,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const D = JSON.parse($('ar-data').textContent);
-  const { count: C, share: P, esc, pager, load } = oaTables;
-  const fold = (s) => s.toLowerCase().replace(/ä|ae/g, 'a').replace(/ö|oe/g, 'o').replace(/ü|ue/g, 'u').replace(/ß/g, 'ss').normalize('NFD').replace(/\p{M}/gu, '');
-  const words = (s) => fold(s).split(/\s+/).filter(Boolean);
+  const { count: C, share: P, esc, pager, load, fold, words } = oaTables;
   const type = { h: [D.lab.open, D.col.open], f: [D.lab.full_oa, D.col.full_oa], s: [D.lab.closed, D.col.closed] };
   const text = (id) => $(id).value.trim();
   const scroll = $('ar-rows').closest('.oa-jscroll'), table = scroll.querySelector('table');
@@ -27,7 +25,7 @@
   function fits(names, find, typed) {
     if (!typed) return null;
     const same = names.flatMap((x, k) => (x === typed ? [k] : [])), w = words(typed);
-    return new Set(same.length ? same : find.flatMap((x, k) => (w.every((v) => x.includes(v)) ? [k] : [])));
+    return new Set(same.length ? same : find.flatMap((x, k) => (oaTables.fits(x, w) ? [k] : [])));
   }
   const at = (k) => J.at[k].map((i) => J.inst[i]).join(', ');
   const cols = [

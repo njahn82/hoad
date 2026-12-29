@@ -5,7 +5,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const D = JSON.parse($('jn-data').textContent);
-  const { count: C, share: P, esc, trend, pager } = oaTables;
+  const { count: C, share: P, esc, trend, pager, fold, words, fits } = oaTables;
   let J, A; // journals and agreements
   let years = [], sort = 'n', up = false, open = new Set();
 
@@ -28,11 +28,11 @@
   const label = (k) => `${A.name[k]}, ${A.id[k]}`;
   // a full name, or on leaving the field the only match; undefined: not found
   function match(names, typed, loose) {
-    const t = typed.toLowerCase();
-    if (!t) return -1;
-    const at = names.findIndex((x) => x.toLowerCase() === t);
+    const w = words(typed);
+    if (!w.length) return -1;
+    const at = names.findIndex((x) => fold(x) === fold(typed));
     if (at >= 0 || !loose) return at >= 0 ? at : undefined;
-    const some = names.flatMap((x, i) => (x.toLowerCase().includes(t) ? [i] : []));
+    const some = names.flatMap((x, i) => (fits(fold(x), w) ? [i] : []));
     return some.length === 1 ? some[0] : undefined;
   }
   let pub = -1, agr = -1; // positions in J.pubs and A.id
@@ -61,7 +61,7 @@
   const textual = new Set(['name', 'pub', 'type']);
   function select() {
     const i = years.indexOf(+$('jn-year').value), type = $('jn-type').value;
-    const words = text('jn-find').toLowerCase().split(/\s+/).filter(Boolean);
+    const typed = words(text('jn-find'));
     const listed = agr >= 0 ? inAgreement(agr, i) : null;
     const rows = [];
     for (let j = 0; j < J.t.length; j++) {
@@ -69,7 +69,7 @@
       if (listed && !listed.has(j)) continue;
       const y = yearsOf(j)[i];
       if (!y.n || (type && (type === 'full') !== y.full)) continue;
-      if (words.length) { const hay = J.find[j]; if (!words.every((w) => hay.includes(w))) continue; }
+      if (!fits(J.find[j], typed)) continue;
       const [an, ao] = listed ? listed.get(j) : [0, 0];
       rows.push({ j, name: J.t[j], ...y, an, ao });
     }
@@ -212,7 +212,7 @@
 
   read('journals.json.gz').then(async (j) => {
     J = j; years = J.years;
-    J.find = J.t.map((t, k) => `${t} ${J.i[k]} ${J.o[k]}`.toLowerCase());
+    J.find = J.t.map((t, k) => fold(`${t} ${J.i[k]} ${J.o[k]}`));
     const q = new URLSearchParams(location.search);
     if (years.includes(+q.get('year'))) $('jn-year').value = q.get('year');
     if (['hybrid', 'full'].includes(q.get('type'))) $('jn-type').value = q.get('type');

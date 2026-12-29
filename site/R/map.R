@@ -132,5 +132,5 @@ country_map <- function(d, query = viewer("country", "access", year = y1, back =
 }
 # `what`: "articles in journals of Wiley" on a publisher page
 map_note <- function(n, min_country,
-  what = "articles") sprintf("Area: number of %s in %d, by first author. %d countries with %d or more articles.", what, y1, n,
-  min_country)
+  what = "articles") sprintf("The size of a circle shows the number of %s in %d, by first author. The map has %d countries, each with %d or more articles.",
+  what, y1, n, min_country)

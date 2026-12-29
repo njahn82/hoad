@@ -1,5 +1,6 @@
 # Creative Commons licences.
 
+type_text <- c(`Hybrid journals` = ink, `Fully open access journals` = ink)  # panel titles
 # Licence mix per year as 100% columns. `d`: pub_year, group, cc_by, other_cc,
 # nc_nd, none, from licence_rows(). The small chart adds the groups up. `query`: as in split_chart()
 # `run`: the agreements of the page; grey areas show their terms
@@ -7,13 +8,12 @@ lic_name <- c(cc_by = "CC BY", other_cc = "Other CC licence", nc_nd = "CC BY-NC-
 lic_parts <- names(lic_name)
 # `d`: a table from licences() in indicators.R
 licence_rows <- function(d) d |> transmute(pub_year,
-  group = factor(journal_type, c("hybrid", "fully open"), c("Hybrid journals", "Fully open journals")),
+  group = factor(journal_type, c("hybrid", "fully open"), names(type_text)),
   cc_by, other_cc = cc_licensed - cc_by - cc_by_nc_nd, nc_nd = cc_by_nc_nd, none = no_licence, cc_licensed, open_access)
 # Licences on a diverging scale, the same in every licence chart: CC BY
 # salmon red (as in V1), the only strong colour; other CC licences and CC BY-NC-ND in soft greys.
 # Panel titles in ink, so CC BY stays the only colour in the chart. Without a licence: dark grey
 lic_col <- c(cc_by = "#BF5A48", other_cc = "#E6E6E6", nc_nd = "#BDBDBD", none = "#7A7A7A")
-type_text <- c(`Hybrid journals` = ink, `Fully open journals` = ink)
 lic_fill <- function(part) unname(lic_col[part])
 licence_chart <- function(d, query = NULL, run = NULL) {
   d <- filter(d, pub_year <= y1)
@@ -98,7 +98,7 @@ licence_block <- function(query, all, pubs = NULL, by = "publisher", none = NULL
       # one legend for both panels
       div(class = "oa-lic-legend", lapply(lic_parts,
         \(k) span(tags$i(style = sprintf("background:%s", lic_col[[k]])), lic_name[[k]])))),
-    div(class = "oa-lic", panel("lic-hybrid", "Hybrid journals"), panel("lic-full", "Fully open journals")),
+    div(class = "oa-lic", panel("lic-hybrid", "Hybrid journals"), panel("lic-full", "Fully open access journals")),
     tags$script(type = "application/json", id = "lic-data",
       HTML(gsub("</", "<\\/", jsonlite::toJSON(data, auto_unbox = TRUE), fixed = TRUE))),
     tags$script(src = asset("licences.js"), defer = NA))

@@ -21,6 +21,18 @@ same <- function(what, a, b, by, cols) {
       paste(unlist(lapply(bad[1, by], as.character)), collapse = ", "), bad[[paste0(x, ".a")]][1], bad[[paste0(x, ".b")]][1]))
   }
 }
+# No value of `a` is larger than that of `b`
+at_most <- function(what, a, b, by, cols) {
+  add_up <- \(d) d |> summarise(.by = all_of(by), across(all_of(cols), ~ sum(as.numeric(.x))))
+  d <- left_join(add_up(a), add_up(b), by = by, suffix = c(".a", ".b")) |> mutate(across(where(is.numeric), ~ coalesce(.x, 0)))
+  compared <<- compared + nrow(d) * length(cols)
+  for (x in cols) {
+    bad <- d[d[[paste0(x, ".a")]] > d[[paste0(x, ".b")]], ]
+    if (nrow(bad)) problems <<- c(problems, sprintf("%s, %s: too large in %d of %d rows, e.g. %s: %s of %s", what,
+      x, nrow(bad), nrow(d), paste(unlist(lapply(bad[1, by], as.character)), collapse = ", "),
+      bad[[paste0(x, ".a")]][1], bad[[paste0(x, ".b")]][1]))
+  }
+}
 # The parts of each row add up to `whole`
 adds_up <- function(what, d, parts, whole) {
   compared <<- compared + nrow(d)
@@ -54,6 +66,9 @@ if (any(lic_year$no_licence[lic_year$journal_type == "hybrid"] > 0)) problems <-
 # ---- Open metadata, and Crossref and OpenAlex ------------------------------------------
 md_pub <- read("metadata-by-publisher"); sources <- read("licences-crossref-openalex")
 same("CC-licensed articles in licences and metadata", lic_pub, md_pub, c("publisher", "pub_year"), "cc_licensed")
+same("Metadata of publishers and journals", filter(md_pub, publisher %in% publisher_pages$publisher),
+  arrow::read_parquet("site/figures/metadata-by-journal.parquet"), c("publisher", "pub_year"),
+  c("cc_licensed", "with_affiliation", "with_orcid", "with_funder", "with_abstract"))
 hybrid <- filter(journals, journal_type == "hybrid")
 same("Articles in hybrid journals", sources, hybrid, c("publisher", "pub_year"), "articles")
 same("CC licences in hybrid journals", sources,
@@ -96,10 +111,16 @@ for (k in seq_len(nrow(agreement_pages))) {
     transmute(pub_year, articles, hybrid_open = hybrid_open_eligible + hybrid_open_not_eligible,
       fully_open = fully_open_eligible + fully_open_not_eligible, subscription = hybrid_closed_eligible +
       hybrid_closed_not_eligible)
-  groups <- read(at("participation-by-year"))
-  adds_up(paste(pg$page, "institutions"), groups, c("hybrid_open", "fully_open", "subscription"), "articles")
-  same(paste(pg$page, "participating and other institutions"), groups, country, "pub_year",
-    c("hybrid_open", "fully_open", "subscription", "articles"))
+  groups <- read(at("participation-by-year")); by_type <- c("hybrid_open", "fully_open", "subscription")
+  adds_up(paste(pg$page, "institutions"), groups, by_type, "articles")
+  # Both groups together have all articles from the country, and those by participating
+  # institutions elsewhere. All eligible articles are among those of participating institutions
+  at_most(paste(pg$page, "country and institutions"), country, groups, "pub_year", c(by_type, "articles"))
+  at_most(paste(pg$page, "other institutions and country"), filter(groups, institutions == "other"), country,
+    "pub_year", c(by_type, "articles"))
+  at_most(paste(pg$page, "eligible and participating"), read(at("articles-by-year")) |>
+    rename(hybrid_open = hybrid_open_eligible, fully_open = fully_open_eligible, subscription = hybrid_closed_eligible),
+    filter(groups, institutions == "participating"), "pub_year", c(by_type, "articles"))
   same(paste(pg$page, "metadata of participating institutions"), read(at("participation-metadata-by-year")),
     read(at("participation-licences-by-year")), "pub_year", "cc_licensed")
   same(paste(pg$page, "licences of participating institutions"), read(at("participation-licences-by-year")),
@@ -115,6 +136,14 @@ for (k in seq_len(nrow(agreement_pages))) {
   same(paste(pg$page, "listed institutions"), filter(mine, agreement_id %in% there$agreement_id), there,
     "agreement_id", "institutions")
 }
+
+# ---- Agreements page: a row with one agreement has the articles of this agreement on the country page ----
+by_row <- read("agreements-by-year")
+adds_up("Agreements page", by_row, c("hybrid_open_eligible", "fully_open_eligible", "hybrid_closed_eligible"), "articles")
+alone <- read("agreements") |> filter(.by = row, n() == 1)
+in_country <- map(country_pages$country_code, \(cc) read(file.path(cc, "agreements"))) |> bind_rows() |> semi_join(alone, by = "agreement_id")
+same("Agreements page and country pages", inner_join(by_row, select(alone, row, agreement_id), by = "row") |> semi_join(in_country, by = "agreement_id"),
+  mutate(in_country, articles = coalesce(as.numeric(articles), 0)), "agreement_id", "articles")
 
 message(scales::comma(compared), " numbers compared between the tables")
 if (length(problems)) stop(length(problems), " problems:\n", paste(head(problems, 40), collapse = "\n"), call. = FALSE)

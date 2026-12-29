@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', function(){
   var from = document.getElementById('chg-from'), search = document.getElementById('chg-search'), sort = 'to';
   var pages = oaTables.pager(document.getElementById('chg-rows').closest('.oa-chg-scroll'), draw);
   var big = Object.keys(D.total).some(function(y){ return D.total[y][0] + D.total[y][1] + D.total[y][2] >= 1e6; });
-  var M = function(x){ return big ? (x / 1e6).toFixed(2) + 'M' : (x / 1e3).toFixed(1) + 'k'; };
+  var M = function(x){ return big ? (x / 1e6).toFixed(2) + 'M' : oaTables.short(x); }; // one unit for all bars
   var sign = function(x, f){ return (x < 0 ? '−' : '+') + f(Math.abs(x)); };
   var C = function(x){ return Math.round(x).toLocaleString('en-US'); };
   var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return '&#' + c.charCodeAt(0) + ';'; }); };
@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', function(){
     document.getElementById('chg-pub-cap').textContent = 'By ' + D.by + ': articles in ' + z + ', change since ' + y0;
     document.getElementById('chg-th-to').textContent = 'Articles, ' + z;
     document.getElementById('chg-th-oa').textContent = 'Open access, ' + z;
-    var q = search.value.trim().toLowerCase();
+    var words = oaTables.words(search.value);
     var rows = Object.keys(D.pubs).map(function(n){
       var p = D.pubs[n], u = p[y0] || [0, 0, 0], v = p[z] || [0, 0, 0];
       var d = keys.map(function(k, i){ return v[i] - u[i]; });
@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', function(){
     var neg = Math.min.apply(null, rows.map(function(r){ return r.d.filter(function(x){ return x < 0; }).reduce(function(s, x){ return s + x; }, 0); }));
     var pos = Math.max.apply(null, rows.map(function(r){ return r.d.filter(function(x){ return x > 0; }).reduce(function(s, x){ return s + x; }, 0); }));
     var S = function(v){ return 2 + 156 * (v - neg) / ((pos - neg) || 1); };
-    rows = rows.filter(function(r){ return (r.to > 0 || r.from > 0) && (!q || r.n.toLowerCase().indexOf(q) >= 0); })
+    rows = rows.filter(function(r){ return (r.to > 0 || r.from > 0) && oaTables.fits(oaTables.fold(r.n), words); })
                .sort(function(p, r){ return r[sort] - p[sort]; });
     document.getElementById('chg-rows').innerHTML = pages.show(rows).map(function(r){
       var up = 0, dn = 0, rects = keys.map(function(k, i){

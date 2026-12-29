@@ -29,7 +29,6 @@ top3 <- p1[1:3, ]
 # 4. Agreements
 agr <- own("agreements")
 until <- as.Date(paste0(substr(release, 1, 4), "-12-31"))  # end of the year of the data release
-agr_rows <- agreement_rows(agr, until)
 apc <- own("openapc-by-publisher")
 
 # 5. Journals and institutions, the numbers of the tables
@@ -72,8 +71,6 @@ crumbs(Countries = "../", home_name)
 
 [Articles with a first author `r in_home`, in journals of `r publishers_covered`.]{.oa-lede .oa-lede-key}
 
-[Independent analysis of publisher-provided open access, based on open research information.]{.oa-lede-note}
-
 ```{r}
 #| label: top
 tagList(
@@ -88,7 +85,7 @@ tagList(
       HTML(sprintf("Publisher-provided OA: %s <b>%s</b>, %s <b>%s</b>, %d.", top3$name[1], pct(top3$oa[1] / top3$total[1]), top3$name[2], pct(top3$oa[2] / top3$total[2]), y1)),
       "#publishers", c_pub("small"), big = tagList(zoom_chart(c_pub, h = 4.6),
         key_row(`Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]], Subscription = pal[["closed"]]),
-        p(class = "oa-fig-note", sprintf("The 15 publishers with most articles from %s in %d. Bold: open access share.", the_country(home), y1)))),
+        p(class = "oa-fig-note", sprintf("The chart shows the 15 publishers with most articles from %s in %d. %s", the_country(home), y1, bold_note)))),
     question_card("Which metadata are in Crossref?",
       HTML(sprintf("ORCID iDs <b>%s</b>, affiliations <b>%s</b> of CC-licensed articles, %d.", md_s("ORCID iDs"), md_s("Affiliations"), y1)),
       "#metadata", c_md("small"), hover_dot, big = zoom_chart(c_md, h = 5.4, hover = hover_dot))),
@@ -104,7 +101,7 @@ tagList(
   div(class = "oa-chapters oa-even",
   chapter("open",
     sprintf("Articles by publication model and agreement, %d to %d", y0, y2),
-    sprintf("Research articles and reviews with a first author %s. Bold: open access share. Eligible (est.): published during the term of an agreement that lists the first author's institution and the journal.", in_home),
+    paste(sprintf("Research articles and reviews with a first author %s.", in_home), bold_note, eligible_note),
     both(c_all, h = 2.6, h_narrow = 2.6, w_narrow = 3, h_medium = 3.2, alt = sprintf("Articles from %s per year by publication model and agreement. Open access share: %s in %d, %s in %d.", the_country(home), pct(a0$oa / a0$total), y0, pct(a1$oa / a1$total), y1)),
     div(class = "oa-narrow oa-medium", part_keys()),
     use_data("open-access-by-country", release, query("year", back = "open")),
@@ -133,7 +130,7 @@ tagList(
 
   chapter("agreements",
     "Agreements by end date",
-    tagList(sprintf("Agreements of consortia and institutions %s with these publishers, running in %d or later. One row per publisher and consortium, with the latest agreement on record.", in_home, y0),
+    tagList(sprintf("Agreements of consortia and institutions %s with these publishers, running in %d or later. One row per publisher and consortium, with the latest agreement on record. Those that end next come first.", in_home, y0),
       how_to("Click a row to see its agreements, or an ID to open the entry in the registry.")),
     if (home == "DE") p(class = "oa-intro", HTML('DEAL negotiates with Elsevier, Springer Nature and Wiley. For small and medium-sized publishers and societies, library consortia negotiate; they coordinate in <a href="https://forum13plus.de/">Forum 13+</a>, a working group of consortia, university libraries and open access infrastructure projects. Most publishers with a publish and read agreement in its <a href="https://forum13plus.de/articles/vertraege.html">list</a> have a page of their own here.')),
     agreement_table(agr, until),

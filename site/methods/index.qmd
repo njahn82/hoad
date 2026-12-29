@@ -101,7 +101,7 @@ A journal counts by its type in each year. If it changed from hybrid to fully op
 
 In `r y1`, this was the case for `r comma(example$articles)` articles from Göttingen. Of these, `r comma(example$hybrid_open_eligible + example$fully_open_eligible)` were open access and `r comma(example$hybrid_closed_eligible)` were subscription articles. An agreement can cover only a certain number of articles, for example, so eligible does not mean open access. It does not mean paid for, either.
 
-An institution also takes part if it belongs to a listed one, such as a hospital that belongs to a university. The lists do not say when a journal or an institution joined, so we use them for the whole term of the agreement. The page of an agreement also shows the years before it started. There we use the list of the first agreement, so that the charts compare the same institutions over time. We look at first authors because corresponding authors are often missing in OpenAlex.
+An institution also takes part if it belongs to a listed one, such as a hospital that belongs to a university. Some take part from abroad: New Zealand is in the agreements of the Australian consortium. The lists do not say when a journal or an institution joined, so we use them for the whole term of the agreement. The page of an agreement also shows the years before it started. There we use the list of the first agreement. A hospital or institute that belongs to a listed institution, but is not on the list itself, is added only when the agreement starts, so the number of articles can rise in that year. We look at first authors because corresponding authors are often missing in OpenAlex.
 
 On the pages of countries, publishers and journals, an article is eligible if it fits any agreement. On the page of an agreement, it has to fit this agreement. Journals count under their current publisher, also for years when they were in another publisher's agreement.
 
@@ -113,7 +113,7 @@ On the pages of countries, publishers and journals, an article is eligible if it
 
 An article belongs to the country and the institution of its first author, as recorded in OpenAlex. Some first authors have more than one. An article by an author with addresses in Germany and France counts once in each country, so countries and institutions can add up to more than the total. Articles without a known country are only in the total. NA stands for articles without an institution in OpenAlex.
 
-On the pages for Germany, institutions and sectors follow the Kompetenznetzwerk Bibliometrie (KB). Universities count with their hospital, Max Planck and Fraunhofer with their institutes.
+Institutions in Germany and their sectors follow the Kompetenznetzwerk Bibliometrie (KB). Universities count with their hospital, Max Planck and Fraunhofer with their institutes. In all other countries, each ROR ID counts as one institution, so a hospital can have a row of its own beside its university.
 
 The income groups are those that Elsevier uses for its [geographical pricing](https://www.elsevier.support/publishing/answer/geographical-pricing-for-open-access). They are based on the World Bank, but divide the upper-middle income countries into three groups. Our list is older than the one Elsevier shows now, so some countries are in another group there. China is shown on its own.
 

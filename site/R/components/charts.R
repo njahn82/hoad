@@ -227,7 +227,8 @@ participation_chart <- function(d, run, from) {
 # Articles by publisher and publication model, the largest first. `d`: as_parts()
 # with name
 # `rest`: add up all others in one more bar at the end
-publisher_chart <- function(d, n_wide = 15, rest = FALSE) {
+# `link`: a bar leads to the page of its publisher, also on a phone
+publisher_chart <- function(d, n_wide = 15, rest = FALSE, link = FALSE) {
   d <- arrange(d, desc(total))
   if (rest) {
     others <- slice(d, -seq_len(n_wide))
@@ -236,16 +237,22 @@ publisher_chart <- function(d, n_wide = 15, rest = FALSE) {
     n_wide <- n_wide + 1
   }
   d$tooltip <- type_tip(d$name, d)
+  d$page <- publisher_href(d$name)
   function(size = "wide") {
-    small <- size == "small"; e <- head(d, if (small) 5 else n_wide) |> mutate(y = n() + 1 - row_number())
+    small <- size == "small"
+    leads <- link & !is.na(d$page)
+    d <- mutate(d, leads = leads, tooltip = if_else(leads, paste0(tooltip, hint("Click to open the publisher page")), tooltip))
+    e <- head(d, if (small) 5 else n_wide) |> mutate(y = n() + 1 - row_number())
     fs <- by_size(size, 3, 2.9, 3.2)
     b <- e |> select(y, open, full_oa, closed) |> pivot_longer(-y, names_to = "part", values_to = "n") |>
       arrange(y, match(part, c("open", "full_oa", "closed"))) |> mutate(.by = y, hi = cumsum(n), lo = hi - n)
     half <- if (small) c(-0.4, -0.04) else c(-0.34, 0.34)
     p <- ggplot(b) +
       geom_rect(aes(xmin = lo, xmax = hi, ymin = y + half[1], ymax = y + half[2], fill = part)) +
-      geom_rect_interactive(data = e, aes(xmin = 0, xmax = max(total), ymin = y - 0.48, ymax = y + 0.48,
+      geom_rect_interactive(data = filter(e, !leads), aes(xmin = 0, xmax = max(e$total), ymin = y - 0.48, ymax = y + 0.48,
         tooltip = tooltip, data_id = name), fill = "transparent") +
+      geom_rect_interactive(data = filter(e, leads), aes(xmin = 0, xmax = max(e$total), ymin = y - 0.48, ymax = y + 0.48,
+        tooltip = tooltip, data_id = name, onclick = sprintf("location.href=`%s`", page)), fill = "transparent") +
       geom_text(data = e, aes(total, y + mean(half),
         label = paste0(pct(oa / total), if_else(y == max(y), " OA", ""))), hjust = -0.1, size = fs,
           fontface = "bold", colour = ink, family = plot_font) +
