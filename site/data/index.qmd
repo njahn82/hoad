@@ -143,7 +143,8 @@ page_head("data")
 # The workbench: choices on top, query and result side by side. Its height
 # follows the window, so the result is on screen without scrolling.
 tags$section(id = "query", class = "oa-bench", `aria-label` = "Query",
-  p(class = "oa-phone-note", "The query form needs a larger screen. On a phone, you can download the tables below."),
+  p(class = "oa-phone-note", "The query form needs a larger screen. On a phone, you can download the tables below.",
+    a(id = "phone-back", hidden = NA)),
   # Shown if viewer.js did not start, e.g. because the page was opened as a file
   div(id = "no-query", class = "oa-notice", role = "status", hidden = NA),
   tags$form(id = "query-form", class = "oa-query",
@@ -178,7 +179,7 @@ tags$section(id = "query", class = "oa-bench", `aria-label` = "Query",
           tags$textarea(id = "sql", spellcheck = "false", autocapitalize = "off", autocomplete = "off"))),
       tags$section(id = "result", class = "oa-pane", `aria-label` = "Result", `data-state` = "empty",
         div(class = "oa-pane-bar",
-          span(tags$b("Result "), span(id = "count", class = "oa-hint")),
+          h2(id = "title", class = "oa-result-title", "Result"), span(id = "count", class = "oa-count"),
           span(id = "status", class = "oa-hint oa-status", role = "status"),
           tags$button(type = "button", id = "download", class = "oa-button quiet", disabled = NA, "Download CSV")),
         p(id = "guide", class = "oa-guide", hidden = NA),

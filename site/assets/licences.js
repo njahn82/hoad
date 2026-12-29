@@ -26,7 +26,7 @@
       if (!t) return `<div class='oa-lic-col' data-tip="${esc(`<div class='oa-tip'><b>${esc(title)}</b><table>${row('No open access articles', '', '')}</table></div>`)}"><span class='oa-lic-stack'><span class='oa-lic-n'>0</span></span><span class='oa-lic-year'>${oaTables.year(y).replace(' ', '<br>')}</span></div>`;
       // the number of open access articles, linked to the row in the data viewer
       const go = `${link(pub)}${type === 'all' ? '' : `&access=${type === 'full' ? 'fully' : 'hybrid'}%20open%20access`}&mark=open_access&row.year=${y}`;
-      const n = `<a class='oa-lic-n' href='${go}' title='${C(t)} open access articles: open the numbers'>${K(t)}</a>`;
+      const n = `<a class='oa-lic-n' href='${go}' title='${C(t)} open access articles. Open in the data viewer'>${K(t)}</a>`;
       const rows = [3, 2, 1, 0].filter((i) => v[i] || i < 3).map((i) => row(D.lab[parts[i]], C(v[i]), P(v[i] / t), cols[i])).join('') + row('Open access articles', C(t), '', '', 'total');
       const by = v[0] / t;
       // the share in bold where the CC BY part is tall enough to hold it

@@ -50,7 +50,9 @@ document.addEventListener('DOMContentLoaded', function(){
       var t = tip(r.n, row('Articles ' + y0, C(r.from)) + row('Articles ' + z, C(r.to)) +
         keys.map(function(k, i){ return row(D.lab[k], sign(r.d[i], C), D.col[k]); }).join('') + row('Change', sign(r.change, C), null, 'total'));
       var own = D.pages[r.n];
-      return "<tr><td><a class='oa-chg-link" + (own ? ' oa-own' : '') + "' title='" + esc(r.n) + (own ? ' has its own page' : ': numbers in the data viewer') + "' href='" + (own || D.link + '&' + keep() + (D.by === 'country' ? '&country=' + D.codes[r.n] : '&publisher=' + enc(r.n))) + "'>" + esc(r.n) + '</a></td>' + "<td class='num'>" + C(r.to) + "</td><td class='num'><b>" + (r.oa == null ? '–' : Math.round(100 * r.oa) + '%') + "</b></td><td class='num'>" + sign(r.change, C) + '</td>' +
+      // a name leads to its page, the number of articles to the data viewer
+      var go = D.link + '&' + keep() + (D.by === 'country' ? '&country=' + D.codes[r.n] : '&publisher=' + enc(r.n)) + '&mark=articles&row.year=' + z;
+      return "<tr><td title='" + esc(r.n) + "'>" + (own ? "<a class='oa-who-link oa-own' title='" + esc(r.n) + " has its own page' href='" + own + "'>" + esc(r.n) + '</a>' : esc(r.n)) + "</td><td class='num'>" + (r.to ? "<a class='oa-number' title='Open in the data viewer' href='" + go + "'>" + C(r.to) + '</a>' : 0) + "</td><td class='num'><b>" + (r.oa == null ? '–' : Math.round(100 * r.oa) + '%') + "</b></td><td class='num'>" + sign(r.change, C) + '</td>' +
         "<td class='bar'><svg viewBox='0 0 160 20' width='160' height='20' role='img' aria-label='Change by journal type' data-tip=\"" + esc(t) + "\">" + rects +
         "<line x1='" + S(0).toFixed(2) + "' x2='" + S(0).toFixed(2) + "' y1='0' y2='20' stroke='#333333'/></svg></td></tr>";
     }).join('') || "<tr><td colspan='5' class='oa-fig-note'>No " + D.by + " found.</td></tr>";
@@ -59,11 +61,12 @@ document.addEventListener('DOMContentLoaded', function(){
   // the way back from the data viewer brings the start year, search and order along
   function enc(s){ return encodeURIComponent(s).replace(/'/g, '%27'); }
   function keep(){ var f = search.value.trim();
-    return 'back=' + D.back + '&since=' + from.value + (f ? '&find=' + enc(f) : '') + (sort === 'to' ? '' : '&sort=' + sort) + (pages.page ? '&page=' + (pages.page + 1) : ''); }
+    return 'back=' + D.back + '&since=' + from.value + (f ? '&find=' + enc(f) : '') + (sort === 'to' ? '' : '&sort=' + sort) + (pages.size ? '&size=' + pages.size : '') + (pages.page ? '&page=' + (pages.page + 1) : ''); }
   var back = new URLSearchParams(location.hash === '#' + D.back ? location.search : '');
   if ([].some.call(from.options, function(o){ return o.value === back.get('since'); })) from.value = back.get('since');
   if (back.get('find')) search.value = back.get('find').slice(0, 80);
   if (back.get('sort') === 'change') sort = 'change';
+  pages.size = back.get('size');
   if (/^\d{1,2}$/.test(back.get('page') || '')) pages.page = back.get('page') - 1;
   from.addEventListener('change', draw); search.addEventListener('input', function(){ pages.page = 0; draw(); });
   document.querySelectorAll('.oa-chg-table [data-sort]').forEach(function(btn){ btn.addEventListener('click', function(){ sort = btn.dataset.sort; pages.page = 0; draw(); }); });

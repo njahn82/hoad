@@ -52,7 +52,7 @@ The overview and a country page list publishers, a publisher page countries, an 
 - Caveats stand once per page, in "Methods" at the end (`how_block()`). It says that the figures show trends and that exact numbers need care. No notes on gaps under charts or tables.
 - Titles of agreement pages name publisher and country, not the consortium: these are not pages of a consortium. Its name stands in the text and the tables. An agreement ID links to its entry in the OA Forward Registry.
 - Blue is hybrid, ochre is fully open access, grey is subscription; the darker shade is eligible under an agreement (est.). Licences are terracotta, metadata in Crossref is teal.
-- A name in bold has a page of its own. Every other link leads to the data viewer.
+- In a table, a name leads to a page and a number to the data. A name with a page of its own is in bold, any other name is plain text (`name_link()`). The number of articles opens the data viewer (`number_link()`), on agreement pages the tab Articles. The sentence above the table says so (`click_note()`).
 - Tables have pages of ten rows. Tables of publishers, countries, income groups, journals and institutions are drawn by one script on all pages (`rows_data()`, `country_list()` and `assets/lists.js`).
 - Text sizes and greys are set once, at the top of `assets/styles.css`; no other file has sizes of its own. Labels in charts come out at 12 px.
 - A tooltip has the same parts as the chart: `type_tip()` for charts by journal type, `split_tip()` for those that also show agreements.
@@ -92,6 +92,12 @@ A list of up to 1 million articles is shown and downloaded in full. Of a longer 
 
 DuckDB runs in the browser and loads only the years and columns a query needs: one year takes 2 MB for counts, 4 MB by institution and up to 16 MB for lists of articles, plus 7 MB for DuckDB. A link that needs more than 45 MB waits for "Run query".
 
-Links come from `viewer()` in `R/components/links.R`, for example `data/#by=publisher&show=agreements&year=2025&country=DE`.
+Links come from `viewer()` in `R/components/links.R`, for example `data/#by=publisher&show=agreements&year=2025&country=DE`. `mark` and `row.…` point out one number, `list` and `row.…` list its articles. Charts with the parts of agreements open the view `agreements`, tables and charts by journal type the view `access`, because it has the same columns. Links also name the way back (`back`, `at`) with the search, order and page of a table or the filters of the page, so the reader finds it as it was. After arrival the way back is kept in the history of the browser, not in the address (`arrive()` in `assets/viewer.js`).
+
+The heading of a result says in words what was counted or listed (`about()` and `aboutNumber()` in `assets/viewer-sql.js`). A query that the reader has changed is called "Your query", because its comment may no longer fit. Below the heading stand both ways back: to the numbers and to the page the reader came from.
+
+"Data viewer" below the articles of an agreement follows the filters there. An institution is pointed out in the count by institution, because the page counts by participation and the institution field of the viewer by address: 579 and 542 articles for Max Planck and Wiley in 2025. The link is hidden if the text fits several names, or for a hospital or institute that counts with a larger institution.
+
+Phones have no query form. Links to the data viewer are plain text there (`max-width: 640px` in `assets/components.css`), so a tap opens the row with every year, and the sentence above the table leaves them out (`.oa-to-viewer`). Who gets to the page nevertheless finds the way back.
 
 `skills/hoad-open-access/` is an agent skill for Claude and other assistants that read the format. It explains the article table and the counting rules, has the queries of the data viewer, and runs new ones with DuckDB (`scripts/hoad.py`). `node site/R/skill.mjs` writes its views and queries from `assets/viewer-sql.js`; `check-viewer.mjs` stops the build if they are out of date. If the site moves, change `SITE` in `hoad.py`.

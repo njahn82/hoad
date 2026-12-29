@@ -44,13 +44,13 @@ tables_js
 
 # Open access by journal, `r y0` to `r y2` {.unnumbered}
 
-[`r comma(length(packed$t))` journals of `r n_pub` publishers with a portfolio of hybrid journals. Click a row for every year, a title for the articles.]{.oa-lede}
+[`r comma(length(packed$t))` journals of `r n_pub` publishers with a portfolio of hybrid journals. Click a row for every year[, the number of articles to open it in the data viewer]{.oa-to-viewer}.]{.oa-lede}
 
 ```{r}
 #| label: table
 tagList(
   journal_block(packed$pubs),
-  use_data("open-access-by-journal.parquet", release, viewer("journal", year = y1, back = "journals", at = "journals/")))
+  use_data("open-access-by-journal.parquet", release, viewer("journal", "access", year = y1, back = "journals", at = "journals/")))
 ```
 
 :::

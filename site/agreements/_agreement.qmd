@@ -116,7 +116,7 @@ tagList(
     both(c_all, h = 3.2, h_narrow = if (side_by_side) 5.2 else 2.9, w_narrow = 3.6, h_medium = if (side_by_side) 4.8 else 3.2, alt = sprintf("Articles from %s in %s journals per year by publication model. Open access share in %d: participating institutions %s%s. Agreements: %s.", from, pub, y1, pct(in_p$share_open), if (side_by_side) paste(", other institutions", pct(out_p$share_open)) else "",
       paste(sprintf("%s from %s to %s", run$agreement_id, format(run$start_date, "%Y"), format(run$end_date, "%Y")), collapse = ", "))),
     key_row(Subscription = pal[["closed"]], `Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]]),
-    use_data(file.path("agreements", page, "participation-by-year"), release, query("institution", back = "open", year = y1))),
+    use_data(file.path("agreements", page, "participation-by-year"), release, query("year", "access", back = "open"))),
 
   chapter("licences",
     "Creative Commons licences by journal type",
@@ -126,7 +126,7 @@ tagList(
 
   chapter("eligible",
     "Open access by journal and institution",
-    sprintf("Articles eligible under %s (est.). Click a row for every year, a name for its articles.", under),
+    sprintf("Articles eligible under %s (est.). Click a row for every year, the number of articles to list them.", under),
     tab_block("Tables", c(journals = "Journals", institutions = "Institutions", articles = "Articles"),
       journals = tagList(country_list("Search journals", mixed),
         use_data(file.path("agreements", page, "open-access-by-journal"), release, in_agreement("journal", "journals"))),

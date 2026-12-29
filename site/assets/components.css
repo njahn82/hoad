@@ -133,6 +133,8 @@ body:has(.oa-bench) .page-columns > main.content { grid-column: 1 / -1; }
 #sql::selection { color: transparent; background: rgb(60 110 180 / .25); }
 .sql-keyword { color: #1D4E89; } .sql-function { color: #6B3E8F; } .sql-text { color: #2E6B3E; } .sql-number { color: #9A4A12; } .sql-comment { color: var(--oa-muted); }
 @media (forced-colors: active) { #sql-colours { visibility: hidden; } #sql { color: FieldText; } }
+.oa-pane-bar .oa-result-title { margin: 0; padding: 0; font-size: var(--t-text); font-weight: 600; line-height: 1.35; }
+.oa-count { white-space: nowrap; }
 .oa-guide { flex: none; margin: 0; padding: 7px 12px; font-size: var(--t-small); border-bottom: 1px solid var(--oa-hair); background: #FAFAFA; color: var(--oa-ink); }
 .oa-guide[hidden] { display: none; }
 .oa-guide a { color: var(--oa-ink); font-weight: 600; margin-right: 14px; text-underline-offset: 3px; text-decoration-color: var(--oa-line); white-space: nowrap; }
@@ -193,6 +195,10 @@ body:has(.oa-bench) .page-columns > main.content { grid-column: 1 / -1; }
 .oa-phone-note { display: none; font-size: var(--t-text); }
 @media (max-width: 900px) { .oa-panes { grid-template-columns: minmax(0, 1fr); grid-template-rows: 3fr 2fr; height: clamp(440px, 100dvh - 60px, 720px); } #result { order: -1; } .oa-panes.with-fields { grid-template-columns: 236px minmax(0, 1fr); } .oa-panes.with-fields #result { grid-column: 1 / -1; } }
 @media (max-width: 640px) { .oa-query, .oa-use .oa-open-query { display: none; } .oa-phone-note { display: block; } body:has(.oa-bench) :is(.oa-site-header-inner, .oa-page) { padding-inline: 24px; } }
+/* On phones the data viewer has no query form: names and numbers that lead there are plain text, so a tap opens the row */
+@media (max-width: 640px) { .oa-to-viewer { display: none; } .oa-page a[href*="data/#"] { pointer-events: none; text-decoration: none; } }
+#phone-back { display: block; margin-top: 10px; color: var(--oa-ink); font-weight: 600; text-underline-offset: 3px; text-decoration-color: var(--oa-line); }
+#phone-back[hidden], .oa-use .oa-open-query[hidden] { display: none; }
 .oa-notice { border-left: 3px solid var(--oa-ink); background: var(--oa-hover); padding: 10px 14px; margin: 0 0 20px; font-size: var(--t-text); max-width: 62em; }
 .oa-notice[hidden] { display: none; }
 .oa-query[inert] { opacity: .45; }
@@ -249,8 +255,6 @@ html.oa-zoomed body { overflow: hidden; }
 .oa-chg-table .bar { width: 168px; }
 .oa-chg-table td.bar svg { display: block; }
 .oa-sub { margin-top: 40px; }
-.oa-chg-table a.oa-chg-link { color: var(--oa-ink); text-decoration: underline; text-decoration-color: var(--oa-line); text-underline-offset: 3px; }
-.oa-chg-table a.oa-chg-link:hover { text-decoration-color: var(--oa-ink); }
 
 /* Chapter 2: licence columns per year, drawn by licences.js.
    Quiet by design: purple for CC BY, soft greys, one legend, thin baseline. */
@@ -282,8 +286,8 @@ a.oa-lic-n:hover { color: var(--oa-ink); text-decoration: underline; text-underl
   .oa-lic-bar i b { font-size: var(--t-mini); }
 }
 
-a.oa-who-link { color: inherit; text-decoration: underline; text-decoration-color: var(--oa-line); text-underline-offset: 3px; }
-a.oa-who-link:hover { text-decoration-color: var(--oa-ink); }
+a.oa-who-link, a.oa-number { color: inherit; text-decoration: underline; text-decoration-color: var(--oa-line); text-underline-offset: 3px; }
+a.oa-who-link:hover, a.oa-number:hover { text-decoration-color: var(--oa-ink); }
 /* In bold: this name has a page of its own. Other links lead to the data viewer */
 a.oa-own { font-weight: 600; }
 

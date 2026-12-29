@@ -69,10 +69,10 @@ tagList(
   div(class = "oa-chapters oa-even",
   chapter("publishers",
     sprintf("Open access by publisher, %d", y1),
-    tagList(sprintf("Shares of all articles. %d publishers, listed by number of articles. Click a row for every year, a publisher for its numbers in the data viewer.", n_pub), own_note("Publishers")),
+    tagList(sprintf("Shares of all articles. %d publishers, listed by number of articles.", n_pub), click_note("every year"), own_note("Publishers")),
     rows_data("publishers", publisher_years, all = publisher_all, own = row_pages("publisher")), lists_data(at = "publishers/"),
     country_list("Search publishers"),
-    use_data("open-access-by-publisher", release, viewer("publisher", year = y1, back = "publishers", at = "publishers/"))),
+    use_data("open-access-by-publisher", release, viewer("publisher", "access", year = y1, back = "publishers", at = "publishers/"))),
   how_block(release, sprintf("Research articles and reviews in journals of %d publishers with a portfolio of hybrid journals, %d to %d.", n_pub, y0, y2), left_out = figure_data("publishers-left-out")$publisher),
   tip_js, page_foot()))
 ```

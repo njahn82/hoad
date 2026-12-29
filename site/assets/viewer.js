@@ -3,10 +3,11 @@
 // viewer-sql.js. The address holds the choices, so every page can link to its numbers:
 //   #by=publisher&show=agreements&year=2025&country=DE
 //   &mark=articles&row.publisher=Wiley   points out a number
+//   &list=articles&row.publisher=Wiley   lists the articles behind a number
 //   &back=who&at=countries/DE/           the way back to a chapter, see wayBack()
 import { colour } from './sql-colours.js';
 import { startFields } from './fields.js';
-import { columnsOf, countSql, definitions, filesFor, listParts, listSql, SHOW, snippets, tableFile } from './viewer-sql.js';
+import { about, aboutNumber, columnsOf, countSql, definitions, filesFor, listParts, listSql, SHOW, snippets, tableFile } from './viewer-sql.js';
 // Links from before 2026-12-28 name the columns "…_agreement" and "…_other"
 const newName = (column) => column.replace(/^(hybrid_open|fully_open|hybrid_closed)_(agreement|other)$/, (_, part, end) => `${part}_${end === 'other' ? 'not_' : ''}eligible`);
 
@@ -22,6 +23,7 @@ const LONG_LIST = 1e6, FIRST_ROWS = 10000;
 const FIELDS = ['by', 'show', 'year', 'access', 'publisher', 'issn', 'country', 'institution', 'agreement'];
 const num = (x, digits = 0) => x.toLocaleString('en-US', { maximumFractionDigits: digits });
 const mb = (bytes) => (bytes < 1e6 ? 'less than 1 MB' : `${num(bytes / 1e6)} MB`);
+const resultPane = document.querySelector('#result .oa-pane-body'); // the list of fields has a pane, too
 const say = (text) => { $('status').textContent = text; };
 const unzip = async (response) => {
   const file = await response.blob(), [a, b] = new Uint8Array(await file.slice(0, 2).arrayBuffer());
@@ -74,12 +76,15 @@ const written = () => countSql(picks());
 // ---- Address ------------------------------------------------------------------------
 
 let backTo = null, marked = null; // { column, row }
+let behind = null; // the list of articles of a number: { column, row, sql, title, form }, `form`: counted by the form
 const same = (a, b) => a.trim().replace(/;\s*$/, '') === b.trim().replace(/;\s*$/, '');
 function address() {
   const p = picks(), at = new URLSearchParams();
   for (const f of FIELDS) if (p[f] && !p.bad.includes(f)) at.set(f, f === 'country' ? country(p[f])?.dataset.code ?? p[f] : p[f]);
-  if (!same($('sql').value, countSql(p))) at.set('sql', $('sql').value);
-  else if (marked) { at.set('mark', marked.column); for (const [k, v] of Object.entries(marked.row)) at.set(`row.${k}`, v); }
+  const point = (x, word) => { at.set(word, x.column); for (const [k, v] of Object.entries(x.row)) at.set(`row.${k}`, v); };
+  if (behind?.form && same($('sql').value, behind.sql)) point(behind, 'list');
+  else if (!same($('sql').value, countSql(p))) at.set('sql', $('sql').value);
+  else if (marked) point(marked, 'mark');
   return `#${at}`;
 }
 // Links from other pages name the chapter they come from (&back=who&at=countries/DE/) and
@@ -95,11 +100,13 @@ function wayBack(at) {
   }
   const keep = new URLSearchParams();
   if (/^\d{4}$/.test(at.get('since') ?? '')) keep.set('since', at.get('since'));
-  if (at.get('sort') === 'change') keep.set('sort', 'change');
+  if (/^-?\w{1,12}$/.test(at.get('sort') ?? '')) keep.set('sort', at.get('sort'));
+  if (/^(?:25|100)$/.test(at.get('size') ?? '')) keep.set('size', at.get('size'));
   if (/^\d{1,3}$/.test(at.get('page') ?? '')) keep.set('page', at.get('page'));
   for (const [k, n] of [['find', 80], ['pub', 120]]) if (at.get(k)) keep.set(k, at.get(k).slice(0, n));
   const page = /^(?:countries\/(?:[A-Z]{2}\/)?|publishers\/(?:[a-z-]+\/)?|journals\/|agreements\/(?:[a-z-]+\/)?)$/.test(at.get('at') ?? '') ? at.get('at') : ''; // the overview is the start page
-  if (page === 'journals/') for (const [k, v] of at) if (/^j\.\w+$/.test(k)) keep.set(k.slice(2), v.slice(0, 120));
+  // filters of the Journals page and of the articles of an agreement
+  if (/^(?:journals|agreements)\//.test(page)) for (const [k, v] of at) if (/^j\.\w+$/.test(k)) keep.set(k.slice(2), v.slice(0, 120));
   return `../${page}${keep.size ? `?${keep}` : ''}#${at.get('back')}`;
 }
 const backText = (to) => (/^\.\.\/(?:[?#]|$)/.test(to) ? '← Back to the overview' : to.startsWith('../journals/') ? '← Back to the journals'
@@ -109,16 +116,22 @@ const backText = (to) => (/^\.\.\/(?:[?#]|$)/.test(to) ? '← Back to the overvi
 
 async function arrive() {
   const at = new URLSearchParams(location.hash.slice(1));
-  backTo = wayBack(at) ?? history.state?.back ?? null;
-  marked = at.get('mark') ? { column: newName(at.get('mark')), row: Object.fromEntries([...at].filter(([k]) => k.startsWith('row.')).map(([k, v]) => [k.slice(4), v])) } : null;
+  // the address keeps the way back only on arrival, after that it is in the history
+  backTo = (at.has('back') ? null : history.state?.back) ?? wayBack(at);
+  const phone = $('phone-back');
+  phone.hidden = !backTo;
+  if (backTo) { phone.href = backTo; phone.textContent = backText(backTo); }
+  const row = Object.fromEntries([...at].filter(([k]) => k.startsWith('row.')).map(([k, v]) => [k.slice(4), v]));
+  marked = at.get('mark') ? { column: newName(at.get('mark')), row } : null;
   if ([...at.keys()].length) for (const f of FIELDS) {
     const field = $(`f-${f}`), v = at.get(f) ?? '';
     if (f === 'country') field.value = country(v)?.value ?? '';
-    else if (field.options) { if ([...field.options].some((o) => o.value === v)) field.value = v; } else field.value = listed(lists[`${f}s`] ?? [], v)?.label ?? v.slice(0, 200);
+    else if (field.options) { if ([...field.options].some((o) => o.value === v)) field.value = v; } else field.value = (listed(lists[`${f}s`] ?? [], v) ?? listed(lists[`${f}s`] ?? [], v.replace(/^u:/, '')))?.label ?? v.slice(0, 200);
   }
   if ($('f-issn').value) $('f-issn').value = (await loadJournals()).byIssn.get($('f-issn').value)?.label ?? $('f-issn').value;
   limits();
-  setSql(at.get('sql') ?? written());
+  behind = at.get('list') ? toList(written(), at.get('list'), row, true) : history.state?.behind ?? null;
+  setSql(at.get('sql') ?? (at.get('list') && behind?.sql) ?? written());
   history.replaceState({ ...history.state, back: backTo }, '', address());
   lastBy = $('f-by').value;
   if (!$('query-form').getClientRects().length) return; // on a phone there is only the note
@@ -164,6 +177,14 @@ const load = (name) => {
   })().catch((e) => { loaded.delete(name); throw e; }));
   return loaded.get(name);
 };
+// The heading of a result: what the form counts, the number whose articles are listed, or
+// that the reader wrote the query
+function titleOf(sql) {
+  const p = picks();
+  if (behind && same(sql, behind.sql)) return behind.title;
+  if (same(sql, countSql(p))) return about(p).replace(/^(.* by year.*), all years$/, '$1');
+  return p.bad.length ? 'Result' : 'Your query';
+}
 // The files of a query. A complete file also answers a query that needs a smaller one
 function needs(sql) {
   const f = filesFor(sql, config.years), names = f.years.map((y) => (ready.has(`articles-${y}.parquet`) ? `articles-${y}.parquet` : `${f.kind}-${y}.parquet`));
@@ -176,6 +197,7 @@ const toLoad = () => needs($('sql').value).files.filter((f) => !ready.has(f)).re
 let turn = 0, shown = null, querying = false;
 function state(next) {
   if (!next) return $('result').dataset.state;
+  $('title').textContent = ['done', 'old'].includes(next) && shown ? shown.title : titleOf($('sql').value);
   $('result').dataset.state = next;
   $('error').hidden = next !== 'error';
   $('download').disabled = next !== 'done';
@@ -209,7 +231,7 @@ function stop() {
 }
 async function run() {
   stop();
-  const mine = turn, sql = $('sql').value.trim().replace(/;\s*$/, ''), need = needs(sql), size = toLoad();
+  const mine = turn, sql = $('sql').value.trim().replace(/;\s*$/, ''), title = titleOf(sql), list = !!behind && same(sql, behind.sql), need = needs(sql), size = toLoad();
   progress = { done: 0, total: size };
   state('busy'); say('');
   try {
@@ -222,12 +244,12 @@ async function run() {
     querying = true;
     const began = performance.now();
     for (const x of definitions(need, (f) => f, need.names)) await conn.query(x);
-    const list = need.kind === 'articles' ? listParts(sql) : null;
-    const all = list && Number((await conn.query(`SELECT count(*) AS n FROM (\n${list.body}\n)`)).toArray()[0].n), cut = all > LONG_LIST ? { ...list, all } : null;
+    const parts = need.kind === 'articles' ? listParts(sql) : null;
+    const all = parts && Number((await conn.query(`SELECT count(*) AS n FROM (\n${parts.body}\n)`)).toArray()[0].n), cut = all > LONG_LIST ? { ...parts, all } : null;
     if (cut) await conn.query(firstRows(cut)); else await conn.query(`CREATE OR REPLACE TEMP TABLE result AS FROM (\n${sql}\n)`);
     const columns = (await conn.query('DESCRIBE result')).toArray().map((r) => ({ name: r.column_name, type: r.column_type }));
     const total = Number((await conn.query('SELECT count(*) AS n FROM result')).toArray()[0].n);
-    const next = { sql, columns, total, cut, sort: null, links: columnsOf(sql) };
+    const next = { sql, title, list, columns, total, cut, sort: null, links: columnsOf(sql) };
     // the number to point out has to be among the rows on screen
     next.rows = await part(next, 0, marked ? Math.min(total, 2000) : ROWS_AT_ONCE);
     if (mine !== turn) return;
@@ -290,9 +312,10 @@ function show() {
   }
   $('rows').tHead.replaceChildren(head);
   $('rows').tBodies[0].replaceChildren(...shown.rows.map(tableRow));
-  $('count').textContent = shown.cut ? `${num(shown.cut.all)} rows, the first ${num(shown.total)} listed` : `${num(shown.total)} ${shown.total === 1 ? 'row' : 'rows'}`;
+  const many = (n) => `${num(n)} ${shown.list ? 'article' : 'row'}${n === 1 ? '' : 's'}`;
+  $('count').textContent = shown.cut ? `${many(shown.cut.all)}, the first ${num(shown.total)} listed` : many(shown.total);
   $('download').textContent = shown.cut ? `Download first ${num(shown.total)}` : 'Download CSV';
-  document.querySelector('.oa-pane-body').scrollTo(0, 0);
+  resultPane.scrollTo(0, 0);
   guide();
   near.disconnect(); near.observe($('more'));
 }
@@ -316,12 +339,21 @@ function tableRow(values) {
   });
   return tr;
 }
+// The articles of a number. `row` holds texts, an empty one stands for a missing value
+function toList(sql, column, row, form) {
+  const query = listSql(sql, Object.fromEntries((columnsOf(sql)?.cols ?? []).filter((x) => x.key).map((x) => [x.name, row[x.name] || null])), column);
+  return query && { column, row, sql: query, form,
+    // of a query the reader wrote only the row is known, not its filters
+    title: form ? aboutNumber(column, row, config.colours, picks()) : `Your query: ${[column, ...Object.values(row)].filter(Boolean).join(', ')}` };
+}
 // A number was selected: its articles. The way back points out the number
 function list(row, column) {
-  marked = { column, row: Object.fromEntries(shown.links.cols.filter((x) => x.key).map((x) => [x.name, row[x.name] ?? ''])) };
-  if (same(shown.sql, written())) history.replaceState(history.state, '', address());
-  setSql(listSql(shown.sql, row, column));
-  history.pushState({ back: backTo, list: true }, '', address());
+  const form = same(shown.sql, written()), at = Object.fromEntries(shown.links.cols.filter((x) => x.key).map((x) => [x.name, row[x.name] ?? '']));
+  behind = null; marked = { column, row: at };
+  if (form) history.replaceState(history.state, '', address());
+  behind = toList(shown.sql, column, at, form);
+  setSql(behind.sql);
+  history.pushState({ back: backTo, list: true, behind }, '', address());
   marked = null;
   run();
 }
@@ -332,16 +364,19 @@ function pointOut() {
   const tr = $('rows').tBodies[0].rows[r], td = tr?.cells[at(marked.column)];
   if (!td) return;
   tr.classList.add('marked'); td.classList.add('marked');
-  const pane = document.querySelector('.oa-pane-body'); // scroll only the table, not the page
-  pane.scrollTop += tr.getBoundingClientRect().top - pane.getBoundingClientRect().top - pane.clientHeight / 2;
+  // scroll only the table, not the page
+  const box = resultPane.getBoundingClientRect(), cell = td.getBoundingClientRect();
+  resultPane.scrollTop += cell.top - box.top - resultPane.clientHeight / 2;
+  if (cell.right > box.right) resultPane.scrollLeft += cell.right - box.right + 12;
 }
-// The line above a result: the way back, and that numbers lead to articles
+// The line above a result: the ways back, to the numbers and to the page the reader came
+// from, and that numbers lead to articles
 function guide() {
   const line = $('guide'), link = (text, href, click) => { const a = document.createElement('a'); a.textContent = text; a.href = href; if (click) a.addEventListener('click', (e) => { e.preventDefault(); click(); }); return a; };
   const own = !same(shown.sql, written()), articles = shown.columns.some((c) => c.name === 'doi');
   line.replaceChildren();
-  if (own) line.append(link('← Back to the numbers', '#', () => { if (history.state?.list) history.back(); else { setSql(written()); go(); } }));
-  else if (backTo) line.append(link(backText(backTo), backTo));
+  if (own) line.append(link('← Back to the numbers', '#', () => { if (history.state?.list) return history.back(); marked = shown.list && behind.form ? { column: behind.column, row: behind.row } : null; setSql(written()); go(); }));
+  if (backTo) line.append(link(backText(backTo), backTo));
   if (shown.links?.cols.some((x) => x.count)) line.append('Select a number to list its articles.');
   else if (own && !articles && shown.columns.some(isNumeric)) line.append('Numbers lead to their articles if the query counts with count(*) and GROUP BY, without subqueries.');
   if (shown.cut) line.append('For all rows, copy the query and run it in DuckDB, R or Python.');
@@ -356,7 +391,7 @@ const near = new IntersectionObserver(async (seen) => {
   if (now !== shown || now.sorting || sort !== now.sort || state() !== 'done') return;
   now.rows.push(...rows); $('rows').tBodies[0].append(...rows.map(tableRow));
   near.disconnect(); near.observe($('more'));
-}, { root: document.querySelector('.oa-pane-body'), rootMargin: '0px 0px 1200px 0px' });
+}, { root: resultPane, rootMargin: '0px 0px 1200px 0px' });
 
 async function download() {
   const { db, conn } = await start();

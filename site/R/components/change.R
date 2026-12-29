@@ -14,7 +14,7 @@ change_block <- function(totals, pubs, n_pub = NULL, country = NULL, back = "ope
   three <- \(d) unname(as.list(as.data.frame(t(as.matrix(d[, names(type_col)])))))
   data <- list(end = z, all = all %||% paste(c("All", n_pub, "publishers"), collapse = " "), back = back,
     by = by, codes = as.list(codes), pages = own_pages(by),
-    link = link %||% viewer_url(viewer("year", country = country, at = if (!is.null(country)) sprintf("countries/%s/", country))),
+    link = link %||% viewer_url(viewer("year", "access", country = country, at = if (!is.null(country)) sprintf("countries/%s/", country))),
     col = as.list(type_col), lab = as.list(type_lab),
     total = setNames(three(arrange(totals, pub_year)), arrange(totals, pub_year)$pub_year),
     pubs = lapply(split(arrange(pubs, pub_year), arrange(pubs, pub_year)[[by]]), \(d) setNames(three(d), d$pub_year)))

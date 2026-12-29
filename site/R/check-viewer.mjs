@@ -63,6 +63,12 @@ for (const { page, agreements } of rows('agreement-pages')) {
   add({ by: 'year', show: 'licences', agreement: agreements }, `(SELECT pub_year, sum(open_access) AS open_access, sum(cc_by) AS cc_by, sum(cc_by_nc_nd) AS cc_by_nc_nd, sum(no_licence) AS no_licence FROM ${csv(`agreements/${page}/licences-by-year`)} GROUP BY pub_year)`, 'pub_year');
   add({ by: 'year', show: 'metadata', agreement: agreements }, csv(`agreements/${page}/metadata-by-year`), 'pub_year', 'cc_licensed > 0');
 }
+// a hospital or institute in the list of the form has articles, else a link to it finds none
+if (part === 0) {
+  const ids = JSON.parse(readFileSync(`${F}viewer/lists.json`, 'utf8')).institutions.filter((x) => x.id.startsWith('u:')).map((x) => x.id.slice(2));
+  const found = new Set(spawnSync('duckdb', ['-no-agent', '-csv', '-noheader'], { input: `SELECT DISTINCT unnest(unit_ids) FROM '${F}viewer/places-*.parquet';`, encoding: 'utf8' }).stdout.split(/\s+/)), none = ids.filter((id) => !found.has(id));
+  if (none.length) { console.error(`In the list of institutions, but without articles: ${none.join(', ')}`); process.exitCode = 1; }
+}
 // the agent skill has the views and queries of the viewer, see skill.mjs
 for (const [name, text] of Object.entries(skill)) if (readFileSync(folder + name, 'utf8') !== text) { console.error(`${folder}${name} is out of date: run node site/R/skill.mjs`); process.exitCode = 1; }
 // names of the columns in the tables, where they differ

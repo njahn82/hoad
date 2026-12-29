@@ -47,9 +47,9 @@ strip_chart <- function(d, marks, n_lab = 6, mark = NULL) {
 # Chapter 4, part 2: the V1 metadata table. One row per publisher with
 # CC-licensed articles in the end year; per element the share in that year and
 # mini columns for every year on a scale from 0 to 100%.
-# `link`: a publisher's numbers in the data viewer
+# `query`: the same numbers in the data viewer, from viewer()
 # `what`: "Country" on a publisher page, with the country names in the column `publisher`
-md_table <- function(mdp, link = TRUE, what = "Publisher") {
+md_table <- function(mdp, query, what = "Publisher") {
   find <- c(Publisher = "Search publishers", Country = "Search countries")[[what]]
   vars <- metadata_vars  # the same names and order as in the small charts and on agreement pages
   d <- mdp |> complete(publisher, pub_year = years, fill = list(cc_licensed = 0)) |> arrange(publisher, pub_year)
@@ -65,15 +65,10 @@ md_table <- function(mdp, link = TRUE, what = "Publisher") {
     showPageSizeOptions = TRUE, pageSizeOptions = c(10, 25, 100),
     columns = c(list(
       publisher = reactable::colDef(name = what, minWidth = 210,
-        cell = \(value) {
-          page <- own_pages(str_to_lower(what))[[value]]
-          if (!is.null(page)) name_link(page, value)
-          else if (link) name_link(viewer_url(viewer("publisher", "metadata", year = y1, back = "metadata",
-            mark = "cc_licensed", row.publisher = value)), value)
-          else value
-        }),
+        cell = \(value) name_link(own_pages(str_to_lower(what))[[value]], value)),
       cc_licensed = reactable::colDef(name = paste0("CC-licensed, ", y1), align = "right", width = 150, searchable = FALSE,
-        format = reactable::colFormat(separators = TRUE, locales = "en-US"))),
+        cell = \(value, i) number_link(do.call(number_href, c(list(query, "cc_licensed"),
+          setNames(list(rows$publisher[i]), str_to_lower(what)))), value))),
       setNames(lapply(names(vars), share_col), names(vars)))))
 }
 

@@ -51,7 +51,7 @@ if (with_apc) apc <- own("openapc-by-country")
 md <- own("metadata-by-country") |> filter(country_code %in% shown$country_code) |> mutate(publisher = country_name(country_code))
 
 c_all <- split_chart(all, query = query("year", back = "open"), h_wide = 2.6); c_area <- area_chart(all); c_lic <- licence_chart(lic)
-c_map <- country_map(p1, query("country", back = "countries", year = y1), labels = publisher_labels(head(p1$country_code, 10)))
+c_map <- country_map(p1, query("country", "access", back = "countries", year = y1), labels = publisher_labels(head(p1$country_code, 10)))
 ```
 
 ::::: {.content-hidden when-format="llms-txt"}
@@ -113,10 +113,10 @@ tagList(
     div(class = "oa-narrow oa-medium", part_keys()),
     use_data("open-access-by-publisher", release, query("year", back = "open")),
     h3(class = "oa-sub", sprintf("Change in articles by country, up to %d", y1)),
-    p(class = "oa-intro", sprintf("Change in articles in journals of %s by journal type between a year you choose and %d, for all articles and for each country. Click a country for its numbers in the data viewer.", pub, y1), own_note("Countries")),
+    p(class = "oa-intro", sprintf("Change in articles in journals of %s by journal type between a year you choose and %d, for all articles and for each country.", pub, y1), click_note(), own_note("Countries")),
     change_block(all, country_years |> mutate(country = name), back = "open", by = "country", all = "All articles", codes = deframe(select(shown, name, country_code)),
-      link = viewer_url(query("year"))),
-    use_data(file.path("publishers", page, "open-access-by-country"), release, query("country", back = "open", year = y1))),
+      link = viewer_url(query("year", "access"))),
+    use_data(file.path("publishers", page, "open-access-by-country"), release, query("country", "access", back = "open", year = y1))),
 
   chapter("licences",
     sprintf("Creative Commons licences by journal type, %d to %d", y0, y2),
@@ -126,19 +126,19 @@ tagList(
 
   chapter("lists",
     sprintf("Open access by country, journal and institution, %d", y1),
-    tagList(sprintf("Articles in journals of %s, by the first author. Click a row for every year, a name for its articles.", pub), own_note("Countries")),
+    tagList(sprintf("Articles in journals of %s, by the first author.", pub), click_note("every year"), own_note("Countries")),
     rows_data("countries", all_countries, all = rename(totals, n = all_total), own = row_pages("country")),
     rows_data("income", income_years, all = rename(totals, n = all_total), fixed = income_levels),
     lists_data(NULL, folder = paste0("publishers/", page), publisher = page),
     tab_block("Tables", c(countries = "Countries", income = "Income groups", journals = "Journals", institutions = "Institutions"),
       countries = tagList(country_list("Search countries"),
-        use_data(file.path("publishers", page, "open-access-by-country"), release, query("country", back = "countries", year = y1))),
+        use_data(file.path("publishers", page, "open-access-by-country"), release, query("country", "access", back = "countries", year = y1))),
       income = tagList(country_list(NULL),
-        use_data(file.path("publishers", page, "open-access-by-country"), release, query("country", back = "income", year = y1))),
+        use_data(file.path("publishers", page, "open-access-by-country"), release, query("country", "access", back = "income", year = y1))),
       journals = tagList(country_list("Search journals"),
-        use_data(NULL, release, query("journal", back = "journals", year = y1))),
+        use_data(NULL, release, query("journal", "access", back = "journals", year = y1))),
       institutions = tagList(country_list("Search institutions or countries"),
-        use_data(NULL, release, query("institution", back = "institutions", year = y1))))),
+        use_data(NULL, release, query("institution", "access", back = "institutions", year = y1))))),
 
   chapter("agreements",
     "Agreements by end date",
@@ -149,7 +149,7 @@ tagList(
   chapter("metadata",
     if (with_apc) "Open metadata in Crossref and OpenAPC" else sprintf("Open metadata in Crossref by country, %d", y1),
     sprintf("Share of CC-licensed articles in journals of %s in %d whose Crossref record has this information, by the first author's country. Mini columns: %d to %d, on a scale from 0 to 100%%; hover for the year.", pub, y1, y0, y2),
-    md_table(md, link = FALSE, what = "Country"),
+    md_table(md, query("country", "metadata", back = "metadata", year = y1), what = "Country"),
     use_data(c("metadata-by-publisher", file.path("publishers", page, "metadata-by-country")), release, query("country", "metadata", back = "metadata", year = y1)),
     if (with_apc) tagList(
       h3(class = "oa-sub", id = "openapc", "Our estimate and OpenAPC"),

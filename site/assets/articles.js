@@ -60,18 +60,49 @@
     $('ar-sum').innerHTML = !n ? `No articles for this choice in ${oaTables.year(J.year)}.`
       : `<b>${C(n)}</b> ${n === 1 ? 'article' : 'articles'} in ${oaTables.year(J.year)}` + ($('ar-access').value ? '.' : D.mixed === false ? `: <b>${P(h, n)}</b> open access.` : `: <b>${P(h + f, n)}</b> open access, ${P(h, n)} in hybrid and ${P(f, n)} in fully open access journals.`);
     $('ar-csv').disabled = !n;
+    follow();
     $('ar-clear').hidden = !($('ar-access').value || text('ar-inst') || text('ar-journal'));
   }
-  function address() {
+  function choices() {
     const q = new URLSearchParams();
     if (+$('ar-year').value !== D.year) q.set('year', $('ar-year').value);
     for (const f of ['access', 'inst', 'journal']) if (text(`ar-${f}`)) q.set(f, text(`ar-${f}`));
-    history.replaceState(null, '', `${location.pathname}${`${q}` && `?${q}`}#articles`);
+    return q;
+  }
+  function address() {
+    const q = `${choices()}`;
+    history.replaceState(null, '', `${location.pathname}${q && `?${q}`}#articles`);
+  }
+  // "Data viewer" below the table counts the same articles. An institution is a row there,
+  // pointed out, because its filter goes by address and not by participation. Without a link:
+  // a text that fits several names, and hospitals and institutes, which have no row
+  const query = $('articles').querySelector('.oa-open-query');
+  let tops = null;
+  async function follow() {
+    if (!query) return;
+    const now = J, one = (names, find, id) => { const s = fits(names, find, text(id)); return s && (s.size === 1 ? [...s][0] : -1); };
+    const inst = one(J.inst, J.findInst, 'ar-inst'), jour = one(J.jour, J.findJour, 'ar-journal'), typed = `${choices()}`;
+    let ok = inst !== -1 && jour !== -1;
+    if (ok && inst !== null) {
+      tops ??= load(`${D.root}figures/agreements/${D.page}/institutions.json.gz`).then((x) => new Set(x.i), () => { tops = null; return new Set(); });
+      ok = (await tops).has(now.ror[inst]);
+      if (now !== J || typed !== `${choices()}`) return; // another choice meanwhile
+    }
+    query.hidden = !ok;
+    if (!ok) return;
+    const q = new URLSearchParams({ by: inst === null ? 'year' : 'institution', show: 'access', year: now.year, agreement: now.id });
+    const access = { h: 'hybrid open access', f: 'fully open access', s: 'subscription' }[$('ar-access').value];
+    if (access) q.set('access', access);
+    if (jour !== null) q.set('issn', now.issn[jour]);
+    if (inst !== null) { q.set('mark', 'articles'); q.set('row.institution_id', now.ror[inst]); }
+    q.set('back', 'articles'); q.set('at', `agreements/${D.page}/`);
+    for (const [k, v] of choices()) q.set(`j.${k}`, v);
+    query.href = `${D.root}data/#${q}`;
   }
 
   async function show({ keep = false } = {}) {
     const year = +$('ar-year').value;
-    if (J?.year !== year) $('ar-sum').textContent = 'Loading articles …';
+    if (J?.year !== year) { $('ar-sum').textContent = 'Loading articles …'; if (query) query.hidden = true; } // until follow() knows the choice
     try {
       const F = await read(year);
       if (year !== +$('ar-year').value) return; // another year was chosen meanwhile
@@ -104,10 +135,15 @@
   }
 
   // ---- Start ------------------------------------------------------------------------
-  const q = new URLSearchParams(location.search);
-  if (D.years.includes(+q.get('year'))) $('ar-year').value = q.get('year');
-  if ([...$('ar-access').options].some((o) => o.value === q.get('access'))) $('ar-access').value = q.get('access');
-  for (const f of ['inst', 'journal']) $(`ar-${f}`).value = (q.get(f) ?? '').slice(0, 200);
+  function arrive() {
+    const q = new URLSearchParams(location.search);
+    $('ar-year').value = D.years.includes(+q.get('year')) ? q.get('year') : D.year;
+    $('ar-access').value = [...$('ar-access').options].some((o) => o.value === q.get('access')) ? q.get('access') : '';
+    for (const f of ['inst', 'journal']) $(`ar-${f}`).value = (q.get(f) ?? '').slice(0, 200);
+  }
+  arrive();
+  // Back and Forward of the browser, between a table and the articles of one of its rows
+  addEventListener('popstate', () => { if (location.hash === '#articles') { arrive(); show(); } });
 
   $('ar-form').addEventListener('submit', (e) => e.preventDefault());
   for (const id of ['ar-year', 'ar-access']) $(id).addEventListener('change', changed);
@@ -126,6 +162,9 @@
     const a = e.target.closest('a[data-inst], a[data-issn]');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
+    // a step in the history, so that Back leads to the table
+    const from = a.closest('[role="tabpanel"]')?.id;
+    if (from) { history.replaceState(null, '', `${location.pathname}#${from}`); history.pushState(null, '', location.href); }
     $('ar-year').value = D.year; $('ar-access').value = '';
     $('ar-inst').value = a.dataset.inst ?? ''; $('ar-journal').value = a.dataset.issn ?? '';
     if (window.oaTab) oaTab('articles', true);

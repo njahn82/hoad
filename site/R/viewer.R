@@ -104,13 +104,15 @@ COPY (
   FROM (SELECT * FROM e WHERE country IN ({openapc})) e FULL JOIN o USING (doi, country) JOIN x ON x.doi = coalesce(e.doi, o.doi)
   WHERE e.doi IS NOT NULL OR o.reported = 'under an agreement' ORDER BY ALL
 ) TO '{out}/openapc.parquet' (FORMAT parquet, COMPRESSION zstd, COMPRESSION_LEVEL 19);
--- to pick from in the form: institutions with 20 or more articles in the last complete year
+-- to pick from in the form: institutions with 20 or more articles in the last complete year,
+-- and the hospitals and institutes in unit_ids. One abroad, as the Max Planck Institute for
+-- Psycholinguistics, counts as an institution of its own
 COPY (
   WITH n AS (SELECT id, count(*) AS n FROM (SELECT unnest(institution_ids) AS id FROM '{out}/places-{y1}.parquet' WHERE in_crossref) GROUP BY 1)
   SELECT id, institution || ', ' || country AS label, NULL AS kind FROM n JOIN '{out}/institutions.parquet' ON institution_id = id WHERE n >= 20 AND NOT starts_with(institution, 'ROR ')
   UNION ALL
   SELECT 'u:' || short(kb.ror), CASE WHEN kb_unit IS NULL THEN coalesce(listed.name, page.institution) || ', only ROR ' || short(kb.ror) ELSE kb_unit || ', Germany, ROR ' || short(kb.ror) END, 'unit'
-  FROM kb JOIN page USING (top) LEFT JOIN listed ON id = short(kb.ror) WHERE has_units
+  FROM kb JOIN page USING (top) LEFT JOIN listed ON id = short(kb.ror) WHERE has_units AND short(kb.ror) IN (SELECT unnest(unit_ids) FROM '{out}/places-*.parquet')
   ORDER BY label
 ) TO '{lists}/institutions.json' (ARRAY true);
 COPY (

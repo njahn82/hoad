@@ -11,37 +11,43 @@ viewer <- function(by, show = "agreements", ...) {
 }
 viewer_url <- function(query) paste0(site_root, "data/#", query)
 
-# From a bar or dot to its number in the data viewer: `query` from viewer(), the column,
-# and what identifies the row. Only in the wide charts, as phones have no query form.
-to_number <- function(query, column, ...) {
+# One number in the data viewer, pointed out there: `query` from viewer(), the column, and
+# what identifies the row
+number_href <- function(query, column, ...) {
   row <- list(...)
-  # backticks: ggiraph turns straight quotes into curly ones
-  sprintf("location.href=`%s&mark=%s%s`", viewer_url(query), column,
-          do.call(paste0, unname(Map(\(k, v) paste0("&row.", k, "=", enc(v)), names(row), row))))
+  paste0(viewer_url(query), "&mark=", column, do.call(paste0, unname(Map(\(k, v) paste0("&row.", k, "=", enc(v)), names(row), row))))
 }
-click_hint <- '<div style="margin-top:4px;font-size:11px;color:#6A6A6A">Click for the numbers</div>'
+# The same from a bar or dot. Only in the wide charts, as phones have no query form.
+# Backticks: ggiraph turns straight quotes into curly ones
+to_number <- function(...) sprintf("location.href=`%s`", number_href(...))
+to_viewer <- "Open in the data viewer"
+hint <- function(text) sprintf('<div style="margin-top:4px;font-size:11px;color:#6A6A6A">%s</div>', text)
+click_hint <- hint("Click to open in the data viewer")
 
 short_country <- function(cc) recode(country_name(cc), `United Kingdom` = "UK", `United States` = "USA",
   `South Korea` = "Korea", `Hong Kong SAR China` = "Hong Kong")
 
 # "in the United States", but "in Germany"
 the_country <- function(cc) paste0(if_else(cc %in% c("US", "GB", "NL", "AE", "PH"), "the ", ""), country_name(cc))
-# Where a country leads: to its page if it has one, else to the data viewer
-country_href <- function(cc) if_else(cc %in% country_pages$country_code,
-  paste0(site_root, "countries/", cc, "/"), viewer_url(paste0(viewer("year"), "&country=", cc)))
-
+# The page of a country or publisher, NA if it has none
+country_href <- function(cc) if_else(cc %in% country_pages$country_code, paste0(site_root, "countries/", cc, "/"), NA)
 publisher_href <- function(pub) {
   page <- publisher_pages$page[match(pub, publisher_pages$publisher)]
-  if_else(is.na(page), viewer_url(paste0(viewer("year"), "&publisher=", enc(pub))), paste0(site_root, "publishers/", page, "/"))
+  if_else(is.na(page), NA, paste0(site_root, "publishers/", page, "/"))
 }
-# A name in a table. Same rule everywhere: a name with a page leads to it and is
-# set in bold (.oa-own in components.css); any other link leads to the data viewer
-name_link <- function(href, name) {
-  own <- !str_detect(href, fixed("/data/#"))
-  a(class = paste("oa-who-link", if (own) "oa-own"), href = href,
-    title = if (own) paste(name, "has its own page") else "Numbers in the data viewer", name)
-}
+# Same rule in all tables: a name leads to a page, a number to the data. A name with a page
+# is set in bold (.oa-own in components.css), any other name is plain text. The number of
+# articles leads to the data viewer, on agreement pages to the tab Articles
+name_link <- function(href, name) if (is.null(href) || is.na(href)) name else
+  a(class = "oa-who-link oa-own", href = href, title = paste(name, "has its own page"), name)
+number_link <- function(href, n) a(class = "oa-number", href = href, title = to_viewer, comma(n))
 own_note <- function(what) paste0(" ", what, " in bold have their own page.")
+# How to use a table, for its introduction. The part on the data viewer is not shown on phones
+# (one string: tags of their own would put spaces before the punctuation)
+click_note <- function(row = NULL) HTML(paste0(
+  if (!is.null(row)) paste(" Click a row for", row),
+  '<span class="oa-to-viewer">', if (is.null(row)) "Click" else ",", ' the number of articles to open it in the data viewer', if (is.null(row)) ".", "</span>",
+  if (!is.null(row)) "."))
 # Names and addresses of the pages, for tables drawn in the browser
 own_pages <- function(by) if (by == "country") with(country_pages,
   as.list(setNames(country_href(country_code),

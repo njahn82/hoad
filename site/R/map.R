@@ -102,9 +102,7 @@ map_chart <- function(d, labels = map_labels, r_max = c(wide = 1.45, small = 2.1
         aes(px, py, group = country_code, tooltip = tooltip, data_id = country_code), fill = "transparent")
        else geom_polygon_interactive(data = circles(e),
          aes(px, py, group = country_code, tooltip = paste0(tooltip,
-           if_else(country_code %in% country_pages$country_code,
-             sub("Click for the numbers", "Click for the country page", click_hint, fixed = TRUE),
-             click_hint)), data_id = country_code, onclick = go), fill = "transparent")) +
+           if_else(country_code %in% country_pages$country_code, hint("Click to open the country page"), click_hint)), data_id = country_code, onclick = go), fill = "transparent")) +
       scale_fill_manual(values = type_col, guide = "none") +
       coord_equal(xlim = if (small) c(-12.6, 15) else c(-13.4, 16),
         ylim = if (small) c(-6, 8.2) else c(-5.9, 8.2), expand = FALSE, clip = "off") +
@@ -125,7 +123,7 @@ map_chart <- function(d, labels = map_labels, r_max = c(wide = 1.45, small = 2.1
 # A country leads to its page, or to its numbers in the data viewer.
 hover_map <- "stroke:#1E1E1E;stroke-width:0.8px;"
 # `query`: the numbers in the data viewer, from viewer()
-country_map <- function(d, query = viewer("country", year = y1, back = "who"), labels = map_labels) {
+country_map <- function(d, query = viewer("country", "access", year = y1, back = "who"), labels = map_labels) {
   d$tooltip <- type_tip(short_country(d$country_code), d)
   d |> mutate(name = short_country(country_code),
     go = if_else(country_code %in% country_pages$country_code,
