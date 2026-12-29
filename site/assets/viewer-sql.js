@@ -49,6 +49,29 @@ export const VIEWS = {
 // Small tables, by the name of their file
 const TABLES = { institutions: 'institutions', agreement_names: 'agreements', openapc: 'openapc' };
 
+// The label of an institution ends with its country, which a title may name already
+const institutionOf = (p) => (p.country ? p.institutionName?.replace(`, ${p.country}`, '') : p.institutionName) ?? p.institution?.replace(/^u:/, '');
+// What a query counts, in words: "Open access by publisher, Germany, 2025"
+export function about(p) {
+  const show = SHOW[p.show], by = BY[show.by && !show.by.includes(p.by) ? 'year' : p.by], openapc = p.show === 'openapc';
+  return [`${show.label} by ${by.label.toLowerCase()}`, p.publisher, p.journal ?? p.issn, openapc ? p.country || 'Germany' : p.country, !openapc && institutionOf(p), !openapc && p.agreement?.replaceAll('|', ' and '), p.access, p.year || 'all years'].filter(Boolean).join(', ');
+}
+// The number in column `name` of a row, in words: "Hybrid, eligible (est.), Germany, 2025".
+// `names`: columns with a name in the charts, `p`: the choices of the form
+const NAMES = {
+  hybrid_open: 'Hybrid open access', fully_open: 'Fully open access', subscription: 'Subscription', eligible_est: 'Eligible (est.)', repository_only: 'Repository only',
+  open_access: 'Open access', cc_licensed: 'CC-licensed', with_affiliation: 'With affiliations', with_orcid: 'With ORCID iDs', with_funder: 'With funders', with_abstract: 'With abstract',
+  eligible_open: 'Open access, eligible (est.)', in_openapc_agreement: 'In OpenAPC, under an agreement', in_openapc_apc: 'In OpenAPC, with a charge', not_in_openapc: 'Not in OpenAPC', only_in_openapc: 'Only in OpenAPC',
+};
+export function aboutNumber(name, row, names, p) {
+  const both = (...x) => [...new Set(x.filter(Boolean))].join(' and '), first = (x) => x[0].toUpperCase() + x.slice(1);
+  const inRow = row.institution ?? row.institution_id, chosen = institutionOf(p);
+  const all = name === 'articles', what = all ? (p.access ? first(p.access) : 'All articles') : names[name]?.name ?? NAMES[name] ?? name;
+  return [what, !all && p.access, both(row.publisher, p.publisher), row.journal ?? row.issn_l ?? p.journal ?? p.issn, both(row.country, p.show === 'openapc' ? p.country || 'Germany' : p.country),
+    both(inRow, chosen?.startsWith(inRow) ? '' : chosen), row.agreement_id ? both(row.agreement ?? row.agreement_id) : p.agreement?.replaceAll('|', ' and '),
+    row.year ?? (p.year || 'all years')].filter(Boolean).join(', ');
+}
+
 // `p`: by, show and the filters year, publisher, issn, country, institution (a ROR ID, with
 // "u:" before it for one that counts with a larger one), agreement (IDs, "|" between), access
 export function countSql(p) {
@@ -64,10 +87,9 @@ export function countSql(p) {
     participants ? `agreement_id ${agreements.length > 1 ? `IN (${agreements.map(q).join(', ')})` : `= ${q(agreements[0])}`}` : !openapc && (agreements.length > 1 ? `list_has_any(agreements, [${agreements.map(q).join(', ')}])` : agreements.length && `list_contains(agreements, ${q(agreements[0])})`),
     by === BY.institution && p.country && `country = ${q(p.country)}`,
     p.access && `access = ${q(p.access)}`, show.where, inCrossref && 'in_crossref'].filter(Boolean);
-  const about = [`${show.label} by ${by.label.toLowerCase()}`, p.publisher, p.journal ?? p.issn, openapc ? p.country || 'Germany' : p.country, !openapc && (p.institutionName ?? ror), !openapc && agreements.join(' and '), p.access, p.year || 'all years'].filter(Boolean).join(', ');
   const notes = [participants ? 'An article counts once for each participating institution of its first author' : by.note, by === BY.institution && p.country && `Only institutions in ${p.country}`, inCrossref && 'Only articles with a record in Crossref, as in all tables by institution and agreement'].filter(Boolean);
   const { select } = by, numbers = show.select(eligible);
-  return `${[about, ...notes].map((x) => `-- ${x}`).join('\n')}
+  return `${[about(p), ...notes].map((x) => `-- ${x}`).join('\n')}
 SELECT
   ${[...select, ...numbers].join(',\n  ')}
 FROM ${openapc ? 'openapc' : participants ? 'article_participants' : by.from ?? 'articles'}${where.length ? `\nWHERE ${where.join('\n  AND ')}` : ''}
@@ -158,7 +180,8 @@ export function filesFor(sql, years) {
   if (!has('articles') && !views.length) return { kind: null, years: [], views, tables };
   const whole = has('doi') || /(\bselect|,)\s*(\w+\.)?\*/i.test(flat) || /\bcolumns\s*\(/i.test(flat) || /^\s*(describe|summarize|from)\b/i.test(flat);
   const places = has('institution_ids?|unit_ids|eligible_through|article_institutions|article_participants'), kind = whole || (places && has('journal|issn_l')) ? 'articles' : places ? 'places' : 'counts';
-  const where = clauses(sql)?.where ?? '', at = outline(where).outer;
+  // LIMIT at the end cuts the result, it does not change the years
+  const where = clauses(sql.replace(/\blimit\s+\d+\s*;?\s*$/i, ''))?.where ?? '', at = outline(where).outer;
   let some = years;
   if (where && !/\bor\b/i.test(at)) {
     const one = /(?:^|\band)\s*year\s*=\s*(\d{4})\s*(?=\band\b|$)/i.exec(at), range = /(?:^|\band)\s*year\s+between\s+(\d{4})\s+and\s+(\d{4})\s*(?=\band\b|$)/i.exec(at);

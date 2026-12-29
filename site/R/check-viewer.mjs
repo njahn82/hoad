@@ -6,6 +6,7 @@
 import { spawnSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { columnsOf, countSql, definitions, listSql, VIEWS } from '../assets/viewer-sql.js';
+import { ACCESS, startChoices } from '../assets/choices.js';
 import { files as skill, folder } from './skill.mjs';
 
 const F = 'site/figures/', [part = 0, parts = 1] = process.argv.slice(2).map(Number);
@@ -49,9 +50,9 @@ for (const { country_code: cc, openapc } of rows('country-pages')) {
 for (const { page, publisher } of rows('publisher-pages')) {
   const at = `pub_year = ${y1}`;
   add({ by: 'country', show: 'agreements', publisher, year: y1 }, csv(`publishers/${page}/open-access-by-country`), 'country', at);
-  add({ by: 'country', show: 'metadata', publisher, year: y1 }, csv(`publishers/${page}/metadata-by-country`), 'country', at);
+  add({ by: 'journal', show: 'metadata', publisher, year: y1 }, parquet('metadata-by-journal'), 'issn_l', `${at} AND publisher = '${publisher}'`);
   add({ by: 'agreement', show: 'access' }, csv(`publishers/${page}/agreements`), 'agreement_id', 'articles > 0', ['articles']);
-  add({ by: 'institution', show: 'access', publisher, year: y1 }, parquet(`publishers/${page}/open-access-by-institution`), 'ror', `${at} AND ror IS NOT NULL AND country <> 'Germany'`);
+  add({ by: 'institution', show: 'access', publisher, year: y1 }, parquet(`publishers/${page}/open-access-by-institution`), 'ror', `${at} AND ror IS NOT NULL`);
 }
 for (const { page, agreements } of rows('agreement-pages')) {
   // each year belongs to one agreement of the page
@@ -62,6 +63,12 @@ for (const { page, agreements } of rows('agreement-pages')) {
   // licences and metadata of all years, as linked from the page
   add({ by: 'year', show: 'licences', agreement: agreements }, `(SELECT pub_year, sum(open_access) AS open_access, sum(cc_by) AS cc_by, sum(cc_by_nc_nd) AS cc_by_nc_nd, sum(no_licence) AS no_licence FROM ${csv(`agreements/${page}/licences-by-year`)} GROUP BY pub_year)`, 'pub_year');
   add({ by: 'year', show: 'metadata', agreement: agreements }, csv(`agreements/${page}/metadata-by-year`), 'pub_year', 'cc_licensed > 0');
+}
+// a hospital or institute in the list of the form has articles, else a link to it finds none
+if (part === 0) {
+  const ids = JSON.parse(readFileSync(`${F}viewer/lists.json`, 'utf8')).institutions.filter((x) => x.id.startsWith('u:')).map((x) => x.id.slice(2));
+  const found = new Set(spawnSync('duckdb', ['-no-agent', '-csv', '-noheader'], { input: `SELECT DISTINCT unnest(unit_ids) FROM '${F}viewer/places-*.parquet';`, encoding: 'utf8' }).stdout.split(/\s+/)), none = ids.filter((id) => !found.has(id));
+  if (none.length) { console.error(`In the list of institutions, but without articles: ${none.join(', ')}`); process.exitCode = 1; }
 }
 // the agent skill has the views and queries of the viewer, see skill.mjs
 for (const [name, text] of Object.entries(skill)) if (readFileSync(folder + name, 'utf8') !== text) { console.error(`${folder}${name} is out of date: run node site/R/skill.mjs`); process.exitCode = 1; }
@@ -100,5 +107,19 @@ for (const r of run(sample.map((l, i) => `SELECT ${i} AS i, count(*) AS n, count
   const l = sample[r.i];
   if (r.n !== l.number || r.d !== r.n) problems.push(`${JSON.stringify(l.p)}, ${l.name}: the number is ${l.number}, the list has ${r.n} articles`);
 }
+// The lists of the form: a choice they offer has articles, one they leave out has none. A
+// country can be left out and have a few, of authors with a second address there
+const D = JSON.parse(readFileSync(`${F}viewer/choices.json`, 'utf8')), { fits } = startChoices(D, JSON.parse(readFileSync(`${F}viewer/lists.json`, 'utf8')));
+const pick = (list, i) => list[(i * 7919) % list.length], tries = [];
+for (let i = 0; i < 160; i++) {
+  const agreement = i % 4 ? pick(D.ids, i) : '', rows = agreement ? D.agreements[D.ids.indexOf(agreement)] : D.all, [x, c, bits] = pick(rows.split(';'), i + 3).split(' ').map(Number);
+  // every other one as in the list, the others with any publisher, year and access type
+  const [year, access] = pick(D.years.flatMap((y, k) => ACCESS.flatMap((a, m) => (bits & (1 << (3 * k + m)) ? [[y, a]] : []))), i);
+  tries.push({ by: 'year', show: i % 5 ? 'access' : 'licences', agreement, publisher: i % 2 ? D.publishers[x] : pick(D.publishers, i), country: D.countries[c] ?? '', year: i % 2 ? year : pick(D.years, i), access: i % 2 ? access : pick(['', ...ACCESS], i >> 1) });
+}
+const asked = tries.filter((_, i) => i % parts === part), offered = asked.filter((p) => fits(p)).length;
+for (const { i, n } of run(asked.map((p, i) => `SELECT ${i} AS i, coalesce(sum(${p.show === 'licences' ? 'open_access' : 'articles'}), 0)::INT AS n FROM (${countSql(p).replace(/;$/, '')});`).join('\n')))
+  if (fits(asked[i]) ? !n : n && !(asked[i].country && asked[i].agreement)) problems.push(`${JSON.stringify(asked[i])}: ${n} articles, but the form ${n ? 'leaves it out' : 'offers it'}`);
+console.log(`${offered} choices with and ${asked.length - offered} without articles compared with the lists of the form`);
 console.log(`${mine.length} tables and ${sample.length} lists of articles compared with the data viewer`);
 if (problems.length) { console.error(`${problems.length} problems:\n${problems.slice(0, 40).join('\n')}`); process.exit(1); }

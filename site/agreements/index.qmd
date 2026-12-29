@@ -25,12 +25,14 @@ source("site/R/setup.R")
 
 ```{r}
 #| label: data
-d <- agreement_pages |> mutate(run = lapply(page, agreement_data, "agreements"), by_year = lapply(page, agreement_data, "articles-by-year"), agreement_name = pmap_chr(list(publisher, country_code, lengths(run), region), \(p, k, n, r) agreement_title(p, k, 2, r)))
-n_pub <- nrow(chart_data("publishers"))
-# The publishers of one consortium side by side, by institution
-side <- filter(d, consortium == "DEAL")
-across <- lapply(seq_len(nrow(side)), \(i) list(page = side$page[i], name = side$publisher[i]))
-n_inst <- side$page |> lapply(\(p) filter(agreement_data(p, "open-access-by-institution"), pub_year == y1)$ror) |> unlist() |> n_distinct()
+d <- agreement_pages |>
+  mutate(
+    run = lapply(page, agreement_data, "agreements"),
+    by_year = lapply(page, agreement_data, "articles-by-year"),
+    agreement_name = pmap_chr(list(publisher, country_code, lengths(run), region), \(p, k, n, r) {
+      agreement_title(p, k, 2, r)
+    })
+  )
 ```
 
 ::::: {.content-hidden when-format="llms-txt"}
@@ -47,34 +49,25 @@ tables_js
 
 # Open access in agreements by publisher and country, `r y1` {.unnumbered}
 
-[Agreements with `r n_distinct(d$publisher)` publishers in `r n_distinct(d$country_code)` countries, one consortium for each publisher and country.]{.oa-lede .oa-lede-key}
-
-[Independent analysis of publisher-provided open access, based on open research information.]{.oa-lede-note}
+[All agreements since `r y0` in the OA Forward Registry with publishers that have a hybrid journal portfolio.]{.oa-lede .oa-lede-key}
 
 ```{r}
-#| label: publishers
+#| label: agreements
 tagList(
-  div(id = "publishers",
-    p(class = "oa-intro", HTML(sprintf('Consecutive agreements share a row. Click a publisher for the page of the agreement, an ID for its entry in the OA Forward Registry. The <a href="%scountries/">country pages</a> list all other agreements.', site_root))),
-    list_key(),
-    pages_table(d),
-    use_data(NULL, release)))
+  p(
+    class = "oa-intro oa-agr-intro",
+    "Consecutive agreements of a consortium share a row. Some have an agreement page with all figures. An ID leads to its entry in the registry."
+  ),
+  all_agreements_table(),
+  use_data(c(Agreements = "agreements", `Articles by year` = "agreements-by-year"), release)
+)
 ```
 
 :::
 
 ```{r}
-#| label: chapters
-tagList(
-  lists_data("DE", folder = "agreements", agreement = TRUE, across = across),
-  div(class = "oa-chapters",
-  chapter("institutions",
-    sprintf("Open access by institution in Germany, %d", y1),
-    sprintf("All %s institutions with articles eligible under the agreements with Elsevier, Springer Nature and Wiley, listed by number of articles. On the right: open access by publisher. Click a row for the publishers side by side.", comma(n_inst)),
-    country_list("Search institutions"),
-    use_data(setNames(file.path("agreements", side$page, "open-access-by-institution"), side$publisher), release)),
-  how_block(release, sprintf("Research articles and reviews eligible under the agreements (est.), %d to %d.", y0, y2), c("Institutions", "Agreements"), kb = TRUE),
-  tip_js, page_foot()))
+#| label: note
+tagList(div(class = "oa-chapters", figures_note(release)), tip_js, page_foot())
 ```
 
 :::
@@ -85,12 +78,37 @@ tagList(
 
 ```{r}
 #| label: llms
-llms_page(sprintf("Open access in agreements by publisher and country, %d", y1),
-  sprintf("Agreements with %d publishers in %d countries, one consortium for each publisher and country. All other agreements are on the pages of the countries and publishers.", n_distinct(d$publisher), n_distinct(d$country_code)), NULL,
-  llms_table(sprintf("Eligible articles, %d", y1), "Articles eligible under the agreements of a page (est.), and the open access share of these articles.",
-    d |> mutate(now = map(by_year, \(x) filter(x, pub_year == y1)), n = map_int(now, \(x) as.integer(sum(x$articles))), open = map_int(now, \(x) as.integer(sum(x$hybrid_open_eligible + x$fully_open_eligible)))) |> arrange(desc(n)) |>
-      transmute(Agreements = llms_link(llms_text(agreement_name), paste0("agreements/", page, "/index.llms.md")), Consortium = llms_text(consortium), IDs = str_replace_all(agreements, fixed("|"), ", "), Articles = comma(n), `Open access` = llms_part(open, n))),
-  path = "agreements/")
+llms_page(
+  sprintf("Open access in agreements by publisher and country, %d", y1),
+  sprintf(
+    "Agreements with %d publishers in %d countries, each with a page of its own. All other agreements are in agreements.csv, which the page offers for download.",
+    n_distinct(d$publisher),
+    n_distinct(d$country_code)
+  ),
+  NULL,
+  llms_table(
+    sprintf("Eligible articles, %d", y1),
+    "Articles eligible under the agreements of a page (est.), and the open access share of these articles.",
+    d |>
+      mutate(
+        now = map(by_year, \(x) filter(x, pub_year == y1)),
+        n = map_int(now, \(x) as.integer(sum(x$articles))),
+        open = map_int(now, \(x) as.integer(sum(x$hybrid_open_eligible + x$fully_open_eligible)))
+      ) |>
+      arrange(desc(n)) |>
+      transmute(
+        Agreements = llms_link(
+          llms_text(agreement_name),
+          paste0("agreements/", page, "/index.llms.md")
+        ),
+        Consortium = llms_text(consortium),
+        IDs = str_replace_all(agreements, fixed("|"), ", "),
+        Articles = comma(n),
+        `Open access` = llms_part(open, n)
+      )
+  ),
+  path = "agreements/"
+)
 ```
 
 :::::

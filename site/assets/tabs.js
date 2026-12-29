@@ -33,5 +33,6 @@
   }
   const open = () => { if (of(location.hash.slice(1))) oaTab(location.hash.slice(1), true); };
   addEventListener('hashchange', open);
+  addEventListener('popstate', open); // Back and Forward, where the search in the address changes, too
   open();
 })();

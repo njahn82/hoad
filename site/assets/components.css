@@ -20,8 +20,9 @@ a.oa-wordmark { color: inherit; text-decoration: none; }
 .oa-q-chart { max-width: 250px; }
 @media (max-width: 1100px) { .oa-q-chart { max-width: 300px; } .oa-q-chart svg text[font-size^="6.8"] { font-size: 7.6px; } }
 
-/* What kind of source this is, apart from what the page is about */
-.oa-lede.oa-lede-key { font-size: var(--t-head); line-height: 1.45; color: var(--oa-ink); margin-bottom: 8px; }
+/* What the page is about. Below it on the overview: what kind of source this is */
+.oa-lede.oa-lede-key { font-size: var(--t-head); line-height: 1.45; color: var(--oa-ink); }
+p:has(+ p > .oa-lede-note) .oa-lede-key { margin-bottom: 8px; }
 .oa-lede-note { display: block; font-size: var(--t-small); line-height: 1.45; color: var(--oa-muted); margin-bottom: 20px; }
 @media (max-width: 640px) {
   .oa-site-header-inner { padding-inline: 24px; }
@@ -57,13 +58,11 @@ a.oa-wordmark { color: inherit; text-decoration: none; }
 /* Its height, kept free above whatever a link or the keyboard jumps to */
 html:has(.oa-pagenav) { scroll-padding-top: 48px; }
 .oa-pagenav + .oa-chapter, .oa-chapters > .oa-chapter:first-of-type { border-top: 0; }
-.oa-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 20px 28px; }
-.oa-links a { display: block; border-top: 1px solid var(--oa-ink); padding-top: 10px; text-decoration: none; }
-.oa-links b { display: block; color: var(--oa-head); }
-.oa-links span { font-size: var(--t-text); color: var(--oa-muted); }
-.oa-links a:hover b { text-decoration: underline; text-underline-offset: 3px; }
 /* Quarto wraps output in a box that scrolls sideways, which would stop the menu from sticking */
 .cell-output-display:has(.oa-pagenav) { overflow: visible; }
+/* On a page of text (Methods, tutorial) the bar comes from a cell of its own. It stays in view
+   only as long as its box is in view, so this cell must not be the box */
+:is(.cell, .cell-output-display):has(.oa-pagenav):not(:has(.oa-chapter)) { display: contents; }
 
 /* One line below each chart: source, data viewer, file, methods */
 .oa-use { margin: 8px 0 18px; font-size: var(--t-small); color: var(--oa-muted); }
@@ -133,6 +132,11 @@ body:has(.oa-bench) .page-columns > main.content { grid-column: 1 / -1; }
 #sql::selection { color: transparent; background: rgb(60 110 180 / .25); }
 .sql-keyword { color: #1D4E89; } .sql-function { color: #6B3E8F; } .sql-text { color: #2E6B3E; } .sql-number { color: #9A4A12; } .sql-comment { color: var(--oa-muted); }
 @media (forced-colors: active) { #sql-colours { visibility: hidden; } #sql { color: FieldText; } }
+.oa-pane-bar .oa-result-title { margin: 0; padding: 0; font-size: var(--t-text); font-weight: 600; line-height: 1.35; }
+.oa-count { white-space: nowrap; }
+.oa-notice-line { display: block; margin-bottom: 4px; }
+.oa-none { margin: 0; padding: 16px 12px; color: var(--oa-muted); }
+.oa-none[hidden], #clear[hidden] { display: none; }
 .oa-guide { flex: none; margin: 0; padding: 7px 12px; font-size: var(--t-small); border-bottom: 1px solid var(--oa-hair); background: #FAFAFA; color: var(--oa-ink); }
 .oa-guide[hidden] { display: none; }
 .oa-guide a { color: var(--oa-ink); font-weight: 600; margin-right: 14px; text-underline-offset: 3px; text-decoration-color: var(--oa-line); white-space: nowrap; }
@@ -193,6 +197,10 @@ body:has(.oa-bench) .page-columns > main.content { grid-column: 1 / -1; }
 .oa-phone-note { display: none; font-size: var(--t-text); }
 @media (max-width: 900px) { .oa-panes { grid-template-columns: minmax(0, 1fr); grid-template-rows: 3fr 2fr; height: clamp(440px, 100dvh - 60px, 720px); } #result { order: -1; } .oa-panes.with-fields { grid-template-columns: 236px minmax(0, 1fr); } .oa-panes.with-fields #result { grid-column: 1 / -1; } }
 @media (max-width: 640px) { .oa-query, .oa-use .oa-open-query { display: none; } .oa-phone-note { display: block; } body:has(.oa-bench) :is(.oa-site-header-inner, .oa-page) { padding-inline: 24px; } }
+/* On phones the data viewer has no query form: names and numbers that lead there are plain text, so a tap opens the row */
+@media (max-width: 640px) { .oa-to-viewer { display: none; } .oa-page a[href*="data/#"] { pointer-events: none; text-decoration: none; } }
+#phone-back { display: block; margin-top: 10px; color: var(--oa-ink); font-weight: 600; text-underline-offset: 3px; text-decoration-color: var(--oa-line); }
+#phone-back[hidden], .oa-use .oa-open-query[hidden] { display: none; }
 .oa-notice { border-left: 3px solid var(--oa-ink); background: var(--oa-hover); padding: 10px 14px; margin: 0 0 20px; font-size: var(--t-text); max-width: 62em; }
 .oa-notice[hidden] { display: none; }
 .oa-query[inert] { opacity: .45; }
@@ -249,8 +257,6 @@ html.oa-zoomed body { overflow: hidden; }
 .oa-chg-table .bar { width: 168px; }
 .oa-chg-table td.bar svg { display: block; }
 .oa-sub { margin-top: 40px; }
-.oa-chg-table a.oa-chg-link { color: var(--oa-ink); text-decoration: underline; text-decoration-color: var(--oa-line); text-underline-offset: 3px; }
-.oa-chg-table a.oa-chg-link:hover { text-decoration-color: var(--oa-ink); }
 
 /* Chapter 2: licence columns per year, drawn by licences.js.
    Quiet by design: purple for CC BY, soft greys, one legend, thin baseline. */
@@ -282,8 +288,8 @@ a.oa-lic-n:hover { color: var(--oa-ink); text-decoration: underline; text-underl
   .oa-lic-bar i b { font-size: var(--t-mini); }
 }
 
-a.oa-who-link { color: inherit; text-decoration: underline; text-decoration-color: var(--oa-line); text-underline-offset: 3px; }
-a.oa-who-link:hover { text-decoration-color: var(--oa-ink); }
+a.oa-who-link, a.oa-number { color: inherit; text-decoration: underline; text-decoration-color: var(--oa-line); text-underline-offset: 3px; }
+a.oa-who-link:hover, a.oa-number:hover { text-decoration-color: var(--oa-ink); }
 /* In bold: this name has a page of its own. Other links lead to the data viewer */
 a.oa-own { font-weight: 600; }
 
@@ -305,21 +311,37 @@ a.oa-own { font-weight: 600; }
 .oa-md-mini { display: block; }
 .oa-md-mini g:hover rect:first-child { fill: #D2D2D2; }
 .oa-lcmp-zero { color: var(--oa-muted); font-weight: 400; }
-/* End of the overview: how it works */
-.oa-how .oa-how-list { display: block; max-width: 940px; border-bottom: 1px solid var(--oa-hair); }
-.oa-how .oa-how-list > div { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 4px 32px; padding: 12px 0; border-top: 1px solid var(--oa-hair); }
-.oa-how .oa-how-list b { margin: 0; }
-@media (max-width: 700px) { .oa-how .oa-how-list > div { grid-template-columns: 1fr; } }
-.oa-foot { margin: 48px 0 32px; padding-top: 12px; border-top: 1px solid var(--oa-hair); font-size: var(--t-small); color: var(--oa-muted); }
+/* Running text: the page Methods, the note at the end of the others, fields in the data viewer */
+.oa-prose { max-width: 44em; line-height: 1.6; }
+.oa-prose p { margin: 0 0 10px; }
+.oa-page .oa-chapter .oa-prose h3 { margin: 24px 0 4px; }
+.oa-prose pre { margin: 0 0 10px; padding: 12px 12px 0; overflow-x: auto; font-size: var(--t-small); border: 1px solid var(--oa-hair); }
+@media (max-width: 640px) { #example { color: inherit; text-decoration: none; border: 0; pointer-events: none; } }
+/* Tutorial: queries with their results */
+.oa-prose table { width: auto; margin: 0 0 14px; font-size: var(--t-small); }
+.oa-prose :is(th, td) { padding: 5px 24px 5px 0; border-bottom: 1px solid var(--oa-hair); text-align: left; vertical-align: top; font-variant-numeric: tabular-nums; }
+.oa-prose th { font-weight: 500; color: var(--oa-muted); border-bottom-color: var(--oa-ink); }
+.oa-prose ul { margin: 0 0 10px; padding-left: 20px; }
+.oa-page .oa-prose div.sourceCode { margin: 0 0 6px; background: none; border: 0; }
+.oa-page .oa-prose pre.sourceCode { margin: 0; padding: 12px; overflow-x: auto; font-size: var(--t-small); line-height: 1.55; border: 1px solid var(--oa-hair); }
+.oa-only-phone { display: none; }
+.oa-prose :is(th, td):last-child { padding-right: 0; }
+@media (max-width: 640px) { .oa-prose :is(th, td) { padding-right: 12px; overflow-wrap: anywhere; } .oa-run, .oa-not-phone { display: none; } .oa-only-phone { display: inline; } }
+.oa-print-only { display: none; }
+.oa-page .oa-methods h2 { font-size: var(--t-chapter); line-height: 1.3; margin: 0 0 8px; }
+.oa-methods { padding-top: 28px; }
+.oa-methods > div { margin-top: 40px; scroll-margin-top: 14px; }
+.oa-page .oa-prose code { color: var(--oa-ink); }
+.oa-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 20px 40px; margin: 48px 0 32px; padding-top: 16px; border-top: 1px solid var(--oa-hair); font-size: var(--t-small); color: var(--oa-muted); }
 .oa-foot p { margin: 0 0 4px; }
 .oa-foot a { color: inherit; }
-.oa-how-links { margin: 28px 0 0; font-size: var(--t-text); color: var(--oa-muted); }
+.oa-logo, .oa-logo img { display: block; max-width: 100%; height: auto; }
 
 /* Search: one look and one place, at the right on the line above its table */
 .oa-chg-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; }
 @media (min-width: 1000px) {
-  :is(.oa-chapter, #publishers) .reactable { position: relative; }
-  :is(.oa-chapter, #publishers) .rt-search { position: absolute; right: 0; top: -51px; margin: 0 !important; }
+  .oa-chapter .reactable { position: relative; }
+  .oa-chapter .rt-search { position: absolute; right: 0; top: -51px; margin: 0 !important; }
 }
 
 /* Country pages */
@@ -361,12 +383,17 @@ a.oa-own { font-weight: 600; }
 .oa-jmini svg { display: block; width: 110px; height: 16px; }
 .oa-jmore > td { padding: 8px 8px 16px 30px !important; }
 .oa-jissn { margin: 0 0 6px; font-size: var(--t-small); color: var(--oa-muted); }
+.oa-jfs.oa-agr-fields { grid-template-columns: repeat(3, minmax(0, 260px)); margin: 0 0 14px; }  /* Agreements page */
+.oa-agr-fields ~ .oa-who-key { margin-bottom: 8px; }
+.oa-agr-intro { max-width: none; margin-bottom: 14px; }
 @media (max-width: 960px) { .oa-jfs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .oa-jfs.oa-agr-fields { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 480px) { .oa-jfs { grid-template-columns: minmax(0, 1fr); } }
 
 /* Country pages: journals and institutions, drawn by lists.js. The heights keep the
    place of ten rows, so nothing moves when they arrive */
 .oa-list-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; margin: 0 0 8px; }
+.oa-list-find { margin-left: auto; }
 .oa-who-key { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; }
 .oa-who-key .oa-keys { margin: 0; }
 .oa-who-key > span { font-size: var(--t-small); color: var(--oa-muted); }
@@ -374,7 +401,6 @@ a.oa-own { font-weight: 600; }
 .oa-list .oa-jscroll { min-height: 345px; }
 
 /* Agreement pages: three tables behind tabs, with columns in the same places */
-.oa-overview #publishers { margin-top: 20px; } .oa-overview #publishers .oa-intro { margin-bottom: 14px; }
 .oa-tablist + .oa-tabbed, .oa-tabbed ~ .oa-tabbed { padding-top: 18px; }
 .oa-tabbed { scroll-margin-top: 230px; }  /* a link to a table shows the title of the chapter, too */
 .oa-tabbed .oa-jname { width: 100%; }
@@ -383,11 +409,27 @@ a.oa-own { font-weight: 600; }
 .oa-tabbed .oa-jt > thead .num { width: auto; }
 .oa-tabbed .oa-jt > thead [data-k="n"] { min-width: 104px; }
 .oa-tabbed .oa-jfs { margin-top: 0; }
-.oa-tabbed th:is([data-k="listed"], [data-k="listed"] ~ [data-k="repo"]) { white-space: normal !important; width: 74px !important; }  /* two lines, for the names */
+.oa-tabbed th:is([data-k="full"], [data-k="listed"], [data-k="listed"] ~ [data-k="repo"]) { white-space: normal !important; width: 74px !important; }  /* two lines, for the names */
+.oa-tabbed th[data-k="full"] { width: 86px !important; }
 .oa-jname a.oa-own { font-weight: 600; }
 
-/* On a tablet and a phone the names keep their width; a phone scrolls to the last columns */
-@media (max-width: 960px) { .oa-list .oa-jt { min-width: 640px; } .oa-list .oa-jt > thead th { white-space: nowrap; } .oa-list .oa-jname { width: 190px; min-width: 190px; max-width: 190px; } .oa-list .oa-jmini { width: 90px; } .oa-list .oa-jmini svg { width: 74px; } }
+/* On a tablet and a phone the names keep their width; a phone scrolls to the last columns
+   and shows long names in two lines, as it has no tooltip */
+@media (max-width: 960px) {
+  :is(.oa-list, .oa-journals) .oa-jt { min-width: 640px; }
+  :is(.oa-list, .oa-journals) .oa-jt > thead th { white-space: nowrap; }
+  :is(.oa-list, .oa-journals) .oa-jname { width: 190px; min-width: 190px; max-width: 190px; }
+  :is(.oa-list, .oa-journals) .oa-jmini { width: 90px; }
+  :is(.oa-list, .oa-journals) .oa-jmini svg { width: 74px; }
+}
+@media (max-width: 640px) {
+  :is(.oa-list, .oa-journals) td.oa-jname { white-space: normal; line-height: 1.35; padding-left: 30px; text-indent: -22px; }
+  .oa-jopen { text-indent: 0; }
+}
+/* Open metadata by journal, on a publisher page */
+#metadata .oa-list .oa-jt > thead .num { width: 142px; }
+#metadata .oa-list .oa-jname { width: auto; }
+@media (max-width: 960px) { #metadata .oa-list .oa-jt > thead [data-k="n"] { min-width: 104px; white-space: normal; } }
 /* Open metadata of an agreement: one row per kind of information, one column per year */
 .oa-myears { min-width: 0; border-collapse: separate; border-spacing: 0; }  /* separate: lines move with the fixed first column */
 .oa-myears > thead .num { width: auto; }
@@ -397,6 +439,7 @@ a.oa-own { font-weight: 600; }
 .oa-beside { max-width: 620px; margin: 8px 0 12px; }
 .oa-myears tr.other :is(th, td) { color: var(--oa-muted); }
 .oa-agr-page { margin-left: 10px; font-size: var(--t-small); white-space: nowrap; }
+#agreement-pages .oa-agr-page { display: block; margin-left: 0; line-height: 1.35; }
 .oa-period { white-space: nowrap; } .oa-period + .oa-period { margin-top: 4px; }
 .oa-jt :is(th, td).oa-jpart.first { border-left: 1px solid var(--oa-hair); }
 .oa-afs { grid-template-columns: 122px 190px minmax(0, 1.35fr) minmax(0, 1fr); }
@@ -426,8 +469,10 @@ a.oa-own { font-weight: 600; }
 @media print {
   @page { size: A4; margin: 15mm 14mm; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .oa-nav, .oa-pagenav, .oa-q-foot, .oa-zoom, .oa-tablist, .oa-pager, .oa-from, .oa-lic-head > .oa-from, .oa-use-links, .oa-how-links, .oa-list-find, .rt-search, .rt-pagination,
+  .oa-nav, .oa-pagenav, .oa-q-foot, .oa-zoom, .oa-tablist, .oa-pager, .oa-from, .oa-lic-head > .oa-from, .oa-use-links, .oa-list-find, .rt-search, .rt-pagination,
   .oa-chg-search, .oa-tabbed:has(.oa-at), .oa-tabbed:has(.oa-list .oa-jt > thead:empty) { display: none !important; }
+  .oa-print-only { display: inline; }
+  .oa-how-to, .oa-lic-bar i b.tight { display: none; }
   .oa-tabbed[hidden]:not(:has(.oa-at)) { display: block !important; }
   .oa-tabbed[data-title]::before { content: attr(data-title); display: block; margin: 0 0 10px; font-weight: 600; }
   body { zoom: 0.8; }
@@ -442,6 +487,7 @@ a.oa-own { font-weight: 600; }
   .oa-list .oa-jt { min-width: 0; }
   .oa-list .oa-jt > thead th { white-space: normal; }
   .oa-list .oa-jname { width: auto; min-width: 180px; max-width: none; white-space: normal; }
+  .oa-list td.oa-jname { line-height: 1.35; padding-left: 30px; text-indent: -22px; } .oa-jopen { text-indent: 0; }
   .reactable { zoom: 0.78; }
   .oa-list, .oa-list .oa-jscroll { min-height: 0 !important; }
   .oa-jscroll, .oa-chg-scroll { overflow: visible; }

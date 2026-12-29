@@ -34,12 +34,24 @@ jn_oa(src, by = c("publisher", "pub_year", "oa_model")) |>
   arrange(publisher, pub_year) |>
   write_csv(file.path(out, "articles.csv"))
 
-listed <- \(file, id, as) table_of(file) |> distinct(agreement_id, .data[[id]]) |> count(agreement_id, name = as)
+listed <- \(file, id, as) {
+  table_of(file) |> distinct(agreement_id, .data[[id]]) |> count(agreement_id, name = as)
+}
+
 table_of("agreements") |>
   filter(publisher %in% in_scope) |>
   left_join(listed("agreement_institutions", "ror", "institutions"), by = "agreement_id") |>
   left_join(listed("agreement_journals", "issn_l", "journals"), by = "agreement_id") |>
-  select(agreement_id, publisher, country, consortium = lead_institution, start_date, end_date, institutions, journals) |>
+  select(
+    agreement_id,
+    publisher,
+    country,
+    consortium = lead_institution,
+    start_date,
+    end_date,
+    institutions,
+    journals
+  ) |>
   arrange(agreement_id) |>
   write_csv(file.path(out, "agreements.csv"), na = "")
 

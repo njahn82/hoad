@@ -24,13 +24,21 @@ source("site/R/setup.R")
 rel <- jsonlite::fromJSON("my_data/jn_release.json")
 tree_url <- sprintf("https://huggingface.co/datasets/%s/tree/%s", rel$repo, rel$release)
 fig_dir <- "site/figures"
-figure_data <- function(name) read_csv(file.path(fig_dir, paste0(name, ".csv")), na = "", show_col_types = FALSE)
+figure_data <- function(name) {
+  read_csv(file.path(fig_dir, paste0(name, ".csv")), na = "", show_col_types = FALSE)
+}
 ```
 
 ```{r}
 #| label: lists
-pubs <- figure_data("open-access-by-publisher") |> filter(pub_year == y1, articles > 0) |> arrange(desc(articles)) |> pull(publisher)
-ccs <- figure_data("open-access-by-country") |> filter(pub_year == y1, articles >= 100) |> distinct(country_code, country) |> arrange(country)
+pubs <- figure_data("open-access-by-publisher") |>
+  filter(pub_year == y1, articles > 0) |>
+  arrange(desc(articles)) |>
+  pull(publisher)
+ccs <- figure_data("open-access-by-country") |>
+  filter(pub_year == y1, articles >= 100) |>
+  distinct(country_code, country) |>
+  arrange(country)
 
 # The tables with one row per article, see R/viewer.R. Their sizes are shown before loading
 viewer_dir <- file.path(fig_dir, "viewer")
@@ -38,91 +46,164 @@ viewer_files <- list.files(viewer_dir, "parquet$")
 
 # Colours and names of the chart parts, for the column headings
 colours <- c(
-  setNames(Map(\(k) list(colour = part_col[[k]], name = part_lab[[k]]), names(part_column)), part_column),
-  setNames(Map(\(k) list(colour = lic_col[[k]], name = lic_name[[k]]), names(lic_name)), recode(names(lic_name), nc_nd = "cc_by_nc_nd", none = "no_licence")))
+  setNames(
+    Map(\(k) list(colour = part_col[[k]], name = part_lab[[k]]), names(part_column)),
+    part_column
+  ),
+  setNames(
+    Map(\(k) list(colour = lic_col[[k]], name = lic_name[[k]]), names(lic_name)),
+    recode(names(lic_name), nc_nd = "cc_by_nc_nd", none = "no_licence")
+  )
+)
 
 figs <- list.files(fig_dir, "(csv|parquet)$")
 
 # Table overview from the README of the release
 readme <- read_lines("my_data/README.md")
-from <- which(readme == "## Tables"); to <- which(startsWith(readme, "Article tables are split"))
-rel_tables <- readme[from:to] |> str_subset("^\\| `") |> str_split_fixed("\\s*\\|\\s*", 7) |> as_tibble(.name_repair = ~ paste0("x", seq_along(.x))) |>
+from <- which(readme == "## Tables")
+to <- which(startsWith(readme, "Article tables are split"))
+rel_tables <- readme[from:to] |>
+  str_subset("^\\| `") |>
+  str_split_fixed("\\s*\\|\\s*", 7) |>
+  as_tibble(.name_repair = ~ paste0("x", seq_along(.x))) |>
   transmute(table = str_remove_all(x2, "`"), rows = x3, size = x4, grain = x6)
-chart_tables <- tribble(~file, ~grain,
-  "open-access-by-year", "one row per year",
-  "open-access-by-publisher", "one row per publisher and year",
-  "open-access-by-country", "one row per country of the first author and year",
-  "licences-by-year", "one row per year and journal type",
-  "licences-by-publisher", "one row per publisher, year and journal type",
-  "licences-by-country", "one row per country of the first author, year and journal type",
-  "licences-crossref-openalex", "one row per publisher and year: articles in hybrid journals, with a CC licence in Crossref and with the status hybrid in OpenAlex",
-  "metadata-by-publisher", "one row per publisher and year, CC-licensed articles",
-  "metadata-by-year", "one row per year, all articles",
-  "metadata-by-country", "one row per country of the first author and year, CC-licensed articles",
-  "openapc-by-publisher", "one row per publisher and year: open access articles eligible under an agreement (estimate) and those in OpenAPC (Open Database License 1.0)",
-  "agreement-countries", "one row per agreement, with the country of its consortium",
-  "kb-institutions", "one row per ROR ID in Germany, with institution, hospital or institute and sector as coded by the Kompetenznetzwerk Bibliometrie (KB)",
-  "publishers-left-out", "one row per publisher not included, with the hybrid share of its articles") |>
+chart_tables <- tribble(
+  ~file                        , ~grain                                                                                                                                         ,
+  "open-access-by-year"        , "one row per year"                                                                                                                             ,
+  "open-access-by-publisher"   , "one row per publisher and year"                                                                                                               ,
+  "open-access-by-country"     , "one row per country of the first author and year"                                                                                             ,
+  "licences-by-year"           , "one row per year and journal type"                                                                                                            ,
+  "licences-by-publisher"      , "one row per publisher, year and journal type"                                                                                                 ,
+  "licences-by-country"        , "one row per country of the first author, year and journal type"                                                                               ,
+  "licences-crossref-openalex" , "one row per publisher and year: articles in hybrid journals, with a CC licence in Crossref and with the status hybrid in OpenAlex"            ,
+  "metadata-by-publisher"      , "one row per publisher and year, CC-licensed articles"                                                                                         ,
+  "metadata-by-year"           , "one row per year, all articles"                                                                                                               ,
+  "metadata-by-country"        , "one row per country of the first author and year, CC-licensed articles"                                                                       ,
+  "openapc-by-publisher"       , "one row per publisher and year: open access articles eligible under an agreement (estimate) and those in OpenAPC (Open Database License 1.0)" ,
+  "agreement-countries"        , "one row per agreement, with the country of its consortium"                                                                                    ,
+  "agreements"                 , "one row per agreement, with its term, the numbers of institutions and journals listed, and the row on the page Agreements"                    ,
+  "agreements-by-year"         , "one row per row on the page Agreements and year: articles eligible under an agreement (estimate)"                                             ,
+  "kb-institutions"            , "one row per ROR ID in Germany, with institution, hospital or institute and sector as coded by the Kompetenznetzwerk Bibliometrie (KB)"        ,
+  "publishers-left-out"        , "one row per publisher not included, with the hybrid share of its articles"
+) |>
   mutate(rows = comma(map_int(file, \(f) nrow(figure_data(f)))), file = paste0(file, ".csv")) |>
-  add_row(file = "open-access-by-journal.parquet", grain = "one row per journal and year, with articles that are only in a repository",
-          rows = comma(nrow(arrow::read_parquet(file.path(fig_dir, "open-access-by-journal.parquet")))), .after = 3)
+  add_row(
+    file = "open-access-by-journal.parquet",
+    grain = "one row per journal and year, with articles that are only in a repository",
+    rows = comma(nrow(arrow::read_parquet(file.path(fig_dir, "open-access-by-journal.parquet")))),
+    .after = 3
+  ) |>
+  add_row(
+    file = "metadata-by-journal.parquet",
+    grain = "one row per journal and year, CC-licensed articles, for publishers with a page",
+    rows = comma(nrow(arrow::read_parquet(file.path(fig_dir, "metadata-by-journal.parquet")))),
+    .after = 9
+  )
 stopifnot(setequal(chart_tables$file, figs), nrow(rel_tables) > 10)
 ```
 
 ```{r}
 #| label: fields
 # The fields of the table `articles`, of its views and of the small tables: meaning, examples
-# as conditions, and the tables that have them. Shown beside the query and in "Fields" below
+# as conditions, and the tables that have them. Shown beside the query; the text
+# in "Fields" below explains those of `articles`
 viewer_columns <- function(file) names(arrow::open_dataset(file.path(viewer_dir, file))$schema)
 of_article <- viewer_columns(sprintf("articles-%d.parquet", y1))
-views_of <- c("articles", "article_countries", "article_institutions", "article_participants", "article_agreements")
-has_place <- c("article_institutions", "article_participants"); has_agreement <- c("article_agreements", "article_participants")
-fields <- tribble(~name, ~about, ~examples, ~tables,
-  "country", "Country of the institution. In article_countries: of the first author", "country = 'Germany'", c("article_countries", has_place, "institutions", "openapc"),
-  "institution", "Name of the institution", "institution ILIKE '%Göttingen%'", c(has_place, "institutions"),
-  "institution_id", "Its ROR ID", "institution_id = '01y9bpm73'", c(has_place, "institutions"),
-  "agreement_id", "ID in the OA Forward Registry", "agreement_id = 'wiley2024deal'", c(has_agreement, "agreement_names"),
-  "agreement", "Publisher and consortium", "agreement ILIKE '%DEAL%'", c("article_agreements", "agreement_names"),
-  "period", "Term of the agreement", "period LIKE '%2028-12-31'", c("article_agreements", "agreement_names"),
-  "eligible_open", "Open access and eligible under an agreement (est.)", "eligible_open", "openapc",
-  "reported", "How institutions reported the article to OpenAPC. Empty: not reported", c("reported = 'under an agreement'", "reported IS NULL"), "openapc",
-  "year", "Year of publication", c(sprintf("year = %d", y1), sprintf("year BETWEEN %d AND %d", y1 - 2, y1)), c(views_of, "openapc"),
-  "publisher", "Publisher of the journal", "publisher = 'Wiley'", c(views_of, "openapc"),
-  "journal", "Title of the journal", "journal ILIKE '%chemistry%'", c(views_of, "openapc"),
-  "issn_l", "Linking ISSN of the journal", "issn_l = '0028-0836'", c(views_of, "openapc"),
-  "access", "Hybrid: with a Creative Commons licence in Crossref, in a hybrid journal", c("access = 'hybrid open access'", "access = 'fully open access'", "access = 'subscription'"), c(views_of, "openapc"),
-  "licence", "Creative Commons licence in Crossref. Empty: none", c("licence = 'CC BY'", "licence IS NULL"), views_of,
-  "eligible", "Estimate: an institution of the first author and the journal were listed in an agreement that year", c("eligible", "NOT eligible"), setdiff(views_of, has_agreement),
-  "agreements", "IDs of these agreements, a list", "list_contains(agreements, 'wiley2024deal')", views_of,
-  "eligible_countries", "Countries of the institutions listed in these agreements, a list", "list_contains(eligible_countries, 'Germany')", views_of,
-  "eligible_through", "Agreement and institution, a list", "list_contains(eligible_through, 'els2023deal:01y9bpm73')", views_of,
-  "countries", "Countries of the first author, a list", "list_contains(countries, 'Germany')", views_of,
-  "institution_ids", "Institutions of the first author as ROR IDs, a list. German universities count with their hospital", "list_contains(institution_ids, '01y9bpm73')", views_of,
-  "unit_ids", "Germany: ROR IDs of hospitals and institutes that count with a larger institution, a list", "list_contains(unit_ids, '021ft0n22')", views_of,
-  "part_of", "Name of the larger institution that a hospital or institute counts with", "part_of IS NOT NULL", "institutions",
-  "in_repository", "The only free copy is in a repository, according to OpenAlex", "in_repository", views_of,
-  "has_orcid", "ORCID iDs in Crossref", "has_orcid", views_of,
-  "has_affiliation", "Affiliations in Crossref", "has_affiliation", views_of,
-  "has_funder", "Funders in Crossref", "has_funder", views_of,
-  "has_abstract", "Abstract in Crossref", "has_abstract", views_of,
-  "in_crossref", "The DOI has a record in Crossref", "in_crossref", views_of,
-  "doi", "DOI of the article", "doi LIKE '10.1002/%'", c(views_of, "openapc"))
+views_of <- c(
+  "articles",
+  "article_countries",
+  "article_institutions",
+  "article_participants",
+  "article_agreements"
+)
+has_place <- c("article_institutions", "article_participants")
+has_agreement <- c("article_agreements", "article_participants")
+fields <- tribble(
+  ~name                , ~about                                                                                                              , ~examples                                                                                     , ~tables                                                      ,
+  "country"            , "Country of the institution. In article_countries: of the first author"                                             , "country = 'Germany'"                                                                         , c("article_countries", has_place, "institutions", "openapc") ,
+  "institution"        , "Name of the institution"                                                                                           , "institution ILIKE '%Göttingen%'"                                                             , c(has_place, "institutions")                                 ,
+  "institution_id"     , "Its ROR ID"                                                                                                        , "institution_id = '01y9bpm73'"                                                                , c(has_place, "institutions")                                 ,
+  "agreement_id"       , "ID in the OA Forward Registry"                                                                                     , "agreement_id = 'wiley2024deal'"                                                              , c(has_agreement, "agreement_names")                          ,
+  "agreement"          , "Publisher and consortium"                                                                                          , "agreement ILIKE '%DEAL%'"                                                                    , c("article_agreements", "agreement_names")                   ,
+  "period"             , "Term of the agreement"                                                                                             , "period LIKE '%2028-12-31'"                                                                   , c("article_agreements", "agreement_names")                   ,
+  "eligible_open"      , "Open access and eligible under an agreement (est.)"                                                                , "eligible_open"                                                                               , "openapc"                                                    ,
+  "reported"           , "How institutions reported the article to OpenAPC. Empty: not reported"                                             , c("reported = 'under an agreement'", "reported IS NULL")                                      , "openapc"                                                    ,
+  "year"               , "Year of publication"                                                                                               , c(sprintf("year = %d", y1), sprintf("year BETWEEN %d AND %d", y1 - 2, y1))                    , c(views_of, "openapc")                                       ,
+  "publisher"          , "Publisher of the journal"                                                                                          , "publisher = 'Wiley'"                                                                         , c(views_of, "openapc")                                       ,
+  "journal"            , "Title of the journal"                                                                                              , "journal ILIKE '%chemistry%'"                                                                 , c(views_of, "openapc")                                       ,
+  "issn_l"             , "Linking ISSN of the journal"                                                                                       , "issn_l = '0028-0836'"                                                                        , c(views_of, "openapc")                                       ,
+  "access"             , "Hybrid: with a Creative Commons licence in Crossref, in a hybrid journal"                                          , c("access = 'hybrid open access'", "access = 'fully open access'", "access = 'subscription'") , c(views_of, "openapc")                                       ,
+  "licence"            , "Creative Commons licence in Crossref. Empty: none"                                                                 , c("licence = 'CC BY'", "licence IS NULL")                                                     , views_of                                                     ,
+  "eligible"           , "Estimate: published during the term of an agreement that lists an institution of the first author and the journal" , c("eligible", "NOT eligible")                                                                 , setdiff(views_of, has_agreement)                             ,
+  "agreements"         , "IDs of these agreements, a list"                                                                                   , "list_contains(agreements, 'wiley2024deal')"                                                  , views_of                                                     ,
+  "eligible_countries" , "Countries of the institutions listed in these agreements, a list"                                                  , "list_contains(eligible_countries, 'Germany')"                                                , views_of                                                     ,
+  "eligible_through"   , "Agreement and institution, a list"                                                                                 , "list_contains(eligible_through, 'els2023deal:01y9bpm73')"                                    , views_of                                                     ,
+  "countries"          , "Countries of the first author, a list"                                                                             , "list_contains(countries, 'Germany')"                                                         , views_of                                                     ,
+  "institution_ids"    , "Institutions of the first author as ROR IDs, a list. German universities count with their hospital"                , "list_contains(institution_ids, '01y9bpm73')"                                                 , views_of                                                     ,
+  "unit_ids"           , "Germany: ROR IDs of hospitals and institutes that count with a larger institution, a list"                         , "list_contains(unit_ids, '021ft0n22')"                                                        , views_of                                                     ,
+  "part_of"            , "Name of the larger institution that a hospital or institute counts with"                                           , "part_of IS NOT NULL"                                                                         , "institutions"                                               ,
+  "in_repository"      , "The only free copy is in a repository, according to OpenAlex"                                                      , "in_repository"                                                                               , views_of                                                     ,
+  "has_orcid"          , "ORCID iDs in Crossref"                                                                                             , "has_orcid"                                                                                   , views_of                                                     ,
+  "has_affiliation"    , "Affiliations in Crossref"                                                                                          , "has_affiliation"                                                                             , views_of                                                     ,
+  "has_funder"         , "Funders in Crossref"                                                                                               , "has_funder"                                                                                  , views_of                                                     ,
+  "has_abstract"       , "Abstract in Crossref"                                                                                              , "has_abstract"                                                                                , views_of                                                     ,
+  "in_crossref"        , "The DOI has a record in Crossref"                                                                                  , "in_crossref"                                                                                 , views_of                                                     ,
+  "doi"                , "DOI of the article"                                                                                                , "doi LIKE '10.1002/%'"                                                                        , c(views_of, "openapc")
+)
 # The list has exactly the columns of the files
 in_table <- function(t) fields$name[map_lgl(fields$tables, \(x) t %in% x)]
-stopifnot(setequal(in_table("articles"), of_article), setequal(in_table("openapc"), viewer_columns("openapc.parquet")),
-  setequal(in_table("institutions"), viewer_columns("institutions.parquet")), setequal(in_table("agreement_names"), viewer_columns("agreements.parquet")))
+stopifnot(
+  setequal(in_table("articles"), of_article),
+  setequal(in_table("openapc"), viewer_columns("openapc.parquet")),
+  setequal(in_table("institutions"), viewer_columns("institutions.parquet")),
+  setequal(in_table("agreement_names"), viewer_columns("agreements.parquet"))
+)
 ```
 
 ```{r}
 #| label: elements
-field <- function(id, label, control) div(class = "oa-field", tags$label(`for` = paste0("f-", id), label), control)
-pick <- function(id, values, labels = values, selected = values[1], codes = NULL) tags$select(id = paste0("f-", id),
-  unname(lapply(seq_along(values), \(i) tags$option(value = values[i], `data-code` = codes[i], selected = if (values[i] == selected) NA, labels[i]))))
+field <- function(id, label, control) {
+  div(class = "oa-field", tags$label(`for` = paste0("f-", id), label), control)
+}
+pick <- function(id, values, labels = values, selected = values[1], codes = NULL) {
+  tags$select(
+    id = paste0("f-", id),
+    unname(lapply(seq_along(values), \(i) {
+      tags$option(
+        value = values[i],
+        `data-code` = codes[i],
+        selected = if (values[i] == selected) NA,
+        labels[i]
+      )
+    }))
+  )
+}
 # text field with a list: from viewer/lists.json, journals from journals.json.gz
-type_in <- function(id, hint) tagList(tags$input(id = paste0("f-", id), type = "search", list = paste0(id, "-list"), autocomplete = "off", spellcheck = "false", placeholder = hint),
-  tags$datalist(id = paste0(id, "-list")))
-simple_table <- function(head, rows) div(class = "oa-result-scroll", tags$table(class = "oa-result",
-  tags$thead(tags$tr(lapply(head, \(h) tags$th(scope = "col", class = if (h %in% c("Rows", "Size")) "num", h)))), tags$tbody(rows)))
+type_in <- function(id, hint) {
+  tagList(
+    tags$input(
+      id = paste0("f-", id),
+      type = "search",
+      list = paste0(id, "-list"),
+      autocomplete = "off",
+      spellcheck = "false",
+      placeholder = hint
+    ),
+    tags$datalist(id = paste0(id, "-list"))
+  )
+}
+simple_table <- function(head, rows) {
+  div(
+    class = "oa-result-scroll",
+    tags$table(
+      class = "oa-result",
+      tags$thead(tags$tr(lapply(head, \(h) {
+        tags$th(scope = "col", class = if (h %in% c("Rows", "Size")) "num", h)
+      }))),
+      tags$tbody(rows)
+    )
+  )
+}
 ```
 
 ::::: {.content-hidden when-format="llms-txt"}
@@ -142,103 +223,433 @@ page_head("data")
 #| label: query
 # The workbench: choices on top, query and result side by side. Its height
 # follows the window, so the result is on screen without scrolling.
-tags$section(id = "query", class = "oa-bench", `aria-label` = "Query",
-  p(class = "oa-phone-note", "The query form needs a larger screen. On a phone, you can download the tables below."),
+tags$section(
+  id = "query",
+  class = "oa-bench",
+  `aria-label` = "Query",
+  p(
+    class = "oa-phone-note",
+    "The query form needs a larger screen. On a phone, you can download the tables below.",
+    a(id = "phone-back", hidden = NA)
+  ),
   # Shown if viewer.js did not start, e.g. because the page was opened as a file
   div(id = "no-query", class = "oa-notice", role = "status", hidden = NA),
-  tags$form(id = "query-form", class = "oa-query",
-    div(class = "oa-fields",
-      field("by", "Count by", pick("by", c("year", "publisher", "journal", "country", "institution", "agreement"), c("Year", "Publisher", "Journal", "Country", "Institution", "Agreement"), "publisher")),
-      field("show", "Show", pick("show", c("access", "agreements", "licences", "metadata", "openapc"), c("Open access", "Open access and agreements", "Licences", "Open metadata", "OpenAPC"))),
-      field("year", "Year", pick("year", c("", as.character(rev(years))), c("All years", year_name(rev(years))), as.character(y1))),
-      field("access", "Access", pick("access", c("", "hybrid open access", "fully open access", "subscription"), c("All articles", "Hybrid open access", "Fully open access", "Subscription"))),
-      div(class = "oa-run", tags$button(type = "submit", id = "run", class = "oa-button", disabled = NA, "Run query")),
+  tags$form(
+    id = "query-form",
+    class = "oa-query",
+    div(
+      class = "oa-fields",
+      field(
+        "by",
+        "Count by",
+        pick(
+          "by",
+          c("year", "publisher", "journal", "country", "institution", "agreement"),
+          c("Year", "Publisher", "Journal", "Country", "Institution", "Agreement"),
+          "publisher"
+        )
+      ),
+      field(
+        "show",
+        "Show",
+        pick(
+          "show",
+          c("access", "agreements", "licences", "metadata", "openapc"),
+          c("Open access", "Open access and agreements", "Licences", "Open metadata", "OpenAPC")
+        )
+      ),
+      field(
+        "year",
+        "Year",
+        pick(
+          "year",
+          c("", as.character(rev(years))),
+          c("All years", year_name(rev(years))),
+          as.character(y1)
+        )
+      ),
+      field(
+        "access",
+        "Access",
+        pick(
+          "access",
+          c("", "hybrid open access", "fully open access", "subscription"),
+          c("All articles", "Hybrid open access", "Fully open access", "Subscription")
+        )
+      ),
+      div(
+        class = "oa-run",
+        tags$button(type = "submit", id = "run", class = "oa-button", disabled = NA, "Run query"),
+        tags$button(type = "button", id = "clear", class = "oa-button quiet", hidden = NA, "Clear")
+      ),
       field("publisher", "Publisher", pick("publisher", c("", pubs), c("All publishers", pubs))),
       field("issn", "Journal", type_in("issn", "Title or ISSN")),
-      field("country", "Country of the first author", pick("country", c("", ccs$country), c("All countries", ccs$country), codes = c("", ccs$country_code))),
-      field("institution", "Institution of the first author", type_in("institution", "Name or ROR ID")),
-      field("agreement", "Agreement", type_in("agreement", "Name or ID"))),
-    div(class = "oa-panes",
+      field(
+        "country",
+        "Country of the first author",
+        pick(
+          "country",
+          c("", ccs$country),
+          c("All countries", ccs$country),
+          codes = c("", ccs$country_code)
+        )
+      ),
+      field(
+        "institution",
+        "Institution of the first author",
+        type_in("institution", "Name or ROR ID")
+      ),
+      field("agreement", "Agreement", type_in("agreement", "Name or ID"))
+    ),
+    div(
+      class = "oa-panes",
       # the fields of the table in the query, drawn by fields.js
-      tags$section(id = "fields", class = "oa-pane", `aria-label` = "Fields", hidden = NA,
-        div(class = "oa-pane-bar", tags$b("Fields "), span(id = "fields-table", class = "oa-hint"),
-          tags$button(type = "button", id = "fields-hide", class = "oa-button quiet", "Hide")),
+      tags$section(
+        id = "fields",
+        class = "oa-pane",
+        `aria-label` = "Fields",
+        hidden = NA,
+        div(
+          class = "oa-pane-bar",
+          tags$b("Fields "),
+          span(id = "fields-table", class = "oa-hint"),
+          tags$button(type = "button", id = "fields-hide", class = "oa-button quiet", "Hide")
+        ),
         p(class = "oa-guide", "Select a name to add the field, an example to filter by it."),
-        div(class = "oa-pane-body", tags$ul(id = "fields-list"),
-          p(class = "oa-fabout oa-fmore", "Count by country, institution or agreement for their fields, show OpenAPC for its own."))),
-      div(id = "query-pane", class = "oa-pane",
-        div(class = "oa-pane-bar",
+        div(
+          class = "oa-pane-body",
+          tags$ul(id = "fields-list"),
+          p(
+            class = "oa-fabout oa-fmore",
+            "Count by country, institution or agreement for their fields, show OpenAPC for its own."
+          )
+        )
+      ),
+      div(
+        id = "query-pane",
+        class = "oa-pane",
+        div(
+          class = "oa-pane-bar",
           tags$label(`for` = "sql", "Query ", span(class = "oa-hint", "SQL")),
           tags$button(type = "button", id = "fields-show", class = "oa-button quiet", "Fields"),
-          span(class = "oa-copies", span(id = "copy-tip", role = "status"), "Copy for",
+          span(
+            class = "oa-copies",
+            span(id = "copy-tip", role = "status"),
+            "Copy for",
             tags$button(type = "button", `data-copy` = "sql", "DuckDB"),
             tags$button(type = "button", `data-copy` = "r", "R"),
-            tags$button(type = "button", `data-copy` = "python", "Python"))),
-        div(class = "oa-editor", tags$pre(id = "sql-colours", `aria-hidden` = "true"),
-          tags$textarea(id = "sql", spellcheck = "false", autocapitalize = "off", autocomplete = "off"))),
-      tags$section(id = "result", class = "oa-pane", `aria-label` = "Result", `data-state` = "empty",
-        div(class = "oa-pane-bar",
-          span(tags$b("Result "), span(id = "count", class = "oa-hint")),
+            tags$button(type = "button", `data-copy` = "python", "Python")
+          )
+        ),
+        div(
+          class = "oa-editor",
+          tags$pre(id = "sql-colours", `aria-hidden` = "true"),
+          tags$textarea(
+            id = "sql",
+            spellcheck = "false",
+            autocapitalize = "off",
+            autocomplete = "off"
+          )
+        )
+      ),
+      tags$section(
+        id = "result",
+        class = "oa-pane",
+        `aria-label` = "Result",
+        `data-state` = "empty",
+        div(
+          class = "oa-pane-bar",
+          h2(id = "title", class = "oa-result-title", "Result"),
+          span(id = "count", class = "oa-count"),
           span(id = "status", class = "oa-hint oa-status", role = "status"),
-          tags$button(type = "button", id = "download", class = "oa-button quiet", disabled = NA, "Download CSV")),
+          tags$button(
+            type = "button",
+            id = "download",
+            class = "oa-button quiet",
+            disabled = NA,
+            "Download CSV"
+          )
+        ),
         p(id = "guide", class = "oa-guide", hidden = NA),
         # what is loading, or that the query waits for Run query; see card() in viewer.js
-        div(id = "wait", class = "oa-wait",
+        div(
+          id = "wait",
+          class = "oa-wait",
           p(id = "wait-text", "The result appears here."),
           tags$progress(id = "wait-bar", max = "1", `aria-label` = "Loading", hidden = NA),
           p(id = "wait-size"),
-          tags$button(type = "button", id = "wait-button", class = "oa-button", disabled = NA, "Run query")),
-        div(class = "oa-pane-body", tabindex = "0", role = "region", `aria-label` = "Result table",
+          tags$button(
+            type = "button",
+            id = "wait-button",
+            class = "oa-button",
+            disabled = NA,
+            "Run query"
+          )
+        ),
+        div(
+          class = "oa-pane-body",
+          tabindex = "0",
+          role = "region",
+          `aria-label` = "Result table",
           tags$pre(id = "error", class = "oa-error", role = "alert", hidden = NA),
           tags$table(id = "rows", class = "oa-result", tags$thead(), tags$tbody()),
-          div(id = "more")))),
-    p(class = "oa-fig-note", "Everything runs in your browser. Neither the query nor the result leaves your computer.")))
+          p(id = "none", class = "oa-none", hidden = NA),
+          div(id = "more")
+        )
+      )
+    ),
+    p(
+      class = "oa-fig-note",
+      "Everything runs in your browser. Neither the query nor the result leaves your computer."
+    )
+  )
+)
 ```
 
 ```{r}
 #| label: chapters
-views <- c(
-  "article_countries, article_institutions, article_agreements" = "The same table with one row for each country, institution or agreement of an article. They add the columns country, institution and institution_id, or agreement, agreement_id and period.",
-  "article_participants" = "One row for each agreement and participating institution through which an article is eligible.",
-  "institutions, agreement_names" = "Names of institutions and agreements. part_of: the larger institution that a hospital or institute counts with.",
-  "openapc" = "Open access articles in Germany eligible under an agreement or reported to OpenAPC, by DOI. From OpenAPC, under the Open Database License (ODbL).")
+code <- \(...) tags$code(..., .noWS = "outside")
+# The question that explains the table, also linked as a query
+example_sql <- sprintf(
+  "SELECT count(*) AS articles\nFROM articles\nWHERE year = %d\n  AND publisher = 'Wiley'\n  AND access = 'hybrid open access'\n  AND list_contains(countries, 'Germany');",
+  y1
+)
+fields_text <- tagList(
+  p(
+    "Each row of the table ",
+    code("articles"),
+    " is one article, and each column says one thing about it. Suppose you want to know how many hybrid open access articles Wiley published in ",
+    y1,
+    " with a first author in Germany. You need four columns:"
+  ),
+  tags$pre(tags$code(example_sql)),
+  p(
+    a(
+      id = "example",
+      .noWS = "outside",
+      href = paste0("#sql=", URLencode(example_sql, reserved = TRUE)),
+      "Run this query"
+    ),
+    ". To ask about another publisher or year, change the values. If you have never written a query, the ",
+    a(href = "../tutorial/", .noWS = "outside", "tutorial"),
+    " explains how, step by step. To see the articles instead of their number, write ",
+    code("SELECT *"),
+    "."
+  ),
+  h3("The article and its journal"),
+  p(
+    code("doi"),
+    " identifies the article, and ",
+    code("year"),
+    " is the year of publication. ",
+    code("journal"),
+    ", ",
+    code("issn_l"),
+    " and ",
+    code("publisher"),
+    " say where it appeared. ",
+    code("in_crossref"),
+    " is true if the DOI has a record in Crossref."
+  ),
+  h3("Open access"),
+  p(
+    code("access"),
+    " has three values: hybrid open access, fully open access and subscription. ",
+    code("licence"),
+    " is the Creative Commons licence in Crossref, and it is empty if there is none. ",
+    code("in_repository"),
+    " marks subscription articles with a free copy in a repository, according to OpenAlex."
+  ),
+  h3("Authors and institutions"),
+  p(
+    code("countries"),
+    " and ",
+    code("institution_ids"),
+    " belong to the first author. Both are lists, because an author can have more than one address. This is why the query above uses ",
+    code("list_contains()"),
+    " and not an equals sign. Institutions are given as ROR IDs. German universities count with their hospital; ",
+    code("unit_ids"),
+    " tells which hospital or institute it was."
+  ),
+  h3("Agreements"),
+  p(
+    code("eligible"),
+    " is our estimate (see ",
+    a(href = "../methods/#eligible", .noWS = "outside", "Methods"),
+    "): the article was published during the term of an agreement that lists an institution of the first author and the journal. ",
+    code("agreements"),
+    " has the IDs of these agreements, ",
+    code("eligible_countries"),
+    " the countries of the listed institutions, and ",
+    code("eligible_through"),
+    " each agreement together with the institution."
+  ),
+  h3("Metadata in Crossref"),
+  p(
+    code("has_orcid"),
+    ", ",
+    code("has_affiliation"),
+    ", ",
+    code("has_funder"),
+    " and ",
+    code("has_abstract"),
+    " are true if publishers deposited this information in Crossref, for at least one author or funder."
+  ),
+  h3("When you count by country, institution or agreement"),
+  p(
+    "An article with two countries has one row in ",
+    code("articles"),
+    ". To count by country, it needs two. The view ",
+    code("article_countries"),
+    " has one row for each country of an article. ",
+    code("article_institutions"),
+    " and ",
+    code("article_agreements"),
+    " do the same for institutions and agreements, and ",
+    code("article_participants"),
+    " has a row for each agreement and participating institution through which an article is eligible."
+  ),
+  p(
+    "If you add up shares or countries, read ",
+    a(href = "../methods/#counting", .noWS = "outside", "how to count correctly"),
+    " first."
+  ),
+  p(
+    "Two small tables, ",
+    code("institutions"),
+    " and ",
+    code("agreement_names"),
+    ", have the names that belong to the IDs. The table ",
+    code("openapc"),
+    " has the open access articles in Germany that are eligible under an agreement or were reported to OpenAPC. It comes under the Open Database License (ODbL)."
+  )
+)
+# Every column is explained, also after a change of the table
+stopifnot(all(str_detect(
+  as.character(fields_text),
+  fixed(paste0("<code>", of_article, "</code>"))
+)))
 tagList(
-  page_nav(list(query = "Query", columns = "Fields", tables = "Tables", rules = "Counting rules", elsewhere = "Other tools"), print = FALSE),
-  div(class = "oa-chapters",
-  chapter("columns", "Fields of the table articles", sprintf("Research articles and reviews of %d publishers with a portfolio of hybrid journals, %d to %s.", length(pubs), y0, year_name(y2)),
-    simple_table(c("Field", "Contents", "Example"), with(fields[match(of_article, fields$name), ], Map(\(name, text, x) tags$tr(tags$td(tags$code(name)), tags$td(text), tags$td(tags$code(x[1]))), name, about, examples)) |> unname()),
-    h3("Views and small tables"),
-    simple_table(c("Name", "Contents"), Map(\(name, text) tags$tr(tags$td(tags$code(name)), tags$td(text)), names(views), views) |> unname())),
+  page_nav(
+    list(query = "Query", columns = "Fields", tables = "Tables", elsewhere = "Other tools"),
+    print = FALSE
+  ),
+  div(
+    class = "oa-chapters",
+    chapter(
+      "columns",
+      "What is in the table",
+      sprintf(
+        "Research articles and reviews of %s, %d to %s.",
+        publishers_covered,
+        y0,
+        year_name(y2)
+      ),
+      div(class = "oa-prose", fields_text)
+    ),
 
-  chapter("tables", "Tables to download", "The chart tables hold the figures shown on these pages. The release has everything else.",
-    facts(`Data release` = rel$release, Licence = "CC0, tables with OpenAPC ODbL 1.0", Articles = sprintf("%d to %s on these pages, from 2016 in the release", y0, year_name(y2)), Formats = "CSV and Parquet"),
-    h3("Behind the charts"),
-    simple_table(c("Table", "Contents", "Rows"), lapply(seq_len(nrow(chart_tables)), \(i) with(chart_tables[i, ],
-      tags$tr(tags$td(a(href = paste0("../figures/", file), download = NA, file)), tags$td(grain), tags$td(class = "num", rows))))),
-    h3("Full release"),
-    simple_table(c("Table", "Contents", "Rows", "Size"), lapply(seq_len(nrow(rel_tables)), \(i) with(rel_tables[i, ],
-      tags$tr(tags$td(tags$code(table)), tags$td(grain), tags$td(class = "num", rows), tags$td(class = "num", size))))),
-    p(class = "oa-intro", a(href = tree_url, "Download from Hugging Face"), " | ", a(href = "https://njahn82.github.io/jn_analytics/articles/data-model.html", "All tables and columns"))),
+    chapter(
+      "tables",
+      "Tables to download",
+      "The chart tables hold the figures shown on these pages. The release has everything else.",
+      facts(
+        `Data release` = rel$release,
+        Licence = "CC0, tables with OpenAPC ODbL 1.0",
+        Articles = sprintf("%d to %s on these pages, from 2016 in the release", y0, year_name(y2)),
+        Formats = "CSV and Parquet"
+      ),
+      h3("Behind the charts"),
+      simple_table(
+        c("Table", "Contents", "Rows"),
+        lapply(seq_len(nrow(chart_tables)), \(i) {
+          with(
+            chart_tables[i, ],
+            tags$tr(
+              tags$td(a(href = paste0("../figures/", file), download = NA, file)),
+              tags$td(grain),
+              tags$td(class = "num", rows)
+            )
+          )
+        })
+      ),
+      h3("Full release"),
+      simple_table(
+        c("Table", "Contents", "Rows", "Size"),
+        lapply(seq_len(nrow(rel_tables)), \(i) {
+          with(
+            rel_tables[i, ],
+            tags$tr(
+              tags$td(tags$code(table)),
+              tags$td(grain),
+              tags$td(class = "num", rows),
+              tags$td(class = "num", size)
+            )
+          )
+        })
+      ),
+      p(
+        class = "oa-intro",
+        a(href = tree_url, "Download from Hugging Face"),
+        " | ",
+        a(
+          href = "https://njahn82.github.io/jn_analytics/articles/data-model.html",
+          "All tables and columns"
+        )
+      )
+    ),
 
-  chapter("rules", "Four rules for correct figures", "They apply to every table here.",
-    div(class = "oa-about",
-      div(tags$b("Add counts, then divide"), p("Never average shares. Add up the articles first and calculate the share from the sums.")),
-      div(tags$b("Choose the work types"), p("These pages and the table above count research articles and reviews. In the release, filter ", tags$code("work_type"), " to ", tags$code("article"), " and ", tags$code("review"), ".")),
-      div(tags$b("Do not add up countries"), p("An article counts once for each country of its first author. Take totals from ", tags$code("journal_year"), ".")),
-      div(tags$b("Match agreements by first author"), p("Filter ", tags$code("author_role"), " to ", tags$code("first"), ". Corresponding authors are often missing in OpenAlex.")))),
-
-  chapter("elsewhere", "Take the query with you", "The same query runs in R, Python and DuckDB on your computer. Use the copy buttons above the query.",
-    link_cards(
-      list(tree_url, "Data release on Hugging Face", "All files, one fixed version per release."),
-      list("https://njahn82.github.io/jn_analytics/articles/data-model.html", "Data model", "Tables, columns and how they connect."),
-      list("../figures/README.md", "Chart tables", "What their columns mean.")),
-    p(class = "oa-intro", sprintf("When you use the data, name the release (%s), because later releases can change earlier years.", rel$release)))),
-  json_data("viewer-config", list(years = years, y1 = y1, date = rel$release, colours = colours, openapc = I(country_name(country_pages$country_code[country_pages$openapc])),
-    sizes = as.list(setNames(file.size(file.path(viewer_dir, viewer_files)), viewer_files)))),
-  json_data("fields-data", list(tables = unique(unlist(fields$tables)), fields = pmap(fields, \(name, about, examples, tables) list(name = name, about = about, examples = I(examples), tables = I(tables))))),
+    chapter(
+      "elsewhere",
+      "Use the data in other tools",
+      "The same query runs in R, Python and DuckDB on your computer. Use the copy buttons above the query.",
+      div(
+        class = "oa-prose",
+        tags$ul(
+          tags$li(
+            a(href = "../tutorial/", "Tutorial"),
+            " on counting and filtering articles with DuckDB"
+          ),
+          tags$li(a(href = tree_url, "Data release on Hugging Face"), " with all files"),
+          tags$li(
+            a(
+              href = "https://njahn82.github.io/jn_analytics/articles/data-model.html",
+              "Data model"
+            ),
+            " with the tables, their columns and how they connect"
+          ),
+          tags$li(a(href = "../figures/README.md", "Columns of the chart tables"))
+        ),
+        p(sprintf(
+          "When you use the data, name the release (%s), because later releases can change earlier years.",
+          rel$release
+        ))
+      )
+    )
+  ),
+  json_data(
+    "viewer-config",
+    list(
+      years = years,
+      y1 = y1,
+      date = rel$release,
+      colours = colours,
+      openapc = I(country_name(country_pages$country_code[country_pages$openapc])),
+      sizes = as.list(setNames(file.size(file.path(viewer_dir, viewer_files)), viewer_files))
+    )
+  ),
+  json_data(
+    "fields-data",
+    list(
+      tables = unique(unlist(fields$tables)),
+      fields = pmap(fields, \(name, about, examples, tables) {
+        list(name = name, about = about, examples = I(examples), tables = I(tables))
+      })
+    )
+  ),
   page_foot(),
   tags$script(type = "module", src = "../assets/viewer.js"),
-  tags$script(HTML("
+  tags$script(HTML(
+    "
 addEventListener('load', function(){
   if (window.viewerStarted) return; // set by viewer.js
   var note = document.getElementById('no-query'), web = /^https?:$/.test(location.protocol);
@@ -247,7 +658,9 @@ addEventListener('load', function(){
     : '<b>This page was opened as a file, so queries do not run.</b> Browsers only start them on a web address. With the local server running, open <a href=\"http://localhost:8765/site/_site/data/\">localhost:8765/site/_site/data/</a>.';
   note.hidden = false;
   document.getElementById('query-form').inert = true;
-});")))
+});"
+  ))
+)
 ```
 
 :::
@@ -259,16 +672,53 @@ addEventListener('load', function(){
 ```{r}
 #| label: llms
 sizes <- sprintf("figures/viewer/%s", viewer_files)
-llms_page("Data viewer: query the articles behind HOAD",
+llms_page(
+  "Data viewer: query the articles behind HOAD",
   "The numbers of the dashboard are counted from one table with one row per article. The data viewer runs SQL on it in the browser. The files can also be queried from elsewhere, for example with DuckDB.",
-  sprintf("In %d, the table has %s articles.", y1, comma(filter(chart_data("open"), pub_year == y1)$articles)),
+  sprintf(
+    "In %d, the table has %s articles.",
+    y1,
+    comma(filter(chart_data("open"), pub_year == y1)$articles)
+  ),
   "## Example",
-  paste0("```sql\nSELECT publisher, count(*) AS articles, avg((access <> 'subscription')::INT) AS share_open\nFROM '", llms_site, "/figures/viewer/articles-", y1, ".parquet'\nGROUP BY publisher ORDER BY articles DESC;\n```"),
-  llms_table("Fields", "Fields of the table `articles`, of its views and of the small tables.", transmute(fields, Field = paste0("`", name, "`"), Meaning = llms_text(about), Example = map_chr(examples, \(x) paste0("`", x, "`", collapse = " or ")), Tables = map_chr(tables, \(x) paste(x, collapse = ", ")))),
-  "## Files", paste("-", llms_link(viewer_files, sizes), collapse = "\n"),
-  llms_table("Tables behind the charts", "CSV and Parquet files with counts.", transmute(chart_tables, File = llms_link(file, paste0("figures/", file)), Content = llms_text(grain), Rows = rows)),
-  "## Data release", sprintf("All tables of the release: %s. How they are built: %s", sprintf("[Hugging Face](%s)", tree_url), "[jn_analytics](https://njahn82.github.io/jn_analytics/)"),
-  path = "data/")
+  paste0(
+    "```sql\nSELECT publisher, count(*) AS articles, avg((access <> 'subscription')::INT) AS share_open\nFROM '",
+    llms_site,
+    "/figures/viewer/articles-",
+    y1,
+    ".parquet'\nGROUP BY publisher ORDER BY articles DESC;\n```"
+  ),
+  llms_table(
+    "Fields",
+    "Fields of the table `articles`, of its views and of the small tables.",
+    transmute(
+      fields,
+      Field = paste0("`", name, "`"),
+      Meaning = llms_text(about),
+      Example = map_chr(examples, \(x) paste0("`", x, "`", collapse = " or ")),
+      Tables = map_chr(tables, \(x) paste(x, collapse = ", "))
+    )
+  ),
+  "## Files",
+  paste("-", llms_link(viewer_files, sizes), collapse = "\n"),
+  llms_table(
+    "Tables behind the charts",
+    "CSV and Parquet files with counts.",
+    transmute(
+      chart_tables,
+      File = llms_link(file, paste0("figures/", file)),
+      Content = llms_text(grain),
+      Rows = rows
+    )
+  ),
+  "## Data release",
+  sprintf(
+    "All tables of the release: %s. How they are built: %s",
+    sprintf("[Hugging Face](%s)", tree_url),
+    "[jn_analytics](https://njahn82.github.io/jn_analytics/)"
+  ),
+  path = "data/"
+)
 ```
 
 :::::

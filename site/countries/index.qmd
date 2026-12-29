@@ -26,13 +26,17 @@ source("site/R/map.R")
 
 ```{r}
 #| label: data
-min_country <- 100  # articles a country needs, as on the overview
-n_pub <- nrow(chart_data("publishers"))
+min_country <- 100 # articles a country needs, as on the overview
 c1 <- chart_data("countries") |> as_parts()
 country_years <- figure_data("open-access-by-country") |> as_parts()
-countries <- country_years |> filter(country_code %in% c1$country_code) |> mutate(key = country_code, name = country_name(country_code))
+countries <- country_years |>
+  filter(country_code %in% c1$country_code) |>
+  mutate(key = country_code, name = country_name(country_code))
 country_all <- country_years |> summarise(.by = pub_year, n = sum(total))
-c_map <- country_map(c1, query = viewer("country", year = y1, back = "map", at = "countries/"))
+c_map <- country_map(
+  c1,
+  query = viewer("country", "access", year = y1, back = "map", at = "countries/")
+)
 ```
 
 ::::: {.content-hidden when-format="llms-txt"}
@@ -49,20 +53,44 @@ tables_js
 
 # Open access in hybrid and fully open access journals by country, `r y1` {.unnumbered}
 
-[Articles by the first author's country, in journals of `r n_pub` publishers with a portfolio of hybrid journals. `r if (nrow(country_pages) > 5) paste(nrow(country_pages), "countries have a page of their own, in bold in the table.") else sprintf("Country pages so far: %s.", knitr::combine_words(sprintf('<a href="%s">%s</a>', country_href(country_pages$country_code), country_name(country_pages$country_code)), oxford_comma = FALSE))`]{.oa-lede .oa-lede-key}
-
-[Independent analysis of publisher-provided open access, based on open research information.]{.oa-lede-note}
+[Articles by the first author's country, in journals of `r publishers_covered`.]{.oa-lede .oa-lede-key}
 
 ```{r}
 #| label: map
-map_alt <- sprintf("World map with one pie per country: hybrid open access, fully open access and subscription, %d. The numbers are in the table below.", y1)
+map_alt <- sprintf(
+  "World map with one pie per country: hybrid open access, fully open access and subscription, %d. The numbers are in the table below.",
+  y1
+)
 tagList(
-  div(class = "oa-country-map", id = "map",
-    div(class = "oa-wide", role = "img", `aria-label` = map_alt, chapter_girafe(c_map("wide"), w = 9, h = 4.35, hover = hover_map)),
-    div(class = "oa-medium", role = "img", `aria-label` = map_alt, chapter_girafe(c_map("small"), w = 7, h = 3.6, hover = hover_map)),
-    div(class = "oa-narrow", role = "img", `aria-label` = map_alt, chapter_girafe(c_map("small"), w = 4.2, h = 2.16, hover = hover_map))),
-  key_row(`Hybrid open access` = pal[["hybrid"]], `Fully open access` = pal[["full_oa"]], Subscription = pal[["closed"]]),
-  p(class = "oa-fig-note", map_note(nrow(c1), min_country)))
+  div(
+    class = "oa-country-map",
+    id = "map",
+    div(
+      class = "oa-wide",
+      role = "img",
+      `aria-label` = map_alt,
+      chapter_girafe(c_map("wide"), w = 9, h = 4.35, hover = hover_map)
+    ),
+    div(
+      class = "oa-medium",
+      role = "img",
+      `aria-label` = map_alt,
+      chapter_girafe(c_map("small"), w = 7, h = 3.6, hover = hover_map)
+    ),
+    div(
+      class = "oa-narrow",
+      role = "img",
+      `aria-label` = map_alt,
+      chapter_girafe(c_map("small"), w = 4.2, h = 2.16, hover = hover_map)
+    )
+  ),
+  key_row(
+    `Hybrid open access` = pal[["hybrid"]],
+    `Fully open access` = pal[["full_oa"]],
+    Subscription = pal[["closed"]]
+  ),
+  p(class = "oa-fig-note", map_note(nrow(c1), min_country))
+)
 ```
 
 :::
@@ -70,15 +98,33 @@ tagList(
 ```{r}
 #| label: chapters
 tagList(
-  div(class = "oa-chapters oa-even",
-  chapter("countries",
-    sprintf("Open access by country, %d", y1),
-    tagList(sprintf("Shares of all articles. Countries with %d or more articles, listed by number of articles. Click a row for every year, a country for its numbers in the data viewer.", min_country), own_note("Countries")),
-    rows_data("countries", countries, all = country_all, own = row_pages("country")), lists_data(at = "countries/"),
-    country_list("Search countries"),
-    use_data("open-access-by-country", release, viewer("country", year = y1, back = "countries", at = "countries/"))),
-  how_block(release, sprintf("Research articles and reviews in journals of %d publishers with a portfolio of hybrid journals, %d to %d.", n_pub, y0, y2), "Countries", figure_data("publishers-left-out")$publisher),
-  tip_js, page_foot()))
+  div(
+    class = "oa-chapters oa-even",
+    chapter(
+      "countries",
+      sprintf("Open access by country, %d", y1),
+      tagList(
+        sprintf(
+          "Shares of all articles. Countries with %d or more articles, listed by number of articles.",
+          min_country
+        ),
+        click_note("every year"),
+        own_note("Countries")
+      ),
+      rows_data("countries", countries, all = country_all, own = row_pages("country")),
+      lists_data(at = "countries/"),
+      country_list("Search countries"),
+      use_data(
+        "open-access-by-country",
+        release,
+        viewer("country", "access", year = y1, back = "countries", at = "countries/")
+      )
+    ),
+    figures_note(release),
+    tip_js,
+    page_foot()
+  )
+)
 ```
 
 :::
@@ -89,10 +135,27 @@ tagList(
 
 ```{r}
 #| label: llms
-llms_page(sprintf("Open access in hybrid and fully open access journals by country, %d", y1),
-  sprintf("Articles by the first author's country, in journals of %d publishers with a portfolio of hybrid journals. %d countries have a page of their own, linked in the table.", n_pub, nrow(country_pages)), NULL,
-  llms_top(mutate(countries, name = country_llms(country_code)), "Country", sprintf("Open access by country, %d", y1), sprintf("Shares of all articles of the country. Countries with %d or more articles.", min_country), Inf),
-  path = "countries/", csv = "open-access-by-country")
+llms_page(
+  sprintf("Open access in hybrid and fully open access journals by country, %d", y1),
+  sprintf(
+    "Articles by the first author's country, in journals of %s. %d countries have a page of their own, linked in the table.",
+    publishers_covered,
+    nrow(country_pages)
+  ),
+  NULL,
+  llms_top(
+    mutate(countries, name = country_llms(country_code)),
+    "Country",
+    sprintf("Open access by country, %d", y1),
+    sprintf(
+      "Shares of all articles of the country. Countries with %d or more articles.",
+      min_country
+    ),
+    Inf
+  ),
+  path = "countries/",
+  csv = "open-access-by-country"
+)
 ```
 
 :::::

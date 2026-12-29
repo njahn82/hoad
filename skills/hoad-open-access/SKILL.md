@@ -34,7 +34,7 @@ If you cannot run the script, or it does not find the data, do not make up figur
 | `access` | `'hybrid open access'`: in a hybrid journal, with a Creative Commons licence in Crossref. `'fully open access'`: in a fully open access journal. `'subscription'`: all others |
 | `licence` | `'CC BY'`, `'CC BY-NC-ND'` and so on, from Crossref. NULL: none |
 | `in_repository` | The only free copy is in a repository, according to OpenAlex |
-| `eligible` | Estimate: an institution of the first author and the journal were listed in an agreement that year |
+| `eligible` | Estimate: published during the term of an agreement that lists an institution of the first author and the journal |
 | `agreements` | List of the IDs of these agreements |
 | `eligible_countries` | List of the countries of these institutions |
 | `eligible_through` | List of `'agreement ID:ROR ID'`, the participating institution for each agreement |

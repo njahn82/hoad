@@ -1,0 +1,384 @@
+---
+title: "Tutorial: count and filter articles with DuckDB"
+pagetitle: "Tutorial"
+format:
+  html:
+    css: [../assets/styles.css, ../assets/components.css]
+    page-layout: full
+    title-block-style: none
+    html-table-processing: none
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: root
+knitr::opts_knit$set(root.dir = normalizePath("../.."))
+```
+
+```{r}
+#| label: setup
+source("site/R/setup.R")
+source("site/R/tutorial.R")
+```
+
+```{r}
+#| label: queries
+# One question from start to finish. The queries run at each build, on the files of the data
+# viewer, and all numbers in the text come from the results
+q <- list(
+  look = "SELECT doi, journal, access
+FROM articles
+WHERE year = {y1}
+  AND journal = 'Scientometrics'
+LIMIT 5;",
+  count = "SELECT count(*) AS articles
+FROM articles
+WHERE year = {y1};",
+  filter = "SELECT count(*) AS articles
+FROM articles
+WHERE year = {y1}
+  AND publisher = 'Elsevier';",
+  find = "SELECT institution_id, institution
+FROM institutions
+WHERE institution ILIKE '%universität göttingen%';",
+  institution = "SELECT count(*) AS articles
+FROM articles
+WHERE year = {y1}
+  AND publisher = 'Elsevier'
+  AND list_contains(institution_ids, '01y9bpm73');",
+  group = "SELECT access, count(*) AS articles
+FROM articles
+WHERE year = {y1}
+  AND publisher = 'Elsevier'
+  AND list_contains(institution_ids, '01y9bpm73')
+GROUP BY access
+ORDER BY articles DESC;",
+  share = "SELECT
+  count(*) AS articles,
+  count(*) FILTER (access <> 'subscription') AS open_access,
+  round(100 * open_access / count(*)) AS percent
+FROM articles
+WHERE year = {y1}
+  AND publisher = 'Elsevier'
+  AND list_contains(institution_ids, '01y9bpm73');",
+  years = "SELECT
+  year,
+  count(*) AS articles,
+  count(*) FILTER (access <> 'subscription') AS open_access,
+  round(100 * open_access / count(*)) AS percent
+FROM articles
+WHERE year BETWEEN {y1 - 2} AND {y1}
+  AND publisher = 'Elsevier'
+  AND list_contains(institution_ids, '01y9bpm73')
+GROUP BY year
+ORDER BY year;",
+  list = "SELECT doi, journal
+FROM articles
+WHERE year = {y1}
+  AND publisher = 'Elsevier'
+  AND access = 'subscription'
+  AND list_contains(institution_ids, '01y9bpm73')
+ORDER BY journal, doi;"
+) |>
+  map(\(x) as.character(str_glue(x)))
+r <- map(q, run_query)
+by_access <- deframe(r$group)
+# The same question for the full release, in step 10. It is not sent to Hugging Face at each
+# build: the number is checked with the files of the release in my_data/
+rel <- jsonlite::fromJSON("my_data/jn_release.json")
+release_url <- sprintf("https://huggingface.co/datasets/%s/tree/%s", rel$repo, rel$release)
+release_sql <- str_glue(
+  "SELECT count(*) AS articles
+FROM 'hf://datasets/{rel$repo}@{rel$release}/article_overview/article_overview_{y1}.parquet'
+WHERE publisher = 'Elsevier'
+  AND work_type IN ('article', 'review')
+  AND list_has_any(rors, [
+    'https://ror.org/01y9bpm73',
+    'https://ror.org/021ft0n22'
+  ]);"
+)
+in_release <- run_query(str_glue(
+  "SELECT count(DISTINCT doi) AS articles
+FROM 'my_data/articles/articles_{y1}.parquet'
+JOIN 'my_data/journals.parquet' USING (issn_l)
+JOIN 'my_data/article_first_authors/article_first_authors_{y1}.parquet' USING (doi)
+WHERE publisher = 'Elsevier' AND work_type IN ('article', 'review')
+  AND ror IN ('https://ror.org/01y9bpm73', 'https://ror.org/021ft0n22');"
+))$articles
+stopifnot(in_release == r$institution$articles)
+# What the text says about the results
+stopifnot(
+  nrow(r$look) == 5,
+  "01y9bpm73" %in% r$find$institution_id,
+  nrow(r$find) > 1,
+  setequal(names(by_access), c("hybrid open access", "fully open access", "subscription")),
+  sum(r$group$articles) == r$institution$articles,
+  r$share$articles == r$institution$articles,
+  nrow(r$list) == by_access[["subscription"]],
+  nrow(r$years) == 3,
+  last(r$years$percent) == r$share$percent
+)
+```
+
+::::: {.content-hidden when-format="llms-txt"}
+
+```{r}
+#| label: page
+page_head("tutorial")
+```
+
+:::::
+
+::: {.oa-page}
+
+:::::: {.oa-overview}
+
+::::: {.content-hidden when-format="llms-txt"}
+
+```{r}
+#| label: crumbs
+crumbs(`Data viewer` = "../data/", "Tutorial")
+```
+
+# Count and filter articles with DuckDB {.unnumbered}
+
+:::::
+
+[A tutorial for people who have never written a query. It follows one question, step by step.]{.oa-lede}
+
+::::::
+
+::::: {.content-hidden when-format="llms-txt"}
+
+```{r}
+#| label: nav
+page_nav(list(
+  look = "Look",
+  count = "Count",
+  filter = "Filter",
+  institution = "Institution",
+  group = "Groups",
+  share = "Share",
+  years = "Years",
+  list = "Articles",
+  computer = "Your computer",
+  release = "Full release"
+))
+```
+
+:::::
+
+:::: {.oa-prose .oa-methods}
+
+Every number on this dashboard is a count of articles. The charts answer many questions, but perhaps not yours. This tutorial shows how to count for yourself. Our question is:
+
+**How much of what the University of Göttingen published with Elsevier in `r y1` is open access?**
+
+We use DuckDB, a free program that filters and counts large tables. You ask it a question by writing a short text, called a query, in the language SQL. There is nothing to install: DuckDB also runs in your browser, in the [data viewer](../data/). [On a computer, "Run this query" below each example opens it there. Change it as you like, you cannot break anything.]{.oa-not-phone}[[To run the examples, open this page on a computer.]{.oa-only-phone}]{.content-hidden when-format="llms-txt"}
+
+::: {#look}
+
+## 1. Look at the table {.unnumbered}
+
+All articles are in one table, called `articles`. Each row is one article, and each column says one thing about it. Before you count, look at a few rows. Here are five articles from the journal *Scientometrics*:
+
+```{r}
+#| results: asis
+show_query(q$look, r$look)
+```
+
+You can almost read the query as a sentence. `SELECT` names the columns you want to see. `FROM` names the table. `WHERE` says which rows to keep, and `AND` adds another condition. `LIMIT 5` stops after five rows, and `;` ends the query.
+
+The column `access` is the one we need for our question. The data viewer explains [all the others](../data/#columns).
+
+:::
+
+::: {#count}
+
+## 2. Count the rows {.unnumbered}
+
+One row is one article, so counting articles means counting rows. That is what `count(*)` does:
+
+```{r}
+#| results: asis
+show_query(q$count, r$count)
+```
+
+Instead of a list, you get a single number: `r comma(r$count$articles)` articles appeared in `r y1` in the journals that this dashboard covers. `AS articles` gives the result a name. You could choose another one.
+
+:::
+
+::: {#filter}
+
+## 3. Filter by publisher {.unnumbered}
+
+We only want articles from Elsevier, so we add a condition:
+
+```{r}
+#| results: asis
+show_query(q$filter, r$filter)
+```
+
+Text goes in single quotes, numbers do not. Text also has to match exactly: `'elsevier'` in lower case finds nothing. If you get 0 articles, check the spelling first.
+
+:::
+
+::: {#institution}
+
+## 4. Filter by institution {.unnumbered}
+
+Institutions can have many names, so the table has their ROR IDs instead. [ROR](https://ror.org/) is a public register of research organisations. To find the ID of the University of Göttingen, search the small table `institutions`:
+
+```{r}
+#| results: asis
+show_query(q$find, r$find)
+```
+
+`ILIKE` finds text without looking at upper and lower case, and `%` stands for anything before or after it. We need the ID of the university, `01y9bpm73`.
+
+Now we can add the third condition. It looks a little different:
+
+```{r}
+#| results: asis
+show_query(q$institution, r$institution)
+```
+
+Why not `institution_ids = '01y9bpm73'`? A first author can work at more than one institution, so this column has a list of IDs. `list_contains()` asks if our ID is one of them. The column `countries` works the same way: `list_contains(countries, 'Germany')`.
+
+The university has `r comma(r$institution$articles)` articles in Elsevier journals. As on all pages, they count by first author, and the university hospital is included.
+
+:::
+
+::: {#group}
+
+## 5. Count in groups {.unnumbered}
+
+How many of these `r comma(r$institution$articles)` articles are open access? We could write one query for each type of access. It is easier to let DuckDB sort the articles into groups and count each of them:
+
+```{r}
+#| results: asis
+show_query(q$group, r$group)
+```
+
+`GROUP BY access` makes one group for each value in the column `access`. The same column stands after `SELECT`, so that you can see which number belongs to which group. `ORDER BY articles DESC` puts the largest group first.
+
+This works with other columns, too. Replace `access` with `journal` in both places, and you get the number of articles in each journal.
+
+:::
+
+::: {#share}
+
+## 6. Calculate the share {.unnumbered}
+
+Now we can answer the question. `r by_access[["hybrid open access"]]` articles in hybrid journals and `r by_access[["fully open access"]]` in fully open access journals make `r r$share$open_access` open access articles. Divided by all `r comma(r$share$articles)` articles, this is `r r$share$percent`%.
+
+DuckDB can do this in one step:
+
+```{r}
+#| results: asis
+show_query(q$share, r$share)
+```
+
+`FILTER` counts only some of the rows, here those that are not subscription articles. `<>` means "is not". The third line divides one count by the other, and `round()` removes the decimals.
+
+**`r r$share$percent`% of the articles that the University of Göttingen published with Elsevier in `r y1` are open access.**
+
+:::
+
+::: {#years}
+
+## 7. Compare years {.unnumbered}
+
+Was it always like this? You already know everything you need: choose more than one year, and count in groups by year.
+
+```{r}
+#| results: asis
+show_query(q$years, r$years)
+```
+
+The share went from `r first(r$years$percent)`% in `r y1 - 2` to `r last(r$years$percent)`% in `r y1`.
+
+Note that each share comes from the counts of its own row. To get one share for all three years, do not take the average of the three. Leave out `year` and `GROUP BY year`, and DuckDB adds up the articles first. Methods explains [why this matters](../methods/#counting).
+
+:::
+
+::: {#list}
+
+## 8. See the articles behind a number {.unnumbered}
+
+`r by_access[["subscription"]]` articles were not open access. Which ones? Ask for columns instead of `count(*)`:
+
+```{r}
+#| results: asis
+show_query(q$list, r$list, rows = 5)
+```
+
+It is a good habit to look at the articles behind a number. You notice mistakes in a query quickly, and you have a list that you can check or pass on. "Download CSV" in the data viewer saves it as a file for Excel.
+
+:::
+
+::: {#computer}
+
+## 9. Use your own computer {.unnumbered}
+
+The browser is enough for most questions. If you want to keep your queries, or combine the articles with your own data, [install DuckDB](https://duckdb.org/install/). Then tell it where the articles are. After that, you can count the articles from `r y1` as in this tutorial:
+
+```{r}
+#| results: asis
+cat(fenced(local_query))
+```
+
+The first two lines read the articles of one year from this website. The last lines save the result of a query as a CSV file.
+
+If you prefer R or Python, the data viewer can do the work for you: "Copy for" above a query gives you the complete code for DuckDB, R or Python, with all the years and tables it needs.
+
+:::
+
+::: {#release}
+
+## 10. Go further with the full release {.unnumbered}
+
+The table `articles` was made for this dashboard, to keep queries short and fast. It comes from the data release of [jn_analytics](https://njahn82.github.io/jn_analytics/), where the data are collected, matched and documented. The release has more: all years from 2016, other types of work such as editorials, corresponding authors, and the lists of journals and institutions in each agreement.
+
+You find it on [Hugging Face](`r release_url`), a platform for sharing data. DuckDB on your computer can read it there, without downloading everything first. This is the question from step 4 again:
+
+```{r}
+#| results: asis
+cat(fenced(release_sql))
+```
+
+The result is the same, `r comma(in_release)` articles. But you have to decide more yourself. The release has all types of work, so the query keeps only research articles and reviews. The university hospital has an ID of its own, so the query asks for both: `list_has_any()` finds articles with at least one of them.
+
+The [data model](https://njahn82.github.io/jn_analytics/articles/data-model.html) describes all tables and columns. The date in the address, `r rel$release`, is the version of the release. Name it when you use the data, because later releases can change earlier years.
+
+:::
+
+::: {#next}
+
+## Now ask your own question {.unnumbered}
+
+Start with a query that works and change one thing at a time. For example:
+
+- Replace `01y9bpm73` with the ID of your institution.
+- Replace `Elsevier` with another publisher.
+- Replace `access` with `licence` in step 5 to count Creative Commons licences.
+
+You do not have to start from scratch. "Data viewer" below a chart on this dashboard opens the query behind it. To learn more, read [what the columns mean](../data/#columns), [how to count correctly](../methods/#counting), or the [introduction to SQL](https://duckdb.org/docs/current/sql/introduction) by DuckDB.
+
+:::
+
+::::
+
+::::: {.content-hidden when-format="llms-txt"}
+
+```{r}
+#| label: foot
+tagList(tags$script(src = asset("tutorial.js"), defer = NA), page_foot())
+```
+
+:::::
+
+:::

@@ -6,26 +6,26 @@ iwa2024eifl,"Albania, Armenia, Azerbaijan, Congo (DR), Côte d’Ivoire, Ethiopi
 compbio2024eifl,"Albania, Armenia, Azerbaijan, Congo, Côte d’Ivoire, Ethiopia, Fiji, Georgia, Ghana, Kenya, Kosovo, Kyrgyzstan, Laos, Lesotho, Malawi, Maldives, Moldova, Myanmar, Namibia, Palestine, Nepal, North Macedonia, Ukraine, Senegal, Sudan, Uganda, Tanzania, Uzbekistan, Zambia, Zimbabwe",EIFL
 compbio2021eifl,"Albania, Armenia, Azerbaijan, Congo, Ethiopia, Fiji, Georgia, Ivory Coast, Kenya, Kosovo, Kyrgyzstan, Laos, Lesotho, North Macedonia, Malawi, Maldives, Moldova, Myanmar, Namibia, Nepal, Palestine, Senegal, Sudan, Tanzania, Uganda, Ukraine, Uzbekistan, Zambia, Zimbabwe",EIFL
 acm2025eifl,"Albania, Armenia, Azerbaijan, Congo, Ethiopia, Georgia, Ivory Coast, Kenya, Kosovo, Kyrgyzstan, Laos, Lesotho, Malawi, Moldova, Myanmar, Nepal, Palestine, Senegal, Sudan, Tanzania, Uganda, Ukraine, Uzbekistan, Zambia, Zimbabwe",EIFL
-aip2026caul,"Australia, New Zealand",CAUL
-apa2024caul,"Australia, New Zealand",CAUL
-asme2026caul,"Australia, New Zealand",CAUL
-brill2026caul,"Australia, New Zealand",CAUL
-cam2026caul,"Australia, New Zealand",CAUL
-dgb2026caul,"Australia, New Zealand",CAUL
-els2026caul,"Australia, New Zealand",CAUL
-iwa2026caul,"Australia, New Zealand",CAUL
-jbp2026caul,"Australia, New Zealand",CAUL
-kar2026caul,"Australia, New Zealand",CAUL
-mah2026caul,"Australia, New Zealand",CAUL
-microbio2026caul,"Australia, New Zealand",CAUL
-portpress2026caul,"Australia, New Zealand",CAUL
-sage2026caul,"Australia, New Zealand",CAUL
-sn2026caul,"Australia, New Zealand",CAUL
-tf2026caul,"Australia, New Zealand",CAUL
-compbio2026caul,"Australia, New Zealand",CAUL
-gsl2026caul,"Australia, New Zealand",CAUL
-trs2026caul,"Australia, New Zealand",CAUL
-wiley2026caul,"Australia, New Zealand",CAUL
+aip2026caul,Australia,CAUL
+apa2024caul,Australia,CAUL
+asme2026caul,Australia,CAUL
+brill2026caul,Australia,CAUL
+cam2026caul,Australia,CAUL
+dgb2026caul,Australia,CAUL
+els2026caul,Australia,CAUL
+iwa2026caul,Australia,CAUL
+jbp2026caul,Australia,CAUL
+kar2026caul,Australia,CAUL
+mah2026caul,Australia,CAUL
+microbio2026caul,Australia,CAUL
+portpress2026caul,Australia,CAUL
+sage2026caul,Australia,CAUL
+sn2026caul,Australia,CAUL
+tf2026caul,Australia,CAUL
+compbio2026caul,Australia,CAUL
+gsl2026caul,Australia,CAUL
+trs2026caul,Australia,CAUL
+wiley2026caul,Australia,CAUL
 asm2026kemoe,Austria,KEMOE
 eme2026kemoe,Austria,KEMOE
 mdpi2025kemoe,Austria,KEMOE
@@ -153,3 +153,5 @@ mdpi2026jisc,United Kingdom,Jisc
 oxf2026jisc,United Kingdom,Jisc
 els2026cdl,United States,California Digital Library (University of California)
 sn2025cdl,United States,California Digital Library (University of California)
+els2022ie,Ireland,IReL
+degruy2022bibsam,Sweden,Bibsam Consortium

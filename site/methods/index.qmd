@@ -1,0 +1,197 @@
+---
+title: "Methods"
+pagetitle: "Methods"
+format:
+  html:
+    css: [../assets/styles.css, ../assets/components.css]
+    page-layout: full
+    title-block-style: none
+    html-table-processing: none
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: root
+knitr::opts_knit$set(root.dir = normalizePath("../.."))
+```
+
+```{r}
+#| label: setup
+source("site/R/setup.R")
+```
+
+```{r}
+#| label: data
+# The text below is the only description of the methods. It is running text, and the same
+# for readers and language models. Texts that the Markdown version of each page needs as
+# well are in R/indicators.R. The links below the charts lead to its sections, see
+# methods_at() in R/components/page.R
+left_out <- figure_data("publishers-left-out")$publisher
+# The example: first authors in Göttingen in journals of Elsevier
+example <- agreement_data("deal-elsevier", "open-access-by-institution") |>
+  filter(ror == "https://ror.org/01y9bpm73", pub_year == y1)
+stopifnot(nrow(example) == 1)
+```
+
+::::: {.content-hidden when-format="llms-txt"}
+
+```{r}
+#| label: page
+page_head("methods")
+```
+
+:::::
+
+::: {.oa-page}
+
+:::::: {.oa-overview}
+
+::::: {.content-hidden when-format="llms-txt"}
+
+# Methods {.unnumbered}
+
+:::::
+
+[How we count articles, and how we estimate which ones were eligible under an agreement.]{.oa-lede}
+
+::::::
+
+::::: {.content-hidden when-format="llms-txt"}
+
+```{r}
+#| label: nav
+page_nav(list(
+  articles = "Articles",
+  `open-access` = "Open access",
+  eligible = "Eligible articles",
+  places = "Countries",
+  metadata = "Licences and metadata",
+  openapc = "OpenAPC",
+  counting = "Counting",
+  sources = "Sources"
+))
+```
+
+:::::
+
+:::: {.oa-prose .oa-methods}
+
+The Hybrid Open Access Dashboard (HOAD) is developed at the [Göttingen State and University Library](https://www.sub.uni-goettingen.de/en/). It is an independent analysis based on open research information. The figures show trends. Treat exact numbers with care.
+
+::: {#articles}
+
+## Which articles we count {.unnumbered}
+
+We count research articles and reviews in the journals of `r publishers_covered`, from `r y0` to `r y2`. A hybrid journal is a subscription journal in which authors can publish single articles open access. At each of these publishers, hybrid journals have at least `r round(hybrid_min * 100)`% of the articles. We left out `r knitr::combine_words(left_out)`, where the share is lower.
+
+The year of an article is its publication date in Crossref. For `r y2`, the data end with the release of `r release`. Rankings and changes use `r y1`, the last complete year.
+
+:::
+
+::: {#open-access}
+
+## When an article is open access {.unnumbered}
+
+`r indicators$open$text`
+
+`r indicators$closed$text`
+
+A journal counts by its type in each year. If it changed from hybrid to fully open access in 2024, its articles from 2023 still count as articles in a hybrid journal.
+
+:::
+
+::: {#eligible}
+
+## How we estimate eligible articles {.unnumbered}
+
+`r indicators$eligible$text[1]`
+
+In `r y1`, this was the case for `r comma(example$articles)` articles from Göttingen. Of these, `r comma(example$hybrid_open_eligible + example$fully_open_eligible)` were open access and `r comma(example$hybrid_closed_eligible)` were subscription articles. An agreement can cover only a certain number of articles, for example, so eligible does not mean open access. It does not mean paid for, either.
+
+An institution also takes part if it belongs to a listed one, such as a hospital that belongs to a university. Some take part from abroad: New Zealand is in the agreements of the Australian consortium. The lists do not say when a journal or an institution joined, so we use them for the whole term of the agreement. The page of an agreement also shows the years before it started. There we use the list of the first agreement. A hospital or institute that belongs to a listed institution, but is not on the list itself, is added only when the agreement starts, so the number of articles can rise in that year. We look at first authors because corresponding authors are often missing in OpenAlex.
+
+On the pages of countries, publishers and journals, an article is eligible if it fits any agreement. On the page of an agreement, it has to fit this agreement. Journals count under their current publisher, also for years when they were in another publisher's agreement.
+
+:::
+
+::: {#places}
+
+## How we assign countries and institutions {.unnumbered}
+
+An article belongs to the country and the institution of its first author, as recorded in OpenAlex. Some first authors have more than one. An article by an author with addresses in Germany and France counts once in each country, so countries and institutions can add up to more than the total. Articles without a known country are only in the total. NA stands for articles without an institution in OpenAlex.
+
+Institutions in Germany and their sectors follow the Kompetenznetzwerk Bibliometrie (KB). Universities count with their hospital, Max Planck and Fraunhofer with their institutes. In all other countries, each ROR ID counts as one institution, so a hospital can have a row of its own beside its university.
+
+The income groups are those that Elsevier uses for its [geographical pricing](https://www.elsevier.support/publishing/answer/geographical-pricing-for-open-access). They are based on the World Bank, but divide the upper-middle income countries into three groups. Our list is older than the one Elsevier shows now, so some countries are in another group there. China is shown on its own.
+
+:::
+
+::: {#metadata}
+
+## How we look at licences and open metadata {.unnumbered}
+
+`r indicators$licence$text`
+
+`r indicators$metadata$text`
+
+To find gaps in the licence metadata, we calculate the open access share of hybrid journals in two ways: with the Creative Commons licences in Crossref, and with the category hybrid in OpenAlex, which also analyses publisher websites.
+
+:::
+
+::: {#openapc}
+
+## How we compare with OpenAPC {.unnumbered}
+
+Institutions report to [OpenAPC](https://openapc.net/) which articles they paid for, under an agreement or with an article processing charge. We match these articles with our estimate by DOI. Reporting is voluntary, so an article that is missing in OpenAPC can still have been paid for.
+
+:::
+
+::: {#counting}
+
+## How to count correctly {.unnumbered}
+
+You can check every number in the [data viewer](../data/), which shows the query behind it and lists the articles. If you calculate your own figures, four things matter. The [tutorial](../tutorial/) shows how to write a query.
+
+**Add counts, then divide.** Suppose one journal has 10 articles, all open access, and another has 990, none of them open access. The average of the two shares is 50%, but only 1% of the articles are open access. Add up the articles first and calculate the share from the sums.
+
+**Do not add up countries.** An article counts once for each country of its first author, so the sum over all countries can be larger than the number of articles. In the data release, take totals from the table `journal_year`.
+
+**Choose the work types.** This dashboard counts research articles and reviews. The release has other types too. To get the same numbers there, keep the rows where `work_type` is `article` or `review`.
+
+**Match agreements by first author.** The release matches agreements by first and by corresponding author. To get the same numbers, keep the rows where `author_role` is `first`.
+
+:::
+
+::: {#sources}
+
+## Sources and acknowledgements {.unnumbered}
+
+We build on open data that others collect, curate and share. Thank you to everyone who does this work.
+
+The [OA Forward Registry](`r registry_url`) (CC BY 4.0), formerly the ESAC registry, lists the agreements and how long they run. The [Journal Checker Tool](https://journalcheckertool.org/) of cOAlition S (CC BY 4.0) has the lists of their journals and institutions. Without these two sources, we could not estimate eligible articles.
+
+[Crossref](https://www.crossref.org/) has the articles, their publication dates and the metadata that publishers deposit, such as licences. [OpenAlex](https://openalex.org/) (CC0) adds the type of an article, the institutions and countries of its authors, and copies in repositories.
+
+[OpenAPC](https://github.com/OpenAPC/openapc-de) has the articles that institutions report with their costs. They are made available under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The coding of German institutions comes from the Kompetenznetzwerk Bibliometrie, the income groups go back to the World Bank, and the outlines of the world map come from Natural Earth.
+
+We combined, cleaned and counted these data. Any errors in the result are ours. HOAD started in a project funded by the German Research Foundation (DFG, [project 416115939](https://gepris.dfg.de/gepris/projekt/416115939)), which has ended.
+
+The data release `r release` is CC0, except for the tables with data from OpenAPC. You can look up [what the columns mean](../figures/README.md) and [what changed since the last release](../releases/). Two papers describe the approach in detail: [How open are hybrid journals included in transformative agreements?](https://doi.org/10.1162/qss_a_00348) and [Estimating transformative agreement impact on hybrid open access](https://doi.org/10.1007/s11192-025-05390-3).
+
+:::
+
+::::
+
+::::: {.content-hidden when-format="llms-txt"}
+
+```{r}
+#| label: foot
+page_foot()
+```
+
+:::::
+
+:::

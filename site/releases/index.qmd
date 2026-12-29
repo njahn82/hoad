@@ -27,20 +27,48 @@ source("site/R/releases.R")
 ```{r}
 #| label: data
 kept <- sort(list.files("data/releases"))
-if (!release %in% kept) stop("Keep the figures of release ", release, " first: Rscript site/R/release.R")
+if (!release %in% kept) {
+  stop("Keep the figures of release ", release, " first: Rscript site/R/release.R")
+}
 last <- kept[match(release, kept) - 1]
 stopifnot(length(last) == 1)
 
-before <- release_table(last, "articles"); now <- release_table(release, "articles")
+before <- release_table(last, "articles")
+now <- release_table(release, "articles")
 stopifnot(sum(now$articles[now$pub_year == y1]) == sum(chart_data("publishers")$articles))
-by_year <- compare_articles(before, now, "pub_year") |> arrange(pub_year) |>
-  transmute(Year = year_name(pub_year), `Articles before` = comma(articles_before), `Articles now` = comma(articles_now), Change = with_sign(articles_now - articles_before),
-    `Open access before` = pct(share_before), `Open access now` = pct(share_now), Points = points(share_before, share_now))
-by_publisher <- compare_articles(filter(before, pub_year == y1), filter(now, pub_year == y1), "publisher") |> filter(!is.na(articles_now)) |>
-  mutate(change = articles_now - articles_before, share_change = round(100 * share_now) - round(100 * share_before)) |> arrange(desc(articles_now))
-agreements <- compare_agreements(release_table(last, "agreements"), release_table(release, "agreements"))
-sources <- bind_rows(release_table(last, "sources"), release_table(release, "sources")) |> mutate(across(everything(), as.character))
-sources <- tibble(Source = c("Crossref", "OpenAlex", "Journal Checker Tool"), Before = unlist(sources[1, ]), Now = unlist(sources[2, ]))
+by_year <- compare_articles(before, now, "pub_year") |>
+  arrange(pub_year) |>
+  transmute(
+    Year = year_name(pub_year),
+    `Articles before` = comma(articles_before),
+    `Articles now` = comma(articles_now),
+    Change = with_sign(articles_now - articles_before),
+    `Open access before` = pct(share_before),
+    `Open access now` = pct(share_now),
+    Points = points(share_before, share_now)
+  )
+by_publisher <- compare_articles(
+  filter(before, pub_year == y1),
+  filter(now, pub_year == y1),
+  "publisher"
+) |>
+  filter(!is.na(articles_now)) |>
+  mutate(
+    change = articles_now - articles_before,
+    share_change = round(100 * share_now) - round(100 * share_before)
+  ) |>
+  arrange(desc(articles_now))
+agreements <- compare_agreements(
+  release_table(last, "agreements"),
+  release_table(release, "agreements")
+)
+sources <- bind_rows(release_table(last, "sources"), release_table(release, "sources")) |>
+  mutate(across(everything(), as.character))
+sources <- tibble(
+  Source = c("Crossref", "OpenAlex", "Journal Checker Tool"),
+  Before = unlist(sources[1, ]),
+  Now = unlist(sources[2, ])
+)
 notes <- release_notes(release)
 kinds <- table(factor(agreements$change, c("New", "No longer listed", "Another term")))
 kinds_text <- sprintf(c("%d new", "%d no longer listed", "%d with another term"), kinds)[kinds > 0]
@@ -65,31 +93,84 @@ page_head("releases")
 
 ```{r}
 #| label: chapters
-number <- \(title, ...) reactable::colDef(name = title, align = "right", width = 140, searchable = FALSE, ...)
-signed <- reactable::JS("function(c) { return c.value == null ? 'new' : (c.value > 0 ? '+' : c.value < 0 ? '\u2212' : '') + Math.abs(c.value).toLocaleString('en-US') }")
+number <- \(title, ...) {
+  reactable::colDef(name = title, align = "right", width = 140, searchable = FALSE, ...)
+}
+signed <- reactable::JS(
+  "function(c) { return c.value == null ? 'new' : (c.value > 0 ? '+' : c.value < 0 ? '\u2212' : '') + Math.abs(c.value).toLocaleString('en-US') }"
+)
 tagList(
-  div(class = "oa-chapters",
-    chapter("sources", "Sources", "Snapshots of the sources in both releases.",
+  div(
+    class = "oa-chapters",
+    chapter(
+      "sources",
+      "Sources",
+      "Snapshots of the sources in both releases.",
       plain_table(sources, "Sources", num = character()),
-      if (length(notes)) tagList(h3(class = "oa-sub", "What is counted differently"), tags$ul(class = "oa-intro", lapply(notes, tags$li)))),
+      if (length(notes)) {
+        tagList(
+          h3(class = "oa-sub", "What is counted differently"),
+          tags$ul(class = "oa-intro", lapply(notes, tags$li))
+        )
+      }
+    ),
 
-    chapter("years", sprintf("Articles and open access, %d to %d", y0, y2), "Research articles and reviews by year of publication. Points: change of the open access share in percentage points.",
-      plain_table(by_year, "Articles and open access by year")),
+    chapter(
+      "years",
+      sprintf("Articles and open access, %d to %d", y0, y2),
+      "Research articles and reviews by year of publication. Points: change of the open access share in percentage points.",
+      plain_table(by_year, "Articles and open access by year")
+    ),
 
-    chapter("publishers", sprintf("Articles and open access by publisher, %d", y1), "Listed by number of articles.",
-      oa_reactable(select(by_publisher, publisher, articles_now, change, share_now, share_change), sort = "articles_now", searchable = TRUE, elementId = "release-publishers", columns = list(
-        publisher = reactable::colDef(name = "Publisher", minWidth = 220, cell = \(value) name_link(publisher_href(value), value)),
-        articles_now = number("Articles now", format = reactable::colFormat(separators = TRUE, locales = "en-US")),
-        change = number("Change", cell = signed),
-        share_now = number("Open access now", format = reactable::colFormat(percent = TRUE, digits = 0, locales = "en-US")),
-        share_change = number("Points", cell = signed)))),
+    chapter(
+      "publishers",
+      sprintf("Articles and open access by publisher, %d", y1),
+      "Listed by number of articles.",
+      oa_reactable(
+        select(by_publisher, publisher, articles_now, change, share_now, share_change),
+        sort = "articles_now",
+        searchable = TRUE,
+        elementId = "release-publishers",
+        columns = list(
+          publisher = reactable::colDef(name = "Publisher", minWidth = 220, cell = \(value) {
+            name_link(publisher_href(value), value)
+          }),
+          articles_now = number("Articles now", format = count_format),
+          change = number("Change", cell = signed),
+          share_now = number("Open access now", format = share_format),
+          share_change = number("Points", cell = signed)
+        )
+      )
+    ),
 
-    chapter("agreements", "Agreements", paste0("Agreements: ", str_flatten_comma(kinds_text, last = " and "), ". An ID leads to its entry in the OA Forward Registry."),
-      oa_reactable(agreements, sort = list(publisher = "asc"), searchable = TRUE, elementId = "release-agreements", columns = list(
-        agreement_id = reactable::colDef(name = "Agreement", minWidth = 130, cell = \(value) registry_link(value)),
-        publisher = reactable::colDef(name = "Publisher", minWidth = 170), country = reactable::colDef(name = "Country", minWidth = 120),
-        change = reactable::colDef(name = "Change", width = 130), before = reactable::colDef(name = "Before", minWidth = 180), now = reactable::colDef(name = "Now", minWidth = 180))))),
-  page_foot())
+    chapter(
+      "agreements",
+      "Agreements",
+      paste0(
+        "Agreements: ",
+        str_flatten_comma(kinds_text, last = " and "),
+        ". An ID leads to its entry in the OA Forward Registry."
+      ),
+      oa_reactable(
+        agreements,
+        sort = list(publisher = "asc"),
+        searchable = TRUE,
+        elementId = "release-agreements",
+        columns = list(
+          agreement_id = reactable::colDef(name = "Agreement", minWidth = 130, cell = \(value) {
+            registry_link(value)
+          }),
+          publisher = reactable::colDef(name = "Publisher", minWidth = 170),
+          country = reactable::colDef(name = "Country", minWidth = 120),
+          change = reactable::colDef(name = "Change", width = 130),
+          before = reactable::colDef(name = "Before", minWidth = 180),
+          now = reactable::colDef(name = "Now", minWidth = 180)
+        )
+      )
+    )
+  ),
+  page_foot()
+)
 ```
 
 :::
@@ -100,11 +181,33 @@ tagList(
 
 ```{r}
 #| label: llms
-llms_page("Changes since the last release", sprintf("The data release of %s next to the one of %s.", release, last), notes,
+llms_page(
+  "Changes since the last release",
+  sprintf("The data release of %s next to the one of %s.", release, last),
+  notes,
   llms_table("Sources", "Snapshots of the sources in both releases.", sources),
-  llms_table("Articles and open access by year", "Research articles and reviews. Points: change of the open access share in percentage points.", by_year),
-  llms_table("Agreements", "New, no longer listed or with another term.", with(agreements, tibble(Agreement = agreement_id, Publisher = llms_text(publisher), Country = llms_text(country), Change = change, Before = before, Now = now))),
-  path = "releases/")
+  llms_table(
+    "Articles and open access by year",
+    "Research articles and reviews. Points: change of the open access share in percentage points.",
+    by_year
+  ),
+  llms_table(
+    "Agreements",
+    "New, no longer listed or with another term.",
+    with(
+      agreements,
+      tibble(
+        Agreement = agreement_id,
+        Publisher = llms_text(publisher),
+        Country = llms_text(country),
+        Change = change,
+        Before = before,
+        Now = now
+      )
+    )
+  ),
+  path = "releases/"
+)
 ```
 
 :::::

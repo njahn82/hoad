@@ -4,7 +4,7 @@
 // per publisher the years, separated by ";", each with articles, open in Crossref, in OpenAlex.
 (function () {
   const D = JSON.parse(document.getElementById('gap-data').textContent);
-  const { count: C, esc } = oaTables;
+  const { count: C, esc, fold, words, fits } = oaTables;
   const year = document.getElementById('gap-year'), search = document.getElementById('gap-search');
   let sort = '', up = false; // '': by number of articles
   const box = document.getElementById('gap-rows');
@@ -15,10 +15,10 @@
   const line = (l, v, x, c) => `<tr><td><i class='oa-tip-mark' style='background:${c}'></i>${l}</td><td class='num'>${v}</td><td class='num note'>${x}</td></tr>`;
 
   function draw() {
-    const i = D.years.indexOf(+year.value), q = search.value.trim().toLowerCase();
+    const i = D.years.indexOf(+year.value), typed = words(search.value);
     const rows = Object.entries(D.pubs).flatMap(([name, v]) => {
       const [n, a, b] = v.split(';')[i].split(',').map(Number);
-      return n && name.toLowerCase().includes(q) ? [{ name, n, a, b, cr: a / n, ox: b / n, d: (a - b) / n }] : [];
+      return n && fits(fold(name), typed) ? [{ name, n, a, b, cr: a / n, ox: b / n, d: (a - b) / n }] : [];
     }).sort((x, y) => (sort ? (up ? 1 : -1) * (x[sort] - y[sort]) : 0) || y.n - x.n);
     box.innerHTML = pages.show(rows).map((r) => {
       const tip = `<div class='oa-tip'><b>${esc(r.name)}, ${oaTables.year(year.value)}</b><table>${line('Open access in Crossref', C(r.a), share(r.cr), D.col.cr)}${line('Open access in OpenAlex', C(r.b), share(r.ox), D.col.ox)}` +
