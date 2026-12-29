@@ -13,7 +13,7 @@ indicators <- list(
   closed = list(name = "Subscription",
     text = "All other articles in hybrid journals. Repository only: with a free copy in a repository, according to OpenAlex."),
   eligible = list(name = "Eligible (est.)",
-    text = "Share of all articles whose first author's institution and journal were listed in an agreement that year. Whether the agreement paid for the article is not known. On the page of an agreement only this agreement counts, elsewhere any agreement. Journals count under their current publisher, also for years when they were in another publisher's agreement."),
+    text = "Share of all articles published during the term of an agreement that lists the first author's institution and the journal. Whether the agreement paid for the article is not known. On the page of an agreement only this agreement counts, elsewhere any agreement. Journals count under their current publisher, also for years when they were in another publisher's agreement."),
   licence = list(name = "Licences",
     text = "CC BY share of all open access articles, as publishers deposit licences in Crossref. No CC licence in Crossref: articles in fully open access journals without one there."),
   metadata = list(name = "Open metadata",

@@ -7,6 +7,7 @@
 #   agreements.parquet       names, publishers and periods of the agreements
 #   openapc.parquet          eligible open access articles and those in OpenAPC (ODbL)
 #   lists.json               institutions and agreements to pick from in the form
+#   choices.json             which choices have articles together, see assets/choices.js
 # The browser loads only the years and the kind of file a query needs. In the long run
 # the article table belongs in the data release (jn_analytics).
 # Run from the project root, after figures.R: Rscript site/R/viewer.R
@@ -118,7 +119,24 @@ COPY (
 COPY (
   SELECT agreement_id AS id, left(agreement, 80) || ', ' || agreement_id AS label FROM '{out}/agreements.parquet' ORDER BY label
 ) TO '{lists}/agreements.json' (ARRAY true);
-", c("\\{out\\}" = out, "\\{y1\\}" = as.character(y1), "\\{lists\\}" = tempdir(),
+-- Which choices of the form have articles together. `m`: a bit per year and access type.
+-- A country fits an agreement if one of its institutions takes part, not if an author from
+-- a participating institution abroad has a second address there
+CREATE TEMP TABLE x AS SELECT publisher, countries, agreements, eligible_through, unit_ids, in_crossref,
+  1::BIGINT << ((year - {y0}) * 3 + CASE access WHEN 'hybrid open access' THEN 0 WHEN 'fully open access' THEN 1 ELSE 2 END) AS m FROM '{out}/places-*.parquet';
+CREATE TEMP TABLE through AS SELECT DISTINCT split_part(pair, ':', 1) AS a, split_part(pair, ':', 2) AS id, unit_ids FROM (SELECT unnest(eligible_through) AS pair, unit_ids FROM x WHERE in_crossref);
+COPY (
+  SELECT '' AS a, publisher, c, bit_or(m) AS m FROM (SELECT publisher, unnest(list_append(countries, '')) AS c, m FROM x) GROUP BY ALL
+  UNION ALL
+  SELECT a, publisher, c, bit_or(m) FROM (SELECT a, publisher, unnest(list_append(countries, '')) AS c, m FROM (SELECT unnest(agreements) AS a, publisher, countries, m FROM x WHERE in_crossref))
+    WHERE c = '' OR (a, c) IN (SELECT (a, country) FROM through JOIN '{out}/institutions.parquet' ON id = institution_id) GROUP BY ALL
+  ORDER BY a, publisher, c
+) TO '{lists}/together.csv';
+COPY (
+  SELECT DISTINCT a, id FROM through UNION
+  SELECT DISTINCT a, 'u:' || u.institution_id FROM (SELECT a, id, unnest(unit_ids) AS unit FROM through) JOIN '{out}/institutions.parquet' u ON u.institution_id = unit AND part_of = id ORDER BY ALL
+) TO '{lists}/taking_part.csv';
+", c("\\{out\\}" = out, "\\{y0\\}" = as.character(y0), "\\{y1\\}" = as.character(y1), "\\{lists\\}" = tempdir(),
      "\\{openapc\\}" = paste0("'", country_name(country_pages$country_code[country_pages$openapc]), "'", collapse = ", ")))
 
 run <- function(...) { sql <- tempfile(fileext = ".sql"); write_lines(c(...), sql)
@@ -132,6 +150,17 @@ read_list <- \(name) jsonlite::fromJSON(file.path(tempdir(), paste0(name, ".json
 together <- agreement_pages |> filter(str_detect(agreements, fixed("|"))) |>
   transmute(id = agreements, label = sprintf("%s and %s, %s", consortium, publisher,
     str_replace_all(agreements, fixed("|"), " and ")))
-write_lines(jsonlite::toJSON(list(institutions = select(read_list("institutions"), id, label),
-  agreements = bind_rows(together, read_list("agreements")))), file.path(out, "lists.json"))
+lists <- list(institutions = select(read_list("institutions"), id, label), agreements = bind_rows(together, read_list("agreements")))
+write_lines(jsonlite::toJSON(lists), file.path(out, "lists.json"))
+# Positions in these lists, counted from 0. `all` and `agreements`: "publisher country bits",
+# where the country -1 stands for any. `institutions`: those that take part in an agreement
+stopifnot(length(years) <= 10)  # the bits of a year and access type have to fit into 32
+read_pairs <- \(name) read_csv(file.path(tempdir(), paste0(name, ".csv")), na = character(), show_col_types = FALSE)
+pairs <- read_pairs("together"); ids <- setdiff(sort(unique(pairs$a)), "")
+of <- list(publishers = sort(unique(pairs$publisher)), countries = setdiff(sort(unique(pairs$c)), ""))
+rows <- pairs |> summarise(.by = a, v = paste(match(publisher, of$publishers) - 1, coalesce(match(c, of$countries), 0) - 1, m, collapse = ";")) |> deframe()
+part <- read_pairs("taking_part") |> mutate(at = match(id, lists$institutions$id) - 1) |> drop_na(at) |>
+  summarise(.by = a, v = paste(at, collapse = " ")) |> deframe()
+write_lines(jsonlite::toJSON(c(list(years = years), of, list(all = jsonlite::unbox(rows[[1]]), ids = ids, agreements = unname(rows[ids]),
+  institutions = unname(coalesce(part[ids], ""))))), file.path(out, "choices.json"))
 walk(list.files(out, full.names = TRUE), \(f) message(basename(f), ": ", round(file.size(f) / 1e6, 2), " MB"))

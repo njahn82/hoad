@@ -27,8 +27,8 @@ md_col <- "#4E9C9A"  # a nod to Crossref's cyan, green enough not to read as hyb
 part_col <- c(agr = pal[["hybrid"]], full_agr = "#C99A4E",
               full_other = pal[["full_oa"]], other = open_light,
               covered = "#BDBDBD", uncovered = "#DADADA")
-# Eligible (est.): the first author's institution and the journal were
-# listed that year. Whether the agreement paid for the article is not known.
+# Eligible (est.): published during the term of an agreement that lists the
+# first author's institution and the journal. Whether the agreement paid for the article is not known.
 part_lab <- c(agr = "Hybrid, eligible (est.)", other = "Hybrid, other",
               full_agr = "Fully open access, eligible (est.)", full_other = "Fully open access, other",
               covered = "Subscription, eligible (est.)", uncovered = "Subscription, other")

@@ -757,6 +757,6 @@ writeLines(c(
   "",
   "The files in `viewer/` have one row per article, see `R/viewer.R`. `agreement-countries.csv` has the country of each consortium, from the release or the OA Forward Registry.",
   "",
-  "Matching agreement: the first author's institution and the journal were listed in an agreement that year.", "",
+  "Matching agreement: published during the term of an agreement that lists the first author's institution and the journal.", "",
   "Add up counts first, then compute shares. `openapc-by-*.csv` is made with data from [OpenAPC](https://github.com/OpenAPC/openapc-de), Open Database License 1.0. Do not add up countries: an article counts once for each country of its first author. In the country tables, an article counts as eligible in the country of the participating institution, not of the consortium."),
   file.path(out, "README.md"))

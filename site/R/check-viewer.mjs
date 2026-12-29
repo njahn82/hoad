@@ -6,6 +6,7 @@
 import { spawnSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { columnsOf, countSql, definitions, listSql, VIEWS } from '../assets/viewer-sql.js';
+import { ACCESS, startChoices } from '../assets/choices.js';
 import { files as skill, folder } from './skill.mjs';
 
 const F = 'site/figures/', [part = 0, parts = 1] = process.argv.slice(2).map(Number);
@@ -106,5 +107,19 @@ for (const r of run(sample.map((l, i) => `SELECT ${i} AS i, count(*) AS n, count
   const l = sample[r.i];
   if (r.n !== l.number || r.d !== r.n) problems.push(`${JSON.stringify(l.p)}, ${l.name}: the number is ${l.number}, the list has ${r.n} articles`);
 }
+// The lists of the form: a choice they offer has articles, one they leave out has none. A
+// country can be left out and have a few, of authors with a second address there
+const D = JSON.parse(readFileSync(`${F}viewer/choices.json`, 'utf8')), { fits } = startChoices(D, JSON.parse(readFileSync(`${F}viewer/lists.json`, 'utf8')));
+const pick = (list, i) => list[(i * 7919) % list.length], tries = [];
+for (let i = 0; i < 160; i++) {
+  const agreement = i % 4 ? pick(D.ids, i) : '', rows = agreement ? D.agreements[D.ids.indexOf(agreement)] : D.all, [x, c, bits] = pick(rows.split(';'), i + 3).split(' ').map(Number);
+  // every other one as in the list, the others with any publisher, year and access type
+  const [year, access] = pick(D.years.flatMap((y, k) => ACCESS.flatMap((a, m) => (bits & (1 << (3 * k + m)) ? [[y, a]] : []))), i);
+  tries.push({ by: 'year', show: i % 5 ? 'access' : 'licences', agreement, publisher: i % 2 ? D.publishers[x] : pick(D.publishers, i), country: D.countries[c] ?? '', year: i % 2 ? year : pick(D.years, i), access: i % 2 ? access : pick(['', ...ACCESS], i >> 1) });
+}
+const asked = tries.filter((_, i) => i % parts === part), offered = asked.filter((p) => fits(p)).length;
+for (const { i, n } of run(asked.map((p, i) => `SELECT ${i} AS i, coalesce(sum(${p.show === 'licences' ? 'open_access' : 'articles'}), 0)::INT AS n FROM (${countSql(p).replace(/;$/, '')});`).join('\n')))
+  if (fits(asked[i]) ? !n : n && !(asked[i].country && asked[i].agreement)) problems.push(`${JSON.stringify(asked[i])}: ${n} articles, but the form ${n ? 'leaves it out' : 'offers it'}`);
+console.log(`${offered} choices with and ${asked.length - offered} without articles compared with the lists of the form`);
 console.log(`${mine.length} tables and ${sample.length} lists of articles compared with the data viewer`);
 if (problems.length) { console.error(`${problems.length} problems:\n${problems.slice(0, 40).join('\n')}`); process.exit(1); }

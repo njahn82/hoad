@@ -108,7 +108,7 @@ tagList(
   div(class = "oa-chapters oa-even",
   chapter("open",
     sprintf("Articles by publication model and agreement, %d to %d", y0, y2),
-    sprintf("Research articles and reviews in journals of %s. Bold: open access share. Eligible (est.): the first author's institution and the journal were listed that year.", pub),
+    sprintf("Research articles and reviews in journals of %s. Bold: open access share. Eligible (est.): published during the term of an agreement that lists the first author's institution and the journal.", pub),
     both(c_all, h = 2.6, h_narrow = 2.6, w_narrow = 3, h_medium = 3.2, alt = sprintf("Articles in journals of %s per year by publication model and agreement. Open access share: %s in %d, %s in %d.", pub, pct(a0$oa / a0$total), y0, pct(a1$oa / a1$total), y1)),
     div(class = "oa-narrow oa-medium", part_keys()),
     use_data("open-access-by-publisher", release, query("year", back = "open")),

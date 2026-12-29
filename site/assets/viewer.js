@@ -7,6 +7,7 @@
 //   &back=who&at=countries/DE/           the way back to a chapter, see wayBack()
 import { colour } from './sql-colours.js';
 import { startFields } from './fields.js';
+import { journalBits, startChoices } from './choices.js';
 import { about, aboutNumber, columnsOf, countSql, definitions, filesFor, listParts, listSql, SHOW, snippets, tableFile } from './viewer-sql.js';
 // Links from before 2026-12-28 name the columns "…_agreement" and "…_other"
 const newName = (column) => column.replace(/^(hybrid_open|fully_open|hybrid_closed)_(agreement|other)$/, (_, part, end) => `${part}_${end === 'other' ? 'not_' : ''}eligible`);
@@ -32,15 +33,70 @@ const unzip = async (response) => {
 
 // ---- Form ---------------------------------------------------------------------------
 
-const country = (x) => [...$('f-country').options].find((o) => o.value && (o.value === x || o.dataset.code === x));
+// The lists of the form offer only what has articles together with the other choices
+const LISTS = ['year', 'access', 'publisher', 'country'];
+const full = Object.fromEntries(LISTS.map((f) => [f, [...$(`f-${f}`).options]]));
+const offer = (f, options) => { const field = $(`f-${f}`), v = field.value; field.replaceChildren(...options); field.value = v; };
+const country = (x) => full.country.find((o) => o.value && (o.value === x || o.dataset.code === x));
 const listed = (list, text) => list.find((x) => x.label === text || x.id === text);
+const packed = async (name) => JSON.parse(await new Response(await unzip(await fetch(new URL(`../figures/${name}`, location.href)))).text());
 let journals = null; // { byIssn, all: [{ id, label, hay }] }, loaded when the field is used
 const loadJournals = () => (journals ??= (async () => {
-  const J = JSON.parse(await new Response(await unzip(await fetch(new URL('../figures/journals.json.gz', location.href)))).text());
-  const all = J.i.map((id, k) => ({ id, name: J.t[k], label: `${J.t[k]}, ${id}`, hay: `${J.t[k]} ${id} ${J.o[k]}`.toLowerCase(), n: J.v[k].length }));
+  const J = await packed('journals.json.gz');
+  const all = J.i.map((id, k) => ({ id, name: J.t[k], label: `${J.t[k]}, ${id}`, hay: `${J.t[k]} ${id} ${J.o[k]}`.toLowerCase(), publisher: J.pubs[J.p[k]], bits: journalBits(J.v[k]), k }));
   return { all, byIssn: new Map(all.flatMap((x, k) => [x.id, ...J.o[k].split(' ')].filter(Boolean).map((issn) => [issn, x]))) };
 })().catch(() => { journals = null; return { all: [], byIssn: new Map() }; }));
-let lists = { institutions: [], agreements: [] };
+// Journals of each agreement, loaded once both fields are in use: ID -> set of positions
+let agreed = null, agreedNow = null;
+const loadAgreed = () => (agreed ??= packed('journals-agreements.json.gz').then((A) => {
+  agreedNow = new Map(A.id.map((id, k) => [id, new Set(A.v[k].flatMap((x) => (x ? x.split(';').map((y) => parseInt(y, 10)) : [])))]));
+}, () => { agreed = null; }));
+let lists = { institutions: [], agreements: [] }, choices = null;
+let journal = null; // the chosen one: { publisher, bits, agreements }
+async function readJournal() {
+  const issn = picks().issn, x = issn ? (await loadJournals()).byIssn.get(issn) : null;
+  if (x) await loadAgreed();
+  journal = x ? { publisher: x.publisher, bits: x.bits, agreements: agreedNow && new Set([...agreedNow].filter(([, set]) => set.has(x.k)).map(([id]) => id)) } : null;
+}
+const fits = (p) => !choices || choices.fits(p, journal);
+function widen() { for (const f of LISTS) offer(f, full[f]); }
+let offered = {}; // what the lists under the text fields were drawn for
+function narrow() {
+  const p = picks(), openapc = p.show === 'openapc';
+  for (const f of LISTS) offer(f, full[f].filter((o) => (openapc && f === 'country' ? config.openapc.includes(o.value) : !o.value || o.value === p[f] || fits({ ...p, [f]: o.value }))));
+  const draw = (name, key, some) => {
+    if (offered[name] === key) return;
+    offered[name] = key;
+    $(`${name}-list`).replaceChildren(...some().map((o) => new Option(o.label)));
+  };
+  draw('agreement', JSON.stringify([p.publisher, p.issn, p.country, p.institution, p.year, p.access, p.show]), () => {
+    // first those of the chosen publisher, then those that had a journal of it before it moved
+    const some = lists.agreements.filter((x) => fits({ ...p, agreement: x.id })), own = (x) => x.label.includes(p.publisher);
+    return [...some.filter(own), ...some.filter((x) => !own(x))];
+  });
+  draw('institution', JSON.stringify([p.country, p.agreement]), () => lists.institutions.filter((x) => !choices || choices.placed({ ...p, institution: x.id })));
+  $('clear').hidden = !FILTERS.some((f) => $(`f-${f}`).value.trim() && !(openapc && f === 'country'));
+}
+// The latest choice counts: what has no articles together with it is taken back. For a
+// year without articles, the last complete one is taken, else the latest with articles. Gives a note for the reader
+const FILTERS = ['access', 'agreement', 'institution', 'issn', 'country', 'publisher'];
+let notice = '';
+function settle(changed) {
+  if (picks().bad.length || fits(picks())) return '';
+  const names = [], text = (f) => { const x = $(`f-${f}`); return x.options ? x.selectedOptions[0].textContent : x.value; };
+  const without = (p, f) => ({ ...p, [f]: '' }), before = $('f-year').value;
+  const year = (p) => [String(config.y1), ...full.year.map((o) => o.value)].find((y) => y && fits({ ...p, year: y })) ?? '';
+  if (changed !== 'year' && before && fits(without(picks(), 'year'))) { $('f-year').value = year(picks()); return `No articles in ${before} for this choice, so the year is now ${$('f-year').value}.`; }
+  const may = FILTERS.filter((f) => f !== changed && $(`f-${f}`).value.trim());
+  const one = may.find((f) => { const j = journal; if (f === 'issn') journal = null; const ok = fits(without(picks(), f)); journal = j; return ok; });
+  for (const f of one ? [one] : may) {
+    names.push(text(f)); $(`f-${f}`).value = '';
+    if (f === 'issn') journal = null;
+    if (fits(picks())) break;
+  }
+  if (!fits(picks()) && changed !== 'year' && before) $('f-year').value = year(picks());
+  return names.length ? `Removed, because there are no articles together with your choice: ${names.join(' | ')}.` : '';
+}
 
 // The choices as countSql() takes them; `bad`: a field with a text that is not in its list
 function picks() {
@@ -67,6 +123,7 @@ function limits() {
   for (const o of $('f-by').options) o.disabled = openapc && !SHOW.openapc.by.includes(o.value);
   if ($('f-by').selectedOptions[0].disabled) $('f-by').value = 'year';
   if (openapc && !config.openapc.includes($('f-country').value)) [$('f-country').value] = config.openapc;
+  // (the lists are complete here, see widen())
   for (const f of ['institution', 'agreement']) { $(`f-${f}`).disabled = openapc; if (openapc) $(`f-${f}`).value = ''; }
 }
 const fields = startFields();
@@ -123,6 +180,7 @@ async function arrive() {
   if (backTo) { phone.href = backTo; phone.textContent = backText(backTo); }
   const row = Object.fromEntries([...at].filter(([k]) => k.startsWith('row.')).map(([k, v]) => [k.slice(4), v]));
   marked = at.get('mark') ? { column: newName(at.get('mark')), row } : null;
+  widen();
   if ([...at.keys()].length) for (const f of FIELDS) {
     const field = $(`f-${f}`), v = at.get(f) ?? '';
     if (f === 'country') field.value = country(v)?.value ?? '';
@@ -130,6 +188,9 @@ async function arrive() {
   }
   if ($('f-issn').value) $('f-issn').value = (await loadJournals()).byIssn.get($('f-issn').value)?.label ?? $('f-issn').value;
   limits();
+  notice = '';
+  await readJournal();
+  narrow();
   behind = at.get('list') ? toList(written(), at.get('list'), row, true) : history.state?.behind ?? null;
   setSql(at.get('sql') ?? (at.get('list') && behind?.sql) ?? written());
   history.replaceState({ ...history.state, back: backTo }, '', address());
@@ -315,6 +376,8 @@ function show() {
   const many = (n) => `${num(n)} ${shown.list ? 'article' : 'row'}${n === 1 ? '' : 's'}`;
   $('count').textContent = shown.cut ? `${many(shown.cut.all)}, the first ${num(shown.total)} listed` : many(shown.total);
   $('download').textContent = shown.cut ? `Download first ${num(shown.total)}` : 'Download CSV';
+  $('none').hidden = shown.total > 0;
+  $('none').textContent = shown.title === 'Your query' ? 'The query has no rows.' : 'No articles for these choices.';
   resultPane.scrollTo(0, 0);
   guide();
   near.disconnect(); near.observe($('more'));
@@ -375,9 +438,10 @@ function guide() {
   const line = $('guide'), link = (text, href, click) => { const a = document.createElement('a'); a.textContent = text; a.href = href; if (click) a.addEventListener('click', (e) => { e.preventDefault(); click(); }); return a; };
   const own = !same(shown.sql, written()), articles = shown.columns.some((c) => c.name === 'doi');
   line.replaceChildren();
+  if (notice) { const b = document.createElement('span'); b.className = 'oa-notice-line'; b.setAttribute('role', 'status'); b.textContent = notice; line.append(b); }
   if (own) line.append(link('← Back to the numbers', '#', () => { if (history.state?.list) return history.back(); marked = shown.list && behind.form ? { column: behind.column, row: behind.row } : null; setSql(written()); go(); }));
   if (backTo) line.append(link(backText(backTo), backTo));
-  if (shown.links?.cols.some((x) => x.count)) line.append('Select a number to list its articles.');
+  if (shown.total && shown.links?.cols.some((x) => x.count)) line.append('Select a number to list its articles.');
   else if (own && !articles && shown.columns.some(isNumeric)) line.append('Numbers lead to their articles if the query counts with count(*) and GROUP BY, without subqueries.');
   if (shown.cut) line.append('For all rows, copy the query and run it in DuckDB, R or Python.');
   line.hidden = !line.childNodes.length;
@@ -408,19 +472,27 @@ async function download() {
 let lastBy = 'publisher';
 window.viewerStarted = true; // else the page says that the form could not be loaded
 function go() { history.pushState({ back: backTo }, '', address()); run(); }
-$('query-form').addEventListener('change', (e) => {
-  if (e.target.id === 'sql') return;
+let turns = 0;
+async function changed(field) {
+  const mine = ++turns;
   marked = null;
+  widen();
   limits();
   // a count by year needs all years, the others start with the last complete one
   const by = $('f-by').value;
   if (by !== lastBy) { if (by === 'year') $('f-year').value = ''; else if (lastBy === 'year' && !$('f-year').value) $('f-year').value = String(config.y1); }
   lastBy = by;
+  await readJournal();
+  if (mine !== turns) return; // another choice meanwhile
+  notice = settle(field);
+  narrow();
   const { bad } = picks();
   if (bad.length) { stop(); state(shown ? 'old' : 'empty'); say(`Choose ${{ issn: 'a journal', institution: 'an institution', agreement: 'an agreement' }[bad[0]]} from the list, or type its ${{ issn: 'ISSN', institution: 'ROR ID', agreement: 'ID' }[bad[0]]}.`); return; }
   setSql(written());
   go();
-});
+}
+$('query-form').addEventListener('change', (e) => { if (e.target.id !== 'sql') changed(e.target.id.replace('f-', '')); });
+$('clear').addEventListener('click', () => { for (const f of FILTERS) $(`f-${f}`).value = ''; changed('clear'); $('f-publisher').focus(); });
 $('query-form').addEventListener('submit', (e) => { e.preventDefault(); if (state() === 'busy') halt(); else go(); });
 $('wait-button').addEventListener('click', () => (state() === 'busy' ? halt() : go()));
 function halt() { stop(); progress = null; state(shown ? 'old' : 'empty'); say('Stopped.'); }
@@ -430,11 +502,13 @@ $('sql').addEventListener('input', () => {
 });
 $('sql').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); go(); } });
 $('download').addEventListener('click', download);
-// 17,000 journals: the list under the field has only those that fit what was typed
-$('f-issn').addEventListener('focus', loadJournals);
+// 17,000 journals: the list under the field has only those that fit what was typed and
+// the publisher and agreement
+$('f-issn').addEventListener('focus', () => { loadJournals(); if ($('f-agreement').value) loadAgreed(); });
 $('f-issn').addEventListener('input', async () => {
   const text = $('f-issn').value.trim().toLowerCase(), words = text.split(/\s+/);
-  const hits = text.length < 2 ? [] : (await loadJournals()).all.filter((x) => words.every((w) => x.hay.includes(w)));
+  const p = picks(), sets = p.agreement ? (await loadAgreed(), p.agreement.split('|').map((id) => agreedNow?.get(id)).filter(Boolean)) : [];
+  const hits = text.length < 2 ? [] : (await loadJournals()).all.filter((x) => words.every((w) => x.hay.includes(w)) && (!p.publisher || x.publisher === p.publisher) && (!sets.length || sets.some((s) => s.has(x.k))));
   if (text !== $('f-issn').value.trim().toLowerCase()) return;
   hits.sort((a, b) => b.name.toLowerCase().startsWith(text) - a.name.toLowerCase().startsWith(text) || a.name.length - b.name.length);
   $('issn-list').replaceChildren(...hits.slice(0, 40).map((x) => new Option(x.label)));
@@ -447,7 +521,7 @@ for (const b of document.querySelectorAll('[data-copy]')) b.addEventListener('cl
   setTimeout(() => { $('copy-tip').textContent = ''; }, 2000);
 });
 addEventListener('popstate', arrive);
-fetch(`${base}lists.json`).then((r) => r.json()).then((x) => {
-  lists = x;
-  for (const f of ['institution', 'agreement']) $(`${f}-list`).replaceChildren(...lists[`${f}s`].map((o) => new Option(o.label)));
-}).catch(() => {}).finally(() => { $('run').disabled = $('wait-button').disabled = false; arrive(); });
+Promise.all(['lists', 'choices'].map((f) => fetch(`${base}${f}.json`).then((r) => r.json()).catch(() => null))).then(([x, c]) => {
+  if (x) lists = x;
+  if (x && c) choices = startChoices(c, x);
+}).finally(() => { $('run').disabled = $('wait-button').disabled = false; arrive(); });

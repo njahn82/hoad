@@ -135,6 +135,9 @@ body:has(.oa-bench) .page-columns > main.content { grid-column: 1 / -1; }
 @media (forced-colors: active) { #sql-colours { visibility: hidden; } #sql { color: FieldText; } }
 .oa-pane-bar .oa-result-title { margin: 0; padding: 0; font-size: var(--t-text); font-weight: 600; line-height: 1.35; }
 .oa-count { white-space: nowrap; }
+.oa-notice-line { display: block; margin-bottom: 4px; }
+.oa-none { margin: 0; padding: 16px 12px; color: var(--oa-muted); }
+.oa-none[hidden], #clear[hidden] { display: none; }
 .oa-guide { flex: none; margin: 0; padding: 7px 12px; font-size: var(--t-small); border-bottom: 1px solid var(--oa-hair); background: #FAFAFA; color: var(--oa-ink); }
 .oa-guide[hidden] { display: none; }
 .oa-guide a { color: var(--oa-ink); font-weight: 600; margin-right: 14px; text-underline-offset: 3px; text-decoration-color: var(--oa-line); white-space: nowrap; }
