@@ -58,9 +58,9 @@ for (page in setdiff(pages, missing)) {
     problems <- c(problems, paste0(page, ": no such file: ", gone))
   }
   ids <- find_all(html, '\\sid="([^"]+)"')
-  # "#sql=" on the page of the data viewer opens a query there
+  # "#sql=" on the page of the data viewer opens a query there, and every browser knows "#top"
   anchors <- find_all(html, 'href="#([^"]+)"') |>
-    str_subset("^sql=", negate = TRUE)
+    str_subset("^(sql=|top$)", negate = TRUE)
   if (length(setdiff(anchors, ids))) {
     problems <- c(problems, paste0(page, ": no such anchor: #", setdiff(anchors, ids)))
   }
