@@ -205,8 +205,9 @@ count_cc_metadata <- function(articles) {
 # ---- Agreements -------------------------------------------------------------------
 # Those of the page, and others in the same country with this publisher, also those without
 # lists in the release
+# "current" is the one that runs in the last complete year, or else the last one before
 write_agreement_terms <- function(on_page, page, terms, dir) {
-  current <- terms$agreement_id[terms$pub_year == y1]
+  current <- terms |> filter(pub_year <= y1) |> slice_max(pub_year) |> pull(agreement_id)
   others <- country_agreements |>
     filter(
       country_code == page$country_code,
@@ -474,8 +475,9 @@ write_agreement <- function(page, home) {
   dir.create(file.path(out, dir), showWarnings = FALSE, recursive = TRUE)
   on_page <- page_agreements(page)
   terms <- agreement_of_year(on_page)
-  if (!y1 %in% terms$pub_year) {
-    stop("agreement-pages.csv, ", page$page, ": no agreement runs in ", y1)
+  # a page stays when its agreements have ended, to show what comes after
+  if (!any(terms$pub_year <= y1)) {
+    stop("agreement-pages.csv, ", page$page, ": no agreement until ", y1)
   }
 
   eligible_authors <- read_eligible(terms)

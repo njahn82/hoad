@@ -79,6 +79,7 @@ kinds_text <- sprintf(c("%d new", "%d no longer listed", "%d with another term")
 ```{r}
 #| label: page
 page_head("releases")
+tables_js
 ```
 
 ::: {.oa-page}

@@ -67,7 +67,6 @@ write_year <- function(year) {
 }
 
 write_names <- function() {
-  with_openapc <- country_pages$country_code[country_pages$openapc]
   run_sql(
     c("viewer-setup", "viewer-names"),
     list(
@@ -78,7 +77,6 @@ write_names <- function() {
       threads = 4,
       countries_file = countries_file,
       periods_file = periods_file,
-      openapc_countries = paste0("'", country_name(with_openapc), "'", collapse = ", "),
       out = out,
       lists = lists
     )

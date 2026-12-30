@@ -7,7 +7,7 @@ project:
   type: website
   output-dir: _site
   lib-dir: libs
-  post-render: Rscript --vanilla R/version-styles.R
+  post-render: Rscript --vanilla R/post-render.R
   render:
     - index.qmd
     - "*/index.qmd"
@@ -22,7 +22,11 @@ website:
   description: "Hybrid Open Access Dashboard: publisher-provided open access in hybrid and fully open access journals by publisher, country, institution and agreement. Data CC0."
   site-url: https://njahn82.github.io/hoad
   llms-txt: true
-  open-graph: true
+  # The picture beside a link to a page in chats and social media, made by R/preview.R. The
+  # text comes from the first lines of the page, see R/post-render.R
+  open-graph:
+    image: assets/preview.png
+    image-alt: "HOAD, Hybrid Open Access Dashboard"
   search: false
 # How a language model finds the Markdown version of a page and the list of all pages, as
 # recommended at https://llmstxt.org. Readers do not see these links

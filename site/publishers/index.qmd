@@ -36,7 +36,7 @@ stopifnot(setequal(
 ))
 stopifnot(all(publisher_pages$publisher %in% p1$publisher))
 n_bars <- 15
-c_pub <- publisher_chart(p1, n_bars, rest = TRUE, link = TRUE)
+c_pub <- publisher_chart(p1, n_bars, rest = TRUE, link = TRUE, names = TRUE)
 ```
 
 ::::: {.content-hidden when-format="llms-txt"}
@@ -70,10 +70,14 @@ tagList(
       y1
     )
   ),
-  key_row(
-    `Hybrid open access` = pal[["hybrid"]],
-    `Fully open access` = pal[["full_oa"]],
-    Subscription = pal[["closed"]]
+  # the wide chart names its colours itself
+  div(
+    class = "oa-small-key",
+    key_row(
+      `Hybrid open access` = pal[["hybrid"]],
+      `Fully open access` = pal[["full_oa"]],
+      Subscription = pal[["closed"]]
+    )
   ),
   p(
     class = "oa-fig-note",

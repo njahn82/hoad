@@ -63,7 +63,7 @@ function widen() { for (const f of LISTS) offer(f, full[f]); }
 let offered = {}; // what the lists under the text fields were drawn for
 function narrow() {
   const p = picks(), openapc = p.show === 'openapc';
-  for (const f of LISTS) offer(f, full[f].filter((o) => (openapc && f === 'country' ? config.openapc.includes(o.value) : !o.value || o.value === p[f] || fits({ ...p, [f]: o.value }))));
+  for (const f of LISTS) offer(f, full[f].filter((o) => !o.value || (openapc && f === 'country' && !config.openapc.includes(o.value) ? false : o.value === p[f] || fits({ ...p, [f]: o.value }))));
   const draw = (name, key, some) => {
     if (offered[name] === key) return;
     offered[name] = key;
@@ -75,7 +75,7 @@ function narrow() {
     return [...some.filter(own), ...some.filter((x) => !own(x))];
   });
   draw('institution', JSON.stringify([p.country, p.agreement]), () => lists.institutions.filter((x) => !choices || choices.placed({ ...p, institution: x.id })));
-  $('clear').hidden = !FILTERS.some((f) => $(`f-${f}`).value.trim() && !(openapc && f === 'country'));
+  $('clear').hidden = !FILTERS.some((f) => $(`f-${f}`).value.trim());
 }
 // The latest choice counts: what has no articles together with it is taken back. For a
 // year without articles, the last complete one is taken, else the latest with articles. Gives a note for the reader
@@ -117,12 +117,12 @@ function picks() {
   for (const f of ['issn', 'institution', 'agreement']) $(`f-${f}`).setAttribute('aria-invalid', bad.includes(f));
   return { ...p, bad };
 }
-// OpenAPC has fewer choices: some countries, no institutions and agreements
+// OpenAPC has fewer choices: only countries with articles there, no institutions and agreements
 function limits() {
   const openapc = $('f-show').value === 'openapc';
   for (const o of $('f-by').options) o.disabled = openapc && !SHOW.openapc.by.includes(o.value);
   if ($('f-by').selectedOptions[0].disabled) $('f-by').value = 'year';
-  if (openapc && !config.openapc.includes($('f-country').value)) [$('f-country').value] = config.openapc;
+  if (openapc && !config.openapc.includes($('f-country').value)) $('f-country').value = '';
   // (the lists are complete here, see widen())
   for (const f of ['institution', 'agreement']) { $(`f-${f}`).disabled = openapc; if (openapc) $(`f-${f}`).value = ''; }
 }
@@ -537,6 +537,13 @@ for (const b of document.querySelectorAll('[data-copy]')) b.addEventListener('cl
   setTimeout(() => { $('copy-tip').textContent = ''; }, 2000);
 });
 addEventListener('popstate', arrive);
+// The address holds the query, so the chapter menu scrolls without changing it
+document.addEventListener('click', (e) => {
+  const link = e.target.closest?.('.oa-pagenav a');
+  if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  if (link.hash === '#top') scrollTo(0, 0); else document.getElementById(link.hash.slice(1)).scrollIntoView();
+});
 Promise.all(['lists', 'choices'].map((f) => fetch(`${base}${f}.json`).then((r) => r.json()).catch(() => null))).then(([x, c]) => {
   if (x) lists = x;
   if (x && c) choices = startChoices(c, x);

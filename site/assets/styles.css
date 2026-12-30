@@ -136,8 +136,10 @@ th.oa-est, .rt-th.oa-est { font-style: italic; }
 .oa-spark:hover g:hover { opacity: 1; }
 
 /* ---- Fields: one look for selects and search fields ----------------------- */
-:is(.oa-field, .oa-jf, .oa-from, .oa-pager, .oa-lic-head) :is(select, input), .oa-chg-search, .oa-page .rt-search {
+:is(.oa-field, .oa-jf, .oa-from, .oa-pager, .oa-lic-head) :is(select, input), .oa-chg-search, .oa-page :is(.rt-search, .rt-page-size-select) {
   box-sizing: border-box; height: 32px; padding: 4px 8px !important; font: 400 var(--t-text)/20px var(--oa-font) !important; color: var(--oa-ink); background: #fff; border: 1px solid var(--oa-line) !important; border-radius: 3px !important; }
+/* smaller below a table, where it stands in a line of small text */
+.oa-page :is(.oa-pager select, .rt-page-size-select) { height: 26px; padding: 2px 4px !important; font-size: var(--t-small) !important; vertical-align: middle; }
 :is(.oa-field, .oa-jf, .oa-lic-head) input::placeholder, .oa-chg-search::placeholder, .oa-page .rt-search::placeholder { color: var(--oa-muted); opacity: 1; }
 .oa-page :is(select, input[type="search"]):focus-visible { outline: 2px solid var(--oa-ink); outline-offset: -1px; }
 :is(.oa-field, .oa-jf) label { display: block; margin: 0 0 3px; font-size: var(--t-small); color: var(--oa-muted); }

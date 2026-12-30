@@ -59,6 +59,8 @@ term_labels <- function(id, years = NULL) {
   p <- str_match(id, "^(.*?)(\\d{4})(.*)$")
   paste(
     if (!is.null(years)) paste0(id, "\n", years, "|") else "",
+    id,
+    "|",
     p[, 2],
     p[, 3],
     if_else(p[, 4] == "", "", paste0("\n", p[, 4])),
@@ -247,8 +249,8 @@ split_chart <- function(
       ) +
       (if (!is.null(query) && size == "wide") clickable_bars(bars, by_year, query)) +
       chart_text(
-        if (small) filter(by_year, pub_year %in% c(first_year, last_year)) else by_year,
-        aes(pub_year, oa, label = pct(oa / total)),
+        if (small) first_and_last(by_year) else mutate(by_year, x = pub_year, y = oa),
+        aes(x, y, label = pct(oa / total)),
         text_size,
         vjust = -0.5,
         fontface = "bold"
@@ -291,11 +293,21 @@ split_chart <- function(
         split_labels_small(by_year, top, span, text_size) +
         scale_x_continuous(
           breaks = c(first_year, last_year),
-          expand = expansion(add = c(0.4, 3.6))
+          expand = expansion(add = c(0.65, 3.95))
         ) +
         theme(axis.text.y = element_blank(), plot.margin = margin(2, 2, 2, 2))
     )
   }
+}
+
+# Where the shares of the small chart stand: the first a little to the left, the last above the
+# column beside it, as they are wider than a column
+first_and_last <- function(by_year) {
+  by_year |>
+    arrange(pub_year) |>
+    mutate(x = pub_year, y = pmax(oa, lag(oa, default = 0))) |>
+    slice(1, n()) |>
+    mutate(x = if_else(pub_year == min(pub_year), pub_year - 0.25, pub_year))
 }
 
 # Where each part of a column begins and ends, from the zero line up and down
@@ -404,7 +416,7 @@ split_labels_small <- function(by_year, top, span, text_size) {
   labels$y <- keep_apart(labels$y, labels$room, highest)
   chart_text(
     labels,
-    aes(x = now$pub_year + 0.55, y = y, label = label),
+    aes(x = now$pub_year + 0.9, y = y, label = label), # clear of the share above the last column
     text_size,
     hjust = 0,
     lineheight = 0.85
@@ -591,7 +603,8 @@ participation_chart <- function(d, run, from) {
 # with name
 # `rest`: add up all others in one more bar at the end
 # `link`: a bar leads to the page of its publisher, also on a phone
-publisher_chart <- function(d, n_wide = 15, rest = FALSE, link = FALSE) {
+# `names`: names the colours above the first bar of the wide chart, on small screens a key does
+publisher_chart <- function(d, n_wide = 15, rest = FALSE, link = FALSE, names = FALSE) {
   d <- arrange(d, desc(total))
   if (rest) {
     others <- slice(d, -seq_len(n_wide))
@@ -673,13 +686,27 @@ publisher_chart <- function(d, n_wide = 15, rest = FALSE, link = FALSE) {
           theme(plot.margin = margin(2, 2, 2, 2))
       )
     }
+    names <- names && size == "wide"
     p +
+      (if (names) {
+        chart_text(
+          filter(b, y == max(y)) |> mutate(label = type_lab[part]),
+          aes(lo, y + 0.55, label = label),
+          fs,
+          hjust = 0,
+          vjust = 0
+        )
+      }) +
       scale_x_continuous(
         labels = fmt_axis,
         breaks = scales::breaks_extended(by_size(size, 5, 3)),
         expand = expansion(mult = c(0, by_size(size, 0.08, 0.2)))
       ) +
-      scale_y_continuous(breaks = e$y, labels = e$name, expand = expansion(add = 0.1)) +
+      scale_y_continuous(
+        breaks = e$y,
+        labels = e$name,
+        expand = expansion(add = c(0.1, if (names) 0.5 else 0.1))
+      ) +
       theme(axis.text.y = element_text(colour = ink, hjust = 0))
   }
 }

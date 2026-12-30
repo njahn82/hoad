@@ -84,12 +84,13 @@ strip_chart <- function(d, marks, n_lab = 3) {
         colour = ref_col,
         linewidth = 0.6
       ) +
-      # near 0% the label would be cut off or cross the row name: move it right
+      # near 0% the label would be cut off or cross the row name, which is wider in the small
+      # card: move it right
       chart_text(
         mutate(
           marks,
           label = if (size == "small") short else label,
-          low = share < 0.12,
+          low = share < by_size(size, 0.12, 0.12, 0.38),
           lx = if_else(low, by_size(size, 0, 0, 0.36), share),
           ly = y + if_else(low, by_size(size, 0.27, 0.25, 0.5), 0.27)
         ),

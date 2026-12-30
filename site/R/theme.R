@@ -142,7 +142,7 @@ key_row <- function(...) {
 }
 
 # A table written by R. `sort`: the column it is sorted by, NULL for the order of its rows.
-# All tables search in the same way, see tables.js
+# All tables search in the same way, see tables.js; a page with such a table needs tables_js
 # `page_sizes`: the reader can show more rows on a page, `language`: from table_language()
 oa_reactable <- function(
   data,
@@ -199,7 +199,8 @@ table_language <- function(...) {
 count_format <- reactable::colFormat(separators = TRUE, locales = "en-US")
 share_format <- reactable::colFormat(percent = TRUE, digits = 0, locales = "en-US")
 
-# One floating tooltip for all elements with data-tip (table bars)
+# One floating tooltip for all elements with data-tip (table bars), and for names that a table
+# cuts off. A phone has no hover: there an open row has the whole name, see components.css
 tip_js <- tags$script(HTML(
   "
 (function(){
@@ -207,8 +208,10 @@ tip_js <- tags$script(HTML(
   document.addEventListener('DOMContentLoaded', function(){ document.body.appendChild(tip); });
   document.addEventListener('pointerover', function(e){
     var el = e.target.closest && e.target.closest('[data-tip]');
-    if (!el) { tip.hidden = true; return; }
-    tip.innerHTML = el.getAttribute('data-tip'); tip.hidden = false;
+    if (el) { tip.innerHTML = el.getAttribute('data-tip'); tip.hidden = false; return; }
+    var cell = e.pointerType === 'mouse' && e.target.closest && e.target.closest('td');
+    tip.hidden = !(cell && cell.scrollWidth > cell.clientWidth && getComputedStyle(cell).textOverflow === 'ellipsis');
+    if (!tip.hidden) tip.textContent = cell.textContent;
   });
   document.addEventListener('pointermove', function(e){
     if (tip.hidden) return;

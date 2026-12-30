@@ -127,6 +127,7 @@ fields <- tribble(
   "agreement"          , "Publisher and consortium"                                                                                          , "agreement ILIKE '%DEAL%'"                                                                    , c("article_agreements", "agreement_names")                   ,
   "period"             , "Term of the agreement"                                                                                             , "period LIKE '%2028-12-31'"                                                                   , c("article_agreements", "agreement_names")                   ,
   "eligible_open"      , "Open access and eligible under an agreement (est.)"                                                                , "eligible_open"                                                                               , "openapc"                                                    ,
+  "one_per_article"    , "In openapc, TRUE in one row of each article. To count all countries together without counting an article twice"       , "one_per_article"                                                                             , "openapc"                                                    ,
   "reported"           , "How institutions reported the article to OpenAPC. Empty: not reported"                                             , c("reported = 'under an agreement'", "reported IS NULL")                                      , "openapc"                                                    ,
   "year"               , "Year of publication"                                                                                               , c(sprintf("year = %d", y1), sprintf("year BETWEEN %d AND %d", y1 - 2, y1))                    , c(views_of, "openapc")                                       ,
   "publisher"          , "Publisher of the journal"                                                                                          , "publisher = 'Wiley'"                                                                         , c(views_of, "openapc")                                       ,
@@ -150,6 +151,11 @@ fields <- tribble(
   "in_crossref"        , "The DOI has a record in Crossref"                                                                                  , "in_crossref"                                                                                 , views_of                                                     ,
   "doi"                , "DOI of the article"                                                                                                , "doi LIKE '10.1002/%'"                                                                        , c(views_of, "openapc")
 )
+# Countries to choose from in the comparison with OpenAPC
+apc_countries <- arrow::read_parquet(file.path(viewer_dir, "openapc.parquet"), "country") |>
+  distinct() |>
+  drop_na() |>
+  pull()
 # The list has exactly the columns of the files
 in_table <- function(t) fields$name[map_lgl(fields$tables, \(x) t %in% x)]
 stopifnot(
@@ -521,7 +527,9 @@ fields_text <- tagList(
     code("agreement_names"),
     ", have the names that belong to the IDs. The table ",
     code("openapc"),
-    " has the open access articles in Germany that are eligible under an agreement or were reported to OpenAPC. It comes under the Open Database License (ODbL)."
+    " has a row for each country of an open access article that is eligible under an agreement or was reported to OpenAPC. To count all countries together, add ",
+    code("one_per_article"),
+    " as a condition. The table comes under the Open Database License (ODbL)."
   )
 )
 # Every column is explained, also after a change of the table
@@ -531,8 +539,7 @@ stopifnot(all(str_detect(
 )))
 tagList(
   page_nav(
-    list(query = "Query", columns = "Fields", tables = "Tables", elsewhere = "Other tools"),
-    print = FALSE
+    list(query = "Query", columns = "Fields", tables = "Tables", elsewhere = "Other tools")
   ),
   div(
     class = "oa-chapters",
@@ -633,7 +640,7 @@ tagList(
       y1 = y1,
       date = rel$release,
       colours = colours,
-      openapc = I(country_name(country_pages$country_code[country_pages$openapc])),
+      openapc = I(apc_countries),
       sizes = as.list(setNames(file.size(file.path(viewer_dir, viewer_files)), viewer_files))
     )
   ),

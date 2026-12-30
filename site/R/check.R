@@ -58,9 +58,9 @@ for (page in setdiff(pages, missing)) {
     problems <- c(problems, paste0(page, ": no such file: ", gone))
   }
   ids <- find_all(html, '\\sid="([^"]+)"')
-  # "#sql=" on the page of the data viewer opens a query there
+  # "#sql=" on the page of the data viewer opens a query there, and every browser knows "#top"
   anchors <- find_all(html, 'href="#([^"]+)"') |>
-    str_subset("^sql=", negate = TRUE)
+    str_subset("^(sql=|top$)", negate = TRUE)
   if (length(setdiff(anchors, ids))) {
     problems <- c(problems, paste0(page, ": no such anchor: #", setdiff(anchors, ids)))
   }
@@ -70,6 +70,10 @@ for (page in setdiff(pages, missing)) {
       problems,
       paste0(page, ": no such section of Methods: #", setdiff(to_methods, sections))
     )
+  }
+  # without it, tables with a search stay empty, see oa_reactable()
+  if (str_detect(html, "oaTables\\.") && !str_detect(html, 'src="[^"]*assets/tables\\.js')) {
+    problems <- c(problems, paste0(page, ": has tables, but not tables_js"))
   }
   text <- html |> str_remove_all("(?s)<(script|style)\\b.*?</\\1>") |> str_remove_all("<[^>]+>")
   if (str_detect(text, "\\bNaN\\b|\\bNA%|\\bInf%")) {

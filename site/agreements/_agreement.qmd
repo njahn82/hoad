@@ -19,7 +19,7 @@ query <- function(by, show = "agreements", back, year = NULL) {
   viewer(by, show, year = year, publisher = pub, country = home, back = back, at = at)
 }
 in_agreement <- function(by, back) {
-  viewer(by, "access", year = y1, agreement = now$agreement_id, back = back, at = at)
+  viewer(by, "access", year = last_year, agreement = now$agreement_id, back = back, at = at)
 }
 in_all <- function(show, back) {
   viewer("year", show, agreement = paste(run$agreement_id, collapse = "|"), back = back, at = at)
@@ -50,15 +50,18 @@ side_by_side <- part_share >= 0.25 && nrow(out_p) == 1
 
 # 2. Articles in the agreements
 by_year <- agreement_data(page, "articles-by-year")
-in1 <- filter(by_year, pub_year == y1)
-own_journals <- agreement_data(page, "open-access-by-journal") |> filter(pub_year == y1)
+# The last complete year with an agreement. When all have ended, the tables of eligible articles
+# stay at this year, and the charts of the participating institutions go on
+last_year <- max(by_year$pub_year[by_year$pub_year <= y1])
+ended <- last_year < y1
+in1 <- filter(by_year, pub_year == last_year)
+own_journals <- agreement_data(page, "open-access-by-journal") |> filter(pub_year == last_year)
 stopifnot(
-  in1$pub_year == y1,
   in1$agreement_id == now$agreement_id,
   sum(own_journals$articles) == in1$articles,
-  in1$articles <= in_p$articles
+  in1$articles <= with(takes_part, articles[institutions == "participating" & pub_year == last_year])
 )
-own_inst <- agreement_data(page, "open-access-by-institution") |> filter(pub_year == y1)
+own_inst <- agreement_data(page, "open-access-by-institution") |> filter(pub_year == last_year)
 mixed <- sum(by_year$fully_open_eligible) > 0 # else no split by journal type in the tables
 
 # The key figures of the current agreement, and the ones before and after, for the first lines
@@ -68,8 +71,11 @@ key_figures <- agreement_intro(run, by_year, who, pub)
 own_lic <- agreement_data(page, "licences-by-year")
 lic <- licence_rows(own_lic)
 md <- agreement_data(page, "metadata-by-year")
-md1 <- filter(md, pub_year == y1)
-stopifnot(md1$cc_licensed > 0, md1$cc_licensed == sum(lic$cc_licensed[lic$pub_year == y1]))
+md1 <- filter(md, pub_year == last_year)
+stopifnot(
+  md1$cc_licensed > 0,
+  md1$cc_licensed == sum(lic$cc_licensed[lic$pub_year == last_year])
+)
 under <- as.character(knitr::combine_words(run$agreement_id, oxford_comma = FALSE))
 ```
 
@@ -138,10 +144,11 @@ tagList(
     question_card(
       "How many articles are open access?",
       HTML(sprintf(
-        "<b>%s</b> of %s articles by participating institutions in %d. %s",
+        "<b>%s</b> of %s articles by participating institutions in %d%s. %s",
         pct(in_p$share_open),
         comma(in_p$articles),
         y1,
+        if (ended) ", after the agreement ended" else "",
         if (nrow(run) > 1) {
           "The grey areas show the terms of the agreements."
         } else {
@@ -194,6 +201,7 @@ tagList(
     home,
     folder = paste0("agreements/", page),
     agreement = TRUE,
+    year = last_year,
     trend = range(by_year$pub_year),
     mixed = mixed
   ),
@@ -207,14 +215,19 @@ tagList(
         "Open access at participating institutions"
       },
       HTML(sprintf(
-        'Research articles and reviews in journals of %s, by first authors at institutions that take part in the agreement of that year%s. %s The grey areas show the term of each agreement.',
+        'Research articles and reviews in journals of %s, by first authors at institutions that take part in the agreement of that year%s. %s The grey areas show the term of each agreement.%s',
         htmltools::htmlEscape(pub),
         if (side_by_side) {
           paste(" and at other institutions in", from)
         } else {
           sprintf(". In %d, they have %s of the articles from %s", y1, pct(part_share), from)
         },
-        bold_note
+        bold_note,
+        if (ended) {
+          " The years after the last agreement show the institutions that took part in it."
+        } else {
+          ""
+        }
       )),
       both(
         c_all,
@@ -301,7 +314,7 @@ tagList(
           )
         ),
         articles = tagList(
-          articles_block(page, by_year$pub_year, nrow(own_inst), mixed),
+          articles_block(page, by_year$pub_year, last_year, nrow(own_inst), mixed),
           use_data(NULL, release, in_agreement("year", "articles"))
         )
       )
@@ -374,7 +387,7 @@ llms_page(
       who,
       pct(in1$share_open),
       comma(in1$articles),
-      y1
+      last_year
     ),
     llms_facts(sprintf("For first authors in %s in journals of %s", from, pub), all)
   ),
@@ -396,7 +409,7 @@ llms_page(
   ),
   llms_table(
     "Articles by participating institutions by year",
-    "All articles in journals of the publisher by institutions that take part in the agreement of that year. For the years before the first agreement, its institutions are counted.",
+    "All articles in journals of the publisher by institutions that take part in the agreement of that year. For the years before the first and after the last agreement, its institutions are counted.",
     with(
       takes_part |> filter(institutions == "participating") |> arrange(desc(pub_year)),
       tibble(
@@ -440,8 +453,9 @@ llms_page(
       as_parts() |>
       mutate(name = llms_text(institution)),
     "Institution",
-    sprintf("Eligible articles by institution, %d", y1),
-    "Articles eligible under the agreement (est.), by the first author's institution."
+    sprintf("Eligible articles by institution, %d", last_year),
+    "Articles eligible under the agreement (est.), by the first author's institution.",
+    year = last_year
   ),
   llms_metadata(
     md |>

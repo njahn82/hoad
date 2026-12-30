@@ -23,7 +23,7 @@
       .sort((a, b) => order[sort](b) - order[sort](a) || b.n - a.n || b.only - a.only || (a.p < b.p ? -1 : 1));
     document.getElementById('apc-cap').textContent = `By ${D.by}, ${oaTables.year(year.value)}`;
     body.innerHTML = pages.show(rows).map((r) =>
-      `<tr data-tip="${esc(tip(r))}"><td title='${esc(r.p)}'>${D.pages[r.p] ? `<a class='oa-who-link oa-own' title='${esc(r.p)} has its own page' href='${esc(D.pages[r.p])}'>${esc(r.p)}</a>` : esc(r.p)}</td>` +
+      `<tr data-tip="${esc(tip(r))}"><td>${D.pages[r.p] ? `<a class='oa-who-link oa-own' href='${esc(D.pages[r.p])}'>${esc(r.p)}</a>` : esc(r.p)}</td>` +
       `<td class='num'>${C(r.n)}</td><td class='num'>${C(r.both)}</td><td class='num'><b>${P(r)}</b></td><td class='num'>${C(r.only)}</td></tr>`
     ).join('') || `<tr><td colspan='5' class='oa-fig-note'>No ${D.by} found.</td></tr>`;
     buttons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.sort === sort));
