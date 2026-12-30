@@ -52,7 +52,7 @@ To count by a column that holds a list, use a view with one row per entry. All h
 | `article_agreements` | `agreement`, `agreement_id`, `period` |
 | `article_participants` | One row per agreement and participating institution: `agreement_id`, `institution`, `institution_id`, `country` |
 
-Small tables: `institutions` (`institution_id`, `institution`, `country`, `part_of`), `agreement_names` (`agreement_id`, `agreement`, `period`) and `openapc` (Germany only: eligible open access articles and those reported to OpenAPC, with `eligible_open` and `reported`).
+Small tables: `institutions` (`institution_id`, `institution`, `country`, `part_of`), `agreement_names` (`agreement_id`, `agreement`, `period`) and `openapc` (a row per article and country: eligible open access articles and those reported to OpenAPC, with `eligible_open` and `reported`; for all countries together add `one_per_article` as a condition).
 
 ## Find names
 

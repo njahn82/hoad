@@ -19,7 +19,7 @@ page_list <- function(name) {
   read_csv(sprintf("site/R/%s.csv", name), na = "", show_col_types = FALSE)
 }
 
-country_pages <- page_list("country-pages") # openapc: OpenAPC also in the data viewer
+country_pages <- page_list("country-pages")
 apc_year <- y1 - 1 # the last year most institutions have reported to OpenAPC
 publisher_pages <- page_list("publisher-pages")
 agreement_pages <- page_list("agreement-pages") # agreements: IDs of consecutive agreements, separated by "|"

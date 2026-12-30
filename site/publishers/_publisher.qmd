@@ -363,7 +363,12 @@ tagList(
             total = own("openapc-by-year"),
             all = "All countries"
           ),
-          use_data(file.path("publishers", page, "openapc-by-country"), release, more = "OpenAPC")
+          use_data(
+            file.path("publishers", page, "openapc-by-country"),
+            release,
+            query("country", "openapc", back = "openapc", year = apc_year),
+            more = "OpenAPC"
+          )
         )
       }
     ),

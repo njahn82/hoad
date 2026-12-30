@@ -301,7 +301,12 @@ tagList(
         )
       ),
       openapc_block(figure_data("openapc-by-publisher"), apc_year),
-      use_data("openapc-by-publisher", release, more = "OpenAPC")
+      use_data(
+        "openapc-by-publisher",
+        release,
+        viewer("publisher", "openapc", year = apc_year, back = "openapc"),
+        more = "OpenAPC"
+      )
     ),
     figures_note(release, openapc = TRUE),
     tip_js,

@@ -4,7 +4,7 @@
 // Run from the project root, after viewer.R: node site/R/check-viewer.mjs [part] [parts]
 // `parts` splits the comparisons, to run them side by side
 import { spawnSync } from 'node:child_process';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { columnsOf, countSql, definitions, listSql, VIEWS } from '../assets/viewer-sql.js';
 import { ACCESS, startChoices } from '../assets/choices.js';
 import { files as skill, folder } from './skill.mjs';
@@ -28,13 +28,14 @@ for (const year of years) {
   add({ by: 'country', show: 'agreements', year }, csv('open-access-by-country'), 'country', at);
   add({ by: 'publisher', show: 'metadata', year }, csv('metadata-by-publisher'), 'publisher', `${at} AND cc_licensed > 0`);
   add({ by: 'country', show: 'metadata', year }, csv('metadata-by-country'), 'country', at);
+  add({ by: 'publisher', show: 'openapc', year }, csv('openapc-by-publisher'), 'publisher', at);
 }
 for (const year of some) {
   add({ by: 'journal', show: 'agreements', year }, parquet('open-access-by-journal'), 'issn_l', `pub_year = ${year}`);
   add({ by: 'journal', show: 'access', year }, parquet('open-access-by-journal'), 'issn_l', `pub_year = ${year}`);
   for (const access of Object.keys(type)) for (const by of ['publisher', 'country']) add({ by, show: 'licences', year, access }, csv(`licences-by-${by}`), by, `pub_year = ${year} AND journal_type = '${type[access]}'`);
 }
-for (const { country_code: cc, openapc } of rows('country-pages')) {
+for (const { country_code: cc } of rows('country-pages')) {
   const country = countryName(cc);
   add({ by: 'year', show: 'agreements', country }, csv('open-access-by-country'), 'pub_year', `country_code = '${cc}'`);
   for (const year of some) {
@@ -45,10 +46,15 @@ for (const { country_code: cc, openapc } of rows('country-pages')) {
     add({ by: 'publisher', show: 'metadata', country, year }, csv(`${cc}/metadata-by-publisher`), 'publisher', at);
   }
   add({ by: 'agreement', show: 'access' }, csv(`${cc}/agreements`), 'agreement_id', 'articles > 0', ['articles']);
-  if (openapc === 'TRUE') for (const year of some) add({ by: 'publisher', show: 'openapc', country, year }, csv(`${cc}/openapc-by-publisher`), 'publisher', `pub_year = ${year}`);
+  for (const year of some) add({ by: 'publisher', show: 'openapc', country, year }, csv(`${cc}/openapc-by-publisher`), 'publisher', `pub_year = ${year}`);
 }
 for (const { page, publisher } of rows('publisher-pages')) {
-  const at = `pub_year = ${y1}`;
+  const at = `pub_year = ${y1}`, dir = `publishers/${page}`;
+  // no comparison with OpenAPC for a publisher without any agreement
+  if (existsSync(`${F}${dir}/openapc-by-year.csv`)) {
+    add({ by: 'year', show: 'openapc', publisher }, csv(`${dir}/openapc-by-year`), 'pub_year');
+    for (const year of some) add({ by: 'country', show: 'openapc', publisher, year }, csv(`${dir}/openapc-by-country`), 'country', `pub_year = ${year}`);
+  }
   add({ by: 'country', show: 'agreements', publisher, year: y1 }, csv(`publishers/${page}/open-access-by-country`), 'country', at);
   add({ by: 'journal', show: 'metadata', publisher, year: y1 }, parquet('metadata-by-journal'), 'issn_l', `${at} AND publisher = '${publisher}'`);
   add({ by: 'agreement', show: 'access' }, csv(`publishers/${page}/agreements`), 'agreement_id', 'articles > 0', ['articles']);
@@ -95,7 +101,7 @@ FROM (SELECT ${KEY[key] ?? key} AS k, * FROM r${i}) a ${p.by === 'institution' |
 SELECT 'row' AS what, ${i} AS i, * FROM (SELECT * EXCLUDE (n), n FROM (SELECT *, row_number() OVER () AS n, count(*) OVER () AS all_rows FROM r${i}) WHERE n = 1 OR n = all_rows // 2);`;
 }).join('\n');
 const out = run(compare), problems = [];
-for (const r of out.filter((x) => x.what === 'table')) if (r.bad || (!r.n && !/publishers\//.test(mine[r.i].table))) problems.push(`${JSON.stringify(mine[r.i].p)}: ${r.bad} of ${r.n} rows differ, by ${r.off} in the first number, e.g. ${r.example}`);
+for (const r of out.filter((x) => x.what === 'table')) if (r.bad || (!r.n && mine[r.i].p.show !== 'openapc' && !/publishers\//.test(mine[r.i].table))) problems.push(`${JSON.stringify(mine[r.i].p)}: ${r.bad} of ${r.n} rows differ, by ${r.off} in the first number, e.g. ${r.example}`);
 const lists = [];
 for (const r of out.filter((x) => x.what === 'row')) {
   const row = Object.fromEntries(Object.entries(r).map(([k, v]) => [k, v === null ? null : String(v)]));

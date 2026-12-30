@@ -67,42 +67,62 @@ COPY (
 ) TO '{out}/agreements.parquet' (FORMAT parquet, COMPRESSION zstd);
 
 -- ---- OpenAPC -------------------------------------------------------------------------
--- Eligible open access articles of a country, and those that its institutions reported
+-- One row per article and country: the eligible open access articles of a country, and those
+-- that its institutions reported. `one_per_article`: TRUE in one row of each article, to count
+-- all countries together. An article that is eligible in no known country has a row without
+-- one, where a report from any country counts. The same rules as in figures/openapc.R
 COPY (
   WITH reports AS (
     SELECT
       doi,
       country,
-      CASE WHEN agreement IS NULL THEN 'with a charge' ELSE 'under an agreement' END AS reported
+      min(CASE WHEN agreement IS NULL THEN 'with a charge' ELSE 'under an agreement' END) AS reported
     FROM 'my_data/openapc.parquet'
     JOIN names USING (country_code)
-    WHERE country IN ({openapc_countries})
+    GROUP BY ALL
   ), x AS (
-    SELECT doi, year, journal, issn_l, publisher, access, eligible_countries
+    SELECT doi, year, journal, issn_l, publisher, access, eligible, eligible_countries
     FROM '{out}/articles-*.parquet'
   ), estimate AS (
-    SELECT * EXCLUDE (eligible_countries)
-    FROM (
-      SELECT *, unnest(eligible_countries) AS country
-      FROM x
-      WHERE access <> 'subscription'
-    )
-    WHERE country IN ({openapc_countries})
+    SELECT
+      doi,
+      unnest(if(len(eligible_countries) > 0, eligible_countries, [NULL])) AS country
+    FROM x
+    WHERE eligible AND access <> 'subscription'
+  ), compared AS (
+    SELECT doi, country, estimate.doi IS NOT NULL AS eligible_open, reports.reported
+    FROM estimate
+    FULL JOIN reports USING (doi, country)
+    WHERE estimate.doi IS NOT NULL OR reports.reported = 'under an agreement'
+  ), anywhere AS (
+    SELECT doi, min(reported) AS reported
+    FROM reports
+    GROUP BY doi
+  ), complete AS (
+    SELECT
+      doi,
+      country,
+      eligible_open,
+      CASE WHEN country IS NULL THEN anywhere.reported ELSE compared.reported END AS reported
+    FROM compared
+    LEFT JOIN anywhere USING (doi)
   )
   SELECT
-    coalesce(estimate.country, reports.country) AS country,
-    x.year,
-    x.publisher,
-    x.journal,
-    x.issn_l,
-    x.doi,
-    x.access,
-    estimate.doi IS NOT NULL AS eligible_open,
-    reports.reported
-  FROM estimate
-  FULL JOIN reports USING (doi, country)
-  JOIN x ON x.doi = coalesce(estimate.doi, reports.doi)
-  WHERE estimate.doi IS NOT NULL OR reports.reported = 'under an agreement'
+    country,
+    year,
+    publisher,
+    journal,
+    issn_l,
+    doi,
+    access,
+    eligible_open,
+    reported,
+    row_number() OVER (
+      PARTITION BY doi
+      ORDER BY eligible_open DESC, reported NULLS LAST, country
+    ) = 1 AS one_per_article
+  FROM complete
+  JOIN x USING (doi)
   ORDER BY ALL
 ) TO '{out}/openapc.parquet' (FORMAT parquet, COMPRESSION zstd, COMPRESSION_LEVEL 19);
 

@@ -31,7 +31,7 @@ export const SHOW = {
   licences: { label: 'Licences', where: "access <> 'subscription'", select: () => ['count(*) AS open_access', n("licence = 'CC BY'", 'cc_by'), n("licence NOT IN ('CC BY', 'CC BY-NC-ND')", 'other_cc'), n("licence = 'CC BY-NC-ND'", 'cc_by_nc_nd'),
     n('licence IS NULL', 'no_licence'), share("coalesce(licence = 'CC BY', false)", 'share_cc_by')] },
   metadata: { label: 'Open metadata', where: 'licence IS NOT NULL', select: () => ['count(*) AS cc_licensed', n('has_affiliation', 'with_affiliation'), n('has_orcid', 'with_orcid'), n('has_funder', 'with_funder'), n('has_abstract', 'with_abstract')] },
-  openapc: { label: 'OpenAPC', by: ['year', 'publisher', 'journal'], select: () => [n('eligible_open', 'eligible_open'), n("eligible_open AND reported = 'under an agreement'", 'in_openapc_agreement'), n("eligible_open AND reported = 'with a charge'", 'in_openapc_apc'),
+  openapc: { label: 'OpenAPC', by: ['year', 'publisher', 'journal', 'country'], select: () => [n('eligible_open', 'eligible_open'), n("eligible_open AND reported = 'under an agreement'", 'in_openapc_agreement'), n("eligible_open AND reported = 'with a charge'", 'in_openapc_apc'),
     n('eligible_open AND reported IS NULL', 'not_in_openapc'), n('NOT eligible_open', 'only_in_openapc')] },
 };
 
@@ -54,7 +54,7 @@ const institutionOf = (p) => (p.country ? p.institutionName?.replace(`, ${p.coun
 // What a query counts, in words: "Open access by publisher, Germany, 2025"
 export function about(p) {
   const show = SHOW[p.show], by = BY[show.by && !show.by.includes(p.by) ? 'year' : p.by], openapc = p.show === 'openapc';
-  return [`${show.label} by ${by.label.toLowerCase()}`, p.publisher, p.journal ?? p.issn, openapc ? p.country || 'Germany' : p.country, !openapc && institutionOf(p), !openapc && p.agreement?.replaceAll('|', ' and '), p.access, p.year || 'all years'].filter(Boolean).join(', ');
+  return [`${show.label} by ${by.label.toLowerCase()}`, p.publisher, p.journal ?? p.issn, p.country, !openapc && institutionOf(p), !openapc && p.agreement?.replaceAll('|', ' and '), p.access, p.year || 'all years'].filter(Boolean).join(', ');
 }
 // The number in column `name` of a row, in words: "Hybrid, eligible (est.), Germany, 2025".
 // `names`: columns with a name in the charts, `p`: the choices of the form
@@ -67,7 +67,7 @@ export function aboutNumber(name, row, names, p) {
   const both = (...x) => [...new Set(x.filter(Boolean))].join(' and '), first = (x) => x[0].toUpperCase() + x.slice(1);
   const inRow = row.institution ?? row.institution_id, chosen = institutionOf(p);
   const all = name === 'articles', what = all ? (p.access ? first(p.access) : 'All articles') : names[name]?.name ?? NAMES[name] ?? name;
-  return [what, !all && p.access, both(row.publisher, p.publisher), row.journal ?? row.issn_l ?? p.journal ?? p.issn, both(row.country, p.show === 'openapc' ? p.country || 'Germany' : p.country),
+  return [what, !all && p.access, both(row.publisher, p.publisher), row.journal ?? row.issn_l ?? p.journal ?? p.issn, both(row.country, p.country),
     both(inRow, chosen?.startsWith(inRow) ? '' : chosen), row.agreement_id ? both(row.agreement ?? row.agreement_id) : p.agreement?.replaceAll('|', ' and '),
     row.year ?? (p.year || 'all years')].filter(Boolean).join(', ');
 }
@@ -82,7 +82,8 @@ export function countSql(p) {
   const participants = by === BY.institution && agreements.length;
   const inCrossref = !openapc && (by === BY.institution || by === BY.agreement || ror || agreements.length);
   const where = [p.year && `year = ${Number(p.year)}`, p.publisher && `publisher = ${q(p.publisher)}`, p.issn && `issn_l = ${q(p.issn)}`,
-    openapc ? `country = ${q(p.country || 'Germany')}` : p.country && `list_contains(countries, ${q(p.country)})`,
+    // openapc has a row per article and country
+    openapc ? (p.country ? `country = ${q(p.country)}` : by === BY.country ? 'country IS NOT NULL' : 'one_per_article') : p.country && `list_contains(countries, ${q(p.country)})`,
     !openapc && ror && `list_contains(${unit ? 'unit_ids' : 'institution_ids'}, ${q(ror)})`,
     participants ? `agreement_id ${agreements.length > 1 ? `IN (${agreements.map(q).join(', ')})` : `= ${q(agreements[0])}`}` : !openapc && (agreements.length > 1 ? `list_has_any(agreements, [${agreements.map(q).join(', ')}])` : agreements.length && `list_contains(agreements, ${q(agreements[0])})`),
     by === BY.institution && p.country && `country = ${q(p.country)}`,

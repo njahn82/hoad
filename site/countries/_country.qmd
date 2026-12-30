@@ -346,9 +346,7 @@ tagList(
         use_data(
           file.path(home, "openapc-by-publisher"),
           release,
-          if (country_pages$openapc[country_pages$country_code == home]) {
-            query("publisher", "openapc", back = "openapc", year = apc_year)
-          },
+          query("publisher", "openapc", back = "openapc", year = apc_year),
           more = "OpenAPC"
         )
       )
