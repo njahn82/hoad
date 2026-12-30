@@ -6,7 +6,7 @@
 # One search per section, at the right above its table.
 # `folder`: where the files are in figures/. `agreement`: TRUE on an agreement page.
 # `publisher`: the page in publisher_pages, for the worldwide lists of a publisher page.
-# `trend`: first and last year of the mini columns, `mixed`: FALSE if an agreement page has
+# `year`: the year of the numbers. `trend`: first and last year of the mini columns, `mixed`: FALSE if an agreement page has
 # no articles in fully open journals, so the tables leave out the split by journal type.
 # `at`: address of a page on all countries or publishers, "" for the overview
 # `across`: pages whose institutions the table puts side by side, each with page and name
@@ -16,6 +16,7 @@ lists_data <- function(
   agreement = NULL,
   across = NULL,
   publisher = NULL,
+  year = y1,
   trend = NULL,
   mixed = NULL,
   at = NULL
@@ -36,7 +37,7 @@ lists_data <- function(
         trend = trend,
         mixed = mixed,
         at = at,
-        year = y1,
+        year = year,
         years = years,
         col = as.list(type_col),
         vars = if (!is.null(publisher)) as.list(metadata_vars),
@@ -142,8 +143,9 @@ country_list <- function(search, mixed = TRUE, key = list_key(mixed)) {
 }
 
 # Table of the articles, filtered in the browser by assets/articles.js.
-# `years`: years with articles, `n_inst`: institutions in the last one, `mixed`: see lists_data()
-articles_block <- function(page, years, n_inst, mixed = TRUE) {
+# `years`: years with articles, `year`: the one to start with, `n_inst`: institutions in it,
+# `mixed`: see lists_data()
+articles_block <- function(page, years, year, n_inst, mixed = TRUE) {
   tagList(
     json_data(
       "ar-data",
@@ -151,7 +153,7 @@ articles_block <- function(page, years, n_inst, mixed = TRUE) {
         root = site_root,
         page = page,
         mixed = mixed,
-        year = y1,
+        year = year,
         years = I(years),
         col = as.list(type_col),
         lab = as.list(type_lab)
@@ -162,7 +164,7 @@ articles_block <- function(page, years, n_inst, mixed = TRUE) {
       id = "ar-form",
       role = "search",
       `aria-label` = "Filter articles",
-      filter_field("ar-year", "Year", tags$select(id = "ar-year", year_options(years))),
+      filter_field("ar-year", "Year", tags$select(id = "ar-year", year_options(years, year))),
       filter_field(
         "ar-access",
         "Access type",

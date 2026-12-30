@@ -55,7 +55,7 @@
         // worldwide on a publisher page
         ...(D.publisher ? [['country', 'Country', 'oa-jpub', (r) => esc(J.countries[J.c[r.j]]), (r) => J.countries[J.c[r.j]]]] : []),
         // Germany, as coded by the KB
-        ...(J.s && !D.publisher ? [['sector', 'Sector', 'oa-jpub', (r) => `<span title="${esc(J.sectors[J.s[r.j]])}">${esc(J.sectors[J.s[r.j]])}</span>`, (r) => J.sectors[J.s[r.j]]]] : []),
+        ...(J.s && !D.publisher ? [['sector', 'Sector', 'oa-jpub', (r) => esc(J.sectors[J.s[r.j]]), (r) => J.sectors[J.s[r.j]]]] : []),
         articles, ...shares,
         ...parts(), ...last],
       years: partYears,
@@ -128,7 +128,7 @@
       // an institution by publisher, on a publisher page also with the others
       const byPublisher = (j) => `${D.root}data/#by=publisher&show=access&year=${D.year}&${D.publisher ? '' : `${scope}&`}institution=${J.i[j]}${back()}`;
       const articles = ['n', `${counted}, ${D.year}`, 'num', (r) => (r.i === '' || J.fixed || D.across ? C(r.n) : `${D.agreement ? `${here(r.j)} title="List these articles"` : `<a href="${esc(link(r.j))}" title="Open in the data viewer"`} class="oa-number">${C(r.n)}</a>`), (r) => r.n];
-      const name = (title) => ['name', title, 'oa-jname', (r) => `<button type="button" class="oa-jopen" aria-expanded="${wide(r)}" aria-label="${D.across ? 'By publisher' : 'Every year'}"></button>${J.own?.[r.j] ? `<a class="oa-own" href="${D.root}${J.own[r.j]}" title="${esc(r.name)} has its own page">${esc(r.name)}</a>` : `<span title="${esc(r.name)}">${esc(r.name)}</span>`}`, (r) => r.name];
+      const name = (title) => ['name', title, 'oa-jname', (r) => `<button type="button" class="oa-jopen" aria-expanded="${wide(r)}" aria-label="${D.across ? 'By publisher' : 'Every year'}"></button>${J.own?.[r.j] ? `<a class="oa-own" href="${D.root}${J.own[r.j]}">${esc(r.name)}</a>` : esc(r.name)}`, (r) => r.name];
       const columns = K.columns(J, name, articles, yearsOf), order = /^(-?)(\w+)$/.exec(q.get('sort') ?? '');
       if (order && !J.fixed && columns.some(([k]) => k === order[2])) { sort = order[2]; up = order[1] === '-'; }
       // on an agreement page only its own years
@@ -147,7 +147,7 @@
         const nav = last ? `<div class="oa-pager"><span class="oa-pager-rows">${from + 1}–${from + some.length} of ${list.length} rows</span><span class="oa-pager-nav"><button type="button" data-unit="${page - 1}"${page ? '' : ' disabled'}>Previous</button><span>${page + 1} of ${last + 1}</span><button type="button" data-unit="${page + 1}"${page < last ? '' : ' disabled'}>Next</button></span></div>` : '';
         const head = J.sectors[J.s[j]].startsWith('University') ? 'With and without hospital' : 'Institute';
         return `<table class="oa-drill oa-units"><thead><tr><th>${head}, ${D.year}</th>${cols.map(([t, cls]) => `<th class="${cls.replace('num', '').trim()}">${t}</th>`).join('')}<th></th></tr></thead><tbody>` +
-          some.map(([t, y]) => `<tr><td title="${esc(t)}">${esc(t)}</td>${cols.map(([, cls, f]) => `<td class="${cls}">${f(y[now])}</td>`).join('')}<td class="oa-jmini">${mini(t, y)}</td></tr>`).join('') + `</tbody></table>${nav}`;
+          some.map(([t, y]) => `<tr><td>${esc(t)}</td>${cols.map(([, cls, f]) => `<td class="${cls}">${f(y[now])}</td>`).join('')}<td class="oa-jmini">${mini(t, y)}</td></tr>`).join('') + `</tbody></table>${nav}`;
       }
       const wide = (r) => open.has(r.j) || found(r.j).length > 0; // a part that fits the search is shown at once
       function perYear(j) {
@@ -221,6 +221,4 @@
   const waiting = new Set(Object.keys(KIND).map((id) => document.getElementById(id)).filter(Boolean));
   const begin = (section) => { near.unobserve(section); if (waiting.delete(section)) start(section); };
   for (const section of waiting) near.observe(section);
-  // all of them at once, for a printed page
-  window.oaLoadLists = () => { for (const section of [...waiting]) begin(section); };
 })();

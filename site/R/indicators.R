@@ -17,7 +17,7 @@ indicators <- list(
   eligible = list(
     name = "Eligible (est.)",
     text = c(
-      "We do not know which articles an agreement paid for, so we estimate which ones were eligible. Take an article from 2025 in an Elsevier journal, with a first author at the University of Göttingen. If the journal and the university are on the lists of the DEAL agreement with Elsevier, we count the article as eligible, because it was published during the term of the agreement.",
+      "We do not know which articles an agreement paid for, so we estimate which ones were eligible. Take an article in an Elsevier journal, with a first author at the University of Göttingen. If the journal and the university are on the lists of the DEAL agreement with Elsevier, we count the article as eligible, because it was published during the term of the agreement.",
       "Eligible articles can also be subscription articles, for example because an agreement covers only a certain number of articles. The lists do not say when a journal or an institution joined, so we use them for the whole term. We look at first authors because corresponding authors are often missing in OpenAlex. Journals count under their current publisher, also for years when they were in another publisher's agreement."
     )
   ),

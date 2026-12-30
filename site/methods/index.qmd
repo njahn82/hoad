@@ -87,7 +87,7 @@ The Hybrid Open Access Dashboard (HOAD) is developed at the [Göttingen State an
 
 We count research articles and reviews in the journals of `r publishers_covered`, from `r y0` to `r y2`. A hybrid journal is a subscription journal in which authors can publish single articles open access. At each of these publishers, hybrid journals have at least `r round(hybrid_min * 100)`% of the articles. We left out `r knitr::combine_words(left_out)`, where the share is lower.
 
-The year of an article is its publication date in Crossref. For `r y2`, the data end with the release of `r release`. Rankings and changes use `r y1`, the last complete year.
+The year of an article is its publication date in Crossref. `r if (length(so_far)) sprintf("For %d, the data end with the release of %s.", so_far, release)` Rankings and changes use `r y1`, the last complete year.
 
 :::
 
@@ -111,7 +111,7 @@ A journal counts by its type in each year. If it changed from hybrid to fully op
 
 In `r y1`, this was the case for `r comma(example$articles)` articles from Göttingen. Of these, `r comma(example$hybrid_open_eligible + example$fully_open_eligible)` were open access and `r comma(example$hybrid_closed_eligible)` were subscription articles. An agreement can cover only a certain number of articles, for example, so eligible does not mean open access. It does not mean paid for, either.
 
-An institution also takes part if it belongs to a listed one, such as a hospital that belongs to a university. Some take part from abroad: New Zealand is in the agreements of the Australian consortium. The lists do not say when a journal or an institution joined, so we use them for the whole term of the agreement. The page of an agreement also shows the years before it started. There we use the list of the first agreement. A hospital or institute that belongs to a listed institution, but is not on the list itself, is added only when the agreement starts, so the number of articles can rise in that year. We look at first authors because corresponding authors are often missing in OpenAlex.
+An institution also takes part if it belongs to a listed one, such as a hospital that belongs to a university. Some take part from abroad: New Zealand is in the agreements of the Australian consortium. The lists do not say when a journal or an institution joined, so we use them for the whole term of the agreement. The page of an agreement also shows the years before it started. There we use the list of the first agreement. If the last agreement has ended, the page also shows the years after it, with the list of the last agreement. A hospital or institute that belongs to a listed institution, but is not on the list itself, is added only when the agreement starts, so the number of articles can rise in that year. We look at first authors because corresponding authors are often missing in OpenAlex.
 
 On the pages of countries, publishers and journals, an article is eligible if it fits any agreement. On the page of an agreement, it has to fit this agreement. Journals count under their current publisher, also for years when they were in another publisher's agreement.
 

@@ -82,8 +82,8 @@ llms_years <- function(
 }
 
 # The largest `n` of a year. `name`: column with the names in Markdown
-llms_top <- function(d, what, title, text, n = 25) {
-  d <- filter(d, pub_year == y1, total > 0) |> arrange(desc(total))
+llms_top <- function(d, what, title, text, n = 25, year = y1) {
+  d <- filter(d, pub_year == year, total > 0) |> arrange(desc(total))
   more <- nrow(d) > n
   d <- head(d, n)
   llms_table(

@@ -90,8 +90,8 @@
   const typeName = (full) => (full ? 'Fully open access' : 'Hybrid');
   const typeCell = (full, since) => `<td class="oa-jkind"><i style="background:${full ? D.col.full_oa : D.col.open}"></i>${typeName(full)}${full && since ? ` <small>since ${since}</small>` : ''}</td>`;
   const cell = {
-    name: (r) => `<td class="oa-jname"><button type="button" class="oa-jopen" aria-expanded="${open.has(r.j)}" aria-label="Every year"></button><span title="${esc(r.name)}">${esc(r.name)}</span></td>`,
-    pub: (r) => `<td class="oa-jpub" title="${esc(J.pubs[J.p[r.j]])}">${esc(J.pubs[J.p[r.j]])}</td>`, type: (r) => typeCell(r.full, J.since[r.j]),
+    name: (r) => `<td class="oa-jname"><button type="button" class="oa-jopen" aria-expanded="${open.has(r.j)}" aria-label="Every year"></button>${esc(r.name)}</td>`,
+    pub: (r) => `<td class="oa-jpub">${esc(J.pubs[J.p[r.j]])}</td>`, type: (r) => typeCell(r.full, J.since[r.j]),
     n: (r) => `<td class="num">${number(link(r.j), r.n)}</td>`, oa: (r) => `<td class="num"><b>${P(r.o, r.n)}</b></td>`,
     listed: (r) => `<td class="num oa-est">${P(r.lo + r.lc, r.n)}</td>`, repo: (r) => `<td class="num oa-est">${P(r.r, r.n)}</td>`,
     an: (r) => `<td class="num oa-cut">${number(link(r.j, true), r.an)}</td>`, aoa: (r) => `<td class="num"><b>${P(r.ao, r.an)}</b></td>`,

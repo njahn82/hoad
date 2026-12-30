@@ -50,13 +50,19 @@ p:has(+ p > .oa-lede-note) .oa-lede-key { margin-bottom: 8px; }
 .oa-q-more { font-size: var(--t-small); color: var(--oa-muted); text-decoration: none; }
 .oa-q:hover .oa-q-more { color: var(--oa-ink); text-decoration: underline; text-underline-offset: 3px; }
 
-.oa-pagenav { position: sticky; top: 0; z-index: 20; display: flex; gap: 4px; padding: 6px 0; background: var(--bs-body-bg, #fff); border-top: 1px solid var(--oa-ink); border-bottom: 1px solid var(--oa-hair); overflow-x: auto; scrollbar-width: none; }
+.oa-pagenav { position: sticky; top: 0; z-index: 20; display: flex; gap: 4px; padding: 6px 0 7px; background: var(--bs-body-bg, #fff); border-top: 1px solid var(--oa-ink); box-shadow: inset 0 -1px var(--oa-hair); overflow-x: auto; scrollbar-width: none; }
+/* the current chapter has a grey box, so readers see where they are on a long page */
 .oa-pagenav a { white-space: nowrap; padding: 6px 12px; font-weight: 500; color: var(--oa-ink); text-decoration: none; border-radius: 3px; }
 .oa-pagenav a:hover { background: var(--oa-hover); }
 @media (max-width: 960px) { .oa-pagenav { gap: 2px; } .oa-pagenav a { padding: 6px 8px; } }
 .oa-pagenav a[aria-current] { background: var(--oa-active); }
-/* Its height, kept free above whatever a link or the keyboard jumps to */
-html:has(.oa-pagenav) { scroll-padding-top: 48px; }
+/* back to the main menu, as soon as that is out of view; on a phone it stays at the right edge */
+.oa-pagenav .oa-top { position: sticky; right: 0; margin-left: auto; font-weight: 400; color: var(--oa-muted); background: var(--bs-body-bg, #fff); border-radius: 0; }
+.oa-pagenav .oa-top:hover { color: var(--oa-ink); background: var(--bs-body-bg, #fff); text-decoration: underline; text-underline-offset: 3px; }
+.oa-pagenav:not(.stuck) .oa-top { visibility: hidden; }
+/* Its height, kept free above whatever a link or the keyboard jumps to. A little less, so the
+   line above a chapter goes behind the menu */
+html:has(.oa-pagenav) { scroll-padding-top: 45px; }
 .oa-pagenav + .oa-chapter, .oa-chapters > .oa-chapter:first-of-type { border-top: 0; }
 /* Quarto wraps output in a box that scrolls sideways, which would stop the menu from sticking */
 .cell-output-display:has(.oa-pagenav) { overflow: visible; }
@@ -249,7 +255,15 @@ html.oa-zoomed body { overflow: hidden; }
 /* fixed widths, so the columns stay in place from page to page */
 .oa-chg-scroll .oa-chg-table { table-layout: fixed; min-width: 600px; }
 /* Pages below a table; the same look in the reactable tables */
+.oa-page .rt-pagination { padding: 16px 0 0; border-top: 1px solid var(--oa-hair); font-size: var(--t-small); line-height: 1.5; color: var(--oa-muted); }
+.oa-page .rt-page-info { margin: 0 20px 0 0; } .oa-page .rt-page-size { margin: 0; }
+.oa-page .rt-pagination-nav { display: flex; align-items: center; gap: 10px; }
+.oa-page .rt-page-button { min-height: 28px; padding: 3px 8px; font-size: inherit; color: var(--oa-ink); border-radius: 3px; }
+.oa-page .rt-page-button:disabled { color: var(--oa-off); opacity: 1; }
+.oa-page .rt-page-button:hover:not(:disabled) { background: var(--oa-hover); }
+.oa-page .rt-page-numbers { margin: 0; }
 .oa-pager { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding-top: 8px; font-size: var(--t-small); color: var(--oa-muted); font-variant-numeric: tabular-nums; }
+.oa-pager label, .oa-page .rt-page-size { display: inline-flex; align-items: center; gap: 6px; }
 .oa-pager-nav { margin-left: auto; display: flex; align-items: center; gap: 10px; }
 .oa-pager button { font: inherit; color: var(--oa-ink); min-height: 28px; padding: 3px 8px; border: 0; border-radius: 3px; background: none; cursor: pointer; }
 .oa-pager button:hover:not(:disabled) { background: var(--oa-hover); }
@@ -350,6 +364,10 @@ a.oa-own { font-weight: 600; }
 #agreements .oa-drill a:hover { text-decoration-color: var(--oa-ink); }
 .oa-country-map { max-width: 940px; }
 .oa-lic-head .oa-from label { white-space: nowrap; }
+/* where the wide chart names its colours itself */
+.oa-small-key { margin: 10px 0 6px; }
+@media (min-width: 961px) { .oa-small-key { display: none; } }
+.oa-wide ~ .oa-fig-note { margin-top: 8px; }
 .oa-country-map + .oa-keys { margin: 10px 0 0; }
 .oa-country-map + .oa-keys + .oa-fig-note { margin-top: 6px; }
 
@@ -376,6 +394,10 @@ a.oa-own { font-weight: 600; }
 .oa-jopen::before { content: ""; display: inline-block; border: 4px solid transparent; border-left: 7px solid var(--oa-ink); border-right: 0; }
 .oa-jopen[aria-expanded="true"]::before { transform: rotate(90deg); }
 .oa-jpub { max-width: 170px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* names cut off above are whole in an open row, and without a mouse also in tables without such rows */
+tr:has(.oa-jopen[aria-expanded="true"]) > :is(.oa-jname, .oa-jpub) { white-space: normal; overflow-wrap: anywhere; }
+.oa-jt > tbody > tr > .oa-jname:has(.oa-jopen[aria-expanded="true"]) { padding-left: 30px; text-indent: -22px; } .oa-jopen { text-indent: 0; }
+@media (hover: none) { .oa-page :is(.oa-at .oa-acut, .oa-units td:first-child, .oa-at .oa-adoi) { white-space: normal; overflow-wrap: anywhere; } }
 .oa-jkind { white-space: nowrap; }
 .oa-jkind small { font-size: var(--t-small); color: var(--oa-muted); }
 .oa-jkind i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; }
@@ -459,10 +481,6 @@ a.oa-own { font-weight: 600; }
 .oa-units td:first-child { max-width: 330px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .oa-jmore .oa-pager { margin: 0 0 14px 40px; }
 
-/* The button at the end of the chapter menu, see print.js. A phone prints from its own menu */
-.oa-print { margin-left: auto; padding: 6px 12px; font: inherit; color: var(--oa-muted); white-space: nowrap; background: none; border: 0; border-radius: 3px; cursor: pointer; }
-.oa-print:hover:not(:disabled) { color: var(--oa-ink); background: var(--oa-hover); }
-@media (max-width: 960px) { .oa-print { display: none; } }
 
 /* A printed page: text, charts and the first ten rows of each table, without anything to
    click. The tables behind tabs follow each other, except the list of articles */

@@ -71,6 +71,10 @@ for (page in setdiff(pages, missing)) {
       paste0(page, ": no such section of Methods: #", setdiff(to_methods, sections))
     )
   }
+  # without it, tables with a search stay empty, see oa_reactable()
+  if (str_detect(html, "oaTables\\.") && !str_detect(html, 'src="[^"]*assets/tables\\.js')) {
+    problems <- c(problems, paste0(page, ": has tables, but not tables_js"))
+  }
   text <- html |> str_remove_all("(?s)<(script|style)\\b.*?</\\1>") |> str_remove_all("<[^>]+>")
   if (str_detect(text, "\\bNaN\\b|\\bNA%|\\bInf%")) {
     problems <- c(problems, paste0(page, ": missing value in the text"))

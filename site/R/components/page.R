@@ -102,23 +102,22 @@ facts <- function(...) {
   tags$dl(class = "oa-facts", lapply(names(x), \(n) div(tags$dt(n), tags$dd(x[[n]]))))
 }
 
-# `print`: with the button "Print or save as PDF"
-page_nav <- function(items, print = TRUE) {
+page_nav <- function(items) {
   tagList(
     tags$nav(
       class = "oa-pagenav",
       `aria-label` = "On this page",
       lapply(names(items), \(id) a(href = paste0("#", id), items[[id]])),
-      if (print) tags$button(type = "button", class = "oa-print", "Print or save as PDF")
+      a(class = "oa-top", href = "#top", `aria-label` = "Back to the top", "Top \u2191")
     ),
-    if (print) tags$script(src = asset("print.js"), defer = NA),
     tags$script(HTML(
       "
 document.addEventListener('DOMContentLoaded', function(){
-  var links = [].slice.call(document.querySelectorAll('.oa-pagenav a'));
+  var links = [].slice.call(document.querySelectorAll('.oa-pagenav a:not(.oa-top)'));
   var box = document.querySelector('.oa-pagenav');
   function mark(){
     var now = null;
+    box.classList.toggle('stuck', scrollY > 0 && box.getBoundingClientRect().top <= 0);
     links.forEach(function(l){ var s = document.getElementById(l.hash.slice(1)); if (s && s.getBoundingClientRect().top < 140) now = l; });
     var page = document.documentElement;
     if (scrollY > 0 && scrollY + innerHeight >= page.scrollHeight - 2 && now) now = links[links.length - 1];

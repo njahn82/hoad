@@ -531,8 +531,7 @@ stopifnot(all(str_detect(
 )))
 tagList(
   page_nav(
-    list(query = "Query", columns = "Fields", tables = "Tables", elsewhere = "Other tools"),
-    print = FALSE
+    list(query = "Query", columns = "Fields", tables = "Tables", elsewhere = "Other tools")
   ),
   div(
     class = "oa-chapters",

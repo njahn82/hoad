@@ -55,11 +55,11 @@ for (const { page, publisher } of rows('publisher-pages')) {
   add({ by: 'institution', show: 'access', publisher, year: y1 }, parquet(`publishers/${page}/open-access-by-institution`), 'ror', `${at} AND ror IS NOT NULL`);
 }
 for (const { page, agreements } of rows('agreement-pages')) {
-  // each year belongs to one agreement of the page
-  const agreement = agreements.split('|').find((a) => new RegExp(`^${a},${y1},`, 'm').test(readFileSync(`${F}agreements/${page}/articles-by-year.csv`, 'utf8')));
-  add({ by: 'year', show: 'access', agreement, year: y1 }, csv(`agreements/${page}/articles-by-year`), 'pub_year', `pub_year = ${y1}`);
-  add({ by: 'journal', show: 'access', agreement, year: y1 }, csv(`agreements/${page}/open-access-by-journal`), 'issn_l', `pub_year = ${y1}`);
-  add({ by: 'institution', show: 'access', agreement, year: y1 }, csv(`agreements/${page}/open-access-by-institution`), 'ror', `pub_year = ${y1}`);
+  // each year belongs to one agreement of the page; the last one if all have ended
+  const [agreement, last] = readFileSync(`${F}agreements/${page}/articles-by-year.csv`, 'utf8').trim().split('\n').slice(1).map((l) => l.split(',')).filter(([, year]) => +year <= y1).at(-1);
+  add({ by: 'year', show: 'access', agreement, year: last }, csv(`agreements/${page}/articles-by-year`), 'pub_year', `pub_year = ${last}`);
+  add({ by: 'journal', show: 'access', agreement, year: last }, csv(`agreements/${page}/open-access-by-journal`), 'issn_l', `pub_year = ${last}`);
+  add({ by: 'institution', show: 'access', agreement, year: last }, csv(`agreements/${page}/open-access-by-institution`), 'ror', `pub_year = ${last}`);
   // licences and metadata of all years, as linked from the page
   add({ by: 'year', show: 'licences', agreement: agreements }, `(SELECT pub_year, sum(open_access) AS open_access, sum(cc_by) AS cc_by, sum(cc_by_nc_nd) AS cc_by_nc_nd, sum(no_licence) AS no_licence FROM ${csv(`agreements/${page}/licences-by-year`)} GROUP BY pub_year)`, 'pub_year');
   add({ by: 'year', show: 'metadata', agreement: agreements }, csv(`agreements/${page}/metadata-by-year`), 'pub_year', 'cc_licensed > 0');

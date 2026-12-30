@@ -537,6 +537,13 @@ for (const b of document.querySelectorAll('[data-copy]')) b.addEventListener('cl
   setTimeout(() => { $('copy-tip').textContent = ''; }, 2000);
 });
 addEventListener('popstate', arrive);
+// The address holds the query, so the chapter menu scrolls without changing it
+document.addEventListener('click', (e) => {
+  const link = e.target.closest?.('.oa-pagenav a');
+  if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  if (link.hash === '#top') scrollTo(0, 0); else document.getElementById(link.hash.slice(1)).scrollIntoView();
+});
 Promise.all(['lists', 'choices'].map((f) => fetch(`${base}${f}.json`).then((r) => r.json()).catch(() => null))).then(([x, c]) => {
   if (x) lists = x;
   if (x && c) choices = startChoices(c, x);

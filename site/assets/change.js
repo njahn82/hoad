@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', function(){
       var own = D.pages[r.n];
       // a name leads to its page, the number of articles to the data viewer
       var go = D.link + '&' + keep() + (D.by === 'country' ? '&country=' + D.codes[r.n] : '&publisher=' + enc(r.n)) + '&mark=articles&row.year=' + z;
-      return "<tr><td title='" + esc(r.n) + "'>" + (own ? "<a class='oa-who-link oa-own' title='" + esc(r.n) + " has its own page' href='" + own + "'>" + esc(r.n) + '</a>' : esc(r.n)) + "</td><td class='num'>" + (r.to ? "<a class='oa-number' title='Open in the data viewer' href='" + go + "'>" + C(r.to) + '</a>' : 0) + "</td><td class='num'><b>" + (r.oa == null ? '–' : Math.round(100 * r.oa) + '%') + "</b></td><td class='num'>" + sign(r.change, C) + '</td>' +
+      return "<tr><td>" + (own ? "<a class='oa-who-link oa-own' href='" + own + "'>" + esc(r.n) + '</a>' : esc(r.n)) + "</td><td class='num'>" + (r.to ? "<a class='oa-number' title='Open in the data viewer' href='" + go + "'>" + C(r.to) + '</a>' : 0) + "</td><td class='num'><b>" + (r.oa == null ? '–' : Math.round(100 * r.oa) + '%') + "</b></td><td class='num'>" + sign(r.change, C) + '</td>' +
         "<td class='bar'><svg viewBox='0 0 160 20' width='160' height='20' role='img' aria-label='Change by journal type' data-tip=\"" + esc(t) + "\">" + rects +
         "<line x1='" + S(0).toFixed(2) + "' x2='" + S(0).toFixed(2) + "' y1='0' y2='20' stroke='#333333'/></svg></td></tr>";
     }).join('') || "<tr><td colspan='5' class='oa-fig-note'>No " + D.by + " found.</td></tr>";
