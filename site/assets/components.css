@@ -256,7 +256,7 @@ html.oa-zoomed body { overflow: hidden; }
 .oa-chg-scroll .oa-chg-table { table-layout: fixed; min-width: 600px; }
 /* Pages below a table; the same look in the reactable tables */
 .oa-page .rt-pagination { padding: 16px 0 0; border-top: 1px solid var(--oa-hair); font-size: var(--t-small); line-height: 1.5; color: var(--oa-muted); }
-.oa-page .rt-page-info { margin: 0 20px 0 0; } .oa-page .rt-page-size { margin: 0; }
+.oa-page .rt-page-info { margin: 0 20px 0 0; opacity: 1; } .oa-page .rt-page-size { margin: 0; }
 .oa-page .rt-pagination-nav { display: flex; align-items: center; gap: 10px; }
 .oa-page .rt-page-button { min-height: 28px; padding: 3px 8px; font-size: inherit; color: var(--oa-ink); border-radius: 3px; }
 .oa-page .rt-page-button:disabled { color: var(--oa-off); opacity: 1; }

@@ -11,7 +11,7 @@ lic_group <- c(hybrid = "Hybrid journals", `fully open` = "Fully open access jou
 
 # On a diverging scale, the same in every licence chart: CC BY is the only strong colour, other
 # CC licences and CC BY-NC-ND are soft greys, no licence is dark grey
-lic_col <- c(cc_by = "#BF5A48", other_cc = "#E6E6E6", nc_nd = "#BDBDBD", none = "#7A7A7A")
+lic_col <- c(cc_by = "#BC5746", other_cc = "#E6E6E6", nc_nd = "#BDBDBD", none = "#7A7A7A")
 
 # `d`: a table from licences() in indicators.R
 licence_rows <- function(d) {
