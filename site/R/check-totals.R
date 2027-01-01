@@ -154,6 +154,23 @@ same(
   "eligible_open"
 )
 
+# ---- Tables in the browser ----------------------------------------------------------------
+# The packed files behind the tables have the articles and rows of every year, because the
+# reader can choose the year. `folder`: of a country or publisher, `d`: the table for download
+same_packed <- function(folder, name, d) {
+  file <- file.path("site/figures", folder, paste0(name, ".json.gz"))
+  J <- jsonlite::fromJSON(gzfile(file))
+  n <- str_split(J$v, fixed(";"), simplify = TRUE) |> str_extract("^\\d+") |> as.numeric()
+  n <- matrix(coalesce(n, 0), ncol = length(J$years))
+  same(
+    paste(folder, name, "in the browser"),
+    tibble(pub_year = J$years, articles = colSums(n), rows = colSums(n > 0)),
+    filter(d, articles > 0) |> summarise(.by = pub_year, articles = sum(articles), rows = n()),
+    "pub_year",
+    c("articles", "rows")
+  )
+}
+
 # ---- Country pages ----------------------------------------------------------------------
 in_countries <- map(set_names(country_pages$country_code), \(cc) {
   read(file.path(cc, "open-access-by-publisher"))
@@ -161,6 +178,12 @@ in_countries <- map(set_names(country_pages$country_code), \(cc) {
 for (cc in country_pages$country_code) {
   own <- in_countries[[cc]]
   home <- filter(by_cc, country_code == cc)
+  same_packed(cc, "institutions", read(file.path(cc, "open-access-by-institution")))
+  same_packed(
+    cc,
+    "journals",
+    arrow::read_parquet(file.path("site/figures", cc, "open-access-by-journal.parquet"))
+  )
   same(paste(cc, "country and publishers"), home, own, "pub_year", all_parts)
   same(
     paste(cc, "publishers and journals"),
@@ -183,6 +206,12 @@ for (k in seq_len(nrow(publisher_pages))) {
   pub <- publisher_pages$publisher[k]
   at <- \(name) file.path("publishers", publisher_pages$page[k], name)
   own <- read(at("open-access-by-country"))
+  same_packed(at(""), "journals", filter(journals, publisher == pub))
+  same_packed(
+    at(""),
+    "institutions",
+    arrow::read_parquet(file.path("site/figures", at("open-access-by-institution.parquet")))
+  )
   for (cc in intersect(country_pages$country_code, own$country_code)) {
     same(
       paste(pub, "and", cc),
@@ -206,22 +235,25 @@ for (k in seq_len(nrow(publisher_pages))) {
 }
 
 # ---- Agreement pages ----------------------------------------------------------------------
+# The six parts added up by journal type
+by_journal_type <- function(d) {
+  mutate(
+    d,
+    hybrid_open = hybrid_open_eligible + hybrid_open_not_eligible,
+    fully_open = fully_open_eligible + fully_open_not_eligible,
+    subscription = hybrid_closed_eligible + hybrid_closed_not_eligible
+  )
+}
 for (k in seq_len(nrow(agreement_pages))) {
   pg <- agreement_pages[k, ]
   at <- \(name) file.path("agreements", pg$page, name)
   country <- in_countries[[pg$country_code]] |>
     filter(publisher == pg$publisher) |>
-    transmute(
-      pub_year,
-      articles,
-      hybrid_open = hybrid_open_eligible + hybrid_open_not_eligible,
-      fully_open = fully_open_eligible + fully_open_not_eligible,
-      subscription = hybrid_closed_eligible +
-        hybrid_closed_not_eligible
-    )
-  groups <- read(at("participation-by-year"))
+    by_journal_type()
+  split <- read(at("participation-by-year"))
+  adds_up(paste(pg$page, "institutions"), split, part_names, "articles")
+  groups <- by_journal_type(split)
   by_type <- c("hybrid_open", "fully_open", "subscription")
-  adds_up(paste(pg$page, "institutions"), groups, by_type, "articles")
   # Both groups together have all articles from the country, and those by participating
   # institutions elsewhere. All eligible articles are among those of participating institutions
   at_most(
@@ -238,18 +270,17 @@ for (k in seq_len(nrow(agreement_pages))) {
     "pub_year",
     c(by_type, "articles")
   )
-  at_most(
+  # the darker parts of the first chart are the eligible articles of the other chapters
+  same(
     paste(pg$page, "eligible and participating"),
-    read(at("articles-by-year")) |>
-      rename(
-        hybrid_open = hybrid_open_eligible,
-        fully_open = fully_open_eligible,
-        subscription = hybrid_closed_eligible
-      ),
-    filter(groups, institutions == "participating"),
+    read(at("articles-by-year")),
+    filter(split, institutions == "participating"),
     "pub_year",
-    c(by_type, "articles")
+    part_names[c(1, 3, 5)]
   )
+  if (any(filter(split, institutions == "other")[part_names[c(1, 3, 5)]] > 0)) {
+    problems <- c(problems, paste(pg$page, "eligible articles at other institutions"))
+  }
   same(
     paste(pg$page, "metadata of participating institutions"),
     read(at("participation-metadata-by-year")),

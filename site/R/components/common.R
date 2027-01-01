@@ -176,6 +176,11 @@ by_size <- function(size, wide, narrow, small = narrow) {
 # The axis and the menus say which year is not complete
 year_axis <- function(y) sub(" ", "\n", year_name(y))
 
+# The year so far at the end of a sentence below a small chart, after the last complete year
+and_so_far <- function(share) {
+  if (length(so_far) && length(share)) sprintf(", %s in %s", pct(share), year_name(so_far)) else ""
+}
+
 year_options <- function(yy, selected = y1) {
   lapply(sort(yy, decreasing = TRUE), \(y) {
     tags$option(value = y, selected = if (y == selected) NA, year_name(y))

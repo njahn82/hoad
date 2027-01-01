@@ -11,7 +11,7 @@ lic_group <- c(hybrid = "Hybrid journals", `fully open` = "Fully open access jou
 
 # On a diverging scale, the same in every licence chart: CC BY is the only strong colour, other
 # CC licences and CC BY-NC-ND are soft greys, no licence is dark grey
-lic_col <- c(cc_by = "#BF5A48", other_cc = "#E6E6E6", nc_nd = "#BDBDBD", none = "#7A7A7A")
+lic_col <- c(cc_by = "#BC5746", other_cc = "#E6E6E6", nc_nd = "#BDBDBD", none = "#7A7A7A")
 
 # `d`: a table from licences() in indicators.R
 licence_rows <- function(d) {
@@ -30,9 +30,9 @@ licence_rows <- function(d) {
 
 # Licence mix per year as 100% columns. `d`: from licence_rows(). The small chart adds the journal
 # types up. `query`: as in split_chart(), `run`: the agreements of the page; grey areas show their
-# terms
-licence_chart <- function(d, query = NULL, run = NULL) {
-  d <- filter(d, pub_year <= y1)
+# terms. `last`: the last year shown
+licence_chart <- function(d, query = NULL, run = NULL, last = y1) {
+  d <- filter(d, pub_year <= last)
   first_year <- min(d$pub_year)
   last_year <- max(d$pub_year)
   areas <- if (!is.null(run)) {
@@ -101,7 +101,7 @@ licence_chart <- function(d, query = NULL, run = NULL) {
     # labels stand at the last year
     labels <- bars |>
       filter(pub_year == last_year) |>
-      mutate(.by = group, y = below_each_other((lo + hi) / 2, by_size(size, 0.055, 0.055, 0.09)))
+      mutate(.by = group, y = below_each_other((lo + hi) / 2, by_size(size, 0.055, 0.055, 0.105)))
     if (small) {
       # articles without a licence have a label if they were ever more than a thin line
       many_without <- max(bars$share[bars$part == "none"]) > 0.05
@@ -116,6 +116,7 @@ licence_chart <- function(d, query = NULL, run = NULL) {
           ) +
           scale_x_continuous(
             breaks = c(first_year, last_year),
+            labels = year_axis,
             expand = expansion(add = c(0.1, 2.75))
           ) +
           theme(plot.margin = margin(2, 2, 2, 2))
@@ -132,7 +133,7 @@ licence_chart <- function(d, query = NULL, run = NULL) {
         vjust = 0,
         fontface = "bold"
       ) +
-      scale_x_continuous(breaks = unique(d$pub_year))
+      scale_x_continuous(breaks = unique(d$pub_year), labels = year_axis)
     if (size == "narrow") {
       return(p)
     }
@@ -161,7 +162,7 @@ licence_tooltips <- function(bars) {
     summarise(
       .by = c(pub_year, group),
       tooltip = tip(
-        paste(first(group), first(pub_year)),
+        paste(first(group), year_name(first(pub_year))),
         paste0(
           rev(tip_row(lic_name[part], comma(n), pct(share), colour = fill)[n > 0 | part != "none"]),
           collapse = ""

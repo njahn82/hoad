@@ -172,16 +172,13 @@ term_years <- function(start, end) {
 # each, with its name and years at the top.
 # `query`: makes each part clickable, see to_number()
 # `h_wide`: height of the wide chart in inches, so the labels keep their spacing
-# `by_type`: only by type of access, not by eligible articles; all of them are then in the
-# columns agr, full_agr and covered
 split_chart <- function(
   by_year,
   start = NULL,
   end = NULL,
   start_label = "agreement",
   query = NULL,
-  h_wide = 4.2,
-  by_type = FALSE
+  h_wide = 4.2
 ) {
   all_years <- sort(by_year$pub_year)
   first_year <- min(all_years)
@@ -193,7 +190,7 @@ split_chart <- function(
   grid_y <- setdiff(seq(-step * 20, step * 20, step), 0)
   grid_y <- grid_y[grid_y > -low & grid_y < top]
   bars <- split_bars(by_year)
-  by_year$tooltip <- split_tooltips(by_year, by_type)
+  by_year$tooltip <- split_tooltips(by_year)
 
   function(size = "wide") {
     text_size <- by_size(size, 3, 2.9, 3.2)
@@ -274,7 +271,6 @@ split_chart <- function(
           top,
           span,
           span * 4.2 / h_wide * text_size / 3.5 * 0.052,
-          by_type,
           text_size
         ) +
         scale_x_continuous(
@@ -293,6 +289,7 @@ split_chart <- function(
         split_labels_small(by_year, top, span, text_size) +
         scale_x_continuous(
           breaks = c(first_year, last_year),
+          labels = year_axis,
           expand = expansion(add = c(0.65, 3.95))
         ) +
         theme(axis.text.y = element_blank(), plot.margin = margin(2, 2, 2, 2))
@@ -326,13 +323,9 @@ split_bars <- function(by_year) {
   bind_rows(open, closed)
 }
 
-split_tooltips <- function(by_year, by_type) {
+split_tooltips <- function(by_year) {
   titles <- vapply(by_year$pub_year, year_name, "")
-  if (by_type) {
-    type_tip(titles, select(by_year, open, full_oa, closed), stack_order)
-  } else {
-    vapply(seq_len(nrow(by_year)), \(i) split_tip(titles[i], by_year[i, ]), "")
-  }
+  vapply(seq_len(nrow(by_year)), \(i) split_tip(titles[i], by_year[i, ]), "")
 }
 
 # A click on a part leads to its articles in the data viewer
@@ -359,16 +352,11 @@ clickable_bars <- function(bars, by_year, query) {
 
 # The names of the parts beside the last column, with a mark in the colour of each, as in the
 # tooltips. `line`: height of a line of text on the axis
-split_labels <- function(bars, top, span, line, by_type, text_size) {
-  names <- if (by_type) {
-    c(agr = "Hybrid open access", full_agr = "Fully open access", covered = "Subscription")
-  } else {
-    part_lab2
-  }
+split_labels <- function(bars, top, span, line, text_size) {
   last_year <- max(bars$pub_year)
   labels <- bars |>
     filter(pub_year == last_year, n > 0) |>
-    mutate(y = (lo + hi) / 2, label = names[part], lines = 1 + str_count(label, "\n")) |>
+    mutate(y = (lo + hi) / 2, label = part_lab2[part], lines = 1 + str_count(label, "\n")) |>
     arrange(y)
   labels$y <- keep_apart(
     labels$y,
@@ -424,9 +412,10 @@ split_labels_small <- function(by_year, top, span, text_size) {
 }
 
 # Articles per year by journal type as stacked areas: fully open access on top, open access in
-# hybrid journals, subscription at the bottom. `d`: pub_year, full_oa, open (hybrid), closed
-area_chart <- function(d) {
-  d <- filter(d, pub_year <= y1)
+# hybrid journals, subscription at the bottom. `d`: pub_year, full_oa, open (hybrid), closed.
+# `last`: the last year shown
+area_chart <- function(d, last = y1) {
+  d <- filter(d, pub_year <= last)
   a <- min(d$pub_year)
   z <- max(d$pub_year)
   long <- d |>
@@ -440,7 +429,7 @@ area_chart <- function(d) {
       total = full_oa + open + closed,
       ymin = 0,
       ymax = total,
-      tooltip = type_tip(pub_year, d, stack_order)
+      tooltip = type_tip(year_name(pub_year), d, stack_order)
     )
   function(size = "wide") {
     big <- size != "small"
@@ -464,6 +453,10 @@ area_chart <- function(d) {
     grid_y <- grid_y[grid_y > 0 & grid_y < max(long$hi)]
     p <- ggplot(long, aes(pub_year, n)) +
       geom_area(aes(fill = type), colour = if (big) NA else "white", linewidth = 0.3) +
+      # paler towards the year so far, whose articles are not all there yet
+      (if (z > y1) {
+        annotate("rect", xmin = y1, xmax = z, ymin = 0, ymax = Inf, fill = "white", alpha = 0.45)
+      }) +
       (if (big) list(grid_lines(a - 0.35, z, grid_y), baseline(a - 0.35, z, linewidth = 0.45))) +
       hover_years(tips, transmute(long, pub_year, y = hi), big) +
       chart_text(
@@ -480,7 +473,11 @@ area_chart <- function(d) {
     if (size == "small") {
       return(
         p +
-          scale_x_continuous(breaks = c(a, z), expand = expansion(add = c(0, 3.4))) +
+          scale_x_continuous(
+            breaks = c(a, z),
+            labels = year_axis,
+            expand = expansion(add = c(0, 3.4))
+          ) +
           scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +
           coord_cartesian(clip = "off") +
           theme(
@@ -493,7 +490,7 @@ area_chart <- function(d) {
     # the chart area ends at the last year and the labels stand in the margin
     # beside it, so the grid lines stop at the areas and never run under a label
     p +
-      scale_x_continuous(breaks = a:z) +
+      scale_x_continuous(breaks = a:z, labels = year_axis) +
       scale_y_continuous(breaks = c(0, grid_y), labels = fmt_axis) +
       theme(panel.grid.major = element_blank()) +
       coord_cartesian(
@@ -507,8 +504,9 @@ area_chart <- function(d) {
 }
 
 # Articles at institutions that take part in an agreement and at the others in the country,
-# side by side on one scale, below each other on a phone. `d`: participation-by-year,
-# `run`: the agreements of the page, whose terms are grey areas, `place`: country or region
+# side by side on one scale, below each other on a phone. `d`: participation-by-year as_parts(),
+# split by eligible and other articles as on the country pages,
+# `run`: the agreements of the page, whose terms are grey areas, `from`: country or region
 participation_chart <- function(d, run, from) {
   groups <- c(
     participating = "Participating institutions",
@@ -518,22 +516,21 @@ participation_chart <- function(d, run, from) {
   yy <- sort(unique(d$pub_year))
   a <- min(yy)
   z <- max(yy)
-  top <- max(d$articles)
-  d$tooltip <- type_tip(
-    paste(d$group, vapply(d$pub_year, year_name, ""), sep = ", "),
-    select(d, open = hybrid_open, full_oa = fully_open, closed = subscription),
-    stack_order
-  )
-  b <- d |>
-    select(group, pub_year, open = hybrid_open, full_oa = fully_open, closed = subscription) |>
-    pivot_longer(c(open, full_oa, closed), names_to = "part", values_to = "n") |>
-    mutate(.by = c(group, pub_year), hi = cumsum(n), lo = hi - n)
+  top <- max(d$oa)
+  low <- max(d$closed)
+  span <- top + low
+  area_top <- top + span * 0.24 # room for the names above the shares
+  titles <- paste(d$group, vapply(d$pub_year, year_name, ""), sep = ", ")
+  d$tooltip <- vapply(seq_len(nrow(d)), \(i) split_tip(titles[i], d[i, ]), "")
+  # open access above the line, subscription below, as in split_chart()
+  b <- d |> reframe(.by = group, split_bars(pick(everything())))
   # the terms stand behind the participating institutions only
   area <- run |>
     with(term_areas(start_date, end_date, term_labels(agreement_id), a - 0.5, z + 0.46)) |>
     mutate(group = factor(groups[["participating"]], groups))
-  grid_y <- scales::breaks_extended(4)(c(0, top))
-  grid_y <- grid_y[grid_y > 0 & grid_y <= top]
+  step <- scales::breaks_extended(4)(c(0, span))[2]
+  grid_y <- setdiff(seq(-step * 20, step * 20, step), 0)
+  grid_y <- grid_y[grid_y > -low & grid_y < top]
   one <- n_distinct(d$group) == 1
   function(size = "wide") {
     fs <- by_size(size, 3, 2.9)
@@ -541,14 +538,14 @@ participation_chart <- function(d, run, from) {
       geom_rect(
         data = area,
         aes(xmin = from, xmax = to),
-        ymin = 0,
-        ymax = top * 1.3,
+        ymin = -low - span * 0.02,
+        ymax = area_top,
         fill = "#F3F3F3"
       ) +
       geom_term(
         area,
         aes(xmin = from, xmax = to, label = label),
-        y = top * 1.28,
+        y = area_top - span * 0.018,
         size = fs,
         colour = ink,
         family = plot_font
@@ -563,7 +560,7 @@ participation_chart <- function(d, run, from) {
       baseline(a - 0.5, z + 0.36) +
       chart_text(
         d,
-        aes(pub_year, articles, label = pct(share_open)),
+        aes(pub_year, oa, label = pct(share_open)),
         fs,
         vjust = -0.5,
         fontface = "bold"
@@ -573,20 +570,20 @@ participation_chart <- function(d, run, from) {
         aes(
           xmin = pub_year - 0.48,
           xmax = pub_year + 0.48,
-          ymin = 0,
-          ymax = articles,
+          ymin = -closed,
+          ymax = oa,
           tooltip = tooltip,
           data_id = paste(group, pub_year)
         ),
         fill = "transparent"
       ) +
       facet_wrap(~group, nrow = by_size(size, 1, if (one) 1 else 2), drop = TRUE, axes = "all_x") +
-      scale_fill_manual(values = type_col) +
+      scale_fill_manual(values = part_col) +
       scale_x_continuous(breaks = yy, labels = year_axis, expand = expansion(add = 0.05)) +
       scale_y_continuous(
         breaks = c(0, grid_y),
-        labels = fmt_axis,
-        limits = c(0, top * 1.3),
+        labels = \(x) fmt_axis(abs(x)),
+        limits = c(-low - span * 0.02, area_top),
         expand = expansion(0)
       ) +
       theme_chapter(10) +

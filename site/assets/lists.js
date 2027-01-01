@@ -5,9 +5,15 @@
 // or metadata.json.gz in the folder of the page in figures/, written by R/figures.R.
 // The Agreements page puts the institutions of several agreement pages side by side.
 // The search filters the table, see oaTables.words().
+// On the page of a country, publisher or agreement the reader can choose the year; the tables with a
+// field for it share the choice, see oa-year. All others stay at the last complete year.
 (() => {
   const D = JSON.parse(document.getElementById('lists-data').textContent);
   const { count: C, share: P, esc, trend, tip, tipRow, pager, load, fold, words, fits } = oaTables;
+  // D.year changes with the choice of the reader, here or in articles.js, or with the address
+  const first = D.year, asked = new URLSearchParams(location.search).get('year');
+  if (D.choose?.includes(+asked)) D.year = +asked;
+  document.addEventListener('oa-year', (e) => { D.year = e.detail; });
   const full = (y) => y.f > 0; // a fully open access journal in that year
   const mixed = D.mixed !== false; // an agreement without articles in fully open journals needs no split by journal type
 
@@ -99,19 +105,20 @@
     // back from the data viewer: the search, the order and the page as they were
     const q = new URLSearchParams(location.hash === `#${kind}` ? location.search : '');
     find.value = q.get('find') ?? '';
+    const pick = section.querySelector('.oa-list-year select');
 
     const own = document.getElementById(`${kind}-data`);
     (own ? Promise.resolve(JSON.parse(own.textContent)) : D.across ? Promise.all(D.across.map((p) => load(`${D.root}figures/agreements/${p.page}/${K.file}.json.gz`))).then(joined) : load(`${D.root}figures/${D.folder}/${K.file}.json.gz`)).then((J) => {
-      const now = J.years.indexOf(D.year), per = [];
+      const per = [];
+      let year, now, all, columns; // `now`: place of the year in the files, see turnTo()
       const yearsOf = (j) => (per[j] ??= J.v[j].split(';').map((v, k) => ({ ...(K.unpack ?? unpack)(v), a: J.all?.[k] })));
-      const all = J.t.flatMap((t, j) => { const y = yearsOf(j)[now]; return y.n ? [{ j, i: J.i[j], name: t, ...y }] : []; });
       const words1 = J.t.map((_, j) => fold(K.hay(J, j)));
       // hospitals and institutes below an institution: name, numbers per year, words
       const units = (j) => J.u?.[j] ?? [];
       const unitHay = J.t.map((_, j) => units(j).map(([t, , o]) => fold(`${t} ${o}`)));
       const hay = words1.map((x, j) => [x, ...unitHay[j]].join(' '));
       const unitPage = new Map();
-      let sort = J.fixed ? '' : 'n', up = false, rows = all; // '': in the order of the page
+      let sort = J.fixed ? '' : 'n', up = false, rows = []; // '': in the order of the page
       const open = new Set();
       const pages = pager(scroll, () => draw());
       pages.size = q.get('size');
@@ -119,17 +126,34 @@
 
       // A name leads to a page, the number of articles to the data viewer, or on an agreement
       // page to the articles in the next tab, see articles.js
-      const here = (j) => `<a href="?${K.param}=${J.i[j]}#articles" data-${K.param}="${J.i[j]}"`;
+      const here = (j) => `<a href="?${K.param}=${J.i[j]}${year === first ? '' : `&year=${year}`}#articles" data-${K.param}="${J.i[j]}" data-year="${year}"`;
       const scope = D.at !== undefined ? '' : !D.publisher ? `country=${D.country}` : K.field === 'issn' ? '' : `publisher=${encodeURIComponent(D.name)}`;
       const at = D.at !== undefined ? D.at : D.publisher ? `publishers/${D.publisher}/` : `countries/${D.country}/`;
-      const back = () => `&back=${kind}&at=${at}` + (find.value.trim() ? `&find=${encodeURIComponent(find.value.trim())}` : '') + (J.fixed || (sort === 'n' && !up) ? '' : `&sort=${up ? '-' : ''}${sort}`) + (pages.size ? `&size=${pages.size}` : '') + (pages.page ? `&page=${pages.page + 1}` : '');
+      const back = () => `&back=${kind}&at=${at}` + (find.value.trim() ? `&find=${encodeURIComponent(find.value.trim())}` : '') + (J.fixed || (sort === 'n' && !up) ? '' : `&sort=${up ? '-' : ''}${sort}`) + (pages.size ? `&size=${pages.size}` : '') + (pages.page ? `&page=${pages.page + 1}` : '') + (year === first ? '' : `&j.year=${year}`);
       const [number, counted] = K.number ?? ['articles', 'Articles'];
-      const link = (j) => `${D.root}data/#by=year&show=${K.show ?? 'access'}&${scope ? `${scope}&` : ''}${K.field}=${J.i[j]}${back()}&mark=${number}&row.year=${D.year}`;
+      const link = (j) => `${D.root}data/#by=year&show=${K.show ?? 'access'}&${scope ? `${scope}&` : ''}${K.field}=${J.i[j]}${back()}&mark=${number}&row.year=${year}`;
       // an institution by publisher, on a publisher page also with the others
-      const byPublisher = (j) => `${D.root}data/#by=publisher&show=access&year=${D.year}&${D.publisher ? '' : `${scope}&`}institution=${J.i[j]}${back()}`;
-      const articles = ['n', `${counted}, ${D.year}`, 'num', (r) => (r.i === '' || J.fixed || D.across ? C(r.n) : `${D.agreement ? `${here(r.j)} title="List these articles"` : `<a href="${esc(link(r.j))}" title="Open in the data viewer"`} class="oa-number">${C(r.n)}</a>`), (r) => r.n];
+      const byPublisher = (j) => `${D.root}data/#by=publisher&show=access&year=${year}&${D.publisher ? '' : `${scope}&`}institution=${J.i[j]}${back()}`;
+      const articles = () => ['n', `${counted}, ${oaTables.year(year)}`, 'num', (r) => (r.i === '' || J.fixed || D.across ? C(r.n) : `${D.agreement ? `${here(r.j)} title="List these articles"` : `<a href="${esc(link(r.j))}" title="Open in the data viewer"`} class="oa-number">${C(r.n)}</a>`), (r) => r.n];
       const name = (title) => ['name', title, 'oa-jname', (r) => `<button type="button" class="oa-jopen" aria-expanded="${wide(r)}" aria-label="${D.across ? 'By publisher' : 'Every year'}"></button>${J.own?.[r.j] ? `<a class="oa-own" href="${D.root}${J.own[r.j]}">${esc(r.name)}</a>` : esc(r.name)}`, (r) => r.name];
-      const columns = K.columns(J, name, articles, yearsOf), order = /^(-?)(\w+)$/.exec(q.get('sort') ?? '');
+      function turnTo() {
+        year = pick ? D.year : first;
+        now = J.years.indexOf(year);
+        all = J.t.flatMap((t, j) => { const y = yearsOf(j)[now]; return y.n ? [{ j, i: J.i[j], name: t, ...y }] : []; });
+        columns = K.columns(J, name, articles(), yearsOf);
+        if (!pick) return;
+        pick.value = year;
+        // "Data viewer" below the table: the same year, and on an agreement page its agreement
+        const link = section.querySelector('.oa-open-query');
+        if (!link) return;
+        const [to, query] = link.getAttribute('href').split('#'), p = new URLSearchParams(query);
+        p.set('year', year);
+        if (D.agreements) p.set('agreement', D.agreements[year]);
+        if (year === first) p.delete('j.year'); else p.set('j.year', year); // for the way back
+        link.href = `${to}#${p}`;
+      }
+      turnTo();
+      const order = /^(-?)(\w+)$/.exec(q.get('sort') ?? '');
       if (order && !J.fixed && columns.some(([k]) => k === order[2])) { sort = order[2]; up = order[1] === '-'; }
       // on an agreement page only its own years
       const [a, z] = D.trend ? D.trend.map((y) => J.years.indexOf(y)) : [0, J.years.length - 1];
@@ -146,7 +170,7 @@
         const size = 10, last = Math.ceil(list.length / size) - 1, page = Math.min(unitPage.get(j) ?? 0, last), from = page * size, some = list.slice(from, from + size);
         const nav = last ? `<div class="oa-pager"><span class="oa-pager-rows">${from + 1}–${from + some.length} of ${list.length} rows</span><span class="oa-pager-nav"><button type="button" data-unit="${page - 1}"${page ? '' : ' disabled'}>Previous</button><span>${page + 1} of ${last + 1}</span><button type="button" data-unit="${page + 1}"${page < last ? '' : ' disabled'}>Next</button></span></div>` : '';
         const head = J.sectors[J.s[j]].startsWith('University') ? 'With and without hospital' : 'Institute';
-        return `<table class="oa-drill oa-units"><thead><tr><th>${head}, ${D.year}</th>${cols.map(([t, cls]) => `<th class="${cls.replace('num', '').trim()}">${t}</th>`).join('')}<th></th></tr></thead><tbody>` +
+        return `<table class="oa-drill oa-units"><thead><tr><th>${head}, ${oaTables.year(year)}</th>${cols.map(([t, cls]) => `<th class="${cls.replace('num', '').trim()}">${t}</th>`).join('')}<th></th></tr></thead><tbody>` +
           some.map(([t, y]) => `<tr><td>${esc(t)}</td>${cols.map(([, cls, f]) => `<td class="${cls}">${f(y[now])}</td>`).join('')}<td class="oa-jmini">${mini(t, y)}</td></tr>`).join('') + `</tbody></table>${nav}`;
       }
       const wide = (r) => open.has(r.j) || found(r.j).length > 0; // a part that fits the search is shown at once
@@ -156,10 +180,10 @@
         // articles first, then the parts of open access
         if (kind !== 'journals' && !K.perYear) cols.unshift(...cols.splice(K.years.length, 3));
         // the newest year first, or one row per publisher
-        const lines = D.across ? D.across.map((p, k) => [J.part(j, k), `${esc(p.name)}<a class="oa-who-link oa-own oa-agr-page" href="${p.page}/?find=${encodeURIComponent(J.names[j][k] ?? '')}#institutions">Agreement page</a>`]).reverse() : yearsOf(j).map((y, i) => [y, oaTables.year(J.years[i])]);
-        const body = lines.map(([y, first]) => (y.n ? `<tr><td>${first}</td>${cols.map(([, cls, f]) => `<td class="${cls}">${f(y)}</td>`).join('')}</tr>` : ''));
+        const lines = D.across ? D.across.map((p, k) => [J.part(j, k), `${esc(p.name)}<a class="oa-who-link oa-own oa-agr-page" href="${p.page}/?find=${encodeURIComponent(J.names[j][k] ?? '')}#institutions">Agreement page</a>`]).reverse() : yearsOf(j).map((y, i) => [y, oaTables.year(J.years[i]), pick && i === now]); // the chosen year is marked
+        const body = lines.map(([y, title, chosen]) => (y.n ? `<tr${chosen ? ' aria-current="true"' : ''}><td>${title}</td>${cols.map(([, cls, f]) => `<td class="${cls}">${f(y)}</td>`).join('')}</tr>` : ''));
         const about = K.about(J, j), viewer = J.i[j] !== '' && !J.fixed && !D.across && !D.agreement; // .oa-to-viewer: not on phones
-        const more = J.i[j] === '' || J.fixed ? '' : D.across ? `Articles in ${D.year}. The agreement pages have every year.` : D.agreement ? `${here(j)}>Articles in ${D.year}</a>`
+        const more = J.i[j] === '' || J.fixed ? '' : D.across ? `Articles in ${year}. The agreement pages have every year.` : D.agreement ? `${here(j)}>Articles in ${oaTables.year(year)}</a>`
           : kind === 'institutions' ? `Open in the data viewer <a href="${esc(link(j))}">by year</a> or <a href="${esc(byPublisher(j))}">by publisher</a>` : `<a href="${esc(link(j))}">Open in the data viewer</a>`;
         return `<p class="oa-jissn${viewer && !about ? ' oa-to-viewer' : ''}">${about}<span${viewer ? ' class="oa-to-viewer"' : ''}>${about && more ? ' | ' : ''}${more}</span></p>` + (units(j).length ? parts(j, cols) : '') +
           `<table class="oa-drill"><thead><tr><th>${D.across ? 'Publisher' : 'Year'}</th>${cols.map(([t, cls]) => `<th class="${cls.replace('num', '').trim()}">${t}</th>`).join('')}</tr></thead><tbody>${body.reverse().join('')}</tbody></table>`;
@@ -180,6 +204,11 @@
 
       const again = () => { pages.page = 0; unitPage.clear(); scroll.style.minHeight = ''; draw(); };
       find.addEventListener('input', again);
+      if (pick) {
+        pick.addEventListener('change', () => document.dispatchEvent(new CustomEvent('oa-year', { detail: +pick.value })));
+        document.addEventListener('oa-year', () => { turnTo(); again(); });
+        pick.disabled = false;
+      }
       table.addEventListener('click', (e) => {
         const turn = e.target.closest('[data-unit]');
         if (turn) {

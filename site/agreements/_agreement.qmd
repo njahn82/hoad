@@ -14,10 +14,8 @@ home <- pg$country_code
 from <- the_country(home)
 kb <- home == "DE" # institutions and sectors as coded by the KB
 at <- sprintf("agreements/%s/", page) # for the way back from the data viewer
-# in the data viewer: all articles of the country and publisher, or those in the agreement
-query <- function(by, show = "agreements", back, year = NULL) {
-  viewer(by, show, year = year, publisher = pub, country = home, back = back, at = at)
-}
+# in the data viewer: the articles eligible under the agreement, as in the chapters and the darker
+# parts of the first chart
 in_agreement <- function(by, back) {
   viewer(by, "access", year = last_year, agreement = now$agreement_id, back = back, at = at)
 }
@@ -38,15 +36,16 @@ all <- figure_data(file.path(home, "open-access-by-publisher")) |>
 a0 <- all[1, ]
 a1 <- filter(all, pub_year == y1)
 stopifnot(a0$pub_year == y0, a1$pub_year == y1)
-takes_part <- agreement_data(page, "participation-by-year") |> filter(articles > 0)
+takes_part <- agreement_data(page, "participation-by-year") |> filter(articles > 0) |> as_parts()
 p1 <- filter(takes_part, pub_year == y1)
 in_p <- filter(p1, institutions == "participating")
 out_p <- filter(p1, institutions == "other")
 stopifnot(sum(p1$articles) >= a1$total, nrow(in_p) == 1)
-# Side by side, unless the institutions have few of the country's articles, as the
-# University of California in the United States: then they stand alone
+# Side by side with the rest of the country, which also shows how much an agreement covers.
+# Only in the United States, institutions with few of the articles stand alone, such as the
+# University of California
 part_share <- 1 - sum(out_p$articles) / a1$total
-side_by_side <- part_share >= 0.25 && nrow(out_p) == 1
+side_by_side <- nrow(out_p) == 1 && (home != "US" || part_share >= 0.25)
 
 # 2. Articles in the agreements
 by_year <- agreement_data(page, "articles-by-year")
@@ -89,30 +88,15 @@ c_all <- participation_chart(
 # The small charts: all articles of the participating institutions, also before the first
 # agreement, so a change is visible. Grey areas as in the large chart
 c_part <- takes_part |>
-  filter(institutions == "participating", pub_year <= y1) |>
-  transmute(
-    pub_year,
-    articles,
-    hybrid_open_eligible = hybrid_open,
-    fully_open_eligible = fully_open,
-    hybrid_closed_eligible = subscription,
-    share_open,
-    hybrid_open_not_eligible = 0,
-    fully_open_not_eligible = 0,
-    hybrid_closed_not_eligible = 0
-  ) |>
-  as_parts() |>
-  split_chart(
-    start = run$start_date,
-    end = run$end_date,
-    start_label = run$agreement_id,
-    by_type = TRUE
-  )
+  filter(institutions == "participating") |>
+  split_chart(start = run$start_date, end = run$end_date, start_label = run$agreement_id)
 part_lic <- licence_rows(agreement_data(page, "participation-licences-by-year"))
 part_by <- \(y) cc_by_share(filter(part_lic, pub_year == y))
 part_md <- agreement_data(page, "participation-metadata-by-year")
-c_lic <- licence_chart(part_lic, run = run)
+c_lic <- licence_chart(part_lic, run = run, last = y2)
 lic0 <- min(part_lic$pub_year)
+# The sentences give the last complete year, and the year so far that the charts end with
+part_so_far <- filter(takes_part, institutions == "participating", pub_year %in% so_far)
 ```
 
 ::::: {.content-hidden when-format="llms-txt"}
@@ -144,11 +128,12 @@ tagList(
     question_card(
       "How many articles are open access?",
       HTML(sprintf(
-        "<b>%s</b> of %s articles by participating institutions in %d%s. %s",
+        "<b>%s</b> of %s articles by participating institutions in %d%s%s. Darker parts are eligible (est.). %s",
         pct(in_p$share_open),
         comma(in_p$articles),
         y1,
         if (ended) ", after the agreement ended" else "",
+        and_so_far(part_so_far$share_open),
         if (nrow(run) > 1) {
           "The grey areas show the terms of the agreements."
         } else {
@@ -162,8 +147,10 @@ tagList(
     question_card(
       "Under which licences?",
       HTML(paste0(
-        sprintf("CC BY: <b>%s</b> in %d", pct(part_by(y1)), y1),
-        if (lic0 < y1) sprintf(", %s in %d", pct(part_by(lic0)), lic0),
+        "CC BY: ",
+        if (lic0 < y1) sprintf("%s in %d, ", pct(part_by(lic0)), lic0),
+        sprintf("<b>%s</b> in %d", pct(part_by(y1)), y1),
+        if (any(part_lic$pub_year %in% so_far)) and_so_far(part_by(so_far)),
         ". Open access articles by participating institutions."
       )),
       "#licences",
@@ -179,7 +166,7 @@ tagList(
       ),
       "#metadata",
       metadata_bars(part_md),
-      big = zoom_chart(metadata_columns(part_md), h = 3)
+      big = zoom_chart(metadata_columns(part_md, last = y2), h = 3)
     )
   ),
   zoom_js
@@ -203,7 +190,9 @@ tagList(
     agreement = TRUE,
     year = last_year,
     trend = range(by_year$pub_year),
-    mixed = mixed
+    mixed = mixed,
+    choose = by_year$pub_year,
+    agreements = as.list(setNames(by_year$agreement_id, by_year$pub_year))
   ),
   div(
     class = "oa-chapters oa-even",
@@ -215,16 +204,23 @@ tagList(
         "Open access at participating institutions"
       },
       HTML(sprintf(
-        'Research articles and reviews in journals of %s, by first authors at institutions that take part in the agreement of that year%s. %s The grey areas show the term of each agreement.%s',
+        'Research articles and reviews in journals of %s, by first authors at institutions that take part in the agreement of that year%s. %s The darker parts are articles eligible under %s (est.). The grey areas show the term of each agreement.%s%s',
         htmltools::htmlEscape(pub),
-        if (side_by_side) {
-          paste(" and at other institutions in", from)
-        } else {
-          sprintf(". In %d, they have %s of the articles from %s", y1, pct(part_share), from)
-        },
+        paste0(
+          if (side_by_side) paste(" and at other institutions in", from),
+          if (part_share < 0.995) {
+            sprintf(". In %d, %s had %s of the articles from %s", y1, if (side_by_side) "participating institutions" else "they", pct(part_share), from)
+          }
+        ),
         bold_note,
+        under,
         if (ended) {
           " The years after the last agreement show the institutions that took part in it."
+        } else {
+          ""
+        },
+        if (side_by_side) {
+          other_consortia(agreement_data(page, "agreements"), who, pub, from)
         } else {
           ""
         }
@@ -236,7 +232,7 @@ tagList(
         w_narrow = 3.6,
         h_medium = if (side_by_side) 4.8 else 3.2,
         alt = sprintf(
-          "Articles in journals of %s per year by publication model. Open access share in %d: participating institutions %s%s. Agreements: %s.",
+          "Articles in journals of %s per year by publication model, eligible (est.) or not, with open access above the line and subscription below it. Open access share in %d: participating institutions %s%s. Agreements: %s.",
           pub,
           y1,
           pct(in_p$share_open),
@@ -256,15 +252,14 @@ tagList(
           )
         )
       ),
-      key_row(
-        Subscription = pal[["closed"]],
-        `Hybrid open access` = pal[["hybrid"]],
-        `Fully open access` = pal[["full_oa"]]
-      ),
+      part_keys(keep(
+        c(rev(closed_parts), open_parts),
+        \(k) sum(takes_part[[k]]) > 0
+      )),
       use_data(
         file.path("agreements", page, "participation-by-year"),
         release,
-        query("year", "access", back = "open")
+        in_all("access", "open")
       )
     ),
 
@@ -298,7 +293,7 @@ tagList(
         "Tables",
         c(journals = "Journals", institutions = "Institutions", articles = "Articles"),
         journals = tagList(
-          country_list("Search journals", mixed),
+          country_list("Search journals", mixed, choose = by_year$pub_year, year = last_year),
           use_data(
             file.path("agreements", page, "open-access-by-journal"),
             release,
@@ -306,7 +301,7 @@ tagList(
           )
         ),
         institutions = tagList(
-          country_list("Search institutions", mixed),
+          country_list("Search institutions", mixed, choose = by_year$pub_year, year = last_year),
           use_data(
             file.path("agreements", page, "open-access-by-institution"),
             release,
@@ -415,10 +410,11 @@ llms_page(
       tibble(
         Year = year_name(pub_year),
         Articles = comma(articles),
-        `Open access` = llms_part(hybrid_open + fully_open, articles),
-        `Hybrid open access` = llms_part(hybrid_open, articles),
-        `Fully open access` = llms_part(fully_open, articles),
-        Subscription = llms_part(subscription, articles)
+        `Eligible (est.)` = llms_part(agr + full_agr + covered, total),
+        `Open access` = llms_part(oa, total),
+        `Hybrid open access` = llms_part(open, total),
+        `Fully open access` = llms_part(full_oa, total),
+        Subscription = llms_part(closed, total)
       )
     )
   ),

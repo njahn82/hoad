@@ -114,7 +114,7 @@ count_articles <- function(articles, by) {
       .groups = "drop"
     ) |>
     collect() |>
-    mutate(across(!any_of(c("publisher", "issn_l", "ror", "id", "part")), as.integer)) |>
+    mutate(across(!any_of(c("publisher", "issn_l", "ror", "id", "part", "institutions")), as.integer)) |>
     add_share_open()
 }
 

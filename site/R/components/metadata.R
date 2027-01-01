@@ -283,16 +283,16 @@ metadata_bars <- function(d, ref = NULL) {
     )
 }
 
-# The same by year, for the overlay
-metadata_columns <- function(d) {
+# The same by year up to `last`, for the overlay
+metadata_columns <- function(d, last = y1) {
   \(size = "wide") {
-    b <- filter(d, pub_year <= y1, cc_licensed > 0) |>
+    b <- filter(d, pub_year <= last, cc_licensed > 0) |>
       pivot_longer(all_of(names(metadata_vars)), names_to = "what", values_to = "n") |>
       mutate(
         what = factor(metadata_vars[what], metadata_vars),
         share = n / cc_licensed,
         tooltip = tip(
-          paste(what, pub_year),
+          paste(what, year_name(pub_year)),
           tip_row(
             "CC-licensed articles with this information",
             comma(n),
@@ -335,6 +335,7 @@ metadata_columns <- function(d) {
           y <- sort(unique(b$pub_year))
           if (length(y) > 5) range(y) else y
         },
+        labels = year_axis,
         expand = expansion(add = 0.2)
       ) +
       scale_y_continuous(breaks = NULL, limits = c(0, 1.1), expand = expansion(0)) +

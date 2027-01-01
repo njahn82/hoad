@@ -156,23 +156,20 @@ write_eligible_years <- function(eligible, articles, dir) {
     write_table(file.path(dir, "metadata-by-year"))
 }
 
-write_participating_years <- function(articles, dir) {
+# The first chart of the page: eligible under the agreement of that year or not
+write_participating_years <- function(eligible, articles, dir) {
   articles |>
-    mutate(institutions = if_else(participating, "participating", "other")) |>
-    summarise(
-      .by = c(institutions, pub_year),
-      hybrid_open = sum(hybrid * cc),
-      fully_open = sum(1L - hybrid),
-      subscription = sum(hybrid * (1L - cc)),
-      articles = n()
+    mutate(
+      institutions = if_else(participating, "participating", "other"),
+      listed = as.integer(doi %in% eligible$doi),
+      green = 0L
     ) |>
+    count_articles(c("institutions", "pub_year")) |>
+    select(!repository_only) |>
     complete(
       institutions = c("participating", "other"),
       pub_year = years,
-      fill = list(hybrid_open = 0, fully_open = 0, subscription = 0, articles = 0)
-    ) |>
-    mutate(
-      share_open = if_else(articles > 0, round((hybrid_open + fully_open) / articles, 4), NA)
+      fill = as.list(setNames(rep(0L, 7), c(part_names, "articles")))
     ) |>
     arrange(desc(institutions), pub_year) |>
     write_table(file.path(dir, "participation-by-year"))
@@ -494,7 +491,7 @@ write_agreement <- function(page, home) {
   )
 
   write_eligible_years(eligible, articles, dir)
-  write_participating_years(articles, dir)
+  write_participating_years(eligible, articles, dir)
   write_agreement_terms(on_page, page, terms, dir)
   write_agreement_journals(eligible, terms, dir)
   write_agreement_institutions(eligible, at, terms, home$country, dir)

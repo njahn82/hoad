@@ -223,7 +223,7 @@ page_head("data")
 
 # Data viewer {.unnumbered}
 
-[Every number is counted from one table with one row per article. Your choices write the query, and you can change it.]{.oa-lede}
+[Every number is counted from one table with one row per article. The boxes write the query in SQL, and you can go on from there with your own.]{.oa-lede}
 
 ```{r}
 #| label: query
@@ -347,6 +347,13 @@ tags$section(
             tags$button(type = "button", `data-copy` = "python", "Python")
           )
         ),
+        # who wrote the query, see origin() in viewer.js
+        p(
+          class = "oa-guide",
+          span(id = "origin-text", role = "status"),
+          tags$button(type = "button", id = "use-boxes", hidden = NA, "Use the boxes"),
+          tags$button(type = "button", id = "use-mine", hidden = NA, "Back to my SQL")
+        ),
         div(
           class = "oa-editor",
           tags$pre(id = "sql-colours", `aria-hidden` = "true"),
@@ -441,6 +448,9 @@ fields_text <- tagList(
     " explains how, step by step. To see the articles instead of their number, write ",
     code("SELECT *"),
     "."
+  ),
+  p(
+    "You do not have to start from nothing. Choose with the boxes what comes closest, then change the SQL they wrote. From then on the boxes are off, because they cannot read a query you changed. \"Use the boxes\" above the query turns them on again, and \"Back to my SQL\" brings back what you wrote. To keep a query, run it and copy the address of the page, or use \"Copy for\"."
   ),
   h3("The article and its journal"),
   p(
