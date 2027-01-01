@@ -35,6 +35,7 @@ min_country <- 100 # articles a country needs to be listed
 all <- chart_data("open") |> as_parts()
 a0 <- all[1, ]
 a1 <- filter(all, pub_year == y1)
+now <- filter(all, pub_year %in% so_far)
 pub_years <- figure_data("open-access-by-publisher") |> as_parts()
 
 # 2. Licences
@@ -63,8 +64,8 @@ md_all <- metadata_shares(md_dots)
 md_s <- \(k) pct(md_all$share[md_all$row == k])
 
 c_all <- split_chart(all, query = viewer("year", back = "open"), h_wide = 2.6)
-c_area <- area_chart(all)
-c_lic <- licence_chart(lic, query = viewer("year", "licences", back = "licences"))
+c_area <- area_chart(all, last = y2)
+c_lic <- licence_chart(lic, query = viewer("year", "licences", back = "licences"), last = y2)
 c_md <- strip_chart(md_dots, md_all)
 c_map <- country_map(c1)
 ```
@@ -94,11 +95,12 @@ tagList(
     question_card(
       "How many articles are open access?",
       HTML(sprintf(
-        "Publisher-provided OA: <b>%s</b> in %d, %s in %d.",
+        "Publisher-provided OA: %s in %d, <b>%s</b> in %d%s.",
+        pct(a0$oa / a0$total),
+        y0,
         pct(a1$oa / a1$total),
         y1,
-        pct(a0$oa / a0$total),
-        y0
+        and_so_far(now$oa / now$total)
       )),
       "#open",
       c_area("small"),
@@ -108,11 +110,12 @@ tagList(
     question_card(
       "Under which licences?",
       HTML(sprintf(
-        "CC BY: <b>%s</b> in %d, %s in %d.",
+        "CC BY: %s in %d, <b>%s</b> in %d%s.",
+        pct(by_share(y0)),
+        y0,
         pct(by_share(y1)),
         y1,
-        pct(by_share(y0)),
-        y0
+        if (any(lic$pub_year %in% so_far)) and_so_far(by_share(so_far)) else ""
       )),
       "#licences",
       c_lic("small"),
@@ -131,7 +134,7 @@ tagList(
           `Fully open access` = pal[["full_oa"]],
           Subscription = pal[["closed"]]
         ),
-        p(class = "oa-fig-note", map_note(nrow(c1), min_country))
+        p(class = "oa-fig-note", map_note(min_country))
       )
     ),
     question_card(
@@ -168,11 +171,7 @@ tagList(
     chapter(
       "open",
       sprintf("Articles by publication model and agreement, %d to %d", y0, y2),
-      paste(
-        "Research articles and reviews in journals of all publishers covered.",
-        bold_note,
-        eligible_note
-      ),
+      paste(bold_note, eligible_note),
       both(
         c_all,
         h = 2.6,
@@ -192,12 +191,8 @@ tagList(
       h3(class = "oa-sub", sprintf("Change in articles by publisher, up to %d", y1)),
       p(
         class = "oa-intro",
-        sprintf(
-          "Change in articles by journal type between a year you choose and %d, for all publishers and for each publisher.",
-          y1
-        ),
-        click_note(),
-        own_note("Publishers")
+        "By journal type, compared with a year you choose.",
+        click_note()
       ),
       change_block(all, pub_years),
       use_data(
@@ -211,7 +206,7 @@ tagList(
       "licences",
       sprintf("Creative Commons licences by journal type, %d to %d", y0, y2),
       tagList(
-        "Open access articles by licence in Crossref. Each column shows the share of CC BY, with the number of open access articles above it.",
+        licence_note,
         how_to("Click this number to open it in the data viewer.", "oa-how-to oa-to-viewer")
       ),
       licence_block(
@@ -228,23 +223,19 @@ tagList(
 
     chapter(
       "who",
-      sprintf("Open access by country and income group, %d", y1),
+      "Open access by country and income group",
       tagList(
-        sprintf(
-          "Shares of all articles, by first author. Countries with %d or more articles, listed by number of articles.",
-          min_country
-        ),
-        click_note("every year"),
-        own_note("Countries")
+        sprintf("By first author. Countries with %d or more articles in %d.", min_country, y1),
+        click_note("every year")
       ),
       rows_data("countries", countries, all = country_all, own = row_pages("country")),
       rows_data("income", income_years, all = country_all, fixed = income_levels),
-      lists_data(at = ""),
+      lists_data(at = "", choose = years),
       tab_block(
         "Tables",
         c(countries = "Countries", income = "Income groups"),
         countries = tagList(
-          country_list("Search countries"),
+          country_list("Search countries", choose = years),
           use_data(
             "open-access-by-country",
             release,
@@ -252,7 +243,7 @@ tagList(
           )
         ),
         income = tagList(
-          country_list(NULL),
+          country_list(NULL, choose = years),
           use_data(
             "open-access-by-country",
             release,
@@ -265,24 +256,18 @@ tagList(
     chapter(
       "metadata",
       sprintf("Open metadata in Crossref by publisher, %d", y1),
-      "What publishers deposit in Crossref for their articles, and what institutions report to OpenAPC.",
+      NULL,
       h3(class = "oa-sub", "Licence metadata gaps"),
       p(
         class = "oa-intro",
-        "Open access share of all articles in hybrid journals, calculated in two ways: with the Creative Commons licences in Crossref, and with the category hybrid in OpenAlex, which also analyses publisher websites. A higher share in OpenAlex suggests that publishers have not deposited licences in Crossref for all articles. A higher share in Crossref may indicate a delay in OpenAlex."
+        "Open access share of hybrid journals by the licences in Crossref, and by OpenAlex, which also analyses publisher websites. A higher share in OpenAlex suggests that licences are missing in Crossref."
       ),
       gap_block(figure_data("licences-crossref-openalex")),
       use_data("licences-crossref-openalex", release),
-      h3(class = "oa-sub", "Metadata of open access articles"),
+      h3(class = "oa-sub", sprintf("Metadata of open access articles, %d", y1)),
       p(
         class = "oa-intro",
-        sprintf(
-          "Share of CC-licensed articles in %d whose Crossref record has this information. The mini columns show %d to %d on a scale from 0 to 100%%.",
-          y1,
-          y0,
-          y2
-        ),
-        how_to("Hover over them for the year.")
+        paste(metadata_note, trend_note)
       ),
       md_table(
         figure_data("metadata-by-publisher"),
@@ -296,11 +281,13 @@ tagList(
       h3(class = "oa-sub", id = "openapc", "Our estimate and OpenAPC"),
       p(
         class = "oa-intro",
-        HTML(
-          'Open access articles eligible under an agreement (est.), matched by DOI with the articles that institutions in the same country have reported to <a href="https://openapc.net/">OpenAPC</a>. Articles below the line were reported there under an agreement, but are not in our estimate. The bold numbers show the share of the estimate that is in OpenAPC.'
-        )
+        openapc_note("the same country")
       ),
-      openapc_block(figure_data("openapc-by-publisher"), apc_year),
+      openapc_block(
+        figure_data("openapc-by-publisher"),
+        apc_year,
+        query = viewer("year", "openapc", back = "openapc")
+      ),
       use_data(
         "openapc-by-publisher",
         release,

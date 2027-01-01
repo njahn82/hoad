@@ -150,7 +150,7 @@ tagList(
           `Fully open access` = pal[["full_oa"]],
           Subscription = pal[["closed"]]
         ),
-        p(class = "oa-fig-note", map_note(nrow(p1), min_n, paste("articles in journals of", pub)))
+        p(class = "oa-fig-note", map_note(min_n, paste("articles in journals of", pub)))
       )
     ),
     question_card(
@@ -190,11 +190,7 @@ tagList(
     chapter(
       "open",
       sprintf("Articles by publication model and agreement, %d to %d", y0, y2),
-      paste(
-        sprintf("Research articles and reviews in journals of %s.", pub),
-        bold_note,
-        eligible_note
-      ),
+      paste(bold_note, eligible_note),
       both(
         c_all,
         h = 2.6,
@@ -215,13 +211,8 @@ tagList(
       h3(class = "oa-sub", sprintf("Change in articles by country, up to %d", y1)),
       p(
         class = "oa-intro",
-        sprintf(
-          "Change in articles in journals of %s by journal type between a year you choose and %d, for all articles and for each country.",
-          pub,
-          y1
-        ),
-        click_note(),
-        own_note("Countries")
+        "By journal type, compared with a year you choose.",
+        click_note()
       ),
       change_block(
         all,
@@ -242,10 +233,7 @@ tagList(
     chapter(
       "licences",
       sprintf("Creative Commons licences by journal type, %d to %d", y0, y2),
-      sprintf(
-        "Open access articles in journals of %s by licence in Crossref. Each column shows the share of CC BY, with the number of open access articles above it.",
-        pub
-      ),
+      licence_note,
       licence_block(
         query("year", "licences", back = "licences"),
         lic_home,
@@ -264,11 +252,7 @@ tagList(
     chapter(
       "lists",
       "Open access by country, journal and institution",
-      tagList(
-        sprintf("Articles in journals of %s, by the first author.", pub),
-        click_note("every year and the hospital or institutes of an institution in Germany"),
-        own_note("Countries")
-      ),
+      click_note("every year and the hospital or institutes of an institution in Germany"),
       rows_data(
         "countries",
         all_countries,
@@ -317,8 +301,7 @@ tagList(
       "Agreements by end date",
       tagList(
         sprintf(
-          "Agreements of consortia and institutions with %s, running in %d or later. One row per country and consortium, with the latest agreement on record. Those that end next come first.",
-          pub,
+          "Agreements running in %d or later, one row per country and consortium.",
           y0
         ),
         how_to("Click a row to see its agreements, or an ID to open the entry in the registry.")
@@ -335,13 +318,7 @@ tagList(
         sprintf("Open metadata in Crossref by journal, %d", y1)
       },
       tagList(
-        sprintf(
-          "Share of CC-licensed articles in %d whose Crossref record has this information, for each journal of %s. The mini columns show %d to %d on a scale from 0 to 100%%.",
-          y1,
-          pub,
-          y0,
-          y2
-        ),
+        paste(metadata_note, trend_note),
         click_note("every year")
       ),
       country_list("Search journals", key = NULL),
@@ -355,16 +332,15 @@ tagList(
           h3(class = "oa-sub", id = "openapc", "Our estimate and OpenAPC"),
           p(
             class = "oa-intro",
-            HTML(
-              ('Open access articles eligible under an agreement (est.), matched by DOI with the articles that institutions in the same country have reported to <a href="https://openapc.net/">OpenAPC</a>. Articles below the line were reported there under an agreement, but are not in our estimate. The bold numbers show the share of the estimate that is in OpenAPC.')
-            )
+            openapc_note("the same country")
           ),
           openapc_block(
             apc,
             apc_year,
             by = "country",
             total = own("openapc-by-year"),
-            all = "All countries"
+            all = "All countries",
+            query = query("year", "openapc", back = "openapc")
           ),
           use_data(
             file.path("publishers", page, "openapc-by-country"),

@@ -56,7 +56,7 @@ tables_js
 tagList(
   p(
     class = "oa-intro oa-agr-intro",
-    "Consecutive agreements of a consortium share a row. Some have an agreement page with all figures. An ID leads to its entry in the registry."
+    "Consecutive agreements of a consortium share a row. An ID leads to its entry in the registry."
   ),
   all_agreements_table(),
   use_data(c(Agreements = "agreements", `Articles by year` = "agreements-by-year"), release)

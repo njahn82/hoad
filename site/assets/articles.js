@@ -169,9 +169,9 @@
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     // a step in the history, so that Back leads to the table
-    const from = a.closest('[role="tabpanel"]')?.id;
+    const from = a.dataset.from ?? a.closest('[role="tabpanel"]')?.id;
     if (from) { history.replaceState(null, '', `${location.pathname}#${from}`); history.pushState(null, '', location.href); }
-    $('ar-year').value = a.dataset.year ?? D.year; $('ar-access').value = '';
+    $('ar-year').value = a.dataset.year ?? D.year; $('ar-access').value = a.dataset.access ?? '';
     $('ar-inst').value = a.dataset.inst ?? ''; $('ar-journal').value = a.dataset.issn ?? '';
     if (window.oaTab) oaTab('articles', true);
     await changed();

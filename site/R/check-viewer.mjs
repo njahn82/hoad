@@ -26,6 +26,9 @@ for (const year of years) {
   const at = `pub_year = ${year}`;
   add({ by: 'publisher', show: 'agreements', year }, csv('open-access-by-publisher'), 'publisher', at);
   add({ by: 'country', show: 'agreements', year }, csv('open-access-by-country'), 'country', at);
+  // the tables of the overview and of the pages Countries and Publishers
+  add({ by: 'publisher', show: 'access', year }, csv('open-access-by-publisher'), 'publisher', at);
+  add({ by: 'country', show: 'access', year }, csv('open-access-by-country'), 'country', at);
   add({ by: 'publisher', show: 'metadata', year }, csv('metadata-by-publisher'), 'publisher', `${at} AND cc_licensed > 0`);
   add({ by: 'country', show: 'metadata', year }, csv('metadata-by-country'), 'country', at);
   add({ by: 'publisher', show: 'openapc', year }, csv('openapc-by-publisher'), 'publisher', at);
@@ -53,14 +56,14 @@ for (const { country_code: cc } of rows('country-pages')) {
     add({ by: 'publisher', show: 'metadata', country, year }, csv(`${cc}/metadata-by-publisher`), 'publisher', at);
   }
   add({ by: 'agreement', show: 'access' }, csv(`${cc}/agreements`), 'agreement_id', 'articles > 0', ['articles']);
-  for (const year of some) add({ by: 'publisher', show: 'openapc', country, year }, csv(`${cc}/openapc-by-publisher`), 'publisher', `pub_year = ${year}`);
+  for (const year of years) add({ by: 'publisher', show: 'openapc', country, year }, csv(`${cc}/openapc-by-publisher`), 'publisher', `pub_year = ${year}`);
 }
 for (const { page, publisher } of rows('publisher-pages')) {
   const at = `pub_year = ${y1}`, dir = `publishers/${page}`;
   // no comparison with OpenAPC for a publisher without any agreement
   if (existsSync(`${F}${dir}/openapc-by-year.csv`)) {
     add({ by: 'year', show: 'openapc', publisher }, csv(`${dir}/openapc-by-year`), 'pub_year');
-    for (const year of some) add({ by: 'country', show: 'openapc', publisher, year }, csv(`${dir}/openapc-by-country`), 'country', `pub_year = ${year}`);
+    for (const year of years) add({ by: 'country', show: 'openapc', publisher, year }, csv(`${dir}/openapc-by-country`), 'country', `pub_year = ${year}`);
   }
   for (const year of years) {
     const then = `pub_year = ${year}`;
@@ -94,7 +97,7 @@ if (part === 0) {
 // the agent skill has the views and queries of the viewer, see skill.mjs
 for (const [name, text] of Object.entries(skill)) if (readFileSync(folder + name, 'utf8') !== text) { console.error(`${folder}${name} is out of date: run node site/R/skill.mjs`); process.exitCode = 1; }
 // names of the columns in the tables, where they differ
-const SAME = { hybrid_open: 'hybrid_open_eligible + hybrid_open_not_eligible', fully_open: 'fully_open_eligible + fully_open_not_eligible', subscription: 'hybrid_closed_eligible + hybrid_closed_not_eligible', eligible_est: 'hybrid_open_eligible + fully_open_eligible + hybrid_closed_eligible' };
+const SAME = { in_openapc: 'in_openapc_agreement + in_openapc_apc', hybrid_open: 'hybrid_open_eligible + hybrid_open_not_eligible', fully_open: 'fully_open_eligible + fully_open_not_eligible', subscription: 'hybrid_closed_eligible + hybrid_closed_not_eligible', eligible_est: 'hybrid_open_eligible + fully_open_eligible + hybrid_closed_eligible' };
 const KEY = { pub_year: 'year', ror: "'https://ror.org/' || institution_id" };
 
 const setup = `SET memory_limit = '3GB'; SET threads = ${parts > 1 ? 2 : 4};

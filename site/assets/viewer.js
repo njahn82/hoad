@@ -186,7 +186,7 @@ function wayBack(at) {
   for (const [k, n] of [['find', 80], ['pub', 120]]) if (at.get(k)) keep.set(k, at.get(k).slice(0, n));
   const page = /^(?:countries\/(?:[A-Z]{2}\/)?|publishers\/(?:[a-z-]+\/)?|journals\/|agreements\/(?:[a-z-]+\/)?)$/.test(at.get('at') ?? '') ? at.get('at') : ''; // the overview is the start page
   // filters of the Journals page and of the articles of an agreement, and the year of a table
-  if (page) for (const [k, v] of at) if (/^j\.\w+$/.test(k)) keep.set(k.slice(2), v.slice(0, 120));
+  for (const [k, v] of at) if (/^j\.\w+$/.test(k)) keep.set(k.slice(2), v.slice(0, 120));
   return `../${page}${keep.size ? `?${keep}` : ''}#${at.get('back')}`;
 }
 const backText = (to) => (/^\.\.\/(?:[?#]|$)/.test(to) ? '← Back to the overview' : to.startsWith('../journals/') ? '← Back to the journals'

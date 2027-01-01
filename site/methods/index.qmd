@@ -137,7 +137,7 @@ The income groups are those that Elsevier uses for its [geographical pricing](ht
 
 `r indicators$metadata$text`
 
-To find gaps in the licence metadata, we calculate the open access share of hybrid journals in two ways: with the Creative Commons licences in Crossref, and with the category hybrid in OpenAlex, which also analyses publisher websites.
+To find gaps in the licence metadata, we calculate the open access share of hybrid journals in two ways: with the Creative Commons licences in Crossref, and with the category hybrid in OpenAlex, which also analyses publisher websites. A higher share in OpenAlex suggests that publishers have not deposited licences in Crossref for all articles. A higher share in Crossref may indicate a delay in OpenAlex.
 
 :::
 

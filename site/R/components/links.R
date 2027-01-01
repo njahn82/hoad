@@ -102,8 +102,6 @@ agreement_link <- function(page) {
   )
 }
 
-own_note <- function(what) paste0(" ", what, " in bold have their own page.")
-
 # How to use a table or chart, for its introduction. Not printed, as paper cannot be clicked
 # (one string: tags of their own would put spaces before the punctuation)
 how_to <- function(text, class = "oa-how-to") {

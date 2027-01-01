@@ -89,7 +89,7 @@ tagList(
     `Fully open access` = pal[["full_oa"]],
     Subscription = pal[["closed"]]
   ),
-  p(class = "oa-fig-note", map_note(nrow(c1), min_country))
+  p(class = "oa-fig-note", map_note(min_country))
 )
 ```
 
@@ -102,18 +102,11 @@ tagList(
     class = "oa-chapters oa-even",
     chapter(
       "countries",
-      sprintf("Open access by country, %d", y1),
-      tagList(
-        sprintf(
-          "Shares of all articles. Countries with %d or more articles, listed by number of articles.",
-          min_country
-        ),
-        click_note("every year"),
-        own_note("Countries")
-      ),
+      "Open access by country",
+      click_note("every year"),
       rows_data("countries", countries, all = country_all, own = row_pages("country")),
-      lists_data(at = "countries/"),
-      country_list("Search countries"),
+      lists_data(at = "countries/", choose = years),
+      country_list("Search countries", choose = years),
       use_data(
         "open-access-by-country",
         release,

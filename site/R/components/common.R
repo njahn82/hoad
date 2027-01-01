@@ -94,7 +94,23 @@ part_column <- c(
 
 # How to read the first chart of the overview, a country page and a publisher page
 bold_note <- "The bold numbers show the open access share."
-eligible_note <- "An article counts as eligible (est.) if it was published during the term of an agreement that lists the first author\u2019s institution and the journal."
+eligible_note <- "Eligible (est.): published during the term of an agreement that lists the first author\u2019s institution and the journal."
+
+# The introductions of the chapters on licences and metadata, the same on all these pages.
+# Methods has the details
+licence_note <- "Each column shows the share of CC BY, with the number of open access articles above it."
+metadata_note <- "Share of CC-licensed articles whose Crossref record has this information."
+trend_note <- sprintf("The mini columns show %d to %d, from 0 to 100%%.", y0, y2)
+
+# `articles`: those compared, `where`: whose institutions, `under`: which agreement
+openapc_note <- function(where, articles = "Eligible open access articles (est.)", under = "an agreement") {
+  HTML(sprintf(
+    '%s, and how many of them institutions in %s have reported to <a href="https://openapc.net/">OpenAPC</a>. The bold numbers show this share. Articles below the line were reported there under %s, but are not in our estimate.',
+    articles,
+    where,
+    under
+  ))
+}
 
 part_keys <- function(k = c(rev(closed_parts), open_parts)) {
   do.call(key_row, setNames(as.list(part_col[k]), part_lab[k]))

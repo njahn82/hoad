@@ -5,7 +5,10 @@
 # OpenAPC has, in grey as OpenAlex there. Right: each publisher in a year you
 # choose, drawn by openapc.js. `d`: the table openapc-by-publisher, `first`: that year.
 # `by`: "country" on a publisher page, "institution" on the page of an agreement; `total`:
-# openapc-by-year there, as an article can count for two countries or institutions
+# openapc-by-year there, as an article can count for two countries or institutions.
+# `query`: counts by year in the data viewer, where the numbers lead. Without it, on the page of
+# an agreement, the estimate leads to the articles of an institution in the tab Articles; the data
+# viewer has neither agreements nor institutions for OpenAPC
 apc_col <- c(both = md_col, est = "#CBE0DF", only = "#A6A6A6")
 apc_lab <- c(both = "In both", est = "Only in the estimate", only = "Only in OpenAPC")
 
@@ -84,7 +87,14 @@ openapc_chart <- function(d) {
     without_grid
 }
 
-openapc_block <- function(d, first, by = "publisher", total = d, all = "All publishers") {
+openapc_block <- function(
+  d,
+  first,
+  by = "publisher",
+  total = d,
+  all = "All publishers",
+  query = NULL
+) {
   many <- c(publisher = "publishers", country = "countries", institution = "institutions")[[by]]
   n <- apc_counts(mutate(d, key = .data[[by]])) |>
     summarise(.by = c(key, pub_year), across(c(both, est, only), sum))
@@ -95,6 +105,12 @@ openapc_block <- function(d, first, by = "publisher", total = d, all = "All publ
   trio <- \(x) {
     setNames(pmap(x[c("both", "est", "only")], \(both, est, only) c(both, est, only)), x$pub_year)
   }
+  # what stands for a row in a link: the name of a publisher, the code of a country, the ROR ID of
+  # an institution. Two institutions with the same name have no link
+  id_column <- c(publisher = "publisher", country = "country_code", institution = "ror")[[by]]
+  ids <- distinct(d, name = .data[[by]], id = str_remove(.data[[id_column]], "https://ror.org/")) |>
+    filter(!is.na(id)) |>
+    filter(.by = name, n() == 1)
   tagList(
     div(
       class = "oa-fig-grid oa-change oa-lcmp",
@@ -177,6 +193,8 @@ openapc_block <- function(d, first, by = "publisher", total = d, all = "All publ
       "apc-data",
       list(
         by = by,
+        link = if (is.null(query)) "" else viewer_url(query),
+        ids = as.list(setNames(ids$id, ids$name)),
         pages = if (by != "institution") own_pages(by) else setNames(list(), character()),
         col = as.list(apc_col),
         lab = as.list(apc_lab),

@@ -145,7 +145,7 @@ tagList(
         p(
           class = "oa-fig-note",
           sprintf(
-            "The chart shows the 15 publishers with most articles from %s in %d. %s",
+            "The 15 publishers with most articles from %s in %d. %s",
             the_country(home),
             y1,
             bold_note
@@ -188,11 +188,7 @@ tagList(
     chapter(
       "open",
       sprintf("Articles by publication model and agreement, %d to %d", y0, y2),
-      paste(
-        sprintf("Research articles and reviews with a first author %s.", in_home),
-        bold_note,
-        eligible_note
-      ),
+      paste(bold_note, eligible_note),
       both(
         c_all,
         h = 2.6,
@@ -213,13 +209,8 @@ tagList(
       h3(class = "oa-sub", sprintf("Change in articles by publisher, up to %d", y1)),
       p(
         class = "oa-intro",
-        sprintf(
-          "Change in articles from %s by journal type between a year you choose and %d, for all publishers and for each publisher.",
-          the_country(home),
-          y1
-        ),
-        click_note(),
-        own_note("Publishers")
+        "By journal type, compared with a year you choose.",
+        click_note()
       ),
       change_block(all, pub_years, country = home, back = "open"),
       use_data(
@@ -232,10 +223,7 @@ tagList(
     chapter(
       "licences",
       sprintf("Creative Commons licences by journal type, %d to %d", y0, y2),
-      sprintf(
-        "Open access articles with a first author %s by licence in Crossref. Each column shows the share of CC BY, with the number of open access articles above it.",
-        in_home
-      ),
+      licence_note,
       licence_block(
         query("year", "licences", back = "licences"),
         lic_home,
@@ -251,12 +239,8 @@ tagList(
     chapter(
       "lists",
       "Open access by publisher, journal and institution",
-      tagList(
-        sprintf("Articles with a first author %s.", in_home),
-        click_note(
-          if (kb) "every year and the hospital or institutes of an institution" else "every year"
-        ),
-        own_note("Publishers")
+      click_note(
+        if (kb) "every year and the hospital or institutes of an institution" else "every year"
       ),
       rows_data(
         "publishers",
@@ -296,8 +280,7 @@ tagList(
       "Agreements by end date",
       tagList(
         sprintf(
-          "Agreements of consortia and institutions %s with these publishers, running in %d or later. One row per publisher and consortium, with the latest agreement on record. Those that end next come first.",
-          in_home,
+          "Agreements running in %d or later, one row per publisher and consortium.",
           y0
         ),
         how_to("Click a row to see its agreements, or an ID to open the entry in the registry.")
@@ -306,7 +289,7 @@ tagList(
         p(
           class = "oa-intro",
           HTML(
-            'DEAL negotiates with Elsevier, Springer Nature and Wiley. For small and medium-sized publishers and societies, library consortia negotiate; they coordinate in <a href="https://forum13plus.de/">Forum 13+</a>, a working group of consortia, university libraries and open access infrastructure projects. Most publishers with a publish and read agreement in its <a href="https://forum13plus.de/articles/vertraege.html">list</a> have a page of their own here.'
+            'DEAL negotiates with Elsevier, Springer Nature and Wiley. For smaller publishers and societies, library consortia negotiate and coordinate in <a href="https://forum13plus.de/">Forum 13+</a> (<a href="https://forum13plus.de/articles/vertraege.html">list of agreements</a>).'
           )
         )
       },
@@ -317,18 +300,11 @@ tagList(
     chapter(
       "metadata",
       "Open metadata in Crossref and OpenAPC",
-      "What publishers deposit in Crossref for their articles, and what institutions report to OpenAPC.",
+      NULL,
       h3(class = "oa-sub", sprintf("Metadata of open access articles, %d", y1)),
       p(
         class = "oa-intro",
-        sprintf(
-          "Share of CC-licensed articles with a first author %s in %d whose Crossref record has this information. The mini columns show %d to %d on a scale from 0 to 100%%.",
-          in_home,
-          y1,
-          y0,
-          y2
-        ),
-        how_to("Hover over them for the year.")
+        paste(metadata_note, trend_note)
       ),
       md_table(md, query("publisher", "metadata", back = "metadata", year = y1)),
       use_data(
@@ -340,12 +316,9 @@ tagList(
         h3(class = "oa-sub", id = "openapc", "Our estimate and OpenAPC"),
         p(
           class = "oa-intro",
-          HTML(sprintf(
-            'Open access articles eligible under an agreement (est.), matched by DOI with the articles that institutions %s have reported to <a href="https://openapc.net/">OpenAPC</a>. Articles below the line were reported there, but are not in our estimate. The bold numbers show the share of the estimate that is in OpenAPC.',
-            in_home
-          ))
+          openapc_note(sub("^in ", "", in_home))
         ),
-        openapc_block(apc, apc_year),
+        openapc_block(apc, apc_year, query = query("year", "openapc", back = "openapc")),
         use_data(
           file.path(home, "openapc-by-publisher"),
           release,

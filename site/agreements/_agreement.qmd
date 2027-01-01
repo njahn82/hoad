@@ -203,26 +203,24 @@ tagList(
       } else {
         "Open access at participating institutions"
       },
-      HTML(sprintf(
-        'Research articles and reviews in journals of %s, by first authors at institutions that take part in the agreement of that year%s. %s The darker parts are articles eligible under %s (est.). The grey areas show the term of each agreement.%s%s',
-        htmltools::htmlEscape(pub),
-        paste0(
-          if (side_by_side) paste(" and at other institutions in", from),
-          if (part_share < 0.995) {
-            sprintf(". In %d, %s had %s of the articles from %s", y1, if (side_by_side) "participating institutions" else "they", pct(part_share), from)
-          }
+      HTML(paste0(
+        if (part_share < 0.995) {
+          sprintf(
+            "In %d, participating institutions had %s of the articles from %s. ",
+            y1,
+            pct(part_share),
+            from
+          )
+        },
+        sprintf(
+          "The bold numbers show the open access share, the darker parts articles eligible under %s (est.), and the grey areas the term of each agreement.",
+          under
         ),
-        bold_note,
-        under,
         if (ended) {
           " The years after the last agreement show the institutions that took part in it."
-        } else {
-          ""
         },
         if (side_by_side) {
           other_consortia(agreement_data(page, "agreements"), who, pub, from)
-        } else {
-          ""
         }
       )),
       both(
@@ -267,8 +265,9 @@ tagList(
       "licences",
       "Creative Commons licences by journal type",
       sprintf(
-        "Open access articles eligible under %s (est.) by licence in Crossref. Each column shows the share of CC BY, with the number of open access articles above it. The small chart at the top also has articles that were not eligible.",
-        under
+        "Articles eligible under %s (est.). %s The small chart at the top also has articles that were not eligible.",
+        under,
+        licence_note
       ),
       licence_block(
         in_all("licences", "licences"),
@@ -332,11 +331,11 @@ tagList(
         h3(class = "oa-sub", id = "openapc", "Our estimate and OpenAPC"),
         p(
           class = "oa-intro",
-          HTML(sprintf(
-            'Open access articles eligible under %s (est.), matched by DOI with the articles that institutions in %s have reported to <a href="https://openapc.net/">OpenAPC</a>. Articles below the line were reported there under the agreement, but are not in our estimate. The bold numbers show the share of the estimate that is in OpenAPC.',
-            under,
-            from
-          ))
+          openapc_note(
+            from,
+            sprintf("Open access articles eligible under %s (est.)", under),
+            "the agreement"
+          )
         ),
         openapc_block(
           agreement_data(page, "openapc-by-institution"),
