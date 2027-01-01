@@ -119,8 +119,7 @@ list_key <- function(mixed = TRUE) {
 }
 
 # `search` NULL: a short table without a search. `key`: the colours, NULL without a trend
-# `choose`: years to choose from, on the page of a country, publisher or agreement; `year`: the
-# one to start with. The tabs of the chapter share the choice
+# `choose`: years to choose from, `year`: the one to start with. The tabs of the chapter share the choice
 country_list <- function(search, mixed = TRUE, key = list_key(mixed), choose = NULL, year = y1) {
   find <- tags$input(
     type = "search",

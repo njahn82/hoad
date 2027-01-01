@@ -289,6 +289,7 @@ Institutions report late, so take a year before 2025.
 SELECT
   publisher,
   count(*) FILTER (eligible_open) AS eligible_open,
+  count(*) FILTER (eligible_open AND reported IS NOT NULL) AS in_openapc,
   count(*) FILTER (eligible_open AND reported = 'under an agreement') AS in_openapc_agreement,
   count(*) FILTER (eligible_open AND reported = 'with a charge') AS in_openapc_apc,
   count(*) FILTER (eligible_open AND reported IS NULL) AS not_in_openapc,

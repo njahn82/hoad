@@ -222,9 +222,9 @@ germany_line <- function(d) {
   de <- filter(d, country_code == "DE", total > 0)
   share <- \(y) with(filter(de, pub_year == y), oa / total)
   HTML(paste0(
-    sprintf("Publisher-provided OA in Germany: <b>%s</b> in %d", pct(share(y1)), y1),
-    if (length(share(y0))) sprintf(", %s in %d", pct(share(y0)), y0),
-    "."
+    "Publisher-provided OA in Germany: ",
+    if (length(share(y0))) sprintf("%s in %d, ", pct(share(y0)), y0),
+    sprintf("<b>%s</b> in %d.", pct(share(y1)), y1)
   ))
 }
 
@@ -250,8 +250,10 @@ addEventListener('keydown', function(e){ if (e.key === 'Escape' && document.quer
 question_grid <- function(..., cols = 4) div(class = paste("oa-qgrid", if (cols == 3) "three"), ...)
 
 # A chapter of a page. `intro`: what the reader sees there
+# `intro`: NULL if the parts of the chapter have introductions of their own
 chapter <- function(id, title, intro, ...) {
-  tags$section(id = id, class = "oa-chapter", h2(title), p(class = "oa-intro", intro), ...)
+  intro <- if (!is.null(intro)) p(class = "oa-intro", intro)
+  tags$section(id = id, class = "oa-chapter", h2(title), intro, ...)
 }
 
 # Wide chart for the desktop, narrow one for the phone and, on a wider canvas,
@@ -411,7 +413,7 @@ figures_note <- function(release, ..., openapc = FALSE) {
       ...,
       a(href = methods_url(), "Methods"),
       span(class = "oa-print-only", sprintf("(%s/methods/)", llms_site)),
-      " explains how we count articles by first author, how we estimate which ones were eligible under an agreement, and where the data come from: the OA Forward Registry, the Journal Checker Tool, ",
+      " explains how we count and estimate. The data come from the OA Forward Registry, the Journal Checker Tool, ",
       if (openapc) "Crossref, OpenAlex and OpenAPC. " else "Crossref and OpenAlex. ",
       sprintf("This is release %s.", release)
     )

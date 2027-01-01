@@ -82,7 +82,7 @@ tagList(
   p(
     class = "oa-fig-note",
     sprintf(
-      "The chart shows the %d publishers with most articles in %d and adds up all others. %s",
+      "The %d publishers with most articles in %d. %s",
       n_bars,
       y1,
       bold_note
@@ -100,15 +100,11 @@ tagList(
     class = "oa-chapters oa-even",
     chapter(
       "publishers",
-      sprintf("Open access by publisher, %d", y1),
-      tagList(
-        "Shares of all articles, listed by number of articles.",
-        click_note("every year"),
-        own_note("Publishers")
-      ),
+      "Open access by publisher",
+      click_note("every year"),
       rows_data("publishers", publisher_years, all = publisher_all, own = row_pages("publisher")),
-      lists_data(at = "publishers/"),
-      country_list("Search publishers"),
+      lists_data(at = "publishers/", choose = years),
+      country_list("Search publishers", choose = years),
       use_data(
         "open-access-by-publisher",
         release,

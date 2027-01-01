@@ -5,8 +5,8 @@
 // or metadata.json.gz in the folder of the page in figures/, written by R/figures.R.
 // The Agreements page puts the institutions of several agreement pages side by side.
 // The search filters the table, see oaTables.words().
-// On the page of a country, publisher or agreement the reader can choose the year; the tables with a
-// field for it share the choice, see oa-year. All others stay at the last complete year.
+// The reader can choose the year; the tables with a field for it share the choice, see oa-year.
+// All others, such as open metadata, stay at the last complete year.
 (() => {
   const D = JSON.parse(document.getElementById('lists-data').textContent);
   const { count: C, share: P, esc, trend, tip, tipRow, pager, load, fold, words, fits } = oaTables;

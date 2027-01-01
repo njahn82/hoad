@@ -31,7 +31,7 @@ export const SHOW = {
   licences: { label: 'Licences', where: "access <> 'subscription'", select: () => ['count(*) AS open_access', n("licence = 'CC BY'", 'cc_by'), n("licence NOT IN ('CC BY', 'CC BY-NC-ND')", 'other_cc'), n("licence = 'CC BY-NC-ND'", 'cc_by_nc_nd'),
     n('licence IS NULL', 'no_licence'), share("coalesce(licence = 'CC BY', false)", 'share_cc_by')] },
   metadata: { label: 'Open metadata', where: 'licence IS NOT NULL', select: () => ['count(*) AS cc_licensed', n('has_affiliation', 'with_affiliation'), n('has_orcid', 'with_orcid'), n('has_funder', 'with_funder'), n('has_abstract', 'with_abstract')] },
-  openapc: { label: 'OpenAPC', by: ['year', 'publisher', 'journal', 'country'], select: () => [n('eligible_open', 'eligible_open'), n("eligible_open AND reported = 'under an agreement'", 'in_openapc_agreement'), n("eligible_open AND reported = 'with a charge'", 'in_openapc_apc'),
+  openapc: { label: 'OpenAPC', by: ['year', 'publisher', 'journal', 'country'], select: () => [n('eligible_open', 'eligible_open'), n('eligible_open AND reported IS NOT NULL', 'in_openapc'), n("eligible_open AND reported = 'under an agreement'", 'in_openapc_agreement'), n("eligible_open AND reported = 'with a charge'", 'in_openapc_apc'),
     n('eligible_open AND reported IS NULL', 'not_in_openapc'), n('NOT eligible_open', 'only_in_openapc')] },
 };
 
@@ -61,7 +61,7 @@ export function about(p) {
 const NAMES = {
   hybrid_open: 'Hybrid open access', fully_open: 'Fully open access', subscription: 'Subscription', eligible_est: 'Eligible (est.)', repository_only: 'Repository only',
   open_access: 'Open access', cc_licensed: 'CC-licensed', with_affiliation: 'With affiliations', with_orcid: 'With ORCID iDs', with_funder: 'With funders', with_abstract: 'With abstract',
-  eligible_open: 'Open access, eligible (est.)', in_openapc_agreement: 'In OpenAPC, under an agreement', in_openapc_apc: 'In OpenAPC, with a charge', not_in_openapc: 'Not in OpenAPC', only_in_openapc: 'Only in OpenAPC',
+  eligible_open: 'Open access, eligible (est.)', in_openapc: 'In OpenAPC', in_openapc_agreement: 'In OpenAPC, under an agreement', in_openapc_apc: 'In OpenAPC, with a charge', not_in_openapc: 'Not in OpenAPC', only_in_openapc: 'Only in OpenAPC',
 };
 export function aboutNumber(name, row, names, p) {
   const both = (...x) => [...new Set(x.filter(Boolean))].join(' and '), first = (x) => x[0].toUpperCase() + x.slice(1);
