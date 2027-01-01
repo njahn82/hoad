@@ -127,8 +127,21 @@ function limits() {
   for (const f of ['institution', 'agreement']) { $(`f-${f}`).disabled = openapc; if (openapc) $(`f-${f}`).value = ''; }
 }
 const fields = startFields();
-function setSql(sql) { $('sql').value = sql; colour(sql, $('sql-colours')); fields(); }
+function setSql(sql) { $('sql').value = sql; colour(sql, $('sql-colours')); fields(); origin(); }
 const written = () => countSql(picks());
+// The line above the query says who wrote it: the boxes, or the reader. The boxes cannot read a
+// query, so they are off while it is the reader's own. Nothing typed is lost: `mine` keeps it
+let mine = '';
+const byReader = () => { const sql = $('sql').value; return !same(sql, written()) && !(behind?.form && same(sql, behind.sql)); };
+function origin() {
+  const own = byReader(), openapc = $('f-show').value === 'openapc';
+  for (const f of FIELDS) $(`f-${f}`).disabled = own || (openapc && ['institution', 'agreement'].includes(f));
+  $('clear').disabled = own;
+  const text = own ? 'Your own SQL. The boxes above are off.' : 'Written by the boxes above. Change it here to go further.';
+  if ($('origin-text').textContent !== text) $('origin-text').textContent = text; // else read out at every key
+  $('use-boxes').hidden = !own;
+  $('use-mine').hidden = own || !mine;
+}
 
 // ---- Address ------------------------------------------------------------------------
 
@@ -172,8 +185,8 @@ function wayBack(at) {
   if (/^\d{1,3}$/.test(at.get('page') ?? '')) keep.set('page', at.get('page'));
   for (const [k, n] of [['find', 80], ['pub', 120]]) if (at.get(k)) keep.set(k, at.get(k).slice(0, n));
   const page = /^(?:countries\/(?:[A-Z]{2}\/)?|publishers\/(?:[a-z-]+\/)?|journals\/|agreements\/(?:[a-z-]+\/)?)$/.test(at.get('at') ?? '') ? at.get('at') : ''; // the overview is the start page
-  // filters of the Journals page and of the articles of an agreement
-  if (/^(?:journals|agreements)\//.test(page)) for (const [k, v] of at) if (/^j\.\w+$/.test(k)) keep.set(k.slice(2), v.slice(0, 120));
+  // filters of the Journals page and of the articles of an agreement, and the year of a table
+  if (page) for (const [k, v] of at) if (/^j\.\w+$/.test(k)) keep.set(k.slice(2), v.slice(0, 120));
   return `../${page}${keep.size ? `?${keep}` : ''}#${at.get('back')}`;
 }
 const backText = (to) => (/^\.\.\/(?:[?#]|$)/.test(to) ? '← Back to the overview' : to.startsWith('../journals/') ? '← Back to the journals'
@@ -454,7 +467,7 @@ function guide() {
   const own = !same(shown.sql, written()), articles = shown.columns.some((c) => c.name === 'doi');
   line.replaceChildren();
   if (notice) { const b = document.createElement('span'); b.className = 'oa-notice-line'; b.setAttribute('role', 'status'); b.textContent = notice; line.append(b); }
-  if (own) line.append(link('← Back to the numbers', '#', () => { if (history.state?.list) return history.back(); marked = shown.list && behind.form ? { column: behind.column, row: behind.row } : null; setSql(written()); go(); }));
+  if (own && shown.list) line.append(link('← Back to the numbers', '#', () => { if (history.state?.list) return history.back(); marked = shown.list && behind.form ? { column: behind.column, row: behind.row } : null; setSql(written()); go(); }));
   if (backTo) line.append(link(backText(backTo), backTo));
   if (shown.total && shown.links?.cols.some((x) => x.count)) line.append('Select a number to list its articles.');
   else if (own && !articles && shown.columns.some(isNumeric)) line.append('Numbers lead to their articles if the query counts with count(*) and GROUP BY, without subqueries.');
@@ -513,9 +526,12 @@ $('wait-button').addEventListener('click', () => (state() === 'busy' ? halt() : 
 function halt() { stop(); progress = null; state(shown ? 'old' : 'empty'); say('Stopped.'); }
 $('sql').addEventListener('input', () => {
   colour($('sql').value, $('sql-colours'));
+  origin();
   if (shown && ['done', 'old'].includes(state())) { const now = same($('sql').value, shown.sql); state(now ? 'done' : 'old'); say(''); }
 });
 $('sql').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); go(); } });
+$('use-boxes').addEventListener('click', () => { mine = $('sql').value; setSql(written()); changed('boxes'); $('f-by').focus(); });
+$('use-mine').addEventListener('click', () => { setSql(mine); go(); $('sql').focus(); });
 $('download').addEventListener('click', download);
 $('example').addEventListener('click', () => scrollTo(0, 0)); // the example in "Fields" runs at the top
 // 17,000 journals: the list under the field has only those that fit what was typed and

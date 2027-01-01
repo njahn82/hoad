@@ -10,6 +10,8 @@
 # no articles in fully open journals, so the tables leave out the split by journal type.
 # `at`: address of a page on all countries or publishers, "" for the overview
 # `across`: pages whose institutions the table puts side by side, each with page and name
+# `choose`: the years to choose from, as in country_list(). `agreements`: on an agreement page,
+# the agreement of each year, named by year
 lists_data <- function(
   country = NULL,
   folder = country,
@@ -19,7 +21,9 @@ lists_data <- function(
   year = y1,
   trend = NULL,
   mixed = NULL,
-  at = NULL
+  at = NULL,
+  choose = NULL,
+  agreements = NULL
 ) {
   tagList(
     json_data(
@@ -37,6 +41,8 @@ lists_data <- function(
         trend = trend,
         mixed = mixed,
         at = at,
+        choose = if (!is.null(choose)) I(choose), # a list also with one year
+        agreements = agreements,
         year = year,
         years = years,
         col = as.list(type_col),
@@ -113,22 +119,35 @@ list_key <- function(mixed = TRUE) {
 }
 
 # `search` NULL: a short table without a search. `key`: the colours, NULL without a trend
-country_list <- function(search, mixed = TRUE, key = list_key(mixed)) {
+# `choose`: years to choose from, on the page of a country, publisher or agreement; `year`: the
+# one to start with. The tabs of the chapter share the choice
+country_list <- function(search, mixed = TRUE, key = list_key(mixed), choose = NULL, year = y1) {
+  find <- tags$input(
+    type = "search",
+    class = "oa-list-find oa-chg-search",
+    `aria-label` = search,
+    placeholder = search,
+    autocomplete = "off",
+    spellcheck = "false",
+    disabled = NA,
+    hidden = if (is.null(search)) NA
+  )
   div(
     class = "oa-list",
     div(
       class = "oa-list-head",
+      if (length(choose) > 1) {
+        div(
+          class = "oa-list-choose",
+          div(
+            class = "oa-jf oa-list-year",
+            tags$select(`aria-label` = "Year", disabled = NA, year_options(choose, year))
+          ),
+          find
+        )
+      },
       key,
-      tags$input(
-        type = "search",
-        class = "oa-list-find oa-chg-search",
-        `aria-label` = search,
-        placeholder = search,
-        autocomplete = "off",
-        spellcheck = "false",
-        disabled = NA,
-        hidden = if (is.null(search)) NA
-      )
+      if (length(choose) <= 1) find
     ),
     div(
       class = "oa-jscroll",

@@ -170,9 +170,8 @@ write_publisher_institutions <- function(name, dir) {
     arrange(institution, ror, pub_year)
   write_large_table(by_institution, file.path(dir, "open-access-by-institution"))
 
-  # the page shows those with articles in the last complete year
+  # of all years, because the reader can choose the year
   rows <- by_institution |>
-    filter(ror %in% ror[pub_year == y1]) |>
     mutate(ror = coalesce(ror, "")) |>
     pack_years("ror") |>
     inner_join(mutate(publisher_institution_names, id = coalesce(id, "")), by = "id") |>

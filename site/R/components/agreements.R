@@ -181,6 +181,39 @@ agreement_page <- function(ids) {
   })]
 }
 
+# The other consortia in a country with an agreement with the same publisher in `year`, as a
+# sentence; those with a page lead there. `d`: agreements of a page, `who`: its consortium
+other_consortia <- function(d, who, pub, from, year = y1) {
+  d <- d |>
+    filter(
+      relation == "other",
+      start_date <= as.Date(sprintf("%d-12-31", year)),
+      end_date >= as.Date(sprintf("%d-01-01", year))
+    )
+  page <- map_chr(d$agreement_id, \(id) c(agreement_page(id), NA)[1])
+  others <- d |>
+    mutate(
+      page = page,
+      name = coalesce(agreement_pages$consortium[match(page, agreement_pages$page)], consortium)
+    ) |>
+    filter(name != who) |>
+    arrange(is.na(page), tolower(name)) |>
+    distinct(name, .keep_all = TRUE) |>
+    arrange(tolower(name))
+  if (!nrow(others)) {
+    return("")
+  }
+  name <- htmltools::htmlEscape(others$name)
+  links <- sprintf('<a class="oa-own" href="%sagreements/%s/">%s</a>', site_root, others$page, name)
+  sprintf(
+    " Other agreements with %s in %s in %d: %s.",
+    htmltools::htmlEscape(pub),
+    from,
+    year,
+    knitr::combine_words(if_else(is.na(others$page), name, links), oxford_comma = FALSE)
+  )
+}
+
 agreement_table <- function(d, until, by = "publisher") {
   checked <- by == "publisher" && is.null(d$dates) # dates from a registry-<CC>.csv
   d <- with_dates(d)

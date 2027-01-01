@@ -21,6 +21,7 @@ all <- figure_data("open-access-by-country") |>
   arrange(pub_year)
 a0 <- all[1, ]
 a1 <- filter(all, pub_year == y1)
+now <- filter(all, pub_year %in% so_far)
 stopifnot(a0$pub_year == y0, a1$pub_year == y1)
 
 # 2. Licences
@@ -62,8 +63,8 @@ md_all <- metadata_shares(md_dots)
 md_s <- \(k) pct(md_all$share[md_all$row == k])
 
 c_all <- split_chart(all, query = query("year", back = "open"), h_wide = 2.6)
-c_area <- area_chart(all)
-c_lic <- licence_chart(lic)
+c_area <- area_chart(all, last = y2)
+c_lic <- licence_chart(lic, last = y2)
 c_pub <- publisher_chart(p1)
 c_md <- strip_chart(md_dots, md_all)
 ```
@@ -96,11 +97,12 @@ tagList(
     question_card(
       "How many articles are open access?",
       HTML(sprintf(
-        "Publisher-provided OA: <b>%s</b> in %d, %s in %d.",
+        "Publisher-provided OA: %s in %d, <b>%s</b> in %d%s.",
+        pct(a0$oa / a0$total),
+        y0,
         pct(a1$oa / a1$total),
         y1,
-        pct(a0$oa / a0$total),
-        y0
+        and_so_far(now$oa / now$total)
       )),
       "#open",
       c_area("small"),
@@ -110,11 +112,12 @@ tagList(
     question_card(
       "Under which licences?",
       HTML(sprintf(
-        "CC BY: <b>%s</b> in %d, %s in %d.",
+        "CC BY: %s in %d, <b>%s</b> in %d%s.",
+        pct(by_share(y0)),
+        y0,
         pct(by_share(y1)),
         y1,
-        pct(by_share(y0)),
-        y0
+        if (any(lic$pub_year %in% so_far)) and_so_far(by_share(so_far)) else ""
       )),
       "#licences",
       c_lic("small"),
@@ -247,7 +250,7 @@ tagList(
 
     chapter(
       "lists",
-      sprintf("Open access by publisher, journal and institution, %d", y1),
+      "Open access by publisher, journal and institution",
       tagList(
         sprintf("Articles with a first author %s.", in_home),
         click_note(
@@ -261,12 +264,12 @@ tagList(
         rename(repo, key = publisher),
         own = row_pages("publisher")
       ),
-      lists_data(home),
+      lists_data(home, choose = years),
       tab_block(
         "Tables",
         c(publishers = "Publishers", journals = "Journals", institutions = "Institutions"),
         publishers = tagList(
-          country_list("Search publishers"),
+          country_list("Search publishers", choose = years),
           use_data(
             file.path(home, "open-access-by-publisher"),
             release,
@@ -274,11 +277,11 @@ tagList(
           )
         ),
         journals = tagList(
-          country_list("Search journals"),
+          country_list("Search journals", choose = years),
           use_data(NULL, release, query("journal", "access", back = "journals", year = y1))
         ),
         institutions = tagList(
-          country_list("Search institutions"),
+          country_list("Search institutions", choose = years),
           use_data(
             file.path(home, "open-access-by-institution"),
             release,

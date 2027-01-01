@@ -37,12 +37,19 @@ for (const year of some) {
 }
 for (const { country_code: cc } of rows('country-pages')) {
   const country = countryName(cc);
+  // the tables of the page: the reader can choose every year
+  for (const year of years) {
+    const at = `pub_year = ${year}`;
+    add({ by: 'publisher', show: 'access', country, year }, csv(`${cc}/open-access-by-publisher`), 'publisher', at);
+    add({ by: 'journal', show: 'access', country, year }, parquet(`${cc}/open-access-by-journal`), 'issn_l', at);
+    add({ by: 'institution', show: 'access', country, year }, csv(`${cc}/open-access-by-institution`), 'ror', `${at} AND ror LIKE 'http%'`);
+  }
   add({ by: 'year', show: 'agreements', country }, csv('open-access-by-country'), 'pub_year', `country_code = '${cc}'`);
   for (const year of some) {
     const at = `pub_year = ${year}`;
     add({ by: 'publisher', show: 'agreements', country, year }, csv(`${cc}/open-access-by-publisher`), 'publisher', at);
     add({ by: 'journal', show: 'agreements', country, year }, parquet(`${cc}/open-access-by-journal`), 'issn_l', at);
-    for (const show of ['agreements', 'access']) add({ by: 'institution', show, country, year }, csv(`${cc}/open-access-by-institution`), 'ror', `${at} AND ror LIKE 'http%'`);
+    add({ by: 'institution', show: 'agreements', country, year }, csv(`${cc}/open-access-by-institution`), 'ror', `${at} AND ror LIKE 'http%'`);
     add({ by: 'publisher', show: 'metadata', country, year }, csv(`${cc}/metadata-by-publisher`), 'publisher', at);
   }
   add({ by: 'agreement', show: 'access' }, csv(`${cc}/agreements`), 'agreement_id', 'articles > 0', ['articles']);
@@ -55,18 +62,26 @@ for (const { page, publisher } of rows('publisher-pages')) {
     add({ by: 'year', show: 'openapc', publisher }, csv(`${dir}/openapc-by-year`), 'pub_year');
     for (const year of some) add({ by: 'country', show: 'openapc', publisher, year }, csv(`${dir}/openapc-by-country`), 'country', `pub_year = ${year}`);
   }
+  for (const year of years) {
+    const then = `pub_year = ${year}`;
+    add({ by: 'country', show: 'access', publisher, year }, csv(`${dir}/open-access-by-country`), 'country', then);
+    add({ by: 'journal', show: 'access', publisher, year }, parquet('open-access-by-journal'), 'issn_l', `${then} AND publisher = '${publisher}'`);
+    add({ by: 'institution', show: 'access', publisher, year }, parquet(`${dir}/open-access-by-institution`), 'ror', `${then} AND ror IS NOT NULL`);
+  }
   add({ by: 'country', show: 'agreements', publisher, year: y1 }, csv(`publishers/${page}/open-access-by-country`), 'country', at);
   add({ by: 'journal', show: 'metadata', publisher, year: y1 }, parquet('metadata-by-journal'), 'issn_l', `${at} AND publisher = '${publisher}'`);
   add({ by: 'agreement', show: 'access' }, csv(`publishers/${page}/agreements`), 'agreement_id', 'articles > 0', ['articles']);
-  add({ by: 'institution', show: 'access', publisher, year: y1 }, parquet(`publishers/${page}/open-access-by-institution`), 'ror', `${at} AND ror IS NOT NULL`);
 }
 for (const { page, agreements } of rows('agreement-pages')) {
-  // each year belongs to one agreement of the page; the last one if all have ended
-  const [agreement, last] = readFileSync(`${F}agreements/${page}/articles-by-year.csv`, 'utf8').trim().split('\n').slice(1).map((l) => l.split(',')).filter(([, year]) => +year <= y1).at(-1);
-  add({ by: 'year', show: 'access', agreement, year: last }, csv(`agreements/${page}/articles-by-year`), 'pub_year', `pub_year = ${last}`);
-  add({ by: 'journal', show: 'access', agreement, year: last }, csv(`agreements/${page}/open-access-by-journal`), 'issn_l', `pub_year = ${last}`);
-  add({ by: 'institution', show: 'access', agreement, year: last }, csv(`agreements/${page}/open-access-by-institution`), 'ror', `pub_year = ${last}`);
-  // licences and metadata of all years, as linked from the page
+  // each year belongs to one agreement of the page, and the reader can choose every year of the tables
+  const terms = readFileSync(`${F}agreements/${page}/articles-by-year.csv`, 'utf8').trim().split('\n').slice(1).map((l) => l.split(','));
+  for (const [agreement, year] of terms) {
+    add({ by: 'journal', show: 'access', agreement, year }, csv(`agreements/${page}/open-access-by-journal`), 'issn_l', `pub_year = ${year}`);
+    add({ by: 'institution', show: 'access', agreement, year }, csv(`agreements/${page}/open-access-by-institution`), 'ror', `pub_year = ${year}`);
+  }
+  // open access, licences and metadata of all years, as linked from the page. The first are also
+  // the darker parts of the first chart, see check-totals.R
+  add({ by: 'year', show: 'access', agreement: agreements }, csv(`agreements/${page}/articles-by-year`), 'pub_year');
   add({ by: 'year', show: 'licences', agreement: agreements }, `(SELECT pub_year, sum(open_access) AS open_access, sum(cc_by) AS cc_by, sum(cc_by_nc_nd) AS cc_by_nc_nd, sum(no_licence) AS no_licence FROM ${csv(`agreements/${page}/licences-by-year`)} GROUP BY pub_year)`, 'pub_year');
   add({ by: 'year', show: 'metadata', agreement: agreements }, csv(`agreements/${page}/metadata-by-year`), 'pub_year', 'cc_licensed > 0');
 }
@@ -92,7 +107,7 @@ function run(sql) {
 const mine = checks.filter((_, i) => i % parts === part), queries = mine.map((c) => countSql(c.p));
 const compare = mine.map(({ p, table, key, where, only }, i) => {
   const cols = columnsOf(queries[i]).cols.filter((c) => c.count).map((c) => c.name), fixed = p.agreement ? { hybrid_open: 'hybrid_open_eligible', fully_open: 'fully_open_eligible', subscription: 'hybrid_closed_eligible', eligible_est: 'articles' } : SAME;
-  const has = p.show === 'licences' ? cols.filter((c) => c !== 'other_cc') : p.by === 'publisher' || p.show !== 'access' || p.agreement || /by-(journal|institution)/.test(table) ? cols : cols.filter((c) => c !== 'repository_only');
+  const has = p.show === 'licences' ? cols.filter((c) => c !== 'other_cc') : p.show !== 'access' || p.agreement || /by-(journal|institution)/.test(table) ? cols : cols.filter((c) => c !== 'repository_only');
   const some = only ?? has;
   return `CREATE TEMP TABLE r${i} AS ${queries[i].replace(/;$/, '')};
 SELECT 'table' AS what, ${i} AS i, count(*) AS n, count(*) FILTER (${some.map((c) => `coalesce(a.${c}, 0) <> coalesce(b.${c}, 0)`).join(' OR ')}) AS bad,

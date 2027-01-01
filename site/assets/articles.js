@@ -145,6 +145,14 @@
 
   $('ar-form').addEventListener('submit', (e) => e.preventDefault());
   for (const id of ['ar-year', 'ar-access']) $(id).addEventListener('change', changed);
+  // The tables of journals and institutions show the same year, see lists.js
+  const tell = () => document.dispatchEvent(new CustomEvent('oa-year', { detail: +$('ar-year').value }));
+  $('ar-year').addEventListener('change', tell);
+  document.addEventListener('oa-year', (e) => {
+    if (+$('ar-year').value === e.detail) return;
+    $('ar-year').value = e.detail;
+    if (J) show();
+  });
   for (const id of ['ar-inst', 'ar-journal']) $(id).addEventListener('input', changed);
   $('ar-csv').addEventListener('click', csv);
   $('ar-clear').addEventListener('click', () => { for (const f of ['access', 'inst', 'journal']) $(`ar-${f}`).value = ''; changed(); $('ar-inst').focus(); });
@@ -163,7 +171,7 @@
     // a step in the history, so that Back leads to the table
     const from = a.closest('[role="tabpanel"]')?.id;
     if (from) { history.replaceState(null, '', `${location.pathname}#${from}`); history.pushState(null, '', location.href); }
-    $('ar-year').value = D.year; $('ar-access').value = '';
+    $('ar-year').value = a.dataset.year ?? D.year; $('ar-access').value = '';
     $('ar-inst').value = a.dataset.inst ?? ''; $('ar-journal').value = a.dataset.issn ?? '';
     if (window.oaTab) oaTab('articles', true);
     await changed();
