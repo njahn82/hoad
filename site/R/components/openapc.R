@@ -6,9 +6,7 @@
 # choose, drawn by openapc.js. `d`: the table openapc-by-publisher, `first`: that year.
 # `by`: "country" on a publisher page, "institution" on the page of an agreement; `total`:
 # openapc-by-year there, as an article can count for two countries or institutions.
-# `query`: counts by year in the data viewer, where the numbers lead. Without it, on the page of
-# an agreement, the estimate leads to the articles of an institution in the tab Articles; the data
-# viewer has neither agreements nor institutions for OpenAPC
+# `query`: counts by year in the data viewer, where the numbers lead
 apc_col <- c(both = md_col, est = "#CBE0DF", only = "#A6A6A6")
 apc_lab <- c(both = "In both", est = "Only in the estimate", only = "Only in OpenAPC")
 
@@ -90,10 +88,10 @@ openapc_chart <- function(d) {
 openapc_block <- function(
   d,
   first,
+  query,
   by = "publisher",
   total = d,
-  all = "All publishers",
-  query = NULL
+  all = "All publishers"
 ) {
   many <- c(publisher = "publishers", country = "countries", institution = "institutions")[[by]]
   n <- apc_counts(mutate(d, key = .data[[by]])) |>
@@ -193,7 +191,7 @@ openapc_block <- function(
       "apc-data",
       list(
         by = by,
-        link = if (is.null(query)) "" else viewer_url(query),
+        link = viewer_url(query),
         ids = as.list(setNames(ids$id, ids$name)),
         pages = if (by != "institution") own_pages(by) else setNames(list(), character()),
         col = as.list(apc_col),

@@ -18,14 +18,12 @@
   const row = (l, v, c, cls = '') => `<tr class='${cls}'><td><i class='oa-tip-mark' style='background:${c || 'transparent'}'></i>${l}</td><td class='num'>${v}</td></tr>`;
   const tip = (r) => `<div class='oa-tip'><b>${esc(r.p)}, ${oaTables.year(year.value)}</b><table>${row(D.lab.est, C(r.est), D.col.est)}${row(D.lab.both, C(r.both), D.col.both)}${row(D.lab.only, C(r.only), D.col.only)}` +
     `${r.n ? row('Share of the estimate in OpenAPC', P(r), null, 'total') : ''}</table></div>`;
-  // A number leads to the data viewer, where it is pointed out among the years. On the page of an
-  // agreement the estimate leads to the articles in the tab Articles, see articles.js
+  // A number leads to the data viewer, where it is pointed out among the years
   const back = () => (year.value === first ? '' : `&j.apc=${year.value}`);
   function number(r, n, column) {
     const id = D.ids[r.p], y = year.value;
-    if (!n || !id || (!D.link && column !== 'eligible_open')) return C(n);
-    return D.link ? `<a class='oa-number' title='Open in the data viewer' href='${esc(`${D.link}&${D.by}=${encodeURIComponent(id)}${back()}&mark=${column}&row.year=${y}`)}'>${C(n)}</a>`
-      : `<a class='oa-number' title='List these articles' href='?inst=${id}&year=${y}&access=o#articles' data-inst='${id}' data-year='${y}' data-access='o' data-from='openapc'>${C(n)}</a>`;
+    if (!n || !id) return C(n);
+    return `<a class='oa-number' title='Open in the data viewer' href='${esc(`${D.link}&${D.by}=${encodeURIComponent(id)}${back()}&mark=${column}&row.year=${y}`)}'>${C(n)}</a>`;
   }
   const order = { n: (r) => r.n, s: share, o: (r) => r.only };
 

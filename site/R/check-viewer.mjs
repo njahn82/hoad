@@ -81,7 +81,9 @@ for (const { page, agreements } of rows('agreement-pages')) {
   for (const [agreement, year] of terms) {
     add({ by: 'journal', show: 'access', agreement, year }, csv(`agreements/${page}/open-access-by-journal`), 'issn_l', `pub_year = ${year}`);
     add({ by: 'institution', show: 'access', agreement, year }, csv(`agreements/${page}/open-access-by-institution`), 'ror', `pub_year = ${year}`);
+    add({ by: 'institution', show: 'openapc', agreement: agreements, year }, csv(`agreements/${page}/openapc-by-institution`), 'ror', `pub_year = ${year} AND ror IS NOT NULL`);
   }
+  add({ by: 'year', show: 'openapc', agreement: agreements }, csv(`agreements/${page}/openapc-by-year`), 'pub_year');
   // open access, licences and metadata of all years, as linked from the page. The first are also
   // the darker parts of the first chart, see check-totals.R
   add({ by: 'year', show: 'access', agreement: agreements }, csv(`agreements/${page}/articles-by-year`), 'pub_year');
@@ -101,7 +103,7 @@ const SAME = { in_openapc: 'in_openapc_agreement + in_openapc_apc', hybrid_open:
 const KEY = { pub_year: 'year', ror: "'https://ror.org/' || institution_id" };
 
 const setup = `SET memory_limit = '3GB'; SET threads = ${parts > 1 ? 2 : 4};
-${definitions({ kind: 'articles', years, tables: ['institutions', 'agreement_names', 'openapc'], views: Object.keys(VIEWS) }, (f) => `${F}viewer/${f}`).join('\n')}`;
+${definitions({ kind: 'articles', years, tables: ['institutions', 'agreement_names', 'openapc', 'openapc_agreements'], views: Object.keys(VIEWS) }, (f) => `${F}viewer/${f}`).join('\n')}`;
 function run(sql) {
   const r = spawnSync('duckdb', ['-no-agent', '-jsonlines', '-bail'], { input: setup + sql, encoding: 'utf8', maxBuffer: 1 << 30 });
   if (r.status !== 0) throw new Error(r.stderr.slice(0, 2000));
@@ -109,7 +111,7 @@ function run(sql) {
 }
 const mine = checks.filter((_, i) => i % parts === part), queries = mine.map((c) => countSql(c.p));
 const compare = mine.map(({ p, table, key, where, only }, i) => {
-  const cols = columnsOf(queries[i]).cols.filter((c) => c.count).map((c) => c.name), fixed = p.agreement ? { hybrid_open: 'hybrid_open_eligible', fully_open: 'fully_open_eligible', subscription: 'hybrid_closed_eligible', eligible_est: 'articles' } : SAME;
+  const cols = columnsOf(queries[i]).cols.filter((c) => c.count).map((c) => c.name), fixed = p.agreement && p.show !== 'openapc' ? { hybrid_open: 'hybrid_open_eligible', fully_open: 'fully_open_eligible', subscription: 'hybrid_closed_eligible', eligible_est: 'articles' } : SAME;
   const has = p.show === 'licences' ? cols.filter((c) => c !== 'other_cc') : p.show !== 'access' || p.agreement || /by-(journal|institution)/.test(table) ? cols : cols.filter((c) => c !== 'repository_only');
   const some = only ?? has;
   return `CREATE TEMP TABLE r${i} AS ${queries[i].replace(/;$/, '')};
