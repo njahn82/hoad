@@ -355,12 +355,14 @@ write_agreement_openapc <- function(eligible, at, terms, page, dir) {
     institution_names(only$by_ror),
     country_institutions[[country]]$sizes
   )
+  # an eligible article that is not open access in our data can have its institution from both
   article_institutions <- bind_rows(
-    distinct(at$articles, doi, id),
+    select(at$articles, doi, id),
     only |>
       inner_join(distinct(only_places, ror, id), by = c("by_ror" = "ror")) |>
-      distinct(doi, id)
-  )
+      select(doi, id)
+  ) |>
+    distinct()
   names <- bind_rows(at$institutions, top_levels(only_places)) |>
     distinct(id, .keep_all = TRUE) |>
     select(id, institution)

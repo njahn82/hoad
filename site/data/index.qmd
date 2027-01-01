@@ -118,22 +118,23 @@ views_of <- c(
 )
 has_place <- c("article_institutions", "article_participants")
 has_agreement <- c("article_agreements", "article_participants")
+both_openapc <- c("openapc", "openapc_agreements")
 fields <- tribble(
   ~name                , ~about                                                                                                              , ~examples                                                                                     , ~tables                                                      ,
   "country"            , "Country of the institution. In article_countries: of the first author"                                             , "country = 'Germany'"                                                                         , c("article_countries", has_place, "institutions", "openapc") ,
-  "institution"        , "Name of the institution"                                                                                           , "institution ILIKE '%Göttingen%'"                                                             , c(has_place, "institutions")                                 ,
-  "institution_id"     , "Its ROR ID"                                                                                                        , "institution_id = '01y9bpm73'"                                                                , c(has_place, "institutions")                                 ,
-  "agreement_id"       , "ID in the OA Forward Registry"                                                                                     , "agreement_id = 'wiley2024deal'"                                                              , c(has_agreement, "agreement_names")                          ,
+  "institution"        , "Name of the institution"                                                                                           , "institution ILIKE '%Göttingen%'"                                                             , c(has_place, "institutions", "openapc_agreements")                                 ,
+  "institution_id"     , "Its ROR ID"                                                                                                        , "institution_id = '01y9bpm73'"                                                                , c(has_place, "institutions", "openapc_agreements")                                 ,
+  "agreement_id"       , "ID in the OA Forward Registry"                                                                                     , "agreement_id = 'wiley2024deal'"                                                              , c(has_agreement, "agreement_names", "openapc_agreements")                          ,
   "agreement"          , "Publisher and consortium"                                                                                          , "agreement ILIKE '%DEAL%'"                                                                    , c("article_agreements", "agreement_names")                   ,
   "period"             , "Term of the agreement"                                                                                             , "period LIKE '%2028-12-31'"                                                                   , c("article_agreements", "agreement_names")                   ,
-  "eligible_open"      , "Open access and eligible under an agreement (est.)"                                                                , "eligible_open"                                                                               , "openapc"                                                    ,
-  "one_per_article"    , "In openapc, TRUE in one row of each article. To count all countries together without counting an article twice"       , "one_per_article"                                                                             , "openapc"                                                    ,
-  "reported"           , "How institutions reported the article to OpenAPC. Empty: not reported"                                             , c("reported = 'under an agreement'", "reported IS NULL")                                      , "openapc"                                                    ,
-  "year"               , "Year of publication"                                                                                               , c(sprintf("year = %d", y1), sprintf("year BETWEEN %d AND %d", y1 - 2, y1))                    , c(views_of, "openapc")                                       ,
-  "publisher"          , "Publisher of the journal"                                                                                          , "publisher = 'Wiley'"                                                                         , c(views_of, "openapc")                                       ,
-  "journal"            , "Title of the journal"                                                                                              , "journal ILIKE '%chemistry%'"                                                                 , c(views_of, "openapc")                                       ,
-  "issn_l"             , "Linking ISSN of the journal"                                                                                       , "issn_l = '0028-0836'"                                                                        , c(views_of, "openapc")                                       ,
-  "access"             , "Hybrid: with a Creative Commons licence in Crossref, in a hybrid journal"                                          , c("access = 'hybrid open access'", "access = 'fully open access'", "access = 'subscription'") , c(views_of, "openapc")                                       ,
+  "eligible_open"      , "Open access and eligible under an agreement (est.)"                                                                , "eligible_open"                                                                               , both_openapc                                                 ,
+  "one_per_article"    , "TRUE in one row of each article. To count all countries or institutions together without counting an article twice" , "one_per_article"                                                                             , both_openapc                                                 ,
+  "reported"           , "How institutions reported the article to OpenAPC. Empty: not reported"                                             , c("reported = 'under an agreement'", "reported IS NULL")                                      , both_openapc                                                 ,
+  "year"               , "Year of publication"                                                                                               , c(sprintf("year = %d", y1), sprintf("year BETWEEN %d AND %d", y1 - 2, y1))                    , c(views_of, both_openapc)                                       ,
+  "publisher"          , "Publisher of the journal"                                                                                          , "publisher = 'Wiley'"                                                                         , c(views_of, both_openapc)                                       ,
+  "journal"            , "Title of the journal"                                                                                              , "journal ILIKE '%chemistry%'"                                                                 , c(views_of, both_openapc)                                       ,
+  "issn_l"             , "Linking ISSN of the journal"                                                                                       , "issn_l = '0028-0836'"                                                                        , c(views_of, both_openapc)                                       ,
+  "access"             , "Hybrid: with a Creative Commons licence in Crossref, in a hybrid journal"                                          , c("access = 'hybrid open access'", "access = 'fully open access'", "access = 'subscription'") , c(views_of, both_openapc)                                       ,
   "licence"            , "Creative Commons licence in Crossref. Empty: none"                                                                 , c("licence = 'CC BY'", "licence IS NULL")                                                     , views_of                                                     ,
   "eligible"           , "Estimate: published during the term of an agreement that lists an institution of the first author and the journal" , c("eligible", "NOT eligible")                                                                 , setdiff(views_of, has_agreement)                             ,
   "agreements"         , "IDs of these agreements, a list"                                                                                   , "list_contains(agreements, 'wiley2024deal')"                                                  , views_of                                                     ,
@@ -149,18 +150,26 @@ fields <- tribble(
   "has_funder"         , "Funders in Crossref"                                                                                               , "has_funder"                                                                                  , views_of                                                     ,
   "has_abstract"       , "Abstract in Crossref"                                                                                              , "has_abstract"                                                                                , views_of                                                     ,
   "in_crossref"        , "The DOI has a record in Crossref"                                                                                  , "in_crossref"                                                                                 , views_of                                                     ,
-  "doi"                , "DOI of the article"                                                                                                , "doi LIKE '10.1002/%'"                                                                        , c(views_of, "openapc")
+  "doi"                , "DOI of the article"                                                                                                , "doi LIKE '10.1002/%'"                                                                        , c(views_of, both_openapc)
 )
 # Countries to choose from in the comparison with OpenAPC
 apc_countries <- arrow::read_parquet(file.path(viewer_dir, "openapc.parquet"), "country") |>
   distinct() |>
   drop_na() |>
   pull()
+# and the agreements, those that have a page
+apc_agreements <- arrow::read_parquet(
+  file.path(viewer_dir, "openapc-agreements.parquet"),
+  "agreement_id"
+) |>
+  distinct() |>
+  pull()
 # The list has exactly the columns of the files
 in_table <- function(t) fields$name[map_lgl(fields$tables, \(x) t %in% x)]
 stopifnot(
   setequal(in_table("articles"), of_article),
   setequal(in_table("openapc"), viewer_columns("openapc.parquet")),
+  setequal(in_table("openapc_agreements"), viewer_columns("openapc-agreements.parquet")),
   setequal(in_table("institutions"), viewer_columns("institutions.parquet")),
   setequal(in_table("agreement_names"), viewer_columns("agreements.parquet"))
 )
@@ -539,7 +548,9 @@ fields_text <- tagList(
     code("openapc"),
     " has a row for each country of an open access article that is eligible under an agreement or was reported to OpenAPC. To count all countries together, add ",
     code("one_per_article"),
-    " as a condition. The table comes under the Open Database License (ODbL)."
+    " as a condition. For the agreements that have a page here, ",
+    code("openapc_agreements"),
+    " has a row for each agreement and institution. Both tables come under the Open Database License (ODbL)."
   )
 )
 # Every column is explained, also after a change of the table
@@ -651,6 +662,7 @@ tagList(
       date = rel$release,
       colours = colours,
       openapc = I(apc_countries),
+      openapc_agreements = I(apc_agreements),
       sizes = as.list(setNames(file.size(file.path(viewer_dir, viewer_files)), viewer_files))
     )
   ),

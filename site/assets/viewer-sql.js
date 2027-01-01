@@ -31,9 +31,14 @@ export const SHOW = {
   licences: { label: 'Licences', where: "access <> 'subscription'", select: () => ['count(*) AS open_access', n("licence = 'CC BY'", 'cc_by'), n("licence NOT IN ('CC BY', 'CC BY-NC-ND')", 'other_cc'), n("licence = 'CC BY-NC-ND'", 'cc_by_nc_nd'),
     n('licence IS NULL', 'no_licence'), share("coalesce(licence = 'CC BY', false)", 'share_cc_by')] },
   metadata: { label: 'Open metadata', where: 'licence IS NOT NULL', select: () => ['count(*) AS cc_licensed', n('has_affiliation', 'with_affiliation'), n('has_orcid', 'with_orcid'), n('has_funder', 'with_funder'), n('has_abstract', 'with_abstract')] },
-  openapc: { label: 'OpenAPC', by: ['year', 'publisher', 'journal', 'country'], select: () => [n('eligible_open', 'eligible_open'), n('eligible_open AND reported IS NOT NULL', 'in_openapc'), n("eligible_open AND reported = 'under an agreement'", 'in_openapc_agreement'), n("eligible_open AND reported = 'with a charge'", 'in_openapc_apc'),
+  openapc: { label: 'OpenAPC', select: () => [n('eligible_open', 'eligible_open'), n('eligible_open AND reported IS NOT NULL', 'in_openapc'), n("eligible_open AND reported = 'under an agreement'", 'in_openapc_agreement'), n("eligible_open AND reported = 'with a charge'", 'in_openapc_apc'),
     n('eligible_open AND reported IS NULL', 'not_in_openapc'), n('NOT eligible_open', 'only_in_openapc')] },
 };
+
+// OpenAPC has two tables: `openapc` by country, and `openapc_agreements` by institution for the
+// agreements that have a page. So the form counts by institution only with an agreement
+export const canCountBy = (by, p) => p.show !== 'openapc' || ['year', 'publisher', 'journal', p.agreement ? 'institution' : 'country'].includes(by);
+const countedBy = (p) => BY[canCountBy(p.by, p) ? p.by : 'year'];
 
 // Most lists have one entry. DuckDB 1.1 in the browser unfolds lists row by row, so the
 // first entry is read directly and only the others are unfolded. Same result, but faster
@@ -47,14 +52,13 @@ export const VIEWS = {
   article_agreements: `SELECT * FROM (${unfold('agreements', 'agreement_id')}) JOIN agreement_names USING (agreement_id)`,
 };
 // Small tables, by the name of their file
-const TABLES = { institutions: 'institutions', agreement_names: 'agreements', openapc: 'openapc' };
+const TABLES = { institutions: 'institutions', agreement_names: 'agreements', openapc: 'openapc', openapc_agreements: 'openapc-agreements' };
 
 // The label of an institution ends with its country, which a title may name already
 const institutionOf = (p) => (p.country ? p.institutionName?.replace(`, ${p.country}`, '') : p.institutionName) ?? p.institution?.replace(/^u:/, '');
 // What a query counts, in words: "Open access by publisher, Germany, 2025"
 export function about(p) {
-  const show = SHOW[p.show], by = BY[show.by && !show.by.includes(p.by) ? 'year' : p.by], openapc = p.show === 'openapc';
-  return [`${show.label} by ${by.label.toLowerCase()}`, p.publisher, p.journal ?? p.issn, p.country, !openapc && institutionOf(p), !openapc && p.agreement?.replaceAll('|', ' and '), p.access, p.year || 'all years'].filter(Boolean).join(', ');
+  return [`${SHOW[p.show].label} by ${countedBy(p).label.toLowerCase()}`, p.publisher, p.journal ?? p.issn, p.country, institutionOf(p), p.agreement?.replaceAll('|', ' and '), p.access, p.year || 'all years'].filter(Boolean).join(', ');
 }
 // The number in column `name` of a row, in words: "Hybrid, eligible (est.), Germany, 2025".
 // `names`: columns with a name in the charts, `p`: the choices of the form
@@ -75,25 +79,39 @@ export function aboutNumber(name, row, names, p) {
 // `p`: by, show and the filters year, publisher, issn, country, institution (a ROR ID, with
 // "u:" before it for one that counts with a larger one), agreement (IDs, "|" between), access
 export function countSql(p) {
-  const show = SHOW[p.show], by = BY[show.by && !show.by.includes(p.by) ? 'year' : p.by], openapc = p.show === 'openapc';
+  if (p.show === 'openapc') return openapcSql(p);
+  const show = SHOW[p.show], by = countedBy(p);
   const unit = p.institution?.startsWith('u:'), ror = p.institution?.replace(/^u:/, ''), agreements = p.agreement ? p.agreement.split('|') : [];
   // by country, an article is eligible where the participating institution is
   const eligible = by === BY.country ? 'list_contains(eligible_countries, country)' : p.country ? `list_contains(eligible_countries, ${q(p.country)})` : 'eligible';
   const participants = by === BY.institution && agreements.length;
-  const inCrossref = !openapc && (by === BY.institution || by === BY.agreement || ror || agreements.length);
+  const inCrossref = by === BY.institution || by === BY.agreement || ror || agreements.length;
   const where = [p.year && `year = ${Number(p.year)}`, p.publisher && `publisher = ${q(p.publisher)}`, p.issn && `issn_l = ${q(p.issn)}`,
-    // openapc has a row per article and country
-    openapc ? (p.country ? `country = ${q(p.country)}` : by === BY.country ? 'country IS NOT NULL' : 'one_per_article') : p.country && `list_contains(countries, ${q(p.country)})`,
-    !openapc && ror && `list_contains(${unit ? 'unit_ids' : 'institution_ids'}, ${q(ror)})`,
-    participants ? `agreement_id ${agreements.length > 1 ? `IN (${agreements.map(q).join(', ')})` : `= ${q(agreements[0])}`}` : !openapc && (agreements.length > 1 ? `list_has_any(agreements, [${agreements.map(q).join(', ')}])` : agreements.length && `list_contains(agreements, ${q(agreements[0])})`),
+    p.country && `list_contains(countries, ${q(p.country)})`,
+    ror && `list_contains(${unit ? 'unit_ids' : 'institution_ids'}, ${q(ror)})`,
+    participants ? isOneOf(agreements) : agreements.length > 1 ? `list_has_any(agreements, [${agreements.map(q).join(', ')}])` : agreements.length && `list_contains(agreements, ${q(agreements[0])})`,
     by === BY.institution && p.country && `country = ${q(p.country)}`,
     p.access && `access = ${q(p.access)}`, show.where, inCrossref && 'in_crossref'].filter(Boolean);
   const notes = [participants ? 'An article counts once for each participating institution of its first author' : by.note, by === BY.institution && p.country && `Only institutions in ${p.country}`, inCrossref && 'Only articles with a record in Crossref, as in all tables by institution and agreement'].filter(Boolean);
-  const { select } = by, numbers = show.select(eligible);
+  return queryText(p, notes, by, show.select(eligible), participants ? 'article_participants' : by.from ?? 'articles', where);
+}
+const isOneOf = (agreements) => `agreement_id ${agreements.length > 1 ? `IN (${agreements.map(q).join(', ')})` : `= ${q(agreements[0])}`}`;
+function openapcSql(p) {
+  const by = countedBy(p), table = p.agreement ? 'openapc_agreements' : 'openapc';
+  // both tables have several rows for an article: one per country, or one per institution
+  const rows = p.agreement ? (p.institution ? `institution_id = ${q(p.institution)}` : by !== BY.institution && 'one_per_article')
+    : p.country ? `country = ${q(p.country)}` : by === BY.country ? 'country IS NOT NULL' : 'one_per_article';
+  const where = [p.year && `year = ${Number(p.year)}`, p.publisher && `publisher = ${q(p.publisher)}`, p.issn && `issn_l = ${q(p.issn)}`,
+    p.agreement && isOneOf(p.agreement.split('|')), rows, p.access && `access = ${q(p.access)}`].filter(Boolean);
+  const notes = [by === BY.institution ? 'An article counts once for each of its institutions' : by.note].filter(Boolean);
+  return queryText(p, notes, by, SHOW.openapc.select(), table, where);
+}
+function queryText(p, notes, by, numbers, table, where) {
+  const { select } = by;
   return `${[about(p), ...notes].map((x) => `-- ${x}`).join('\n')}
 SELECT
   ${[...select, ...numbers].join(',\n  ')}
-FROM ${openapc ? 'openapc' : participants ? 'article_participants' : by.from ?? 'articles'}${where.length ? `\nWHERE ${where.join('\n  AND ')}` : ''}
+FROM ${table}${where.length ? `\nWHERE ${where.join('\n  AND ')}` : ''}
 GROUP BY ${select.join(', ')}
 ORDER BY ${by.order ?? `${/AS (\w+)$/.exec(numbers[0])[1]} DESC, ${select[0]}`};`;
 }
@@ -115,7 +133,7 @@ export function clauses(sql) {
   if ((outer.match(/\bselect\b/gi) ?? []).length !== 1 || /\b(with|union|intersect|except|having|qualify|distinct|limit|sample|tablesample|left|right|full|asof)\b/i.test(outer)) return null;
   const at = (word) => { const m = new RegExp(`\\b${word}\\b`, 'i').exec(outer); return m ? { from: m.index, to: m.index + m[0].length } : null; };
   const select = at('select'), from = at('from'), where = at('where'), group = at('group\\s+by'), order = at('order\\s+by');
-  if (!select || !from || !/^\s*(articles|article_(countries|institutions|participants|agreements)|openapc)\b/i.test(text.slice(from.to))) return null;
+  if (!select || !from || !/^\s*(articles|article_(countries|institutions|participants|agreements)|openapc|openapc_agreements)\b/i.test(text.slice(from.to))) return null;
   const end = (...next) => next.find(Boolean)?.from ?? text.length;
   return {
     select: split(text.slice(select.to, from.from), outer.slice(select.to, from.from)),
@@ -163,7 +181,7 @@ export function listSql(sql, row, name) {
   const keys = found.cols.filter((x) => x.key).map((x) => (row[x.name] === null ? `${x.expr} IS NULL` : /^year$/i.test(x.expr) ? `${x.expr} = ${Number(row[x.name])}` : `${x.expr} = ${q(row[x.name])}`));
   const where = [found.clauses.where && either(found.clauses.where), ...keys, col.condition && either(col.condition)].filter(Boolean);
   const has = found.cols.filter((x) => /^has_\w+$/.test(x.condition ?? '')).map((x) => x.condition);
-  const list = /^openapc\b/i.test(found.clauses.from) ? ['doi', 'journal', 'publisher', 'year', 'access', 'eligible_open', 'reported'] : [...LIST, ...has];
+  const list = /^openapc/i.test(found.clauses.from) ? ['doi', 'journal', 'publisher', 'year', 'access', 'eligible_open', 'reported'] : [...LIST, ...has];
   return `-- The articles behind the number: ${name}, ${found.cols.filter((x) => x.key).map((x) => row[x.name] ?? 'none').join(', ')}
 SELECT
   ${list.join(',\n  ')}

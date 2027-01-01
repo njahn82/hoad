@@ -19,9 +19,11 @@ at <- sprintf("agreements/%s/", page) # for the way back from the data viewer
 in_agreement <- function(by, back) {
   viewer(by, "access", year = last_year, agreement = now$agreement_id, back = back, at = at)
 }
-in_all <- function(show, back) {
-  viewer("year", show, agreement = paste(run$agreement_id, collapse = "|"), back = back, at = at)
-} # all years of the page
+# all agreements of the page, and all years if none is given
+in_all <- function(show, back, by = "year", year = NULL) {
+  all_ids <- paste(run$agreement_id, collapse = "|")
+  viewer(by, show, year = year, agreement = all_ids, back = back, at = at)
+}
 
 # The agreements this page joins
 run <- agreement_data(page, "agreements") |> filter(relation != "other")
@@ -342,9 +344,15 @@ tagList(
           apc_year,
           by = "institution",
           total = agreement_data(page, "openapc-by-year"),
-          all = "All institutions"
+          all = "All institutions",
+          query = in_all("openapc", "openapc")
         ),
-        use_data(file.path("agreements", page, "openapc-by-institution"), release, more = "OpenAPC")
+        use_data(
+          file.path("agreements", page, "openapc-by-institution"),
+          release,
+          in_all("openapc", "openapc", by = "institution", year = apc_year),
+          more = "OpenAPC"
+        )
       )
     ),
 

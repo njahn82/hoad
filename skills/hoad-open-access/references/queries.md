@@ -15,6 +15,7 @@ Written by `site/R/skill.mjs` from the code of the Data viewer. Change the names
 - Licences
 - Metadata in Crossref
 - Eligible articles and OpenAPC
+- Institutions in an agreement and OpenAPC
 - The articles behind a number
 
 ## Publishers in one year
@@ -299,6 +300,27 @@ WHERE year = 2024
   AND country = 'Germany'
 GROUP BY publisher
 ORDER BY eligible_open DESC, publisher;
+```
+
+## Institutions in an agreement and OpenAPC
+
+```sql
+-- OpenAPC by institution, els2023deal, 2024
+-- An article counts once for each of its institutions
+SELECT
+  institution,
+  institution_id,
+  count(*) FILTER (eligible_open) AS eligible_open,
+  count(*) FILTER (eligible_open AND reported IS NOT NULL) AS in_openapc,
+  count(*) FILTER (eligible_open AND reported = 'under an agreement') AS in_openapc_agreement,
+  count(*) FILTER (eligible_open AND reported = 'with a charge') AS in_openapc_apc,
+  count(*) FILTER (eligible_open AND reported IS NULL) AS not_in_openapc,
+  count(*) FILTER (NOT eligible_open) AS only_in_openapc
+FROM openapc_agreements
+WHERE year = 2024
+  AND agreement_id = 'els2023deal'
+GROUP BY institution, institution_id
+ORDER BY eligible_open DESC, institution;
 ```
 
 ## The articles behind a number

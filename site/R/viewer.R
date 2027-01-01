@@ -6,6 +6,7 @@
 #   institutions.parquet     names of the institutions
 #   agreements.parquet       names, publishers and periods of the agreements
 #   openapc.parquet          eligible open access articles and those in OpenAPC (ODbL)
+#   openapc-agreements.parquet  the same for each agreement with a page (ODbL)
 #   lists.json               institutions and agreements to pick from in the form
 #   choices.json             which choices have articles together, see assets/choices.js
 # The browser loads only the years and the kind of file a query needs. In the long run

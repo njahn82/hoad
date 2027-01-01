@@ -52,7 +52,7 @@ To count by a column that holds a list, use a view with one row per entry. All h
 | `article_agreements` | `agreement`, `agreement_id`, `period` |
 | `article_participants` | One row per agreement and participating institution: `agreement_id`, `institution`, `institution_id`, `country` |
 
-Small tables: `institutions` (`institution_id`, `institution`, `country`, `part_of`), `agreement_names` (`agreement_id`, `agreement`, `period`) and `openapc` (a row per article and country: eligible open access articles and those reported to OpenAPC, with `eligible_open` and `reported`; for all countries together add `one_per_article` as a condition).
+Small tables: `institutions` (`institution_id`, `institution`, `country`, `part_of`), `agreement_names` (`agreement_id`, `agreement`, `period`) and `openapc` (a row per article and country: eligible open access articles and those reported to OpenAPC, with `eligible_open` and `reported`; for all countries together add `one_per_article` as a condition). `openapc_agreements` has the same for the agreements with a page on the dashboard: a row per article, `agreement_id` and `institution_id`; to count an article once, add `one_per_article`.
 
 ## Find names
 
@@ -87,7 +87,7 @@ These explain most wrong figures.
 
 There every number is a link to its articles, if the query is a plain count. Keep to this form where you can:
 
-- one `SELECT` from `articles`, a view or `openapc`, with `WHERE` and `GROUP BY`, without `WITH`, subqueries, `DISTINCT`, `HAVING` or `LIMIT`
+- one `SELECT` from `articles`, a view, `openapc` or `openapc_agreements`, with `WHERE` and `GROUP BY`, without `WITH`, subqueries, `DISTINCT`, `HAVING` or `LIMIT`
 - numbers as `count(*) FILTER (condition) AS name`, shares as `round(avg((condition)::INT), 4) AS name`
 - `year = 2025` or `year BETWEEN 2021 AND 2025` as a condition of its own, since only these years are then loaded. All years of a query with DOIs or institutions take a while in a browser
 
@@ -99,5 +99,5 @@ Other queries run there too, but their numbers are not links. The browser has Du
 - Say what was counted in a few words: years, first author, publisher or agreement.
 - Name the data release. Later releases can change earlier years.
 - Describe, do not judge. No rankings of countries or publishers unless asked, and no guesses why a share is high or low. The people who negotiate know the reasons and draw the conclusions.
-- For `openapc`, name OpenAPC as the source (Open Database License). Reporting there is voluntary and late, so an article missing in it is no proof of anything.
+- For `openapc` and `openapc_agreements`, name OpenAPC as the source (Open Database License). Reporting there is voluntary and late, so an article missing in it is no proof of anything.
 - If the data cannot answer it, say so: prices, article caps, corresponding authors, co-authors, publishers without a hybrid portfolio and years before 2019 are not in this table. For work types, earlier years and more tables there is the full release, see [its data model](https://njahn82.github.io/jn_analytics/articles/data-model.html).

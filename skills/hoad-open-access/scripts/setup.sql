@@ -13,6 +13,7 @@ CREATE OR REPLACE VIEW articles AS SELECT * FROM read_parquet([
 CREATE OR REPLACE VIEW institutions AS SELECT * FROM read_parquet('{data}/institutions.parquet');
 CREATE OR REPLACE VIEW agreement_names AS SELECT * FROM read_parquet('{data}/agreements.parquet');
 CREATE OR REPLACE VIEW openapc AS SELECT * FROM read_parquet('{data}/openapc.parquet');
+CREATE OR REPLACE VIEW openapc_agreements AS SELECT * FROM read_parquet('{data}/openapc-agreements.parquet');
 CREATE OR REPLACE VIEW article_countries AS SELECT *, countries[1] AS country FROM articles WHERE len(countries) > 0
   UNION ALL SELECT *, unnest(countries[2:]) AS country FROM articles WHERE len(countries) > 1;
 CREATE OR REPLACE VIEW article_institutions AS SELECT * FROM (SELECT *, institution_ids[1] AS institution_id FROM articles WHERE len(institution_ids) > 0

@@ -126,6 +126,85 @@ COPY (
   ORDER BY ALL
 ) TO '{out}/openapc.parquet' (FORMAT parquet, COMPRESSION zstd, COMPRESSION_LEVEL 19);
 
+-- ---- OpenAPC by agreement ------------------------------------------------------------
+-- The same for the agreements that have a page: one row per article, agreement and institution.
+-- The estimate has the participating institutions, as in eligible_through. An article only in
+-- OpenAPC was reported under an agreement of the page. It has the institution that reported it
+-- and, if it is eligible but not open access in our data, the participating ones, too.
+-- Each year belongs to one agreement of a page. The same rules as in figures/agreement-pages.R
+COPY (
+  WITH pages AS (
+    SELECT page, country_code, publisher, unnest(split(agreements, '|')) AS agreement_id
+    FROM read_csv('site/R/agreement-pages.csv', nullstr = '', all_varchar = true)
+  ), terms AS (
+    SELECT page, agreement_id, pub_year AS year
+    FROM read_csv('site/figures/agreements/*/articles-by-year.csv', union_by_name = true)
+    JOIN pages USING (agreement_id)
+  ), reports AS (
+    SELECT
+      doi,
+      country_code,
+      agreement AS reported_under,
+      short(coalesce(kb.top, r.ror)) AS institution_id,
+      CASE WHEN agreement IS NULL THEN 'with a charge' ELSE 'under an agreement' END AS reported
+    FROM read_parquet('my_data/openapc.parquet', file_row_number = true) r
+    LEFT JOIN (SELECT DISTINCT ror, top FROM kb) kb ON r.ror = kb.ror AND country_code = 'DE'
+    QUALIFY row_number() OVER (PARTITION BY doi, country_code ORDER BY reported, file_row_number) = 1
+  ), x AS (
+    SELECT doi, year, journal, issn_l, publisher, access, eligible_through, in_crossref
+    FROM '{out}/articles-*.parquet'
+  ), eligible AS (
+    SELECT page, doi, access, agreement_id, split_part(pair, ':', 2) AS institution_id
+    FROM (
+      SELECT doi, year, access, unnest(eligible_through) AS pair
+      FROM x
+      WHERE in_crossref
+    )
+    JOIN terms t USING (year)
+    WHERE t.agreement_id = split_part(pair, ':', 1)
+  ), estimate AS (
+    SELECT * EXCLUDE (access) FROM eligible WHERE access <> 'subscription'
+  ), only_reported AS (
+    SELECT t.page, r.doi, t.agreement_id, r.institution_id
+    FROM reports r
+    JOIN pages p ON p.agreement_id = r.reported_under AND p.country_code = r.country_code
+    JOIN x ON x.doi = r.doi AND x.publisher = p.publisher
+    JOIN terms t ON t.page = p.page AND t.year = x.year
+    ANTI JOIN estimate e ON e.page = p.page AND e.doi = r.doi
+  ), places AS (
+    SELECT page, doi, institution_id FROM only_reported WHERE institution_id IS NOT NULL
+    UNION
+    SELECT page, doi, institution_id FROM eligible
+  ), compared AS (
+    SELECT page, doi, agreement_id, institution_id, true AS eligible_open
+    FROM estimate
+    UNION ALL
+    SELECT page, doi, o.agreement_id, places.institution_id, false AS eligible_open
+    FROM only_reported o
+    LEFT JOIN places USING (page, doi)
+  )
+  SELECT
+    agreement_id,
+    coalesce(institution, listed.name, 'ROR ' || institution_id) AS institution,
+    institution_id,
+    year,
+    publisher,
+    journal,
+    issn_l,
+    doi,
+    access,
+    eligible_open,
+    reported,
+    row_number() OVER (PARTITION BY agreement_id, doi ORDER BY institution_id) = 1 AS one_per_article
+  FROM compared
+  JOIN x USING (doi)
+  JOIN (SELECT DISTINCT page, country_code FROM pages) USING (page)
+  LEFT JOIN (SELECT doi, country_code, reported FROM reports) USING (doi, country_code)
+  LEFT JOIN '{out}/institutions.parquet' USING (institution_id)
+  LEFT JOIN listed ON listed.id = institution_id
+  ORDER BY ALL
+) TO '{out}/openapc-agreements.parquet' (FORMAT parquet, COMPRESSION zstd, COMPRESSION_LEVEL 19);
+
 -- ---- To pick from in the form ----------------------------------------------------------
 -- Institutions with 20 or more articles in the last complete year, and the hospitals and
 -- institutes in unit_ids. One abroad, as the Max Planck Institute for Psycholinguistics, counts

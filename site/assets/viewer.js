@@ -8,7 +8,7 @@
 import { colour } from './sql-colours.js';
 import { startFields } from './fields.js';
 import { journalBits, startChoices } from './choices.js';
-import { about, aboutNumber, columnsOf, countSql, definitions, filesFor, listParts, listSql, SHOW, snippets, tableFile } from './viewer-sql.js';
+import { about, aboutNumber, canCountBy, columnsOf, countSql, definitions, filesFor, listParts, listSql, snippets, tableFile } from './viewer-sql.js';
 // Links from before 2026-12-28 name the columns "…_agreement" and "…_other"
 const newName = (column) => column.replace(/^(hybrid_open|fully_open|hybrid_closed)_(agreement|other)$/, (_, part, end) => `${part}_${end === 'other' ? 'not_' : ''}eligible`);
 
@@ -71,10 +71,11 @@ function narrow() {
   };
   draw('agreement', JSON.stringify([p.publisher, p.issn, p.country, p.institution, p.year, p.access, p.show]), () => {
     // first those of the chosen publisher, then those that had a journal of it before it moved
-    const some = lists.agreements.filter((x) => fits({ ...p, agreement: x.id })), own = (x) => x.label.includes(p.publisher);
+    const some = lists.agreements.filter((x) => fits({ ...p, agreement: x.id }) && (!openapc || compared(x.id))), own = (x) => x.label.includes(p.publisher);
     return [...some.filter(own), ...some.filter((x) => !own(x))];
   });
-  draw('institution', JSON.stringify([p.country, p.agreement]), () => lists.institutions.filter((x) => !choices || choices.placed({ ...p, institution: x.id })));
+  // (hospitals and institutes, with "u:", are not in the tables of OpenAPC)
+  draw('institution', JSON.stringify([p.country, p.agreement, openapc]), () => lists.institutions.filter((x) => !(openapc && x.id.startsWith('u:')) && (!choices || choices.placed({ ...p, institution: x.id }))));
   $('clear').hidden = !FILTERS.some((f) => $(`f-${f}`).value.trim());
 }
 // The latest choice counts: what has no articles together with it is taken back. For a
@@ -117,14 +118,20 @@ function picks() {
   for (const f of ['issn', 'institution', 'agreement']) $(`f-${f}`).setAttribute('aria-invalid', bad.includes(f));
   return { ...p, bad };
 }
-// OpenAPC has fewer choices: only countries with articles there, no institutions and agreements
+// OpenAPC has fewer choices: countries with articles there, or an agreement that has a page and
+// then its institutions
+const compared = (agreement) => agreement.split('|').some((id) => config.openapc_agreements.includes(id));
+const notOffered = (p) => (p.show !== 'openapc' ? [] : p.agreement ? ['country'] : ['institution']);
 function limits() {
-  const openapc = $('f-show').value === 'openapc';
-  for (const o of $('f-by').options) o.disabled = openapc && !SHOW.openapc.by.includes(o.value);
+  const openapc = $('f-show').value === 'openapc', { agreement, institution, bad } = picks();
+  if (openapc && agreement && !bad.includes('agreement') && !compared(agreement)) $('f-agreement').value = '';
+  if (openapc && institution.startsWith('u:')) $('f-institution').value = '';
+  const p = picks();
+  for (const o of $('f-by').options) o.disabled = !canCountBy(o.value, p);
   if ($('f-by').selectedOptions[0].disabled) $('f-by').value = 'year';
   if (openapc && !config.openapc.includes($('f-country').value)) $('f-country').value = '';
   // (the lists are complete here, see widen())
-  for (const f of ['institution', 'agreement']) { $(`f-${f}`).disabled = openapc; if (openapc) $(`f-${f}`).value = ''; }
+  for (const f of ['country', 'institution']) { const off = notOffered(p).includes(f); $(`f-${f}`).disabled = off; if (off) $(`f-${f}`).value = ''; }
 }
 const fields = startFields();
 function setSql(sql) { $('sql').value = sql; colour(sql, $('sql-colours')); fields(); origin(); }
@@ -134,8 +141,8 @@ const written = () => countSql(picks());
 let mine = '';
 const byReader = () => { const sql = $('sql').value; return !same(sql, written()) && !(behind?.form && same(sql, behind.sql)); };
 function origin() {
-  const own = byReader(), openapc = $('f-show').value === 'openapc';
-  for (const f of FIELDS) $(`f-${f}`).disabled = own || (openapc && ['institution', 'agreement'].includes(f));
+  const own = byReader(), off = notOffered(picks());
+  for (const f of FIELDS) $(`f-${f}`).disabled = own || off.includes(f);
   $('clear').disabled = own;
   const text = own ? 'Your own SQL. The boxes above are off.' : 'Written by the boxes above. Change it here to go further.';
   if ($('origin-text').textContent !== text) $('origin-text').textContent = text; // else read out at every key

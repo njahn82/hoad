@@ -9,7 +9,7 @@ const settings = readFileSync('site/R/settings.R', 'utf8');
 const setting = (name) => new RegExp(`^${name} <- "?([^"\\s]+)`, 'm').exec(settings)[1];
 const release = setting('data_release'), y0 = Number(setting('y0')), y1 = Number(setting('y1'));
 const inProgress = Number(/so_far <- (\d+)/.exec(settings)?.[1] ?? 0), years = Array.from({ length: (inProgress || y1) - y0 + 1 }, (_, i) => y0 + i);
-const all = { kind: 'articles', years, tables: ['institutions', 'agreement_names', 'openapc'], views: Object.keys(VIEWS) };
+const all = { kind: 'articles', years, tables: ['institutions', 'agreement_names', 'openapc', 'openapc_agreements'], views: Object.keys(VIEWS) };
 
 const examples = [
   ['Publishers in one year', { by: 'publisher', show: 'access', year: y1 }],
@@ -25,6 +25,7 @@ const examples = [
   ['Licences', { by: 'publisher', show: 'licences', year: y1, access: 'hybrid open access' }],
   ['Metadata in Crossref', { by: 'publisher', show: 'metadata', year: y1 }],
   ['Eligible articles and OpenAPC', { by: 'publisher', show: 'openapc', country: 'Germany', year: y1 - 1 }, `Institutions report late, so take a year before ${y1}.`],
+  ['Institutions in an agreement and OpenAPC', { by: 'institution', show: 'openapc', agreement: 'els2023deal', year: y1 - 1 }],
 ];
 const block = (sql) => `\`\`\`sql\n${sql}\n\`\`\``;
 const some = { by: 'publisher', show: 'agreements', country: 'Germany', year: y1 };
